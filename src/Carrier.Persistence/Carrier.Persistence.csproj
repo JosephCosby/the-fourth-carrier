@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- netstandard2.1 は Unity の続きから（AutoSave）が Serializer を使うため。Plugins/Carrier に置く -->
+    <TargetFrameworks>net8.0;netstandard2.1</TargetFrameworks>
+    <TargetFramework />
+    <AssemblyName>Carrier.Persistence</AssemblyName>
+    <RootNamespace>Carrier.Persistence</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
+    <LangVersion>9.0</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Carrier.Core\Carrier.Core.csproj" />
+  </ItemGroup>
+</Project>

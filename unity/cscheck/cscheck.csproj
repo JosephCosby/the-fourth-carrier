@@ -1,0 +1,24 @@
+<!-- WebGL ビルド（8840HS 約 2 分・dell 約 15 分）の前に、見本の C# と Editor スクリプトを数秒で型検査する（直す前の RulesView で CS0266 が出ることを確認済み）。出力は使わない。
+     使い方: dotnet build unity/cscheck -nologo -v q（作業コピーでも同じ相対パス） -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UnityRoot Condition="'$(UnityRoot)' == ''">../CarrierMock</UnityRoot>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <NoWarn>CS0414;CS0649;CS0169;CS0168;CS0219;CS8632</NoWarn>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(UnityRoot)/Assets/**/*.cs" Exclude="$(UnityRoot)/Assets/**/Editor/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/Managed/UnityEngine/*.dll" Private="false" />
+    <Reference Include="$(UnityRoot)/Assets/Plugins/Carrier/Carrier.Core.dll" Private="false" />
+    <Reference Include="$(UnityRoot)/Assets/Plugins/Carrier/Carrier.Persistence.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../cscheck-editor/cscheck-editor.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

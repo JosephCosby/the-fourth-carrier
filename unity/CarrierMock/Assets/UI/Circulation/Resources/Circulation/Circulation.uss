@@ -1,0 +1,761 @@
+:root {
+    --circ-ink: var(--text-body);
+    --circ-paper: var(--surface-paper);
+    --circ-teal: var(--line-green);
+    --circ-line: var(--line);
+    --circ-rule: var(--line);
+    --circ-gold: var(--action-primary-hover);
+    --circ-muted: var(--text-wood-muted);
+}
+
+.circ {
+    width: 702px;
+    height: 358px;
+    position: absolute;
+    overflow: visible;
+    background-color: var(--surface-paper);
+    background-image: url("project://database/Assets/Art/Textures/paper-surface.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    color: var(--circ-ink);
+}
+
+.circ__label {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    white-space: nowrap;
+}
+
+.circ__button {
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-width: 0;
+    border-radius: var(--radius-none);
+    background-color: transparent;
+}
+
+.circ__serif {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.circ__read-stamp.circ__read-stamp--text {
+    width: 62px;
+    height: 62px;
+    background-image: none;
+    border-width: 3px;
+    border-color: var(--text-seal);
+    border-radius: var(--radius-circle);
+}
+
+/* 既読の印は朱（20261124-44bbad7d）。「押す」の下書きの字は黄土のまま */
+.circ__read-stamp--text .circ__seal-text {
+    color: var(--text-seal);
+}
+
+.circ__seal-text {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 28px;
+    height: 28px;
+    color: var(--text-ochre);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.circ__seal-text--big {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+}
+
+
+
+
+
+
+
+.circ__icon--hourglass {
+    background-image: url("project://database/Assets/Art/Textures/circulation-icon-hourglass.png");
+}
+
+.circ__paper-host {
+    position: absolute;
+    left: 24px;
+    top: 0px;
+    width: 400px;
+    height: 288px;
+}
+
+.circ__paper {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 400px;
+    height: 288px;
+    background-color: transparent;
+    background-image: url("project://database/Assets/Art/Textures/circulation-paper.png");
+    -unity-slice-left: 10;
+    -unity-slice-top: 10;
+    -unity-slice-right: 10;
+    -unity-slice-bottom: 10;
+}
+
+
+.circ__paper-title {
+    position: absolute;
+    left: 84px;
+    top: 30px;
+    width: 170px;
+    height: 27px;
+    color: var(--text-body);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.circ__paper-received {
+    position: absolute;
+    left: 276px;
+    top: 52px;
+    width: 100px;
+    height: 70px;
+}
+
+.circ__paper-line--0 {
+    position: absolute;
+    left: 24px;
+    top: 120px;
+    width: 230px;
+    height: 1px;
+    background-color: var(--surface-rule);
+}
+
+.circ__paper-line--1 {
+    position: absolute;
+    left: 24px;
+    top: 150px;
+    width: 352px;
+    height: 1px;
+    background-color: var(--surface-rule);
+}
+
+.circ__paper-line--2 {
+    position: absolute;
+    left: 24px;
+    top: 180px;
+    width: 352px;
+    height: 1px;
+    background-color: var(--surface-rule);
+}
+
+.circ__paper-copy {
+    position: absolute;
+    left: 24px;
+    width: 352px;
+    height: 22px;
+    color: var(--text-body);
+    font-size: 13px;
+}
+
+.circ__paper-copy--0 {
+    top: 127px;
+}
+
+.circ__paper-copy--1 {
+    top: 157px;
+}
+
+.circ__stamp-prompt {
+    position: absolute;
+    left: 104px;
+    top: 236px;
+    width: 184px;
+    height: 24px;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.circ__stamp-button {
+    position: absolute;
+    left: 24px;
+    top: 212px;
+    width: 72px;
+    height: 72px;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+}
+
+.circ__stamp-button:hover { background-color: var(--surface-cool); }
+.circ__stamp-button:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-cool);
+}
+
+.circ__stamp-draft {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    color: var(--text-body-indigo);
+}
+
+.circ__read-stamp {
+    position: absolute;
+    left: 32px;
+    top: 220px;
+    width: 56px;
+    height: 56px;
+    display: none;
+    background-image: url("project://database/Assets/Art/Textures/circulation-confirm-stamp.png");
+}
+
+.circ__read-stamp--visible {
+    display: flex;
+}
+
+.circ__paper-clip {
+    position: absolute;
+    left: 40px;
+    top: -10px;
+    width: 32px;
+    height: 36px;
+    background-image: url("project://database/Assets/Art/Textures/circulation-clip.png");
+}
+
+.circ__detail-button {
+    position: absolute;
+    left: 104px;
+    top: 196px;
+    width: 184px;
+    height: 32px;
+    background-color: var(--surface-paper);
+    border-width: 1px;
+    border-color: var(--line-green);
+    color: var(--text-body);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-control);
+}
+
+.circ__sticker {
+    position: absolute;
+    left: 110px;
+    top: 256px;
+    width: 52px;
+    height: 28px;
+    background-color: transparent;
+    background-image: url("project://database/Assets/Art/Textures/circulation-tag-wood.png");
+}
+
+.circ__sticker-text {
+    position: absolute;
+    left: 0px;
+    top: 4px;
+    width: 52px;
+    height: 21px;
+    color: var(--text-soft);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.circ__route {
+    position: absolute;
+    left: 24px;
+    top: 294px;
+    width: 408px;
+    height: 64px;
+    background-color: var(--action-primary-soft);
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    border-radius: var(--radius-panel);
+}
+
+/* 回覧中の人の顔の囲みも顔写真と同じ角丸の四角（20261124-44bbad7d k6） */
+.circ__glow {
+    position: absolute;
+    left: 172px;
+    top: 0px;
+    width: 44px;
+    height: 44px;
+    border-width: 3px;
+    border-color: var(--line-gold);
+    border-radius: var(--radius-face);
+    background-color: var(--overlay-primary-35);
+}
+
+.circ__face {
+    position: absolute;
+}
+
+.circ__face--a {
+    left: 38px;
+    top: 3px;
+    width: 36px;
+    height: 36px;
+}
+
+.circ__face--b {
+    left: 176px;
+    top: 3px;
+    width: 36px;
+    height: 36px;
+}
+
+.circ__face--c {
+    left: 314px;
+    top: 3px;
+    width: 36px;
+    height: 36px;
+    background-image: url("project://database/Assets/Art/Textures/board-portrait-asakura.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.circ__route-cap {
+    position: absolute;
+    top: 44px;
+    width: 100px;
+    height: 18px;
+    color: var(--text-wood);
+    font-size: 12px;
+    -unity-text-align: upper-center;
+}
+
+.circ__route-cap--a { left: 6px; }
+
+.circ__route-cap--b { left: 131px; width: 125px; }
+
+.circ__route-cap--c { left: 256px; width: 152px; }
+
+.circ__arrow {
+    position: absolute;
+    top: 14px;
+    height: 20px;
+    background-image: url("project://database/Assets/Art/Textures/circulation-arrow.png");
+}
+
+.circ__arrow--first {
+    left: 84px;
+    width: 84px;
+}
+
+.circ__arrow--second {
+    left: 222px;
+    width: 84px;
+}
+
+.circ__actions {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 702px;
+    height: 358px;
+}
+
+.circ__deadline {
+    position: absolute;
+    background-color: var(--surface-sheet);
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    border-radius: var(--radius-tag);
+}
+
+.circ__deadline-icon {
+    position: absolute;
+    left: 8px;
+    top: 7px;
+    width: 24px;
+    height: 24px;
+}
+
+.circ__deadline-text {
+    position: absolute;
+    left: 36px;
+    top: 1px;
+    width: 136px;
+    height: 38px;
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.circ__tag {
+    position: absolute;
+    left: 468px;
+    top: 132px;
+    width: 220px;
+    height: 40px;
+    border-width: 1px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-body-indigo);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.circ__tag--cautious {
+    left: 468px;
+    top: 180px;
+}
+
+.circ__opinion-control {
+    display: none;
+}
+
+.circ__opinion-control.circ__opinion-control--ready {
+    display: flex;
+}
+
+.circ__opinion-line {
+    position: absolute;
+    left: 468px;
+    top: 104px;
+    width: 220px;
+    height: 20px;
+    background-color: var(--surface-warn-soft);
+    border-radius: 2px;
+    -unity-text-align: middle-center;
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.circ__opinion-line--locked {
+    background-color: transparent;
+    height: 36px;
+    color: var(--circ-ink);
+    -unity-font-style: normal;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.circ__tag-chip {
+    position: absolute;
+    left: 158px;
+    top: 11px;
+    width: 52px;
+    height: 16px;
+    display: none;
+    background-color: var(--surface-band-indigo);
+    color: var(--text-inverse);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.circ__tag--selected .circ__tag-chip {
+    display: flex;
+}
+
+.circ__tag--selected {
+    -unity-font-style: bold;
+    background-color: var(--surface-cool);
+}
+
+.circ__relation {
+    position: absolute;
+    left: 468px;
+    top: 52px;
+    width: 184px;
+    height: 36px;
+    color: var(--circ-ink);
+    font-size: 12px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+
+
+.circ__overlay {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 702px;
+    height: 358px;
+    display: none;
+}
+
+.circ__overlay--open {
+    display: flex;
+}
+
+.circ__detail {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 702px;
+    height: 358px;
+    background-color: transparent;
+    background-image: url("project://database/Assets/Art/Textures/circulation-paper.png");
+    -unity-slice-left: 10;
+    -unity-slice-top: 10;
+    -unity-slice-right: 10;
+    -unity-slice-bottom: 10;
+}
+
+.circ__d-category {
+    position: absolute;
+    left: 24px;
+    top: 14px;
+    width: 420px;
+    height: 18px;
+    color: var(--text-wood-muted);
+    font-size: 12px;
+}
+
+.circ__d-title {
+    position: absolute;
+    left: 24px;
+    top: 36px;
+    width: 430px;
+    height: 31px;
+    color: var(--text-body);
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.circ__d-status {
+    position: absolute;
+    left: 24px;
+    top: 74px;
+    width: 430px;
+    height: 21px;
+    color: var(--text-positive);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.circ__d-rule--0 {
+    position: absolute;
+    left: 24px;
+    top: 102px;
+    width: 430px;
+    height: 1px;
+    background-color: var(--surface-rule);
+}
+
+.circ__d-rule--1 {
+    position: absolute;
+    left: 24px;
+    top: 160px;
+    width: 430px;
+    height: 1px;
+    background-color: var(--surface-rule);
+}
+
+.circ__d-rule--2 {
+    position: absolute;
+    left: 24px;
+    top: 190px;
+    width: 430px;
+    height: 1px;
+    background-color: var(--surface-rule);
+}
+
+.circ__d-rule--3 {
+    position: absolute;
+    left: 24px;
+    top: 220px;
+    width: 430px;
+    height: 1px;
+    background-color: var(--surface-rule);
+}
+
+.circ__d-rule--4 {
+    position: absolute;
+    left: 24px;
+    top: 250px;
+    width: 430px;
+    height: 1px;
+    background-color: var(--surface-rule);
+}
+
+.circ__d-divider {
+    position: absolute;
+    left: 466px;
+    top: 104px;
+    width: 1px;
+    height: 150px;
+    background-color: var(--surface-rule);
+}
+
+.circ__d-copy {
+    position: absolute;
+    left: 24px;
+    width: 430px;
+    height: 21px;
+    color: var(--text-body);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.circ__d-copy--summary {
+    top: 110px;
+}
+
+.circ__d-copy--detail {
+    top: 134px;
+    color: var(--text-muted);
+}
+
+.circ__d-record {
+    position: absolute;
+    left: 24px;
+    width: 430px;
+    height: 18px;
+    color: var(--text-body);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.circ__d-record--first {
+    top: 166px;
+}
+
+.circ__d-record--second {
+    top: 196px;
+}
+
+
+.circ__d-record--third {
+    top: 226px;
+}
+
+.circ__d-record--fourth {
+    top: 256px;
+}
+
+.circ__d-received {
+    position: absolute;
+    left: 490px;
+    top: 34px;
+    width: 120px;
+    height: 75px;
+}
+
+
+
+
+
+.circ__d-state {
+    position: absolute;
+    left: 490px;
+    top: 252px;
+    width: 92px;
+    height: 18px;
+    background-color: var(--surface-cool);
+    border-width: 1px;
+    border-color: var(--line-stone);
+    color: var(--text-positive);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-tag);
+}
+
+.circ__d-guide {
+    position: absolute;
+    left: 24px;
+    width: 430px;
+    height: 18px;
+    color: var(--text-wood);
+    font-size: 12px;
+}
+
+.circ__d-guide--first {
+    top: 300px;
+}
+
+.circ__opinion-control,
+.circ__detail-button {
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.circ__detail-button { border-radius: var(--radius-control); }
+
+.circ__opinion-control:hover,
+.circ__detail-button:hover { background-color: var(--surface-cool); }
+
+.circ__opinion-control:active,
+.circ__detail-button:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-cool);
+}
+
+.circ__tag--selected { background-color: var(--surface-cool); }
+
+/* 詳細の右の欄の「適用ルール」「基準額」（既存の確保額の段の下・現在の段の上） */
+.circ__d-applied {
+    position: absolute;
+    left: 490px;
+    width: 210px;
+    height: 18px;
+    color: var(--text-body);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.circ__d-applied--name { top: 190px; }
+.circ__d-applied--amount {
+    top: 210px;
+    height: 36px;
+    white-space: normal;
+}
+
+/* 受理印（発注受理・今の期の字）。枠と字は UI で作る（焼き込みの画像は使わない）。色は ArtSource/h15-sheet.html の発注受理印の字 #9C2A1E */
+.circ__received {
+    border-width: 2px;
+    border-color: var(--line-warn);
+    border-radius: var(--radius-tag);
+    background-color: transparent;
+}
+
+.circ__received-word {
+    position: absolute;
+    left: 0px;
+    top: 8px;
+    width: 100%;
+    height: 20px;
+    color: var(--text-negative);
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.circ__received-period {
+    position: absolute;
+    left: 0px;
+    top: 28px;
+    width: 100%;
+    height: 36px;
+    color: var(--text-negative);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}

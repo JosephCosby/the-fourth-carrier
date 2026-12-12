@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H7 決裁規程</title>
+<style>
+:root{--ink:#344f48;--muted:#857a65;--paper:#fff9e9;--teal:#3e6659;--red:#ae5946;--line:#dacbad;--gold:#edc58a}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:13px/1.45 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+svg{display:block}
+.game{position:relative;width:1600px;height:900px;overflow:hidden;margin:auto;background:#e7dbc3}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:25px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px;flex:none}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:3px}
+.nav button{min-width:96px;border:0;background:none;color:#c3d0ba;font-size:12px;padding:0 15px}
+.nav button.active{background:#415f51;border-bottom:3px solid #edc58a;color:#fff0ce}
+.nav button span{margin-right:8px;opacity:.7}
+.topright{margin-left:auto;display:flex;align-items:center;gap:19px;font-size:11px;color:#c1cfb8;white-space:nowrap}
+.period{color:#f8ebce;font-size:13px}
+.period b{font:22px Georgia,serif;margin:0 5px}
+.topright button{background:none;border:1px solid #7f927c;border-radius:3px;padding:5px 11px;color:#e6e7cf;font-size:11px}
+.overview{display:flex;align-items:center;height:78px;padding:0 28px;background:#f8f0dc;border-bottom:1px solid #d9c9a8}
+.company{width:308px;flex:none}
+.company h1{font:28px Georgia,serif}
+.company p{font-size:10px;color:var(--muted);margin-top:3px}
+.metric{padding:0 30px;border-left:1px solid #d9ccb2;min-width:222px}
+.metric small{display:block;font-size:10px;color:#7f7863;margin-bottom:1px}
+.metric strong{font:28px Georgia,serif;font-variant-numeric:tabular-nums}
+.metric em{font-style:normal;font-size:11px;margin-left:7px}
+.metric .change{font-size:10px;color:#648266;margin-left:12px}
+.metric.credit{min-width:171px}
+.state{margin-left:auto;font-size:10px;color:#7c7c65;line-height:1.8;text-align:right}
+.state b{font-weight:500;color:#526d53}
+.market{height:28px;background:#e9dfc7;display:flex;align-items:center;padding:0 28px;gap:20px;font-size:10px;color:#77715d;border-bottom:1px solid #cabc9c}
+.market b{font-size:10px;color:#516657}
+.market .rival{color:#96573f}
+.market .separator{color:#b5a789}
+.market-note{margin-left:auto;color:#8c6c4d}
+.page-head{height:79px;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#f4ebd7,#e9ddc3);border-bottom:1px solid #cdbb9a}
+.heading-line{display:flex;align-items:center;gap:14px}
+.heading-line h2{font:25px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:3px}
+.quarter-tag{font-size:11px;padding:4px 10px;border:1px solid #c7b79a;background:#f8eed8;color:#8b6549}
+.page-head p{font-size:11px;color:#82745a;margin-top:6px}
+.subnav{display:flex;align-items:center;gap:5px;padding:4px;background:#d9ccb147;border:1px solid #cbbb9b;border-radius:3px}
+.subnav button{border:0;background:none;padding:10px 20px;font-size:12px;color:#81745e}
+.subnav .active{background:#fff7e4;box-shadow:0 2px 2px #80694424;color:#3e6659;border-bottom:2px solid #a85943}
+.workspace{position:absolute;left:26px;right:26px;top:255px;height:569px;display:grid;grid-template-columns:1190px 340px;gap:18px}
+.book{position:relative;height:563px;margin-top:1px;padding:16px 23px 12px 25px;border:1px solid #aa906b;border-radius:7px 9px 5px 5px;background:linear-gradient(90deg,#f9f1dc 0%,#fff9e9 60%,#e4d6b9 63.4%,#fff8e5 65.1%,#fbf2dc 100%);box-shadow:0 4px 0 #e5d6b7,0 5px 0 #b29b74,0 8px 0 #f3e7cc,0 9px 0 #9e8764,2px 12px 14px #6f583a29}
+.book:before{content:"";position:absolute;left:12px;top:10px;bottom:12px;width:1px;background:#b4664c55;box-shadow:4px 0 0 #b4664c25}
+.book:after{content:"";position:absolute;right:9px;top:10px;bottom:12px;width:1px;background:#d9c6a1}
+.book-top{height:333px;display:grid;grid-template-columns:707px 1fr;gap:38px}
+.authority{position:relative}
+.section-heading{display:flex;align-items:center;gap:9px;height:29px}
+.section-heading h3{font:18px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:1px}
+.chapter{display:grid;place-items:center;width:23px;height:23px;border:1px solid #9b654e;color:#a15d46;font:12px Georgia,serif;transform:rotate(-5deg)}
+.tiny{font-size:10px;color:#897a60}
+.section-heading .tiny{margin-left:auto}
+.instructions{height:25px;display:flex;align-items:center;gap:8px;font-size:10px;color:#85755a}
+.drag-hint{color:#9a5c43}
+.revision{display:inline-block;border:1px solid #b06a51;color:#a65740;background:#fff4dd;padding:1px 6px;font-size:9px;transform:rotate(-3deg)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+.authority-table{border-top:2px solid #9d8e6e;border-bottom:2px solid #9d8e6e;font-size:11px}
+.authority-table col:first-child{width:207px}
+.authority-table thead{height:31px;background:#ece4cd}
+.authority-table th{font-weight:500;text-align:center;border-right:1px solid #cdbc995c}
+.authority-table thead th{font-size:10px;color:#76674e;white-space:nowrap}
+.authority-table thead th:first-child{text-align:left;padding-left:10px}
+.authority-table tbody tr{height:32px;border-top:1px solid #c4b28e80}
+.authority-table tbody th{text-align:left;padding:0 10px;font-size:12px;color:#53624d}
+.authority-table tbody th small{font-size:9px;font-weight:400;color:#8d7e65;margin-left:5px}
+.authority-table td{text-align:center;border-left:1px solid #cdbc9980;position:relative}
+.authority-table .selected-row{background:#ead6ae3d}
+.authority-table .selected-row th{box-shadow:inset 3px 0 #a95b44;color:#95533e}
+.stamp{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:71px;height:24px;padding:1px 9px;border:1px solid #80917a;outline:1px solid #bcc4a866;outline-offset:-4px;border-radius:3px;background:linear-gradient(#f2f1db,#dde4cb);box-shadow:0 2px 0 #8b987a,1px 3px 3px #5c674623;font:11px "Yu Mincho","Hiragino Mincho ProN",serif;cursor:grab;white-space:nowrap}
+.stamp:before{content:"⠿";font:10px sans-serif;color:#89927a}
+.stamp.director{background:linear-gradient(#f5e9ca,#e8d5ad);border-color:#af9364;box-shadow:0 2px 0 #aa8b5d;color:#796344}
+.stamp.executive{background:linear-gradient(#f3e3cb,#e7c8a4);border-color:#b77e58;box-shadow:0 2px 0 #a97954;color:#895d42}
+.stamp.president{background:linear-gradient(#f7e5d3,#edc6af);border-color:#b2765b;box-shadow:0 2px 0 #aa6b50;color:#9a543d}
+.changed{background:#f7e5c4;box-shadow:inset 0 0 0 1px #b06a51}
+.changed .stamp{transform:rotate(-4deg);border:2px solid #a85440}
+.change-dot{position:absolute;right:6px;top:5px;width:5px;height:5px;background:#ad5943;border-radius:50%}
+.locked{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:10px;line-height:1.3;color:#936d53}
+.lock-line{display:flex;align-items:center;gap:4px}
+.lock-icon{width:10px;height:11px;display:inline-block}
+.locked small{font-size:8px;color:#a49175}
+.table-note{display:flex;justify-content:space-between;font-size:9px;color:#918168;padding-top:7px;white-space:nowrap}
+.people{position:relative}
+.people:before{content:"";position:absolute;left:-25px;top:8px;width:10px;height:303px;background:repeating-linear-gradient(0deg,transparent 0 66px,#786d5329 67px,#fff5d9 69px,transparent 72px)}
+.people .section-heading{height:29px}
+.people-intro{font-size:10px;color:#897a60;height:25px;padding-top:2px}
+.person-card{display:flex;align-items:center;gap:10px;height:62px;margin-bottom:5px;padding:5px 8px;background:linear-gradient(110deg,#fffbed,#f3e8cf);border:1px solid #d3c09a;box-shadow:1px 2px 1px #96754713;position:relative}
+.person-card:last-child{border-color:#b87f5b;background:#faedd4;transform:rotate(-.6deg)}
+.portrait{width:43px;height:49px;border-radius:15px 15px 3px 3px;background:#d9cba9;border:1px solid #a7a186;flex:none}
+.person-info{min-width:0;flex:1}
+.person-name{font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.person-name small{color:#85765a;font-size:9px}
+.traits{display:flex;gap:4px;margin-top:3px}
+.trait{font-size:9px;color:#5c7255;border:1px solid #c6ceb2;background:#e8ecd8;padding:0 5px;line-height:1.6}
+.trait.rust{color:#926344;background:#f0dfc2;border-color:#d9bd94}
+.delegate{font-size:9px;color:#8c7859;margin-top:3px}
+.delegate strong{color:#a45f43;font-weight:500}
+.route{height:185px;margin-top:9px;border-top:2px solid #ac9976;padding-top:8px;position:relative}
+.route-head{display:flex;align-items:center;gap:11px;height:28px}
+.route-head h3{font:18px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:1px}
+.example{padding:3px 8px;background:#eee5cf;border:1px solid #d2bf99;font-size:10px;color:#74684f}
+.route-head .tiny{margin-left:auto}
+.flow{display:flex;align-items:flex-start;gap:0;margin-top:10px}
+.stage{width:120px;flex:none;text-align:center;position:relative}
+.stage.origin{width:88px}
+.stage.consult{width:220px}
+.stage.last{width:125px}
+.step-badge{display:flex;align-items:center;justify-content:center;margin:0 auto;height:35px;width:77px;border:1px solid #8a9a7c;box-shadow:0 2px 0 #b6bea0;background:#edf0d9;border-radius:4px;color:#53674c;font:13px "Yu Mincho",serif}
+.origin .step-badge{width:64px;background:#eee4cd;border-color:#c7b68e;box-shadow:0 2px 0 #bfb08e}
+.step-badge.chop{background:#b26249;color:#fff3dc;border:2px solid #914b36;outline:1px solid #d18a6a;outline-offset:-5px;box-shadow:0 3px 0 #84472f;transform:rotate(-4deg)}
+.consult-box{height:35px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #9faa8a;background:#eff0dc;border-radius:4px;box-shadow:0 2px 0 #b6bea0}
+.consult-box small{font-size:10px}
+.consult-chip{border:1px solid #c1c5a7;background:#fffae8;padding:3px 5px;font-size:10px;white-space:nowrap}
+.consult-chip button{border:0;padding:0 0 0 4px;background:none;color:#9a6950;font-size:11px}
+.arrow{width:30px;flex:none;text-align:center;padding-top:6px;font-size:19px;color:#a5987a}
+.arrow.dashed{color:#b7ac90}
+.stage-meta{margin-top:6px;font-size:10px;color:#7f7a61}
+.stage-meta b{font-weight:600;color:#58674f}
+.stage-action{height:23px;margin-top:4px;padding:2px 9px;border:1px solid #cbbc98;background:#fbf3dd;border-radius:2px;color:#857453;font-size:9px}
+.stage-action.required{border-color:transparent;background:none;color:#9c8665;cursor:default}
+.stage.skipped .step-badge{background:transparent;border:1px dashed #bcb197;color:#aba087;box-shadow:none}
+.stage.skipped .stage-meta{color:#a4977d}
+.stage.last .step-badge{border:1px dashed #b3a489;background:#f5ecd7;box-shadow:none;color:#8d8066}
+.flow-note{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ded0b0;margin-top:10px;padding-top:6px;font-size:10px;color:#807359}
+.flow-note strong{color:#9a583e;font-weight:500}
+.folio{position:absolute;bottom:5px;left:25px;right:23px;display:flex;justify-content:space-between;color:#a19072;font:8px Georgia,"Yu Mincho",serif;letter-spacing:1px}
+.side{display:flex;flex-direction:column;gap:15px}
+.forecast{height:365px;background:#f9f1dc;border:1px solid #c3b18c;border-radius:3px;box-shadow:2px 4px 0 #baa17c55;padding:15px 17px;position:relative}
+.forecast:before{content:"";position:absolute;top:-5px;right:27px;width:9px;height:25px;border:2px solid #8d9680;border-radius:8px;transform:rotate(8deg)}
+.eyebrow{font-size:9px;letter-spacing:1.5px;color:#958164;margin-bottom:5px}
+.forecast h2{font:20px/1.5 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:1px}
+.forecast-lead{font-size:10px;color:#8a7b60;margin-top:4px}
+.comparison{margin-top:13px}
+.compare-head,.compare-row{display:grid;grid-template-columns:1fr 57px 16px 67px;align-items:center}
+.compare-head{font-size:9px;color:#96876a;padding-bottom:6px;border-bottom:1px solid #c9b792;text-align:center}
+.compare-head span:first-child{text-align:left}
+.compare-head span:last-child{color:#a05b41}
+.compare-row{height:42px;border-bottom:1px solid #dfd0af;font-size:11px}
+.compare-row .old{text-align:center;color:#9a8d70;font:21px Georgia,serif}
+.compare-row .new{text-align:center;color:#9b593f;font:26px Georgia,serif;background:#f2e3c5}
+.compare-row .new small,.compare-row .old small{font:9px "Yu Gothic","Meiryo",sans-serif;margin-left:2px}
+.compare-row .arr{text-align:center;color:#ae9b79}
+.compare-row.days{height:49px}
+.compare-row.days .new{color:#486b53;background:#e5e9d2}
+.forecast-explain{font-size:10px;line-height:1.8;color:#8b7a5d;margin-top:10px}
+.forecast-explain b{color:#5b7052;font-weight:500}
+.warning{position:relative;margin:0 4px;padding:15px 17px 12px;height:130px;background:linear-gradient(115deg,#f7df9f,#f0d596);box-shadow:2px 4px 0 #b99d6240;transform:rotate(-1deg);border:1px solid #d4b774;color:#7c6140}
+.warning:before{content:"";position:absolute;top:-6px;left:120px;width:61px;height:15px;background:#e6cf969e;transform:rotate(3deg);border-left:1px solid #f6e9bd88;border-right:1px solid #f6e9bd88}
+.warning:after{content:"";position:absolute;bottom:0;right:0;border-top:13px solid #e1bd70;border-right:13px solid #e7dbc3}
+.warning h3{font-size:12px;color:#9b593e;margin-bottom:6px}
+.warning p{font-size:12px;line-height:1.8}
+.warning small{display:block;font-size:9px;margin-top:5px;color:#92754b}
+.side-note{height:43px;padding:0 10px;font-size:10px;color:#8a795e;line-height:1.8}
+.side-note b{font-weight:500;color:#5c7153}
+.caption{position:absolute;top:825px;left:29px;right:28px;height:12px;display:flex;justify-content:space-between;font-size:9px;color:#8b795f}
+.commandbar{position:absolute;bottom:0;left:0;right:0;height:63px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;padding:0 27px;gap:14px;color:#edf0d8}
+.secretary{width:36px;height:39px;border-radius:18px 18px 3px 3px;overflow:hidden;border:1px solid #8a9e80;background:#aaba94;flex:none}
+.command-info{font-size:10px;line-height:1.8;color:#c3ceb4}
+.command-info strong{color:#f6e9c8;font-weight:500;font-size:12px}
+.commandbar .term{border-left:1px solid #6a816b;padding-left:18px;margin-left:10px;color:#bdcbb0;font-size:10px;line-height:1.8}
+.term b{font-weight:500;color:#f1dfb9}
+.advance-group{margin-left:auto;display:flex;align-items:center;gap:14px}
+.restore{padding:7px 13px;border:1px solid #7b9077;border-radius:3px;background:none;color:#d6dec5;font-size:11px}
+.approval{font-size:10px;line-height:1.8;color:#d4d9bd;text-align:right}
+.approval small{font-size:9px;color:#b7c5aa}
+.advance{height:41px;border:1px solid #fae2ad;border-radius:3px;background:#ecc58a;color:#3b4b38;padding:0 17px;box-shadow:0 3px 0 #8e7446;font-size:13px;font-weight:600}
+.advance span{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid #906641;border-radius:50%;font:13px "Yu Mincho",serif;margin-right:8px;transform:rotate(-9deg)}
+</style>
+</head>
+<body>
+<div class="game">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="lock" viewBox="0 0 16 18"><path d="M4 8V5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="7" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10v4" stroke="#fff2d8" stroke-width="1.5"/></symbol>
+<symbol id="kuroda" viewBox="0 0 64 70">
+<path d="M1 70V59q7-15 30-15 24 0 32 15v11" fill="#657c77"/><path d="m22 46 10 24 11-24" fill="#f8ecd2"/><path d="m30 50-3 7 6 13 4-13-4-7" fill="#56584f"/><path d="M26 36v12h13V36" fill="#c59874"/><ellipse cx="32" cy="26" rx="18" ry="21" fill="#dfb28a"/><path d="M14 30Q6 8 20 5q22-13 33 7l-3 19-5-17Q33 6 21 15l-3 16" fill="#767466"/><g stroke="#56584b" stroke-width="1.5" fill="none"><rect x="19" y="24" width="11" height="8" rx="2"/><rect x="34" y="24" width="11" height="8" rx="2"/><path d="M30 27h4m-7 11h11"/></g>
+</symbol>
+<symbol id="mori" viewBox="0 0 64 70">
+<path d="M1 70V59q10-16 31-15 21-1 31 15v11" fill="#466d62"/><path d="m22 46 10 24 11-24" fill="#fff2d4"/><path d="m31 51-4 7 5 12 5-12-4-7" fill="#ad7251"/><path d="M26 36v12q6 6 13 0V36" fill="#c18b65"/><ellipse cx="32" cy="26" rx="18" ry="21" fill="#dba97f"/><path d="M14 28Q4 6 23 3L45 0q15 8 7 30l-5-15-14 3-14-3-1 14" fill="#443f35"/><path d="m21 26 6-2m10 0 6 2" stroke="#554333" stroke-width="2"/><path d="M25 35q8 6 15-1" fill="none" stroke="#965f45" stroke-width="1.5"/>
+</symbol>
+<symbol id="ono" viewBox="0 0 64 70">
+<path d="M1 70V59q8-15 31-15t31 15v11" fill="#a38d61"/><path d="m22 46 10 24 11-24" fill="#fff3d7"/><path d="m30 51-3 6 5 13 5-13-4-6" fill="#69765a"/><path d="M26 36v12h13V36" fill="#bf916f"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e3b88f"/><path d="M14 29Q7 7 24 3q27-7 29 16l-3 12-5-17-12-3-15 8v12" fill="#554f3e"/><path d="M21 26h6m10 0h6" stroke="#5b4d39" stroke-width="2"/><path d="M27 36q5 3 10 0" fill="none" stroke="#9c7153" stroke-width="1.4"/>
+</symbol>
+<symbol id="sakaki" viewBox="0 0 64 70">
+<path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#5c5547"/><path d="M1 70V59q9-14 31-14t31 14v11" fill="#747c63"/><path d="m22 46 11 20 11-20" fill="#fff3db"/><path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e0b28a"/><path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#5c5547"/><path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/><path d="M27 36h11" fill="none" stroke="#a46c51" stroke-width="1.4"/>
+</symbol>
+<symbol id="aoki" viewBox="0 0 64 70">
+<path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#68513d"/><path d="M1 70V59q9-14 31-14t31 14v11" fill="#8d9370"/><path d="m22 46 11 20 11-20" fill="#fff3db"/><path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e6b88e"/><path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#68513d"/><path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/><path d="M27 36q6 4 11-1" fill="none" stroke="#a46c51" stroke-width="1.4"/>
+</symbol>
+</defs>
+</svg>
+
+<header class="topbar">
+<div class="brand"><div class="brand-mark">Ⅳ</div><div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div></div>
+<nav class="nav" aria-label="主要画面">
+<button type="button" class="active" aria-current="page"><span>▦</span>本社（稟議）</button>
+<button type="button"><span>◉</span>経営会議</button>
+<button type="button"><span>⌖</span>全国地図</button>
+<button type="button"><span>▤</span>資料</button>
+<button type="button"><span>≡</span>記録</button>
+</nav>
+<div class="topright"><span class="period">第 <b>25</b> 四半期</span><span>Ⅱ　規程編集中・時間停止中</span><button type="button">保存・読込</button><button type="button">メニュー</button></div>
+</header>
+
+<section class="overview" aria-label="会社の状態">
+<div class="company"><h1>Carrier Inc.</h1><p>本社 ／ 社長室　・　第24四半期末の確定値</p></div>
+<div class="metric"><small>現金</small><strong>128.6</strong><em>億 CU</em></div>
+<div class="metric"><small>加入者</small><strong>684.0</strong><em>万人</em><span class="change">＋24.0</span></div>
+<div class="metric"><small>営業キャッシュフロー</small><strong>＋18.4</strong><em>億 CU / 期</em></div>
+<div class="metric credit"><small>信用格付</small><strong>BBB+</strong><span class="change">安定的</span></div>
+<div class="state"><b>● 資金繰りに余裕</b><br>営業利益率 12.8%　／　社員 1,248 人</div>
+</section>
+
+<div class="market">
+<b>市場の定点観測</b><span>全国・前期比</span><span class="rival">Kestrel Mobile：廉価帯を値下げ</span><span class="separator">／</span><span>Meridian Telecom：法人契約が好調</span><span class="separator">／</span><span>Northwind Comms：地方増設</span><span class="separator">／</span><span>Halcyon Networks：料金据え置き</span><span class="market-note">価格競争、やや強まる</span>
+</div>
+
+<section class="page-head">
+<div>
+<div class="heading-line"><h2>決裁規程</h2><span class="quarter-tag">改定案 ／ 未承認</span></div>
+<p>どこまで任せ、どこで止めるか。決める人の札と、稟議の回り道を整えます。</p>
+</div>
+<nav class="subnav" aria-label="本社の業務">
+<button type="button">届いた稟議</button><button type="button">専決・回覧</button><button type="button" class="active" aria-current="page">決裁規程</button><button type="button">改定履歴</button>
+</nav>
+</section>
+
+<main class="workspace">
+<section class="book" aria-label="開かれた決裁規程の綴り">
+<div class="book-top">
+<section class="authority" aria-labelledby="authority-title">
+<div class="section-heading"><span class="chapter">一</span><h3 id="authority-title">決裁権限表</h3><span class="tiny">札の役職者が、最後に決める</span></div>
+<div class="instructions"><span class="drag-hint">⠿ 札をつかんで、別のますへ</span><span>／ 札を押して役職を選ぶこともできます</span><span class="revision">朱枠＝変更</span></div>
+<table class="authority-table" aria-label="稟議の種別と金額ごとの決裁者">
+<colgroup><col><col><col><col><col></colgroup>
+<thead><tr><th scope="col">稟議の種別</th><th scope="col">1 億 CU 未満</th><th scope="col">1〜5 億 CU 未満</th><th scope="col">5〜20 億 CU 未満</th><th scope="col">20 億 CU 以上</th></tr></thead>
+<tbody>
+<tr><th scope="row">料金</th><td><button type="button" class="stamp">部長</button></td><td><button type="button" class="stamp director">本部長</button></td><td><button type="button" class="stamp executive">執行役員</button></td><td><button type="button" class="stamp president">社長</button></td></tr>
+<tr class="selected-row"><th scope="row">設備投資 <small>↓ 経路を表示中</small></th><td><button type="button" class="stamp">課長</button></td><td><button type="button" class="stamp">部長</button></td><td class="changed"><button type="button" class="stamp executive" aria-label="設備投資5億以上20億未満：社長から執行役員へ変更">執行役員</button><i class="change-dot"></i></td><td><button type="button" class="stamp president">社長</button></td></tr>
+<tr><th scope="row">広告</th><td><button type="button" class="stamp">課長</button></td><td><button type="button" class="stamp">部長</button></td><td><button type="button" class="stamp director">本部長</button></td><td><button type="button" class="stamp president">社長</button></td></tr>
+<tr><th scope="row">人事<small>採用・異動・昇進</small></th><td><button type="button" class="stamp">部長</button></td><td><button type="button" class="stamp director">本部長</button></td><td><button type="button" class="stamp executive">執行役員</button></td><td><button type="button" class="stamp president">社長</button></td></tr>
+<tr><th scope="row">提携・契約</th><td><button type="button" class="stamp">部長</button></td><td><button type="button" class="stamp director">本部長</button></td><td><button type="button" class="stamp executive">執行役員</button></td><td><button type="button" class="stamp president">社長</button></td></tr>
+<tr><th scope="row">資金<small>借入・増資・還元</small></th><td><button type="button" class="stamp director">本部長</button></td><td><button type="button" class="stamp executive">執行役員</button></td><td><button type="button" class="stamp president">社長</button></td><td><span class="locked"><span class="lock-line"><svg class="lock-icon" aria-hidden="true"><use href="#lock"/></svg>社長に限る</span><small>定款</small></span></td></tr>
+<tr><th scope="row">組織<small>部署の新設・権限の変更</small></th><td><button type="button" class="stamp director">本部長</button></td><td><button type="button" class="stamp executive">執行役員</button></td><td><span class="locked"><span class="lock-line"><svg class="lock-icon" aria-hidden="true"><use href="#lock"/></svg>社長に限る</span><small>定款</small></span></td><td><span class="locked"><span class="lock-line"><svg class="lock-icon" aria-hidden="true"><use href="#lock"/></svg>社長に限る</span><small>定款</small></span></td></tr>
+</tbody>
+</table>
+<div class="table-note"><span>金額帯は下限以上・上限未満。金額を伴わない稟議は別則に従います。</span><span>鍵のますは移動不可</span></div>
+</section>
+
+<section class="people" aria-labelledby="people-title">
+<div class="section-heading"><span class="chapter">付</span><h3 id="people-title">任せる人の顔ぶれ</h3></div>
+<p class="people-intro">役職の向こうにいる人を見て、任せる範囲を決める。</p>
+<article class="person-card">
+<svg class="portrait" viewBox="0 0 64 70" role="img" aria-label="小野 航の顔"><use href="#ono"/></svg>
+<div class="person-info"><div class="person-name"><b>小野 航</b><small>設備課長</small></div><div class="traits"><span class="trait">現場に強い</span><span class="trait">実直</span></div><p class="delegate">設備投資：1 億 CU 未満を任せる</p></div>
+</article>
+<article class="person-card">
+<svg class="portrait" viewBox="0 0 64 70" role="img" aria-label="黒田 修の顔"><use href="#kuroda"/></svg>
+<div class="person-info"><div class="person-name"><b>黒田 修</b><small>技術部長</small></div><div class="traits"><span class="trait">慎重</span><span class="trait">品質第一</span></div><p class="delegate">設備投資：5 億 CU 未満を任せる</p></div>
+</article>
+<article class="person-card">
+<svg class="portrait" viewBox="0 0 64 70" role="img" aria-label="榊 理恵の顔"><use href="#sakaki"/></svg>
+<div class="person-info"><div class="person-name"><b>榊 理恵</b><small>事業本部長</small></div><div class="traits"><span class="trait">調整上手</span><span class="trait">筋を通す</span></div><p class="delegate">広告：20 億 CU 未満を任せる</p></div>
+</article>
+<article class="person-card">
+<svg class="portrait" viewBox="0 0 64 70" role="img" aria-label="森 圭介の顔"><use href="#mori"/></svg>
+<div class="person-info"><div class="person-name"><b>森 圭介</b><small>執行役員</small></div><div class="traits"><span class="trait rust">攻め</span><span class="trait rust">話を盛りがち</span></div><p class="delegate"><strong>改定案：設備投資を20 億 CU 未満まで</strong></p></div>
+</article>
+</section>
+</div>
+
+<section class="route" aria-labelledby="route-title">
+<div class="route-head"><span class="chapter">二</span><h3 id="route-title">回り道を整える</h3><span class="example">設備投資　8 億 CU ／ ヴァルネ州の基地局増強</span><span class="tiny">承認経路の見本　・　合議は並行して進行</span></div>
+<div class="flow" aria-label="起案から決裁、事後回覧までの経路">
+<div class="stage origin"><div class="step-badge">起案</div><p class="stage-meta">必須 · <b>2 日</b></p><span class="stage-action required">技術部</span></div>
+<span class="arrow">→</span>
+<div class="stage"><div class="step-badge">課長</div><p class="stage-meta">省略できる · <b>1 日</b></p><button type="button" class="stage-action">この段を飛ばす</button></div>
+<span class="arrow">→</span>
+<div class="stage"><div class="step-badge">部長</div><p class="stage-meta">省略できる · <b>3 日</b></p><button type="button" class="stage-action">この段を飛ばす</button></div>
+<span class="arrow">→</span>
+<div class="stage consult"><div class="consult-box"><small>合議</small><span class="consult-chip">財務 <svg class="lock-icon" style="display:inline-block;vertical-align:-1px" aria-label="必須"><use href="#lock"/></svg></span><span class="consult-chip">営業<button type="button" aria-label="営業を合議先から外す">×</button></span></div><p class="stage-meta">財務は必須 · <b>4 日</b> ／ 営業 2 日</p><button type="button" class="stage-action">＋ 合議先を足す</button></div>
+<span class="arrow dashed">⇢</span>
+<div class="stage skipped"><div class="step-badge">本部長</div><p class="stage-meta">省略済み · 0 日</p><button type="button" class="stage-action">↶ 経路に戻す</button></div>
+<span class="arrow">→</span>
+<div class="stage"><div class="step-badge chop">執行役員</div><p class="stage-meta">必須 · <b>8 日</b></p><span class="stage-action required">ここで決裁</span></div>
+<span class="arrow dashed">⇢</span>
+<div class="stage last"><div class="step-badge">社長</div><p class="stage-meta">決裁は省略 · 0 日</p><span class="stage-action required">事後回覧は必須</span></div>
+</div>
+<div class="flow-note"><span><strong>改定前：社長決裁 → 改定後：執行役員の専決</strong>　／　本部長の確認を省略</span><span>決裁まで <strong>24 日 → 18 日</strong>　・　回覧は決裁待ちに含みません</span></div>
+</section>
+<div class="folio"><span>CARRIER INC. ／ 決裁規程綴り　第三版・改定案</span><span>社長室保管　—　07</span></div>
+</section>
+
+<aside class="side">
+<section class="forecast" aria-labelledby="forecast-title">
+<p class="eyebrow">効き方の予告 ／ 1 四半期あたり</p>
+<h2 id="forecast-title">社長の机は、どう変わる？</h2>
+<p class="forecast-lead">同じ起案件数で、変更前と改定案を比較</p>
+<div class="comparison">
+<div class="compare-head"><span>稟議の行き先</span><span>変更前</span><span></span><span>変更後</span></div>
+<div class="compare-row"><span>社長に届く稟議</span><span class="old">20<small>件</small></span><span class="arr">→</span><span class="new">14<small>件</small></span></div>
+<div class="compare-row"><span>役職者による専決</span><span class="old">16<small>件</small></span><span class="arr">→</span><span class="new">22<small>件</small></span></div>
+<div class="compare-row"><span>社長への回覧</span><span class="old">22<small>件</small></span><span class="arr">→</span><span class="new">22<small>件</small></span></div>
+<div class="compare-row days"><span>決まるまでの平均</span><span class="old">24<small>日</small></span><span class="arr">→</span><span class="new">18<small>日</small></span></div>
+</div>
+<p class="forecast-explain"><b>段が多いほど、筋の悪い案は止まりやすい。<br>ただし、決まるまでに時間がかかります。</b><br>件数はすべて概算。回覧は専決案件と重複します。<br>「社長に届く稟議」は社長の決裁が必要な案件です。</p>
+</section>
+
+<section class="warning" aria-label="権限委譲に関する警告">
+<h3>△ 社長、この委譲にはご注意を</h3>
+<p>設備投資を20 億 CU 未満まで任せると、<br>社長の事前確認を経ない大型案件が<br>執行役員の判断で進みます。</p>
+<small>回覧で知るのは、決裁が終わったあとです。</small>
+</section>
+<p class="side-note"><b>定款の鍵は、この画面では外せません。</b><br>改定案を出しても、承認までは現行規程で運用します。</p>
+</aside>
+</main>
+
+<div class="caption"><span>朱枠の札と省略した段が今回の変更です。人物評は能力値ではなく、日ごろの振る舞いを表します。</span><span>H7 ／ 静的完成見本・地名と数値は架空</span></div>
+
+<footer class="commandbar">
+<svg class="secretary" viewBox="0 0 64 70" aria-hidden="true"><use href="#aoki"/></svg>
+<div class="command-info"><strong>社長、権限表 1 か所と、経路 1 段を変更しています。</strong><br>進行中の稟議には、現行の規程が適用されます。</div>
+<div class="term">適用開始：<b>第26四半期から</b><br>次の改定まで、この規程を継続します。</div>
+<div class="advance-group">
+<button type="button" class="restore">↶ 変更を戻す</button>
+<div class="approval">改定には経営会議の承認が必要です<br><small>改定案を経営会議へ提出します</small></div>
+<button type="button" class="advance"><span>印</span>規程を改定する（次の四半期から有効） →</button>
+</div>
+</footer>
+</div>
+</body>
+</html>

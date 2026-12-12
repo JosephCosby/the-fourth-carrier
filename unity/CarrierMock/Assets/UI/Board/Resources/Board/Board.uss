@@ -1,0 +1,1093 @@
+:root {
+    --board-ink: var(--text-strong);
+    --board-muted: var(--text-muted);
+    --board-gold: var(--action-primary-hover);
+    --board-navy: var(--surface-band-indigo);
+}
+
+.board__label {
+    height: 21px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    color: var(--board-ink);
+    font-size: 14px;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.board__button {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-radius: var(--radius-control);
+    font-size: 14px;
+}
+
+.board__abs {
+    position: absolute;
+}
+
+.board {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    background-color: var(--surface-rule);
+    background-image: url("project://database/Assets/Art/Textures/board-bed.png");
+    -unity-slice-left: 16;
+    -unity-slice-top: 16;
+    -unity-slice-right: 16;
+    -unity-slice-bottom: 16;
+    color: var(--board-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.board__bold {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.board__pic {
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.board__heading {
+    position: absolute;
+    left: 16px;
+    top: 44px;
+    width: 928px;
+    height: 40px;
+}
+
+.board__heading-title {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    height: 34px;
+    padding-left: 8px;
+    padding-right: 8px;
+    background-color: var(--surface-cool-indigo);
+    color: var(--text-strong);
+    font-size: 20px;
+    letter-spacing: 2px;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.board__heading-period {
+    position: absolute;
+    left: 184px;
+    top: 11px;
+    width: 200px;
+    height: 18px;
+    color: var(--text-on-dark-gold);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.board__plate {
+    position: absolute;
+    background-color: var(--overlay-dark-20);
+}
+
+.board__stamp {
+    border-width: 2px;
+    border-color: var(--overlay-warn-60);
+    border-radius: var(--radius-circle);
+    background-color: var(--overlay-warn-10);
+}
+
+.board__stamp--done {
+    border-width: 0;
+    background-color: transparent;
+    background-image: url("project://database/Assets/Art/Textures/board-ic-stamp-done.png");
+}
+
+.board__stamp-mark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    color: var(--overlay-warn-80);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.board__doc-stamp .board__stamp-mark {
+    font-size: 30px;
+}
+
+.board__agenda-stamp .board__stamp-mark {
+    font-size: 16px;
+}
+
+.board__stamp--done .board__stamp-mark {
+    display: none;
+}
+
+.board__shelf {
+    position: absolute;
+    left: 16px;
+    top: 92px;
+    width: 172px;
+    height: 400px; /* 下の帯（上 492）に接する。392 だと 8px の隙から後ろの部屋が覗き、ずれた暗い帯に見えた（タスク 20261118-11f110f2） */
+    background-color: var(--surface-warn-soft);
+    background-image: url("project://database/Assets/Art/Textures/board-agenda.png");
+    -unity-slice-left: 12;
+    -unity-slice-top: 12;
+    -unity-slice-right: 12;
+    -unity-slice-bottom: 12;
+}
+
+.board__agenda-item {
+    position: absolute;
+    left: 12px;
+    width: 148px;
+    border-width: 1px;
+    border-color: var(--board-navy);
+    border-bottom-color: var(--line-ink);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+}
+
+.board__shelf-heading {
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    width: 148px;
+    height: 21px;
+    color: var(--text-wood);
+    font-size: 12px;
+}
+
+.board__agenda-item--plan-low .board__plan-seal {
+    top: 32px;
+    height: 24px;
+}
+
+/* 68 の札（03 と、下に札のある 02）の内側。内側の高さは 66 */
+.board__agenda-item--stacked .board__agenda-title {
+    top: 5px;
+    height: 20px;
+}
+
+.board__agenda-item--stacked .board__agenda-kind {
+    top: 25px;
+    height: 16px;
+}
+
+.board__agenda-item--stacked .board__agenda-stamp {
+    left: 12px;
+    top: 39px;
+    width: 22px;
+    height: 22px;
+}
+
+.board__agenda-item--stacked .board__agenda-status {
+    left: 42px;
+    top: 41px;
+    width: 100px;
+    height: 17px;
+}
+
+/* 印（段階の語）の無い年度計画の札は、題と › を札の内側（82 − 縁 7 = 75）の縦の中央に置く。上寄りで下半分が空いて見えた（検収 A62） */
+.board__agenda-item--plan-bare .board__agenda-title,
+.board__agenda-item--plan-bare .board__plan-open {
+    top: 27px;
+}
+
+/* 同じ札が 60 の高さ（03 のある板・内側 53）のとき */
+.board__agenda-item--plan-low.board__agenda-item--plan-bare .board__agenda-title,
+.board__agenda-item--plan-low.board__agenda-item--plan-bare .board__plan-open {
+    top: 16px;
+}
+
+/* 待ちの札の題は 12px（14px の「02 都心の混雑の解消」は 131 で、題の幅 126 に入らず「…」で切れた。12px は 112・検収 A61） */
+.board__agenda-item--waiting .board__agenda-title {
+    font-size: var(--font-size-caption);
+}
+
+/* 03 の題は 12px（13px では右の枠に付く・132 の幅の内に収める） */
+.board__agenda-item--dismissal .board__agenda-title {
+    font-size: 12px;
+}
+
+/* 通知の行（_notice）は見出しの札の右・帯（高さ 36）の直下（x 130・y 36〜54）。札（x 16〜120・y 47〜81）と重ならない。部屋の絵より前（BoardView.Build の末尾）。下地は右の札（board__band-frame）と同じ。幅は文に合わせ、上限 330（余白を含む） */
+.board__band-notice {
+    position: absolute;
+    left: 130px;
+    top: 36px;
+    height: 18px;
+    padding-left: 8px;
+    padding-right: 8px;
+    background-color: var(--overlay-light-90);
+}
+
+/* 字は高さ 14（上下 2 の余白）。幅の上限 330 は下地の左右の余白 8 を引いて 314 */
+.board__band-notice-text {
+    height: 14px;
+    margin-top: 2px;
+    max-width: 314px;
+}
+
+.board__plan-open {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 16px;
+    height: 21px;
+    color: var(--text-strong);
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}
+
+.board__plan-seal {
+    border-radius: var(--radius-tag);
+    position: absolute;
+    left: 10px;
+    top: 50px;
+    width: 120px;
+    height: 26px;
+    border-width: 2px;
+    border-color: var(--line-warn);
+    background-color: var(--overlay-warn-10);
+    color: var(--text-warn);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.board__agenda-item--selected {
+    border-left-width: 3px;
+    border-color: var(--board-navy);
+    border-left-color: var(--line-ink);
+    border-bottom-color: var(--selected);
+    background-color: var(--surface-paper);
+}
+
+.board__agenda-title {
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    width: 126px;
+    height: 21px;
+}
+
+.board__agenda-kind {
+    position: absolute;
+    left: 10px;
+    top: 29px;
+    width: 132px;
+    height: 18px;
+    color: var(--text-wood);
+    font-size: 12px;
+}
+
+/* 手続きの印は状態の字と同じ高さの 22px の輪（30px では札の下縁にかかり壊れた丸に見えた・#37 スレッド 62aa2bc1 の A-17。会議の議題の印と同じ寸法の型） */
+.board__agenda-stamp {
+    left: 12px;
+    top: 50px;
+    width: 22px;
+    height: 22px;
+}
+
+.board__agenda-stamp--pending {
+    border-color: var(--action-primary-border);
+    background-color: transparent;
+}
+
+.board__agenda-stamp--pending .board__stamp-mark {
+    color: var(--text-wood);
+}
+
+.board__agenda-status {
+    position: absolute;
+    left: 42px;
+    top: 51px;
+    width: 86px;
+    height: 21px;
+    color: var(--text-wood);
+    font-size: 12px;
+}
+
+.board__hall {
+    position: absolute;
+    left: 200px;
+    top: 92px;
+    width: 744px;
+    height: 160px;
+    background-image: url("project://database/Assets/Art/Textures/board-hall.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.board__person {
+    position: absolute;
+    top: 10px;
+    width: 100px;
+    height: 104px;
+    border-width: 1px;
+    border-color: var(--board-gold);
+    background-color: transparent;
+    border-radius: var(--radius-control);
+}
+
+.board__person--selected {
+    border-width: 2px;
+    border-color: var(--board-gold);
+    background-color: var(--overlay-light-35);
+    border-radius: var(--radius-control);
+}
+
+.board__hall > .clickable-portrait__nameplate {
+    position: absolute;
+    top: 91px;
+    width: 76px;
+    height: 20px;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    background-color: var(--surface-desk);
+    color: var(--text-soft);
+    font-size: 12px;
+    white-space: nowrap;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-tag);
+}
+
+.board__hall > .clickable-portrait__bubble {
+    position: absolute;
+    top: 95px;
+    width: 12px;
+    height: 9px;
+    border-width: 1px;
+    border-color: var(--board-gold);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface-paper);
+}
+
+.board__hall > .clickable-portrait__bubble > .clickable-portrait__bubble-tail {
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    border-left-width: 1px;
+    border-bottom-width: 1px;
+    border-color: var(--board-gold);
+    background-color: var(--surface-paper);
+    rotate: 45deg;
+}
+
+.board__bust {
+    left: 10px;
+    top: 6px;
+    width: 80px;
+    height: 80px;
+}
+
+.board__bust--asakura {
+    background-image: url("project://database/Assets/Art/Textures/board-bust-asakura.png");
+}
+
+.board__bust--mizuno {
+    background-image: url("project://database/Assets/Art/Textures/board-bust-mizuno.png");
+}
+
+.board__bust--enomoto {
+    background-image: url("project://database/Assets/Art/Textures/board-bust-enomoto.png");
+}
+
+.board__bust--kuze {
+    background-image: url("project://database/Assets/Art/Textures/board-bust-kuze.png");
+}
+
+.board__bust--aihara {
+    background-image: url("project://database/Assets/Art/Textures/board-bust-aihara.png");
+}
+
+.board__desk {
+    left: 12px;
+    top: 82px;
+    width: 720px;
+    height: 40px;
+    background-image: url("project://database/Assets/Art/Textures/board-desk.png");
+}
+
+.board__band-frame {
+    position: absolute;
+    top: 128px;
+    height: 24px;
+    border-width: 0;
+    background-color: var(--surface-sheet);
+}
+
+.board__band-frame--attend {
+    left: 16px;
+    width: 96px;
+}
+
+.board__band-frame--vote {
+    left: 120px;
+    width: 118px;
+}
+
+.board__band-frame--need {
+    left: 246px;
+    width: 150px;
+}
+
+.board__band-icon {
+    left: 6px;
+    top: 1px;
+    width: 20px;
+    height: 20px;
+}
+
+.board__band-text {
+    position: absolute;
+    left: 32px;
+    top: 0;
+    height: 21px;
+}
+
+.board__band-icon--seat {
+    background-image: url("project://database/Assets/Art/Textures/board-ic-seat.png");
+}
+
+.board__band-icon--ballot {
+    background-image: url("project://database/Assets/Art/Textures/board-ic-ballot.png");
+}
+
+.board__band-icon--tally {
+    background-image: url("project://database/Assets/Art/Textures/board-ic-tally.png");
+}
+
+.board__doc-region {
+    position: absolute;
+    left: 200px;
+    top: 264px;
+    width: 744px;
+    height: 220px;
+    background-color: var(--surface-sheet);
+    background-image: url("project://database/Assets/Art/Textures/board-paper.png");
+    -unity-slice-left: 12;
+    -unity-slice-top: 12;
+    -unity-slice-right: 12;
+    -unity-slice-bottom: 12;
+}
+
+.board__doc-host {
+    position: absolute;
+    left: 16px;
+    top: 8px;
+    width: 470px;
+    height: 76px;
+    overflow: hidden;
+}
+
+.board__doc-open {
+    position: absolute;
+    left: 16px;
+    top: 8px;
+    width: 470px;
+    height: 76px;
+    border-width: 1px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-radius: var(--radius-control);
+    background-color: transparent;
+}
+
+.board__doc {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 470px;
+    height: 76px;
+}
+
+.board__doc-shadow {
+    left: 3px;
+    top: 4px;
+    width: 466px;
+    height: 72px;
+    background-color: var(--overlay-dark-20);
+}
+
+.board__doc-paper {
+    left: 0;
+    top: 0;
+    width: 466px;
+    height: 72px;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    background-color: var(--surface-paper);
+}
+
+.board__doc-paper-edge {
+    background-color: var(--surface-warn-soft);
+    border-width: 1px;
+    border-color: var(--line-stone);
+}
+
+.board__doc-paper-edge--back {
+    left: 4px;
+    top: 4px;
+    width: 466px;
+    height: 72px;
+}
+
+.board__doc-paper-edge--front {
+    left: 2px;
+    top: 2px;
+    width: 466px;
+    height: 72px;
+}
+
+.board__doc-stamp {
+    left: 380px;
+    top: 4px;
+    width: 64px;
+    height: 64px;
+}
+
+.board__doc-materials {
+    position: absolute;
+    left: 496px;
+    top: 12px;
+    width: 232px;
+    height: 32px;
+    -unity-text-align: middle-center;
+}
+
+/* 承認のルールの入口（添付の資料の下・同じ型） */
+.board__doc-rules {
+    top: 56px;
+}
+
+/* 取締役会待ちの議題: 採決が主、持ち越しは控えめな字にして重さの違いを見せ、押し間違えないよう離す（20261202-5c23c528 の B27） */
+Button.board__waiting-vote {
+    color: var(--text-on-primary);
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    -unity-font-style: bold;
+}
+Button.board__waiting-vote:hover { background-color: var(--action-primary-hover); }
+Button.board__waiting-defer {
+    top: 60px;
+    border-width: var(--border-none);
+    background-color: var(--surface-paper);
+    color: var(--text-muted);
+}
+Button.board__waiting-defer:hover { background-color: var(--surface-cool); }
+
+.board__scrim {
+    position: absolute;
+    left: 0;
+    top: 80px;
+    width: 960px;
+    height: 412px;
+}
+
+.board__detail {
+    position: absolute;
+    left: 200px;
+    top: 92px;
+    width: 744px;
+    height: 400px; /* 下の帯（上 492）に接する。392 だと 8px の隙から後ろの部屋が覗き、ずれた暗い帯に見えた（タスク 20261118-11f110f2） */
+    background-color: var(--surface-sheet);
+    background-image: url("project://database/Assets/Art/Textures/board-paper.png");
+    -unity-slice-left: 12;
+    -unity-slice-top: 12;
+    -unity-slice-right: 12;
+    -unity-slice-bottom: 12;
+}
+
+.board__stage-edge {
+    position: absolute;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    color: var(--text-body-indigo);
+    font-size: 18px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.board__stage-tab {
+    position: absolute;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    background-color: var(--overlay-dark-10);
+    color: var(--text-strong);
+    font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.board__stage-pager {
+    position: absolute;
+    top: 348px;
+    height: 24px;
+}
+
+/* 左の綴じ線（board-paper.png の x 28 を 9 スライスで伸ばすと、箱の内側で x 約 25）から字を離す（1b6ab6cb・8be97b13・d76a7115） */
+.board__detail-body {
+    position: absolute;
+    left: 32px;
+    top: 52px;
+    width: 696px;
+    height: 288px;
+    overflow: hidden;
+}
+
+.board__text {
+    position: absolute;
+    height: 21px;
+}
+
+.board__text--strong {
+    color: var(--text-body);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.board__text--muted {
+    color: var(--text-muted);
+}
+
+.board__text--serif {
+    height: 27px;
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.board__summary-row {
+    position: absolute;
+    left: 0;
+    width: 700px;
+    height: 17px;
+}
+
+.board__summary-row > .board__text {
+    height: 17px;
+    font-size: 12px;
+}
+
+.board__summary-value {
+    -unity-text-align: middle-right;
+}
+
+.board__remark-row {
+    position: absolute;
+    left: 0;
+    width: 340px;
+    height: 44px;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    background-color: var(--surface-paper);
+    border-radius: var(--radius-control);
+}
+
+.board__remark-row--selected {
+    border-left-width: 4px;
+    border-left-color: var(--board-navy);
+    background-color: var(--surface-paper);
+}
+
+.board__chair-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 700px;
+    height: 44px;
+    border-width: 1px;
+    border-left-width: 4px;
+    border-color: var(--line-taupe);
+    border-left-color: var(--line-warn);
+    background-color: var(--surface-paper);
+    border-radius: var(--radius-panel);
+}
+
+.board__plan-row {
+    position: absolute;
+    left: 0;
+    width: 700px;
+    height: 50px;
+    border-width: 1px;
+    border-color: var(--line);
+    background-color: var(--surface-paper);
+    border-radius: var(--radius-panel);
+}
+
+.board__remark-bust {
+    left: 4px;
+    top: 2px;
+    width: 38px;
+    height: 38px;
+}
+
+.board__remark-bust--asakura {
+    background-image: url("project://database/Assets/Art/Textures/board-portrait-asakura.png");
+}
+
+.board__remark-bust--mizuno {
+    background-image: url("project://database/Assets/Art/Textures/board-portrait-mizuno.png");
+}
+
+.board__remark-bust--enomoto {
+    background-image: url("project://database/Assets/Art/Textures/board-portrait-enomoto.png");
+}
+
+.board__remark-bust--kuze {
+    background-image: url("project://database/Assets/Art/Textures/board-portrait-kuze.png");
+}
+
+.board__remark-bust--aihara {
+    background-image: url("project://database/Assets/Art/Textures/board-portrait-aihara.png");
+}
+
+.board__link {
+    position: absolute;
+    left: 0;
+    top: 200px;
+    width: 200px;
+    height: 32px;
+    border-width: 1px;
+    border-color: var(--line-green);
+    background-color: var(--surface-paper);
+    color: var(--text-body);
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-control);
+}
+
+.board__rule-action {
+    position: absolute;
+    left: 220px;
+    top: 200px;
+    width: 200px;
+    height: 32px;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    background-color: var(--surface-paper);
+    color: var(--text-body);
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-control);
+}
+.board__rule-action--approve {
+    -unity-font-style: bold;
+}
+.board__rule-action--reject {
+    -unity-font-style: normal;
+}
+
+.board__footer {
+    position: absolute;
+    left: 0;
+    top: 492px;
+    width: 960px;
+    height: 48px;
+    background-color: var(--surface-band);
+    background-image: url("project://database/Assets/Art/Textures/board-commandbar.png");
+    -unity-slice-left: 27;
+    -unity-slice-top: 3;
+    -unity-slice-right: 27;
+    -unity-slice-bottom: 3;
+}
+
+.board__footer > .pres {
+    width: 738px;
+}
+
+.board__footer > .pres > .pres__name,
+.board__footer > .pres > .pres__line {
+    width: 660px;
+}
+
+.board__footer-primary {
+    position: absolute;
+    left: 764px;
+    top: 7px;
+    width: 180px;
+    height: 36px;
+    font-size: 13px;
+    border-width: 1px;
+    border-color: var(--line-paper);
+    background-color: var(--board-gold);
+    color: var(--text-on-primary);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-control);
+}
+
+/* 使えない理由の字は主ボタンの枠（left 764・幅 180）に右そろえ。帯の地（#294B42）に読める明るさ */
+.board__footer-state {
+    position: absolute;
+    left: 764px;
+    top: 7px;
+    width: 180px;
+    height: 36px;
+    color: var(--text-on-dark-gold);
+    font-size: 12px;
+    -unity-text-align: middle-right;
+}
+
+.board__room-3d {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.board__hall--room {
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-image: none;
+}
+
+/* 人の板そのものを押す入口（経営会議の meeting-person-hit と同じ作り）。ふだんは透明、乗せると白い縁と白い塗り（HoverTint は文字色の明るさで塗りを選ぶ） */
+.board__person-hit {
+    position: absolute;
+    border-width: 0;
+    background-color: transparent;
+    color: var(--text-inverse);
+}
+
+.board__person-hit:hover {
+    border-width: 2px;
+    border-color: var(--line-paper);
+    border-radius: var(--radius-control);
+}
+
+.board__person-hit--selected {
+    border-width: 2px;
+    border-color: var(--board-gold);
+    background-color: var(--overlay-light-35);
+    border-radius: var(--radius-control);
+}
+
+/* 社長の顔（押せる）: 縁 2px・下の影 3px・押すと沈む（ui-policy 原則 1。board__doc-materials と同じ型）。President の顔の絵と大きさはそのまま */
+.board__footer > .pres > .board__president-face {
+    border-width: 2px;
+    border-bottom-width: 3px;
+    border-color: var(--line-gold);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: 8px;
+}
+
+/* clickable-portrait は付けない: HoverTint の inline translate（浮き）が :active より優先されて押しても沈まず、顔の下端が画面の下端に近いので浮くと当たりが外れて点滅する（レビュー 130fbcf9 P2-1） */
+.board__footer > .pres > .board__president-face:active {
+    translate: 0 1px;
+}
+
+/* 期の切り替えの幕（PeriodTransition）。板の根の外（最上位）に付き、画面の切り替えで外れたら付け直す。字と矢印の寸法は根拠なし（案） */
+.period-transition {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--overlay-dark-95);
+}
+
+.period-transition__line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.period-transition__text {
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    font-size: 36px;
+    color: var(--text-on-dark-gold);
+    white-space: nowrap;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.period-transition__slot {
+    height: 48px;
+    overflow: hidden;
+}
+
+.period-transition__old,
+.period-transition__new {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+}
+
+.period-transition__sizer {
+    visibility: hidden;
+}
+
+Button.board__agenda-item,
+.board__doc-open,
+.board__doc-materials,
+.board__remark-row,
+.board__link,
+.board__rule-action,
+.board__footer-primary {
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-radius: var(--radius-control);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    background-color: var(--surface-paper);
+    /* 紙色の地の字は本文の役（text-on-primary は F1 で生成りになり、資料のボタンの字が消えた） */
+    color: var(--text-body);
+}
+
+.board__doc-materials,
+.board__link,
+.board__rule-action {
+    border-radius: var(--radius-control);
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+Button.board__agenda-item--selected,
+.board__remark-row--selected {
+    border-left-width: 2px;
+    border-left-color: var(--line-ink);
+    background-color: var(--surface-cool);
+}
+
+Button.board__agenda-item:hover,
+.board__doc-materials:hover,
+.board__remark-row:hover,
+.board__link:hover,
+.board__rule-action:hover {
+    background-color: var(--surface-cool);
+}
+
+Button.board__agenda-item:active,
+.board__doc-open:active,
+.board__doc-materials:active,
+.board__remark-row:active,
+.board__link:active,
+.board__rule-action:active,
+.board__footer-primary:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-cool);
+}
+
+.board__doc-open {
+    background-color: transparent;
+}
+
+.board__doc-open:hover {
+    background-color: var(--overlay-light-20);
+}
+
+.board__doc-open:active {
+    background-color: var(--overlay-light-20);
+}
+
+.board__stage-edge,
+.board__stage-tab {
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-radius: var(--radius-control);
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    background-color: var(--surface-desk);
+    color: var(--text-body);
+}
+
+.board__stage-tab--current {
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    background-color: var(--surface-cool);
+}
+
+.board__stage-edge { font-size: 14px; }
+
+.board__stage-edge:hover,
+.board__stage-tab:hover {
+    background-color: var(--surface-sheet);
+}
+
+.board__stage-edge:active,
+.board__stage-tab:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-binder);
+}
+
+.board__footer-primary {
+    padding-left: 8px;
+    padding-right: 8px;
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    background-color: var(--action-primary);
+    color: var(--text-on-primary);
+}
+
+.board__footer-primary:hover { background-color: var(--action-primary-hover); }
+.board__footer-primary:active { background-color: var(--action-primary-active); }
+
+/* 左の議題の列（BoardView.PopulateShelf）。見出しの下から棚の下端の手前までを縦にスクロールにする（人の指示 20261202-248a6593）。札の位置は中身の上端から積む */
+.board__shelf-scroll {
+    position: absolute;
+    left: 0;
+    top: 32px;
+    width: 172px;
+    height: 360px;
+}
+
+/* 待ちの札の題は 1 行に収め、長い題は末尾を「…」にする（全文は下の紙の題） */
+.board__agenda-title--clip {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* 序章の報告の 3 項目（紙の中で折り返して縦に並べる）。高さは字の行数で決まる（board__label の固定の 21px・折り返さない字を打ち消す） */
+.board__report-row {
+    height: auto;
+    width: 700px;
+    margin-bottom: 4px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}

@@ -1,0 +1,1985 @@
+:root {
+    --color-ink: var(--text-body);
+    --color-body: var(--surface-band);
+    --color-paper: var(--surface-sheet);
+    --color-desk: var(--surface-rule);
+    --color-green-dark: var(--surface-band);
+    --color-green: var(--line-green);
+    --color-data: var(--line-sage);
+    --color-line: var(--line-stone);
+    --color-line-strong: var(--line-ink);
+    --color-gold: var(--color-gold-strong);
+    --color-muted: var(--text-wood-muted);
+    --color-card-hover: var(--surface-sheet);
+    --color-card-active: var(--surface-binder);
+}
+
+.newspaper__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-text-align: middle-left;
+}
+
+.newspaper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    background-color: var(--surface-ground);
+    color: var(--color-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Regular.asset");
+}
+
+.newspaper__page-host {
+    flex-grow: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.newspaper__page {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.newspaper__paper-shadow {
+    position: absolute;
+    left: 27px;
+    top: 12px;
+    right: 21px;
+    bottom: 4px;
+    background-color: #0000002E;
+}
+
+.newspaper__paper {
+    position: absolute;
+    left: 24px;
+    top: 8px;
+    right: 24px;
+    bottom: 8px;
+    overflow: hidden;
+    background-color: var(--color-paper);
+    background-image: url("project://database/Assets/Art/Textures/h3-paper.png");
+    -unity-slice-left: 16;
+    -unity-slice-top: 16;
+    -unity-slice-right: 16;
+    -unity-slice-bottom: 20;
+}
+
+.newspaper__paper-edge {
+    position: absolute;
+    top: 16px;
+    bottom: 32px;
+    width: 32px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    justify-content: center;
+    align-items: center;
+}
+
+.newspaper__paper-edge-tab {
+    width: 32px;
+    height: 96px;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-strong);
+    font-size: 28px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.newspaper__paper-edge:hover .newspaper__paper-edge-tab { background-color: var(--surface-cool); }
+.newspaper__paper-edge:active .newspaper__paper-edge-tab { background-color: var(--surface-cool); border-top-width: 5px; border-bottom-width: 2px; }
+.newspaper__paper-edge--previous { left: 0; }
+.newspaper__paper-edge--next { right: 0; }
+
+.newspaper__paper-edge-sheet {
+    position: absolute;
+    top: 24px;
+    bottom: 40px;
+    width: 2px;
+    background-color: var(--action-primary-active);
+}
+
+.newspaper__paper-edge-sheet--previous.newspaper__paper-edge-sheet--0 { left: 7px; }
+.newspaper__paper-edge-sheet--previous.newspaper__paper-edge-sheet--1 { left: 11px; }
+.newspaper__paper-edge-sheet--previous.newspaper__paper-edge-sheet--2 { left: 15px; }
+.newspaper__paper-edge-sheet--next.newspaper__paper-edge-sheet--0 { right: 7px; }
+.newspaper__paper-edge-sheet--next.newspaper__paper-edge-sheet--1 { right: 11px; }
+.newspaper__paper-edge-sheet--next.newspaper__paper-edge-sheet--2 { right: 15px; }
+
+.newspaper__paper-page-count {
+    position: absolute;
+    left: 428px;
+    bottom: 2px;
+    width: 56px;
+    height: 18px;
+    color: var(--color-ink);
+    font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-center;
+}
+
+.newspaper__masthead {
+    position: absolute;
+    left: 40px;
+    top: 6px;
+    right: 40px;
+    height: 44px;
+    border-top-width: 1px;
+    border-top-color: var(--color-line-strong);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line-strong);
+}
+
+.newspaper__issue-seal {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 36px;
+    height: 36px;
+    background-image: url("project://database/Assets/Art/Textures/h3-issue-seal.png");
+}
+
+.newspaper__issue-number {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    color: var(--text-on-dark-gold);
+    font-size: 17px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.newspaper__masthead-title-word {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 44px;
+    color: var(--color-ink);
+    font-size: 26px;
+    letter-spacing: 6px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__period {
+    position: absolute;
+    left: 48px;
+    top: 12px;
+    width: 200px;
+    height: 18px;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.newspaper__front,
+.newspaper__statistics {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.newspaper__hero-photo {
+    position: absolute;
+    left: 40px;
+    top: 56px;
+    width: 400px;
+    height: 142px;
+    border-width: 1px;
+    border-color: var(--line-cool);
+    background-color: var(--surface-desk);
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.newspaper__hero-photo--growth {
+    background-image: url("project://database/Assets/Art/Textures/h3-news-growth.png");
+}
+
+.newspaper__hero-photo--flat {
+    background-image: url("project://database/Assets/Art/Textures/h3-news-flat.png");
+}
+
+/* 選挙のあった号の一面の記事（写真の枠と同じ場所・大きさ・判断 f1186c6a の 231）。押せる面は稟議の札と同じ手応え */
+.newspaper__election {
+    position: absolute;
+    left: 40px;
+    top: 56px;
+    width: 400px;
+    height: 142px;
+    margin: 0;
+    padding: 10px 12px 8px 12px;
+    border-width: 1px;
+    border-color: var(--color-line-strong);
+    border-radius: 0;
+    background-color: transparent;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.newspaper__election:hover { background-color: var(--color-card-hover); }
+.newspaper__election:active { background-color: var(--color-card-active); }
+
+.newspaper__election-title {
+    height: 34px;
+    color: var(--color-ink);
+    font-size: 22px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__election-body {
+    height: 20px;
+    margin-top: 6px;
+    color: var(--color-body);
+    font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__election-more {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    height: 18px;
+    color: var(--color-green);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.newspaper__hero-copy {
+    position: absolute;
+    left: 452px;
+    top: 56px;
+    right: 40px;
+    height: 156px;
+    border-top-width: 1px;
+    border-top-color: var(--line-cool);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--line-cool);
+}
+
+.newspaper__headline {
+    position: absolute;
+    left: 0;
+    top: 18px;
+    right: 100px;
+    height: 44px;
+    min-width: 0;
+    border-width: 0;
+    background-color: transparent;
+    color: var(--color-ink);
+    font-size: 20px;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Bold.asset");
+    white-space: normal;
+}
+
+.newspaper__hero-kicker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 180px;
+    height: 18px;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.newspaper__subscriber-bars {
+    position: absolute;
+    left: 12px;
+    top: 64px;
+    width: 144px;
+    height: 44px;
+}
+
+.newspaper__subscriber-baseline {
+    position: absolute;
+    left: 0;
+    right: 24px;
+    bottom: 2px;
+    height: 1px;
+    background-color: var(--data-good);
+}
+
+.newspaper__subscriber-bar {
+    position: absolute;
+    bottom: 3px;
+    height: 40px;
+}
+
+.newspaper__subscriber-bar--previous {
+    left: 12px;
+    height: 42.7px;
+    background-color: var(--surface-stone);
+    border-width: 1px;
+    border-color: var(--line-strong);
+}
+
+.newspaper__subscriber-bar--current {
+    left: 56px;
+    height: 43px;
+    background-color: var(--color-data);
+}
+
+.newspaper__subscriber-arrow {
+    position: absolute;
+    left: 96px;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    background-image: url("project://database/Assets/Art/Textures/h3-subscriber-arrow.png");
+}
+
+.newspaper__detail {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 80px;
+    min-width: 0;
+    height: 32px;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--color-ink);
+    font-size: 14px;
+    padding-top: 0;
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__detail:hover { background-color: var(--surface-cool); }
+.newspaper__detail:active { background-color: var(--surface-cool); border-top-width: 5px; border-bottom-width: 2px; }
+
+.newspaper__metrics {
+    position: absolute;
+    left: 40px;
+    top: 202px;
+    right: 40px;
+    height: 68px;
+    flex-direction: row;
+    border-top-width: 1px;
+    border-top-color: var(--color-line-strong);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line-strong);
+}
+
+.newspaper__metric {
+    position: relative;
+    width: 199px;
+    height: 56px;
+    flex-shrink: 0;
+    margin-top: 10px;
+    margin-right: 12px;
+    border-left-width: 1px;
+    border-left-color: var(--color-line);
+}
+
+.newspaper__metrics-title {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 160px;
+    height: 18px;
+    color: var(--color-ink);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+/* 指標 3 つ（幅 199・右の間 12）の右の空いた所に、指標と同じ高さと左の線で置く */
+.newspaper__cash-equation {
+    position: absolute;
+    left: 633px;
+    top: 4px;
+    width: 199px;
+    height: 62px;
+    /* 4 行（前期末・提案以外・払い・今期末）を 62px に入れる */
+    line-height: 15px;
+    padding-left: 10px;
+    border-left-width: 1px;
+    border-left-color: var(--color-line);
+    -unity-text-align: middle-left;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.newspaper__metric--last {
+    margin-right: 0;
+    border-right-width: 1px;
+    border-right-color: var(--color-line);
+}
+
+.newspaper__metric-icon {
+    position: absolute;
+    left: 10px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+}
+
+.newspaper__metric-icon--cash {
+    background-image: url("project://database/Assets/Art/Textures/h3-cash-icon.png");
+}
+
+.newspaper__metric-icon--people {
+    background-image: url("project://database/Assets/Art/Textures/h3-people-icon.png");
+}
+
+.newspaper__metric-icon--spend {
+    background-image: url("project://database/Assets/Art/Textures/h3-spend-icon.png");
+}
+
+.newspaper__metric-icon--reserve {
+    background-image: url("project://database/Assets/Art/Textures/h3-reserve-icon.png");
+}
+
+.newspaper__metric-value-line {
+    position: absolute;
+    left: 43px;
+    top: 0;
+    right: 6px;
+    height: 35px;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.newspaper__metric-value {
+    height: 35px;
+    color: var(--color-ink);
+    font-size: 24px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__metric-unit {
+    height: 20px;
+    margin-left: 4px;
+    color: var(--color-body);
+    font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__metric-name {
+    position: absolute;
+    left: 10px;
+    top: 38px;
+    height: 18px;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__metric-change {
+    position: absolute;
+    left: 43px;
+    top: 49px;
+    height: 18px;
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__judgments {
+    position: absolute;
+    left: 40px;
+    top: 278px;
+    right: 40px;
+    height: 112px;
+    flex-direction: row;
+    align-items: flex-end;
+    padding-left: 4px;
+    /* 札の濃い縁に見出しの字がかからない値。絶対配置の top は上の縁 1px の内側から測るので、見出しは 1〜19（撮影 275・rv33 R1） */
+    padding-bottom: 4px;
+    border-top-width: 1px;
+    border-top-color: var(--color-line-strong);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line-strong);
+}
+
+.newspaper__judgments-title {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 18px;
+    color: var(--color-ink);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__voice {
+    position: absolute;
+    left: 40px;
+    top: 398px;
+    width: 656px;
+    height: 17px;
+    color: var(--text-strong);
+    font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+/* 札の列は紙の幅（832）を使い切る。9 枚が 86px だと列の右に 36px の空きが出て左へ寄った（画面の掃き出し N9）。余りを札へ等分し、枚数が少ないときは 98px で止める（中の字は札の幅に合わせて広がる） */
+.newspaper__stamp-unit {
+    width: 86px;
+    max-width: 98px;
+    flex-grow: 1;
+    flex-shrink: 0;
+    /* ボタンの既定の左余白が残ると 8 枚目が右の見出し（left 700）に食い込む（ビルド 57） */
+    margin-left: 0;
+    margin-right: 2px;
+    align-items: center;
+    height: 88px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    min-width: 0;
+    justify-content: center;
+    border-width: 2px;
+    border-bottom-width: 3px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+}
+
+.newspaper__stamp-unit:hover { background-color: var(--surface-sheet); }
+.newspaper__stamp-unit:active { background-color: var(--surface-binder); border-top-width: 3px; border-bottom-width: 2px; }
+
+.newspaper__stamp-word {
+    height: 18px;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__stamp-word--normal {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 26px;
+    width: auto;
+    height: 56px;
+    white-space: normal;
+    overflow: hidden;
+    -unity-text-align: upper-center;
+}
+
+.newspaper__stamp-label {
+    display: flex;
+    position: absolute;
+    left: 25px;
+    right: 0;
+    top: 4px;
+    width: auto;
+    height: 17px;
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.newspaper__stamp {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-width: 0;
+    background-color: transparent;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.newspaper__stamp--0 {
+    rotate: -6deg;
+}
+
+.newspaper__stamp--1 {
+    rotate: 4deg;
+}
+
+.newspaper__stamp--2 {
+    rotate: -3deg;
+}
+
+.newspaper__stamp--3 {
+    rotate: 6deg;
+}
+
+.newspaper__stamp--4 {
+    rotate: -5deg;
+}
+
+.newspaper__stamp--5 {
+    rotate: 3deg;
+}
+
+.newspaper__stamp--6 {
+    rotate: -4deg;
+}
+
+.newspaper__stamp--7 {
+    rotate: 5deg;
+}
+
+.newspaper__stamp.newspaper__judgment--approved,
+.newspaper__expense-mini-stamp.newspaper__judgment--approved {
+    background-image: url("project://database/Assets/Art/Textures/h3-stamp-approved.png");
+}
+
+.newspaper__stamp.newspaper__judgment--rejected,
+.newspaper__expense-mini-stamp.newspaper__judgment--rejected {
+    background-image: url("project://database/Assets/Art/Textures/h3-stamp-rejected.png");
+}
+
+.newspaper__stamp.newspaper__judgment--held,
+.newspaper__expense-mini-stamp.newspaper__judgment--held {
+    background-image: url("project://database/Assets/Art/Textures/h3-stamp-held.png");
+}
+
+.newspaper__comparison {
+    position: absolute;
+    left: 40px;
+    top: 50px;
+    right: 40px;
+    height: 124px;
+    border-top-width: 1px;
+    border-top-color: var(--color-line-strong);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line-strong);
+}
+
+.newspaper__statistics-title {
+    height: 21px;
+    color: var(--color-ink);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+/* 見出し・件数の字・「？」・比較内訳を同じ行の中心（高さ 15）に置く。「？」が上の罫に触れ、比較内訳が列見出しに詰まった（画面の掃き出し N8）。見出しの字は 20px 行で、箱は下の凡例（top 24）に掛けない */
+.newspaper__comparison > .newspaper__statistics-title {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    height: 19px;
+}
+
+.newspaper__comparison-rows {
+    position: absolute;
+    left: 104px;
+    top: 48px;
+    right: 0;
+    height: 72px;
+}
+
+.newspaper__comparison-row {
+    height: 18px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.newspaper__comparison-groups {
+    position: absolute;
+    left: 0;
+    top: 48px;
+    width: 104px;
+    height: 72px;
+}
+
+.newspaper__comparison-group {
+    position: absolute;
+    left: 0;
+    width: 104px;
+    height: 17px;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__comparison-group--money {
+    top: 18px;
+}
+
+.newspaper__comparison-group--people {
+    top: 55px;
+}
+
+.newspaper__comparison-divider {
+    position: absolute;
+    left: 0;
+    top: 102px;
+    right: 0;
+    height: 1px;
+    background-color: var(--color-line);
+}
+
+.newspaper__comparison-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-right: 12px;
+}
+
+.newspaper__comparison-name {
+    width: 90px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--color-ink);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__legend {
+    position: absolute;
+    left: 0;
+    top: 24px;
+    height: 18px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.newspaper__legend-swatch {
+    position: relative;
+    width: 24px;
+    height: 6px;
+    flex-shrink: 0;
+    margin-right: 6px;
+}
+
+.newspaper__legend .newspaper__legend-swatch {
+    top: 0;
+}
+
+.newspaper__legend-text {
+    height: 18px;
+    margin-right: 18px;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__comparison-bars {
+    position: relative;
+    height: 18px;
+    flex-grow: 1;
+    min-width: 0;
+    margin-right: 12px;
+}
+
+.newspaper__comparison-bar {
+    position: absolute;
+    left: 0;
+    height: 6px;
+}
+
+.newspaper__comparison-bar--basis {
+    top: 1px;
+    background-color: var(--surface-stone);
+    border-width: 1px;
+    border-color: var(--line-strong);
+}
+
+.newspaper__comparison-bar--current {
+    top: 11px;
+    background-color: var(--color-data);
+}
+
+.newspaper__delta,
+.newspaper__delta-spacer {
+    width: 84px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.newspaper__delta {
+    font-size: 12px;
+    -unity-text-align: middle-right;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__delta--flat {
+    color: var(--color-muted);
+}
+
+.newspaper__expense-visuals {
+    position: absolute;
+    left: 40px;
+    top: 176px;
+    right: 40px;
+    height: 240px;
+    border-top-width: 1px;
+    border-top-color: var(--color-line-strong);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+}
+
+.newspaper__expense-visuals-title {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    height: 18px;
+}
+
+.newspaper__expense-rows {
+    position: absolute;
+    left: 88px;
+    top: 0;
+    right: 0;
+    height: 239px;
+    padding-top: 2px;
+    overflow: hidden;
+}
+
+.newspaper__expense-head {
+    height: 34px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    margin-right: var(--space-16);
+}
+
+/* 稟議の行の送り（B23）。見出しの下の残りの高さ。見出しは送りの溝（16px）の分だけ右を空けて列をそろえる */
+.newspaper__expense-list {
+    flex-grow: 1;
+}
+
+.newspaper__expense-head-text {
+    height: 18px;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__expense-head-name {
+    width: 212px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.newspaper__expense-head-number {
+    width: 28px;
+    flex-shrink: 0;
+}
+
+.newspaper__expense-head-stamp-space {
+    width: 26px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.newspaper__expense-head-bars {
+    width: 162px;
+    height: 34px;
+    flex-shrink: 0;
+    align-items: flex-start;
+}
+
+.newspaper__expense-head-bars .newspaper__expense-swatch {
+    position: relative;
+    top: 0;
+    width: 12px;
+    height: 6px;
+    flex-shrink: 0;
+    margin-right: 4px;
+}
+
+.newspaper__expense-legend-item {
+    flex-shrink: 0;
+    margin-right: 4px;
+}
+
+.newspaper__expense-head-bars > .newspaper__expense-legend-item {
+    height: 17px;
+}
+
+.newspaper__expense-legend {
+    height: 17px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.newspaper__expense-bar-spacer {
+    width: 24px;
+    flex-shrink: 0;
+}
+
+.newspaper__expense-bar-row {
+    height: var(--touch-min);
+    min-height: var(--touch-min);
+    min-width: 0;
+    flex-shrink: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    flex-direction: row;
+    align-items: center;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.newspaper__expense-bar-row:hover { background-color: var(--surface-sheet); }
+.newspaper__expense-bar-row:active { background-color: var(--surface-binder); border-top-width: 5px; border-bottom-width: 2px; }
+
+.newspaper__expense-number {
+    width: 28px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Regular.asset");
+    -unity-text-align: middle-left;
+}
+
+.newspaper__expense-mini-stamp {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+.newspaper__expense-bar-row .newspaper__expense-number,
+.newspaper__expense-bar-row .newspaper__expense-name,
+.newspaper__expense-bar-row .newspaper__expense-judgment,
+.newspaper__expense-bar-row .newspaper__expense-money {
+    height: 18px;
+    min-height: 18px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.newspaper__expense-bar-row .newspaper__expense-number {
+    -unity-text-align: middle-center;
+}
+
+.newspaper__expense-bar-row .newspaper__expense-mini-stamp {
+    width: 12px;
+    height: 12px;
+}
+
+/* 列の幅 212px は見出しの「稟議」と合わせたまま、206 + 右 6 に分け、切った「…」を「扱い」の字から離す。206 は「都心ほか2地域の圏外地域への拡大」（192px）が切れない幅 */
+.newspaper__expense-name {
+    width: 206px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-right: 6px;
+    color: var(--color-ink);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.newspaper__expense-bars {
+    position: relative;
+    overflow: hidden;
+    width: 162px;
+    height: 9px;
+    flex-shrink: 0;
+}
+
+.newspaper__expense-money {
+    width: 84px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-right;
+    white-space: nowrap;
+}
+
+.newspaper__expense-money-head {
+    width: 168px;
+    height: 34px;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.newspaper__expense-money-unit {
+    width: 168px;
+    height: 17px;
+    -unity-text-align: middle-center;
+}
+
+.newspaper__expense-money-head-labels {
+    height: 17px;
+    flex-direction: row;
+}
+
+.newspaper__expense-money-head-labels .newspaper__expense-money {
+    height: 17px;
+}
+
+.newspaper__expense-requested,
+.newspaper__expense-spent {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 4px;
+}
+
+.newspaper__expense-requested {
+    border-width: 1px;
+    border-color: var(--color-data);
+    background-color: transparent;
+}
+
+.newspaper__expense-spent {
+    background-color: var(--color-data);
+}
+
+.newspaper__footer {
+    overflow: visible;
+    height: 48px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 12px;
+    padding-right: 12px;
+    background-color: var(--color-green-dark);
+    border-top-width: 2px;
+    border-top-color: var(--line-ink-dark);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.newspaper__primary-action {
+    width: 180px;
+    height: 36px;
+    margin-left: auto;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    border-radius: var(--radius-control);
+    background-color: var(--action-primary);
+    color: var(--text-on-primary);
+    font-size: 14px;
+    padding-top: 0;
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__primary-action:hover { background-color: var(--action-primary-hover); }
+/* 次の面へ（副）: 主ボタンの左に並べ、主ボタンより弱い紙の色 */
+.newspaper__next-page {
+    width: 120px;
+    height: 36px;
+    margin-left: auto;
+    border-width: var(--border-thin);
+    border-bottom-width: var(--border-state);
+    border-color: var(--line-ink);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-body);
+    font-size: var(--font-size-body);
+}
+.newspaper__next-page:hover { background-color: var(--surface-cool); }
+.newspaper__primary-action--after-next { margin-left: var(--space-8); }
+.newspaper__primary-action:active { background-color: var(--action-primary-active); border-top-width: 5px; border-bottom-width: 2px; }
+
+/* 膜の上端は帯（AppHeader の ah--special・36px）の下端に合わせる。帯は暗くしない（ui-policy 全画面の型 1） */
+.newspaper__reader {
+    position: absolute;
+    left: 0;
+    top: 36px;
+    right: 0;
+    bottom: 48px;
+    overflow: hidden;
+}
+
+/* 影は膜の上端からの位置。膜を 80 → 36 に上げた分（44）を足し、紙と影の位置を変えない */
+.newspaper__reader > .newspaper__paper-shadow {
+    top: 56px;
+}
+
+/* 膜の上端 36 から 52 下げて、従来の紙の上端（80 + 8 = 88）と同じ位置にする */
+.newspaper__reader-paper {
+    position: absolute;
+    left: 24px;
+    top: 52px;
+    right: 24px;
+    bottom: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 12px;
+    padding-bottom: 14px;
+    background-color: var(--color-paper);
+    background-image: url("project://database/Assets/Art/Textures/h3-paper.png");
+    -unity-slice-left: 16;
+    -unity-slice-top: 16;
+    -unity-slice-right: 16;
+    -unity-slice-bottom: 20;
+}
+
+/* 持ち越しの紙だけ: 外幅 600（中央）・本文の内幅 552・高さは中身に合わせ、本文の後に下余白 24（高さの固定の最小値は置かない） */
+.newspaper__reader-paper--carry {
+    left: 180px;
+    right: auto;
+    width: 600px;
+    bottom: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-top: 12px;
+    padding-bottom: 24px;
+}
+
+.newspaper__reader-paper--carry .newspaper__reader-title {
+    height: auto;
+    font-size: 20px;
+    white-space: normal;
+}
+
+.newspaper__reader-paper--carry .newspaper__reader-scroll {
+    flex-grow: 0;
+}
+
+.newspaper__reader-paper--carry .newspaper__reader-content {
+    padding-bottom: 0;
+}
+
+.newspaper__reader-paper--carry .newspaper__reader-body {
+    padding-right: 0;
+}
+
+.newspaper__reader-paper--carry .newspaper__reader-line {
+    font-size: 14px;
+    height: 21px;
+}
+
+.newspaper__reader-header {
+    height: 32px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+}
+
+.newspaper__reader-position {
+    height: 18px;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__reader-title {
+    height: 41px;
+    color: var(--color-ink);
+    font-size: 24px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Bold.asset");
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.newspaper__reader-scroll {
+    flex-grow: 1;
+    min-height: 0;
+    margin-top: 6px;
+}
+
+.newspaper__reader-content {
+    flex-direction: row;
+    padding-bottom: 8px;
+}
+
+.newspaper__reader-body {
+    flex-grow: 1;
+    min-width: 0;
+    padding-right: 14px;
+}
+
+.newspaper__reader-paragraph {
+    margin-bottom: 12px;
+}
+
+.newspaper__reader-line {
+    color: var(--color-body);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.newspaper__reader-facts {
+    width: 210px;
+    flex-shrink: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border-left-width: 2px;
+    border-left-color: var(--line-sage);
+    background-color: var(--surface-warn-soft);
+}
+
+.newspaper__reader-fact {
+    min-height: 22px;
+    margin-bottom: 0;
+}
+
+.newspaper__reader-fact .newspaper__reader-line {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.newspaper__reader-source {
+    min-height: 24px;
+    margin-top: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: normal;
+    overflow: visible;
+}
+
+.newspaper__reader-table-content,
+.newspaper__reader-expense-content {
+    padding-bottom: 8px;
+}
+
+.newspaper__table-section {
+    flex-shrink: 0;
+}
+
+.newspaper__table-heading {
+    height: 28px;
+    flex-direction: row;
+    align-items: center;
+    border-top-width: 1px;
+    border-top-color: var(--color-line-strong);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+}
+
+.newspaper__section-number {
+    width: 30px;
+    height: 21px;
+    flex-shrink: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Bold.asset");
+}
+
+.newspaper__table-title {
+    height: 28px;
+    color: var(--color-ink);
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__table-note {
+    height: 18px;
+    margin-left: auto;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-right;
+    white-space: nowrap;
+}
+
+.newspaper__company-row {
+    height: 20px;
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+}
+
+.newspaper__table-row--heading {
+    background-color: var(--surface-desk);
+}
+
+.newspaper__table-cell {
+    height: 20px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+}
+
+.newspaper__table-cell {
+    flex-shrink: 0;
+    color: var(--color-body);
+    font-size: 12px;
+    padding-top: 0;
+    padding-right: 4px;
+    padding-bottom: 0;
+    padding-left: 4px;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__table-row--heading .newspaper__table-cell {
+    color: var(--color-muted);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.newspaper__company-cell--item {
+    width: 180px;
+}
+
+.newspaper__company-cell--basis {
+    width: 110px;
+    border-left-width: 1px;
+    border-left-color: var(--color-line);
+    -unity-text-align: middle-right;
+}
+
+.newspaper__company-cell--current {
+    width: 140px;
+    border-left-width: 1px;
+    border-left-color: var(--color-line);
+    -unity-text-align: middle-right;
+}
+
+.newspaper__company-cell--delta {
+    width: 85px;
+    border-left-width: 1px;
+    border-left-color: var(--color-line);
+    -unity-text-align: middle-right;
+}
+
+.newspaper__company-cell--unit {
+    width: 95px;
+    border-left-width: 1px;
+    border-left-color: var(--color-line);
+    -unity-text-align: middle-right;
+}
+
+.newspaper__reader-expense-number {
+    height: 24px;
+    color: var(--color-muted);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSerifJP-Bold.asset");
+}
+
+.newspaper__reader-detail-row {
+    height: 28px;
+    flex-direction: row;
+    align-items: center;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+}
+
+.newspaper__reader-detail-label {
+    width: 140px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.newspaper__reader-detail-value {
+    height: 18px;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__payment-table {
+    margin-top: 12px;
+    width: 360px;
+}
+
+.newspaper__payment-title {
+    height: 21px;
+    color: var(--color-ink);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__payment-row {
+    height: 20px;
+    flex-direction: row;
+}
+
+.newspaper__payment-label {
+    width: 180px;
+    height: 20px;
+    color: var(--color-muted);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__payment-value {
+    width: 180px;
+    height: 20px;
+    color: var(--color-body);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-right;
+    white-space: nowrap;
+}
+
+.newspaper__payment-footer {
+    height: 18px;
+    margin-top: 6px;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__bar-caption {
+    position: absolute;
+    top: 44px;
+    width: 44px;
+    height: 34px;
+}
+
+.newspaper__bar-caption-text {
+    height: 17px;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__bar-unit {
+    position: absolute;
+    left: 124px;
+    top: 16px;
+    width: 120px;
+    height: 18px;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__bar-diff {
+    position: absolute;
+    left: 124px;
+    top: 34px;
+    width: 200px;
+    height: 18px;
+    color: var(--color-ink);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__bar-effect {
+    position: absolute;
+    flex-direction: row;
+    left: 124px;
+    top: 52px;
+    height: 18px;
+    color: var(--color-ink);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__comparison-summary-row {
+    position: absolute;
+    left: 186px;
+    top: 3px;
+    height: 24px;
+    flex-direction: row;
+    align-items: center;
+}
+
+/* 「？」は 24px 以上の押せる大きさ（tokens.md）。行の高さを 24 にして上下にはみ出さない。.help の absolute を行の流れへ戻す */
+.newspaper__comparison-summary-row .newspaper__comparison-help {
+    position: relative;
+    margin-left: 6px;
+}
+
+.newspaper__comparison-summary {
+    height: 18px;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__comparison-head {
+    position: absolute;
+    top: 30px;
+    height: 18px;
+    color: var(--color-ink);
+    font-size: 12px;
+    -unity-text-align: middle-right;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__comparison-head--before {
+    right: 180px;
+    width: 64px;
+}
+
+.newspaper__comparison-head--after {
+    right: 84px;
+    width: 96px;
+}
+
+.newspaper__comparison-head--delta {
+    right: 0;
+    width: 84px;
+}
+
+.newspaper__comparison-before,
+.newspaper__comparison-after {
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-text-align: middle-right;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__comparison-before {
+    width: 64px;
+}
+
+.newspaper__comparison-after {
+    width: 96px;
+}
+
+.newspaper__comparison-detail {
+    left: auto;
+    top: 3px;
+    right: 0;
+    height: 24px;
+    border-bottom-width: var(--border-focus);
+}
+
+.newspaper__judgments-note {
+    position: absolute;
+    left: 248px;
+    top: 0;
+    width: 240px;
+    height: 18px;
+    color: var(--color-muted);
+    font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+.newspaper__expense-bars .newspaper__expense-spent {
+    top: 5px;
+}
+
+.newspaper__expense-head .newspaper__expense-money {
+    color: var(--color-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.newspaper__expense-judgment {
+    width: 80px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--color-ink);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.newspaper__expense-head .newspaper__expense-judgment {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.newspaper__comparison-barvalue {
+    position: absolute;
+    top: 0;
+    width: 140px;
+    height: 18px;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+/* 根拠: fullgame-flow.md H3p2（統計と目標と実績の面切替）・docs/ui/components/C09-newspaper-frame.md（現在の面を文字・下線・背景で示す）。題字の右の空きに置き、右端から 40px で紙の幅に合わせる（案内の出る時は紙が狭い） */
+.newspaper__face-switch {
+    position: absolute;
+    right: 40px;
+    top: 12px;
+    width: 232px;
+    height: 28px;
+    flex-direction: row;
+}
+
+.newspaper__face {
+    flex-grow: 1;
+    flex-basis: 0px;
+    height: 28px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.newspaper__face:hover { background-color: var(--surface-sheet); }
+.newspaper__face:active { background-color: var(--surface-binder); border-top-width: 5px; border-bottom-width: 2px; }
+
+.newspaper__face--selected {
+    color: var(--color-ink);
+    background-color: var(--surface-desk);
+    border-bottom-color: var(--color-ink);
+}
+
+.newspaper__face--selected:hover { background-color: var(--surface-sheet); }
+.newspaper__face--selected:active { background-color: var(--surface-binder); }
+
+/* 根拠: fullgame-flow.md H3p2（目標と実績の表）・H3p4（経緯の表）。列は比（flex-grow）で割り、紙の幅が狭くても同じ列の並びにする */
+.newspaper__goal-face,
+.newspaper__process-face {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    top: 56px;
+    flex-direction: column;
+}
+
+/* 経緯の行は 6 行（44px）ずつ見せて送る。縦の送りの溝（parts-scroll の 16px）は常に出し、見出しの行にも同じ幅の空きを置いて列をそろえる */
+.newspaper__process-rows {
+    flex-shrink: 0;
+    height: 264px;
+}
+
+.newspaper__process-face .newspaper__face-row--head {
+    margin-right: var(--space-16);
+}
+
+.newspaper__face-line {
+    height: 21px;
+    margin-bottom: 8px;
+    color: var(--color-ink);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__face-row {
+    flex-direction: row;
+    flex-shrink: 0;
+    height: 44px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+}
+
+.newspaper__face-row--head {
+    height: 28px;
+    border-bottom-color: var(--color-line-strong);
+}
+
+.newspaper__face-cell {
+    flex-basis: 0px;
+    flex-shrink: 1;
+    height: 100%;
+    color: var(--color-body);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.newspaper__face-row--head .newspaper__face-cell {
+    color: var(--color-ink);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+/* 年度末の号の判定（表紙の小見出しの場所と目標と実績の面の注記）。太字の墨（新聞の色の表に朱が無いので判定の語で色を分けない） */
+.newspaper__hero-kicker.newspaper__hero-kicker--verdict {
+    width: 260px;
+    color: var(--color-ink);
+    font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.newspaper__face-note.newspaper__face-note--verdict {
+    color: var(--color-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.newspaper__face-note {
+    height: 18px;
+    margin-top: 12px;
+    color: var(--color-muted);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: nowrap;
+}
+
+/* 序章の表紙の記事（成長の欄の場所・札で替わる）。見出しと本文を縦に並べる（本文の段は字の行数で高さが決まる）。上の見出しの箱（下端 62px）から 10px あける（PrologueCheck の NewspaperArticleGap） */
+.newspaper__inplace {
+    position: absolute;
+    left: 12px;
+    top: 72px;
+    right: 12px;
+    height: 80px;
+    flex-direction: column;
+}
+
+.newspaper__inplace-title {
+    height: 20px;
+    color: var(--color-ink);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    white-space: nowrap;
+}
+
+.newspaper__inplace-body {
+    height: auto;
+    margin-top: 3px;
+    color: var(--color-body);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    white-space: normal;
+}
+
+/* 増減の字は良し悪しで塗る（docs/conventions/format.md） */
+.newspaper__bar-diff.tone--positive, .newspaper__bar-effect-value.tone--positive { color: var(--color-green); }
+.newspaper__bar-diff.tone--negative, .newspaper__bar-effect-value.tone--negative { color: var(--color-vermilion); }
+
+/* 三面 年次表彰（goal-system §3）。表の並びは経緯の面と同じ。自社の受賞の行は朱の囲みと押印 */
+.newspaper__award-face {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    top: 56px;
+    flex-direction: column;
+}
+
+.newspaper__award-rows {
+    flex-shrink: 0;
+    height: 300px;
+}
+
+.newspaper__award-row {
+    flex-direction: row;
+    flex-shrink: 0;
+    height: 44px;
+    padding-left: var(--space-4);
+    border-bottom-width: var(--border-thin);
+    border-bottom-color: var(--color-line);
+}
+
+.newspaper__award-row:hover { background-color: var(--surface-sheet); }
+
+.newspaper__award-row--self {
+    border-width: var(--border-state);
+    border-color: var(--color-vermilion);
+    background-color: var(--overlay-warn-10);
+}
+
+/* 賞の欄は正式名とやさしい名前の 2 段（判断 20261125-bb114f7c の 1A）。段の字は表の字の高さで送り、行の 44px に収める */
+.newspaper__award-names {
+    flex-basis: 0px;
+    flex-shrink: 1;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.newspaper__award-names > .newspaper__face-cell {
+    flex-basis: auto;
+    height: auto;
+    white-space: nowrap;
+}
+
+.newspaper__award-name {
+    color: var(--color-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.newspaper__award-plain {
+    color: var(--color-muted);
+    font-size: var(--font-size-caption);
+}
+
+.newspaper__award-reason {
+    margin-right: var(--space-32);
+}
+
+.newspaper__award-seal {
+    position: absolute;
+    right: var(--space-16);
+    top: var(--space-8);
+    width: 28px;
+    height: 28px;
+    background-image: url("project://database/Assets/Art/Textures/h3-stamp-approved.png");
+}
+
+.newspaper__award-more {
+    position: absolute;
+    right: var(--space-4);
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    color: var(--color-ink);
+}
+
+/* 一面の帯は判定の字の右に、判定と別の札として 1 行（押すと三面へ）。押せる物の縁は藍（play-intent.md 35 行・ui-policy.md 原則 1） */
+.newspaper__award-band {
+    position: absolute;
+    left: 188px;
+    top: 0;
+    height: 18px;
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+    border-width: var(--border-thin);
+    border-color: var(--line-ink);
+    border-radius: var(--radius-tag);
+    background-color: var(--surface-sheet);
+    color: var(--color-ink);
+    font-size: var(--font-size-caption);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+/* 四半期報の一面（指標の帯があるとき）。見出しの帯（枠の下辺なし）を指標の帯の上の罫まで 146px にし、帯の中身を 3px 下げて上の罫から離す。帯は 78px（4 行の式が 70px）、指標は上の見出しから 8px 下げ、下の札・声はその分下げる。声の行（最長で 473px）が頁の数と重ならないよう下端を 419px までにし、頁の数を 2px 下げた */
+.newspaper__hero-copy--above-metrics {
+    height: 146px;
+    border-bottom-width: var(--border-none);
+}
+
+.newspaper__hero-copy--above-metrics .newspaper__hero-kicker {
+    top: 3px;
+}
+
+.newspaper__hero-copy--above-metrics .newspaper__headline {
+    top: 21px;
+}
+
+.newspaper__hero-copy--above-metrics .newspaper__subscriber-bars {
+    top: 67px;
+}
+
+.newspaper__front--metrics .newspaper__metrics {
+    top: 204px;
+    height: 78px;
+}
+
+.newspaper__front--metrics .newspaper__metrics-title {
+    top: 4px;
+}
+
+.newspaper__front--metrics .newspaper__metric {
+    top: 8px;
+}
+
+.newspaper__front--metrics .newspaper__cash-equation {
+    top: 2px;
+    height: 70px;
+}
+
+.newspaper__front--metrics .newspaper__judgments {
+    top: 288px;
+}
+
+.newspaper__front--metrics .newspaper__voice {
+    top: 402px;
+}
+
+/* 稟議の番号が「企画-7-008」のような正式な ID の行がある表。番号の列を 72px に広げる（行の合計は 742px で、表の幅 744px に収まる） */
+.newspaper__expense-rows--long-number .newspaper__expense-number,
+.newspaper__expense-rows--long-number .newspaper__expense-head-number {
+    width: 72px;
+}
+
+/* 表の 2 つ目と 3 つ目の面タブは左に 1 つ分の隙間（USS に兄弟の結合子が無いので C# が付ける） */
+.newspaper__face.newspaper__face--gap {
+    margin-left: var(--space-4);
+}

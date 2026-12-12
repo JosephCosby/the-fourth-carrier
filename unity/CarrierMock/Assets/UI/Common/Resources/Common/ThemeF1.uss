@@ -1,0 +1,8 @@
+/* F1（炭とマゼンタ）で色以外を変える所だけ。色は Parts.uss の .theme--f1 で役の割り当てを入れ替える */
+.theme--f1 .board__footer { background-image: none; }
+.theme--f1 .ah__top { background-image: none; }
+.theme--f1 .newspaper__footer { background-image: none; background-color: var(--surface-band); }
+.theme--f1 .office__footer { background-image: none; background-color: var(--surface-band); }
+.theme--f1 .watch__band { background-image: none; background-color: var(--surface-band); }
+.theme--f1 .hq__footer { background-color: var(--surface-band); }
+.theme--f1 .hq__footer, .theme--f1 .meeting-footer, .theme--f1 .map__footer, .theme--f1 .area__footer, .theme--f1 .ending__footer, .theme--f1 .info__footer, .theme--f1 .leave__footer, .theme--f1 .plan__footer, .theme--f1 .progress__footer, .theme--f1 .rules__footer, .theme--f1 .shareholders__footer { background-image: none; }

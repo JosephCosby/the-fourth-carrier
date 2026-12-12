@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="Meeting.uss" />
+  <ui:Style src="project://database/Assets/UI/Newspaper/Newspaper.uss" />
+  <ui:Style src="project://database/Assets/UI/Hq/HqProposals.uss" />
+  <ui:VisualElement name="meetingRoot" class="meeting-root" />
+</ui:UXML>

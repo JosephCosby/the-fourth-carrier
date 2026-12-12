@@ -1,0 +1,312 @@
+:root {
+    --leave-ink: var(--text-body);
+    --leave-paper: var(--surface-paper);
+    --leave-deep: var(--line-green);
+    --leave-rule: var(--line);
+    --leave-sub: var(--text-wood);
+    --leave-red: var(--line-warn);
+    --leave-light: var(--surface-sheet);
+    --leave-gold: var(--action-primary-hover);
+    --leave-footer: var(--surface-band);
+}
+
+.leave {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-night);
+    color: var(--leave-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* ここに実時間の 3D の部屋が入る（夕方の社長室）。今は暗い単色の仮。書き出した画像は入れない */
+.leave__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: var(--surface-night);
+}
+
+.leave__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-text-align: upper-left;
+    white-space: normal;
+}
+
+/* 決議通知。紙の端の印の帯（押せない） */
+.leave__notice {
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 14px;
+    border-left-width: 4px;
+    border-left-color: var(--leave-deep);
+    background-color: var(--action-primary-soft);
+}
+
+.leave__notice-text {
+    font-size: 14px;
+    color: var(--leave-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.leave__body {
+    position: absolute;
+    font-size: 16px;
+    color: var(--leave-light);
+}
+
+/* 事実欄（読むだけの紙・押せない）。縁は細く、板は付けない */
+.leave__facts {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding-top: 14px;
+    padding-right: 14px;
+    padding-bottom: 14px;
+    padding-left: 14px;
+    border-width: 1px;
+    border-color: var(--leave-rule);
+    border-radius: var(--radius-panel);
+    background-color: var(--leave-paper);
+    overflow: hidden;
+}
+
+.leave__facts-head {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--leave-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.leave__fact-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 28px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--leave-rule);
+}
+
+.leave__fact-label {
+    font-size: 12px;
+    color: var(--leave-sub);
+}
+
+.leave__fact-value {
+    font-size: 14px;
+    color: var(--leave-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.leave__fact-value--lost {
+    color: var(--leave-red);
+}
+
+.leave__fact-value--note {
+    font-size: 12px;
+    color: var(--leave-sub);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.leave__plate {
+    position: absolute;
+    background-color: var(--overlay-dark-20);
+    border-radius: 8px;
+}
+
+.leave__button,
+.leave__choice {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+}
+
+.leave__button:hover,
+.leave__choice:hover {
+    background-color: var(--surface-cool);
+}
+
+.leave__button:active,
+.leave__choice:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-cool);
+}
+
+.leave__button {
+    padding-top: 0;
+    padding-right: 12px;
+    padding-bottom: 0;
+    padding-left: 12px;
+    font-size: 14px;
+    color: var(--leave-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.leave__button--short { border-radius: var(--radius-control); }
+
+.leave__choice {
+    display: flex;
+    flex-direction: column;
+    padding-top: 14px;
+    padding-right: 14px;
+    padding-bottom: 14px;
+    padding-left: 14px;
+    overflow: hidden;
+}
+
+.leave__choice-title {
+    font-size: 24px;
+    color: var(--leave-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.leave__choice-body {
+    margin-top: 8px;
+    font-size: 16px;
+    color: var(--leave-ink);
+}
+
+.leave__note {
+    position: absolute;
+    font-size: 12px;
+    color: var(--leave-light);
+}
+
+.leave__footer {
+    position: absolute;
+    left: 0;
+    top: 492px;
+    width: 960px;
+    height: 48px;
+    background-color: var(--leave-footer);
+}
+
+/* 層 2（決議記録の紙）の土台。上の帯と下の帯の間だけを覆う */
+.leave__scrim {
+    position: absolute;
+    left: 0;
+    top: 36px;
+    width: 960px;
+    height: 456px;
+}
+
+.leave__record {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    left: 262px;
+    top: 113px;
+    width: 436px;
+    height: 230px;
+    padding-top: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+    border-width: 2px;
+    border-color: var(--leave-deep);
+    border-radius: var(--radius-paper);
+    background-color: var(--leave-paper);
+}
+
+.leave__record-title {
+    font-size: 18px;
+    color: var(--leave-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.leave__record-sub {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--leave-sub);
+}
+
+.leave__record-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.leave__record-label {
+    width: 56px;
+    font-size: 12px;
+    color: var(--leave-sub);
+}
+
+.leave__record-value {
+    font-size: 14px;
+    color: var(--leave-ink);
+}
+
+/* 層 3（確かめの窓）の幕。全体を覆い、幕を押すと「やめる」と同じ */
+.leave__veil {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: var(--overlay-dark-45);
+}
+
+.leave__confirm {
+    position: absolute;
+    left: 260px;
+    top: 185px;
+    width: 440px;
+    height: 170px;
+    border-width: 2px;
+    border-color: var(--leave-deep);
+    border-radius: var(--radius-panel);
+    background-color: var(--leave-paper);
+}
+
+.leave__confirm-title {
+    position: absolute;
+    left: 22px;
+    top: 26px;
+    width: 396px;
+    height: 26px;
+    font-size: 18px;
+    color: var(--leave-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+/* 確かめの窓の「決める」（金）。押せる見た目は .leave__button と同じ */
+.leave__confirm-decide {
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    background-color: var(--action-primary);
+    color: var(--text-on-primary);
+}
+
+.leave__confirm-decide:hover { background-color: var(--action-primary-hover); }
+.leave__confirm-decide:active { background-color: var(--action-primary-active); }
+
+/* 作っていない道の札に重ねる大きなバツと帯（一択の画面） */
+.leave__not-built { position: absolute; justify-content: center; align-items: center; }
+.leave__not-built-cross { position: absolute; left: 10%; top: 0; width: 80%; height: 100%; background-image: url("project://database/Assets/Art/Icons/dismiss-24-regular-red.svg"); -unity-background-scale-mode: scale-to-fit; opacity: 0.85; }
+.leave__not-built-band { position: absolute; left: -6px; right: -6px; height: 36px; background-color: var(--surface-night); justify-content: center; align-items: center; rotate: -6deg; }
+.leave__not-built-text { color: var(--text-inverse); font-size: 18px; -unity-font-style: bold; -unity-text-align: middle-center; }

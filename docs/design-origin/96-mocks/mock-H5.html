@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H5 ヴェルナク州・サービスエリア</title>
+<style>
+:root{--ink:#344f48;--muted:#857a65;--paper:#fff9e9;--green:#467763;--rust:#a75f46;--line:#d3c2a2}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:13px/1.45 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}svg{display:block}
+.game{position:relative;width:1600px;height:900px;overflow:hidden;margin:auto;background:repeating-linear-gradient(0deg,transparent 0 3px,#88683d04 3px 4px),linear-gradient(110deg,#ddc8a6,#e9dcc2 55%,#d2b38e)}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:25px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px;flex:none}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:4px}.nav span{display:flex;align-items:center;color:#c3d0ba;font-size:12px;padding:0 18px;white-space:nowrap}
+.nav .active{background:#415f51;border-bottom:3px solid #edc58a;color:#fff0ce}
+.topright{margin-left:auto;display:flex;align-items:center;gap:17px;font-size:10px;color:#c1cfb8;white-space:nowrap}
+.period{color:#f8ebce;font-size:12px}.period b{font:22px Georgia,serif;margin:0 4px}
+.save{padding-left:17px;border-left:1px solid #687f6b;color:#aaba9f}
+.overview{display:flex;align-items:center;height:78px;padding:0 28px;background:#f8f0dc;border-bottom:1px solid #d9c9a8}
+.company{width:308px;flex:none}.company h1{font:28px Georgia,serif}.company p{font-size:10px;color:var(--muted);margin-top:3px}
+.metric{padding:0 30px;border-left:1px solid #d9ccb2;min-width:222px}.metric small{display:block;font-size:10px;color:#7f7863}.metric strong{font:28px Georgia,serif}.metric em{font-style:normal;font-size:11px;margin-left:7px}
+.metric .change{font-size:10px;color:#648266;margin-left:12px}.metric.credit{min-width:171px}
+.state{margin-left:auto;font-size:10px;color:#7c7c65;line-height:1.8;text-align:right}.state b{font-weight:500;color:#526d53}
+.market{height:28px;background:#e9dfc7;display:flex;align-items:center;padding:0 28px;gap:20px;font-size:10px;color:#77715d;border-bottom:1px solid #cabc9c}
+.market b{color:#516657}.market .rival{color:#96573f}.market .separator{color:#b5a789}.market-note{margin-left:auto;color:#8c6c4d}
+.heading{position:absolute;left:28px;right:28px;top:180px;height:49px;display:flex;align-items:center;gap:24px}
+.eyebrow{font:10px Georgia,serif;letter-spacing:1.8px;color:#927c59}
+.heading h2{font-size:25px;font-weight:600;letter-spacing:2px;margin-top:2px}
+.heading h2 small{font-size:13px;font-weight:400;letter-spacing:1px;margin-left:16px;color:#766d58}
+.heading p{padding-left:24px;border-left:1px solid #baa888;font-size:12px;line-height:1.8;color:#786a54}
+.heading p strong{color:#905f44;font-weight:600}
+.heading .read{margin-left:auto;font-size:10px;color:#7e725c;text-align:right;line-height:2}
+.read b{font-weight:500;background:#f2e8d0;border:1px solid #b6a783;padding:3px 10px;color:#576b54}
+.layers{position:absolute;top:242px;left:26px;width:1210px;height:40px;display:flex;align-items:stretch;border-bottom:1px solid #9da58a;gap:3px}
+.layer{display:flex;align-items:center;padding:0 23px;background:#e9dfc9;border:1px solid #c4b594;border-bottom:0;color:#85765c;font-size:11px;border-radius:4px 4px 0 0}
+.layer.active{background:#496d59;color:#fff5db;border-color:#496d59;font-weight:600;box-shadow:inset 0 3px #d2b177}
+.layer small{font-size:9px;margin-left:7px;opacity:.85}
+.layer-note{margin-left:auto;align-self:center;font-size:10px;color:#7d725d;padding-right:4px}
+.atlas{position:absolute;left:26px;top:282px;width:1210px;height:499px;background:#d9dfc7;border:1px solid #a6aa8b;overflow:hidden;border-radius:0 0 4px 4px;box-shadow:0 3px 0 #a68d6744}
+.map{width:1210px;height:499px}
+.atlas:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#69644005 3px 4px);box-shadow:inset 0 0 28px #8c8f7040}
+.voice{position:absolute;width:280px;min-height:77px;z-index:2;background:linear-gradient(110deg,#fff9eaf5,#f7eddbf5);border:1px solid #b6a589;border-left:3px solid #aa7053;border-radius:3px;padding:8px 10px 7px;box-shadow:2px 3px 0 #67795c20}
+.voice .meta{display:flex;align-items:center;gap:7px;font-size:9px;color:#947858}
+.voice .num{font:11px Georgia,serif;background:#aa7053;color:#fff7e0;min-width:20px;height:17px;text-align:center;line-height:17px;border-radius:2px}
+.voice .type{margin-left:auto;color:#99775c;font-size:9px}
+.voice p{font-size:11px;line-height:1.6;font-weight:600;margin-top:4px;color:#624f3d;white-space:nowrap}
+.voice .flag{display:inline-block;font-size:9px;margin-top:4px;padding:1px 6px;border:1px solid #b5b89b;background:#e9ead6;color:#617253}
+.voice .sub{font-size:9px;margin-top:4px;color:#968568}
+.v1{left:20px;top:16px}.v2{left:390px;top:16px}.v3{left:770px;top:16px;width:300px}
+.v4{left:20px;top:394px}.v5{left:315px;top:394px}.v6{left:610px;top:394px}.v7{left:905px;top:394px}
+.map text{font-family:"Yu Gothic","Meiryo",sans-serif}
+.map .place{font-size:14px;font-weight:600;fill:#405d49;paint-order:stroke;stroke:#e5e7cc;stroke-width:4px;stroke-linejoin:round}
+.map .minor{font-size:10px;fill:#6c795b;paint-order:stroke;stroke:#e2e5c9;stroke-width:3px;stroke-linejoin:round}
+.map .warning{font-size:11px;fill:#995b41;font-weight:600}
+.map .leader{fill:none;stroke:#976e50;stroke-width:1.2}
+.map .pin circle{fill:#ad6b4c;stroke:#fff5d8;stroke-width:2}
+.map .pin text{fill:#fff8df;font:11px Georgia,serif;text-anchor:middle}
+.legend{position:absolute;left:28px;top:790px;height:25px;display:flex;gap:14px;align-items:center;font-size:10px;color:#746c55}
+.legend b{font-size:10px;font-weight:600;color:#526a51}
+.ramp{display:inline-flex;gap:2px;vertical-align:middle;margin:0 6px}.ramp i{display:block;width:20px;height:10px}
+.legend .divider{width:1px;height:14px;background:#bba98a}
+.hatch{display:inline-block;width:13px;height:11px;background:repeating-linear-gradient(130deg,#b2714f 0 1px,transparent 1px 4px);vertical-align:-2px;margin-right:5px}
+.dash{display:inline-block;width:22px;border-top:2px dashed #a35e49;vertical-align:3px;margin-right:5px}
+.roadkey{display:inline-block;width:22px;border-top:3px solid #baaa79;vertical-align:3px;margin-right:5px}
+.railkey{display:inline-block;width:22px;height:4px;border-top:1px solid #627163;border-bottom:1px solid #627163;vertical-align:2px;margin-right:5px}
+.mapfoot{position:absolute;left:29px;top:819px;font-size:9px;color:#89765b;letter-spacing:.3px}
+.ledger{position:absolute;right:26px;top:242px;width:312px;height:586px;padding:0 17px;background:linear-gradient(105deg,#fff9e8,#f5ead2);border:1px solid #bdab86;border-top:4px solid #9e6e50;border-radius:3px;box-shadow:3px 4px 0 #b39b7855}
+.ledger:before{content:"";position:absolute;width:10px;height:24px;right:16px;top:-10px;border:3px solid #8c9683;border-radius:8px;transform:rotate(9deg)}
+.ledger header{padding:11px 0 9px;border-bottom:1px solid #cebc9b}
+.ledger header .eyebrow{font-size:9px;color:#997652}
+.ledger h3{font-size:16px;font-weight:600;margin-top:3px;display:flex;justify-content:space-between;align-items:center}
+.ledger h3 span{font-size:9px;color:#8b7d63;font-weight:400}
+.population{padding:10px 0 9px;border-bottom:1px solid #d8c7a6}
+.stathead{font-size:11px;display:flex;align-items:center;justify-content:space-between}
+.stathead .good{font-size:9px;background:#e5e8d1;color:#647b58;padding:2px 6px}
+.big{font:45px/1.12 Georgia,serif;letter-spacing:-1px;margin-top:1px;color:#416a55}.big small{font-size:20px;margin-left:3px}
+.bar{height:5px;background:#e0d5bc;position:relative;margin-top:5px}.bar i{height:100%;display:block;background:#628264}
+.method{display:flex;align-items:center;gap:9px;margin-top:9px;padding:7px;background:#eee6d1}
+.method p{font-size:9px;color:#83775f;line-height:1.65}.method b{font-weight:600;color:#627353}
+.gap{font-size:11px;color:#a26346;padding:9px 0 6px;font-weight:600}
+.quality{display:grid;grid-template-columns:1fr 1fr;gap:9px 15px;padding:2px 0 12px;border-bottom:1px solid #d8c7a6}
+.quality dt{font-size:10px;color:#7d715c}.quality dd{font:27px/1.25 Georgia,serif;color:#a36548}
+.quality small{font:10px "Meiryo",sans-serif;margin-left:3px}
+.quality .bar{height:4px;margin-top:3px}.quality .bar i{background:#b68560}
+.quality .speed-note{font-size:8px;color:#958167;margin-top:3px}
+.compare{padding:10px 0 9px;border-bottom:1px solid #d8c7a6}
+.compare h4{font-size:11px;margin:0 0 7px;font-weight:600}.compare h4 small{font-size:8px;font-weight:400;color:#95836a;margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{font-size:9px;font-weight:400;color:#8a7c63;padding-bottom:4px;text-align:right}th:first-child{text-align:left}
+td{padding:4px 0;text-align:right;border-top:1px solid #e4d7bc}td:first-child{text-align:left;color:#7c715d}
+td.own{color:#a26346;font-weight:600}td.rival{color:#617f89}
+.reason{padding-top:9px}.reason h4{font-size:11px;margin:0 0 5px;color:#6b644f}
+.reason p{font-size:9px;line-height:1.7;color:#8b785e;padding-left:11px;position:relative}
+.reason p:before{content:"";width:4px;height:4px;border-radius:50%;background:#b78a65;position:absolute;left:0;top:6px}
+.commandbar{position:absolute;bottom:0;left:0;right:0;height:63px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;padding:0 27px;gap:16px;color:#edf0d8}
+.footer-mark{font:26px Georgia,serif;width:38px;height:38px;text-align:center;line-height:35px;border:1px solid #879b7f;color:#d6dcb9;flex:none}
+.command-info{font-size:11px;line-height:1.8;color:#c3ceb4}.command-info strong{color:#f6e9c8;font-weight:500}
+.commandbar .note{border-left:1px solid #6a816b;padding-left:20px;margin-left:12px;color:#b6c5ac;font-size:10px}
+.links{margin-left:auto;display:flex;gap:25px;font-size:11px}
+a{color:inherit;text-decoration:none}.links a{color:#e9d5aa;border-bottom:1px solid #839880;padding-bottom:3px}
+a:focus-visible{outline:2px solid #edc58a;outline-offset:4px}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">Ⅳ</div><div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div></div>
+ <nav class="nav" aria-label="画面構成の表示"><span>▦　 本社（稟議）</span><span>▥　 社内</span><span class="active" aria-current="page">⌖　 全国地図</span><span>▤　 資料</span><span>≡　 記録</span></nav>
+ <div class="topright"><span class="period">第 <b>25</b> 四半期</span><span>Ⅱ　決裁待ち・時間停止中</span><span class="save">第24期末・記録済み</span></div>
+</header>
+<section class="overview" aria-label="会社の状態">
+ <div class="company"><h1>Carrier Inc.</h1><p>本社 ／ 全国の通信網　・　第24四半期末の確定値</p></div>
+ <div class="metric"><small>現金</small><strong>128.6</strong><em>億 CU</em></div>
+ <div class="metric"><small>加入者</small><strong>684.0</strong><em>万人</em><span class="change">＋24.0</span></div>
+ <div class="metric"><small>営業キャッシュフロー</small><strong>＋18.4</strong><em>億 CU / 期</em></div>
+ <div class="metric credit"><small>信用格付</small><strong>BBB+</strong><span class="change">安定的</span></div>
+ <div class="state"><b>● 資金繰りに余裕</b><br>営業利益率 12.8%　／　社員 1,248 人</div>
+</section>
+<div class="market"><b>市場の定点観測</b><span>全国・前期比</span><span class="rival">Kestrel Mobile：廉価帯を値下げ</span><span class="separator">／</span><span>Meridian Telecom：法人契約が好調</span><span class="separator">／</span><span>Northwind Comms：地方増設</span><span class="separator">／</span><span>Halcyon Networks：料金据え置き</span><span class="market-note">価格競争、やや強まる</span></div>
+
+<main>
+ <section class="heading">
+  <div><div class="eyebrow">REGIONAL NETWORK / 08 / Q24</div><h2>ヴェルナク州<small>サービスエリア詳細</small></h2></div>
+  <p><strong>「人口を覆う」と「使える」は、違う。</strong><br>屋外の電波に、建物・地下・混雑の弱点を重ねて観察。</p>
+  <div class="read"><b>観察専用</b>　自社網 ／ 前期末の実績<br>お客様の評判 7 件を抜粋　・　社員の声とは別集計</div>
+ </section>
+
+ <div class="layers" aria-label="表示レイヤーの見本。屋外を選択中。操作はできません">
+  <span class="layer active">屋外<small>基本表示</small></span>
+  <span class="layer">屋内</span><span class="layer">地下</span><span class="layer">混雑<small>時間帯ピーク</small></span><span class="layer">自社と競合の比較</span>
+  <span class="layer-note">表示見本：屋外 ＋ 弱点注記を同時表示</span>
+ </div>
+
+ <section class="atlas" aria-label="ヴェルナク州の電波とお客様の評判">
+ <svg class="map" viewBox="0 0 1210 499" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title map-desc">
+ <title id="map-title">ヴェルナク州 — 居住地には強い電波、移動経路と建物には弱点</title>
+ <desc id="map-desc">西のノヴェク山地と峠道は圏外。中央の住宅地から東のポルネ・ヴェク都心へ電波が強くなる。都心は夕方に混雑し、商業ビルの屋内は弱い。地下鉄のネリュカ駅から先は圏外がち。幹線鉄道の山側とミュレフ湾の海岸道路にも空白がある。7つのお客様の声を引出線で各地点に接続。</desc>
+ <defs>
+  <pattern id="sea" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 16h32M16 0v32" fill="none" stroke="#7b968c" stroke-opacity=".1"/><circle cx="16" cy="16" r=".8" fill="#94a99a"/></pattern>
+  <pattern id="field" width="23" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0v23" stroke="#74865d" stroke-width=".6" opacity=".17"/></pattern>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v8" stroke="#ab694b" stroke-width="2" opacity=".55"/></pattern>
+  <pattern id="dead" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0v7" stroke="#a66e51" stroke-width="1.5" opacity=".33"/></pattern>
+  <path id="land" d="M0 0H1043L1049 38 1021 77 1061 119 1037 151 1073 186 1059 218 1091 255 1074 291 1107 326 1080 365 1110 405 1100 499H0Z"/>
+  <clipPath id="landclip"><use href="#land"/></clipPath>
+  <radialGradient id="signal"><stop stop-color="#3d805e" stop-opacity=".64"/><stop offset=".5" stop-color="#6d9b67" stop-opacity=".46"/><stop offset=".8" stop-color="#adc18b" stop-opacity=".5"/><stop offset="1" stop-color="#c7cc9d" stop-opacity="0"/></radialGradient>
+  <g id="tree"><path d="M0 0v10" stroke="#767650" stroke-width="1.5"/><path d="M0-15-9 1h4l-7 7h24L5 1h4Z" fill="#7e9371" stroke="#637c5f" stroke-width=".7"/><path d="M0-15V8h12L5 1h4Z" fill="#98a784"/></g>
+  <g id="mountain"><path d="M-37 21 0-43 40 21Z" fill="#b2b293" stroke="#8e9979"/><path d="M0-43 40 21H6Z" fill="#939f80"/><path d="M0-43-13-20-3-24 5-14 12-23Z" fill="#eee9cd"/></g>
+  <g id="house"><path d="m-11 0 11-6 13 6-13 6Z" fill="#ead8ae"/><path d="M-11 0v14L0 20V6Z" fill="#f5e5bb" stroke="#a7a17e" stroke-width=".6"/><path d="M0 6v14l13-6V0Z" fill="#b6b89a"/><path d="M-14 0-2-12 16 0 0 7Z" fill="#af805b" stroke="#8a7151" stroke-width=".6"/><path d="M-2-12 16 0 0 7Z" fill="#916d50"/><path d="M-7 6v5m12-2v5" stroke="#68816d" stroke-width="3"/></g>
+  <g id="block"><path d="m-15-44 17-8 18 8-18 9Z" fill="#f0e7ca" stroke="#8f9c81" stroke-width=".7"/><path d="M-15-44V4L2 13v-48Z" fill="#c8d0b5" stroke="#8f9c81" stroke-width=".7"/><path d="M2-35V13L20 4v-48Z" fill="#869e8a" stroke="#6a8874" stroke-width=".7"/><path d="m-10-34 8 4m-8 6 8 4m-8 6 8 4m-8 6 8 4M7-28l8-4m-8 14 8-4m-8 14 8-4m-8 14 8-4" stroke="#f3e4b7" stroke-width="3"/></g>
+  <g id="tower"><ellipse cy="6" rx="18" ry="6" fill="#436b4522"/><path d="M-9 7 0-35 9 7M-5-5H5M-3-17H3M-6 0 4-14M-3-16 2-26" fill="none" stroke="#416a51" stroke-width="2"/><circle cy="-36" r="3" fill="#ffebae" stroke="#446e52"/><path d="M-9-44q-10 9 0 18m18-18q10 9 0 18M-15-50q-14 15 0 30m30-30q14 15 0 30" fill="none" stroke="#5b805b" stroke-width="1.2"/></g>
+ </defs>
+ <rect width="1210" height="499" fill="#cfddcf"/>
+ <rect width="1210" height="499" fill="url(#sea)"/>
+ <g fill="none" stroke="#8fa999" opacity=".35">
+  <path d="M1065 0q-16 51 9 83t3 61q-8 25 20 52t-4 41q-7 14 19 38t-3 62q-20 26 18 60t-8 102"/>
+  <path d="M1084 0q-16 51 9 83t3 61q-8 25 20 52t-4 41q-7 14 19 38t-3 62q-20 26 18 60t-8 102"/>
+  <path d="M1103 0q-16 51 9 83t3 61q-8 25 20 52t-4 41q-7 14 19 38t-3 62q-20 26 18 60t-8 102"/>
+ </g>
+ <use href="#land" transform="translate(4 3)" fill="#a1ae8e"/>
+ <use href="#land" fill="#e0dfbd" stroke="#8fa383" stroke-width="2"/>
+ <g clip-path="url(#landclip)">
+  <rect width="1110" height="499" fill="url(#field)"/>
+  <!-- 山地の等高線 -->
+  <path d="M0 60Q95 10 212 65T333 179Q316 234 376 294T267 499H0Z" fill="#bfc7a3" opacity=".7"/>
+  <g fill="none" stroke="#8f9b78" stroke-width="1" opacity=".3">
+   <path d="M-40 97Q79 9 207 91T269 243Q223 301 289 369T246 504"/>
+   <path d="M-40 113Q79 25 195 105T252 240Q205 301 272 369T229 504"/>
+   <path d="M-40 129Q79 41 182 119T235 237Q188 301 255 369T212 504"/>
+   <path d="M-40 145Q79 57 169 133T218 234Q171 301 238 369T195 504"/>
+   <path d="M-40 161Q79 73 156 147T201 231Q154 301 221 369T178 504"/>
+  </g>
+  <!-- 屋外電波：広い淡色から居住地の濃い領域へ -->
+  <path d="M320 123Q438 89 536 110T730 86Q911 56 1018 164L1078 360Q957 405 808 393T562 425Q377 407 338 328T320 123Z" fill="#b6c797" opacity=".7"/>
+  <path d="M418 173Q537 126 653 156T904 115Q1030 169 1022 284T855 369Q700 336 582 389T393 316Q371 232 418 173Z" fill="#8eaf7e" opacity=".58"/>
+  <path d="M564 205Q647 151 736 173T920 169Q1025 222 964 302T803 330Q681 291 566 334T480 264Z" fill="#709e70" opacity=".5"/>
+  <ellipse cx="730" cy="260" rx="315" ry="172" fill="url(#signal)"/>
+  <ellipse cx="476" cy="306" rx="170" ry="102" fill="url(#signal)"/>
+  <g fill="none" stroke="#62855c" opacity=".35">
+   <path d="M418 173Q537 126 653 156T904 115Q1030 169 1022 284T855 369Q700 336 582 389T393 316Q371 232 418 173Z"/>
+   <path d="M564 205Q647 151 736 173T920 169Q1025 222 964 302T803 330Q681 291 566 334T480 264Z"/>
+  </g>
+  <!-- 河川 -->
+  <path d="M310-10Q274 85 355 145T398 236Q385 285 460 320T610 370Q809 416 1104 358" fill="none" stroke="#e9ebcb" stroke-width="12"/>
+  <path d="M310-10Q274 85 355 145T398 236Q385 285 460 320T610 370Q809 416 1104 358" fill="none" stroke="#a4bdae" stroke-width="7"/>
+  <!-- 都市の街路 -->
+  <g fill="none" stroke="#e4e4bb" stroke-width="4" opacity=".85">
+   <path d="M445 196 934 331M426 228 914 363M472 157 969 294M519 142 989 271"/>
+   <path d="M512 162 465 334M559 157 508 348M608 164 550 365M660 162 602 370M712 149 652 369M765 143 702 379M817 140 754 372M868 146 809 361M920 152 862 359M969 185 919 356"/>
+  </g>
+  <!-- 幹線道路と山間の空白 -->
+  <path d="M-20 293Q91 319 164 238T255 236Q294 267 349 242L628 222Q813 210 973 245L1119 326" fill="none" stroke="#9a986e" stroke-width="9"/>
+  <path d="M-20 293Q91 319 164 238T255 236Q294 267 349 242L628 222Q813 210 973 245L1119 326" fill="none" stroke="#f3e6b9" stroke-width="6"/>
+  <path d="M1061 65Q1018 129 1030 211T1018 301Q995 351 1070 419" fill="none" stroke="#a9a07b" stroke-width="7"/>
+  <path d="M1061 65Q1018 129 1030 211T1018 301Q995 351 1070 419" fill="none" stroke="#f5e9bf" stroke-width="4"/>
+  <path d="M87 287Q137 269 167 219T246 224" fill="none" stroke="#c19473" stroke-width="32" opacity=".42"/>
+  <path d="M87 287Q137 269 167 219T246 224" fill="none" stroke="#a46950" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M0 103Q196 93 341 148L467 193Q606 253 724 293L967 361" fill="none" stroke="#d4b394" stroke-width="24" opacity=".6"/>
+  <!-- 地上鉄道 -->
+  <path id="railway" d="M-10 101Q196 93 341 148L467 193Q606 253 724 293L967 361" fill="none" stroke="#586e5c" stroke-width="5"/>
+  <use href="#railway" stroke="#f7edcf" stroke-width="3" stroke-dasharray="6 4"/>
+  <!-- 都心の夕方混雑 -->
+  <path d="M648 199 765 181 889 227 885 305 788 340 660 309 621 258Z" fill="#e0bb8050" stroke="#b37850" stroke-width="1"/>
+  <path d="M648 199 765 181 889 227 885 305 788 340 660 309 621 258Z" fill="url(#hatch)"/>
+  <!-- 地下鉄：途切れがちな区間 -->
+  <path d="M466 326 574 333 666 320 724 293 813 289 928 313" fill="none" stroke="#f5e8ca" stroke-width="9"/>
+  <path d="M466 326 574 333 666 320 724 293" fill="none" stroke="#9f5d4d" stroke-width="4" stroke-dasharray="7 5"/>
+  <path d="M724 293 813 289 928 313" fill="none" stroke="#7c8179" stroke-width="3" stroke-dasharray="7 5"/>
+  <g fill="#f9efcf" stroke="#9c6150" stroke-width="2">
+   <circle cx="466" cy="326" r="5"/><circle cx="574" cy="333" r="5"/><circle cx="666" cy="320" r="5"/><circle cx="724" cy="293" r="6"/><circle cx="813" cy="289" r="5"/><circle cx="928" cy="313" r="5"/>
+  </g>
+ </g>
+
+ <!-- 山・森林 -->
+ <g>
+  <use href="#mountain" transform="translate(74 172) scale(1.25)"/>
+  <use href="#mountain" transform="translate(139 154) scale(1.1)"/>
+  <use href="#mountain" transform="translate(205 174) scale(.85)"/>
+  <use href="#mountain" transform="translate(282 133) scale(.8)"/>
+  <use href="#mountain" transform="translate(54 351) scale(1.2)"/>
+  <use href="#mountain" transform="translate(129 362) scale(1)"/>
+  <use href="#mountain" transform="translate(211 350) scale(.8)"/>
+  <use href="#tree" transform="translate(29 209)"/><use href="#tree" transform="translate(48 224)"/>
+  <use href="#tree" transform="translate(94 234) scale(.9)"/><use href="#tree" transform="translate(113 205)"/>
+  <use href="#tree" transform="translate(249 178)"/><use href="#tree" transform="translate(275 197)"/>
+  <use href="#tree" transform="translate(291 180) scale(.85)"/><use href="#tree" transform="translate(314 212)"/>
+  <use href="#tree" transform="translate(235 289)"/><use href="#tree" transform="translate(259 314)"/>
+  <use href="#tree" transform="translate(283 298) scale(.85)"/><use href="#tree" transform="translate(317 361)"/>
+  <use href="#tree" transform="translate(336 378) scale(.8)"/>
+ </g>
+ <!-- 郊外、住宅街 -->
+ <g>
+  <use href="#house" transform="translate(337 203) scale(.8)"/>
+  <use href="#house" transform="translate(369 183) scale(.7)"/>
+  <use href="#house" transform="translate(437 246)"/>
+  <use href="#house" transform="translate(470 262) scale(.9)"/>
+  <use href="#house" transform="translate(397 278) scale(.9)"/>
+  <use href="#house" transform="translate(366 290)"/>
+  <use href="#house" transform="translate(328 315) scale(.8)"/>
+  <use href="#house" transform="translate(426 303)"/>
+  <use href="#house" transform="translate(468 305) scale(.85)"/>
+  <use href="#house" transform="translate(512 291) scale(.9)"/>
+  <use href="#house" transform="translate(480 351) scale(.8)"/>
+  <use href="#house" transform="translate(519 363) scale(.7)"/>
+  <use href="#house" transform="translate(592 204) scale(.8)"/>
+  <use href="#house" transform="translate(621 176) scale(.7)"/>
+  <use href="#house" transform="translate(955 293) scale(.8)"/>
+  <use href="#house" transform="translate(976 321) scale(.7)"/>
+ </g>
+ <!-- 都心のビル群 -->
+ <g>
+  <use href="#block" transform="translate(621 257) scale(.75)"/>
+  <use href="#block" transform="translate(658 228) scale(.85)"/>
+  <use href="#block" transform="translate(694 259)"/>
+  <use href="#block" transform="translate(735 236) scale(1.25)"/>
+  <use href="#block" transform="translate(777 260)"/>
+  <use href="#block" transform="translate(817 261) scale(.7)"/>
+  <use href="#block" transform="translate(855 283) scale(.85)"/>
+  <use href="#block" transform="translate(756 317) scale(.62)"/>
+  <use href="#block" transform="translate(694 303) scale(.6)"/>
+  <use href="#block" transform="translate(881 196) scale(.7)"/>
+  <use href="#block" transform="translate(936 225) scale(.65)"/>
+ </g>
+ <!-- 大型商業ビル：独立した屋内弱点 -->
+ <g transform="translate(821 192)">
+  <path d="m-48-31 53-18 48 22-53 20Z" fill="#efe2be" stroke="#a08c68"/>
+  <path d="M-48-31V3L0 25V-7Z" fill="#dbd5b4" stroke="#a08c68"/>
+  <path d="M0-7V25L53 4v-31Z" fill="#a9b89c" stroke="#829579"/>
+  <path d="m-40-20 33 15m-33-3L-7 7M8-2 45-16M8 10 45-4" stroke="#758d79" stroke-width="5"/>
+  <path d="m-28-31 29-10 29 13-29 10Z" fill="#b88761"/>
+  <text x="-8" y="-27" font-size="9" fill="#fff1ce">MALL</text>
+ </g>
+ <g>
+  <use href="#tower" transform="translate(535 242) scale(.85)"/>
+  <use href="#tower" transform="translate(910 259) scale(.82)"/>
+  <use href="#tower" transform="translate(637 297) scale(.65)"/>
+ </g>
+
+ <!-- 地名と弱点ラベル -->
+ <text x="37" y="119" class="place">ノヴェク山地</text>
+ <text x="46" y="137" class="minor">居住人口の少ない山間部</text>
+ <text x="303" y="156" class="minor">フィルネク ／ 郊外</text>
+ <text x="422" y="226" class="place">ルメッカ住宅地</text>
+ <text x="659" y="155" class="place">ポルネ・ヴェク</text>
+ <text x="659" y="171" class="minor">都心・商業集積</text>
+ <text x="871" y="128" class="minor">クェルミナ・モール</text>
+ <text x="842" y="347" class="minor">ミュレフ海岸道路</text>
+ <text x="1122" y="219" fill="#7b9787" font-size="15" letter-spacing="3" style="writing-mode:vertical-rl">ミュレフ湾</text>
+ <text x="377" y="368" class="minor">地上鉄道</text>
+ <text x="609" y="384" class="minor">ネリュカ駅</text>
+ <text x="748" y="281" class="minor">ポルネ・ヴェク駅</text>
+ <g>
+  <rect x="125" y="246" width="140" height="25" rx="3" fill="#f7e6cd" stroke="#b88665"/>
+  <text x="136" y="263" class="warning">圏外 ／ ノヴェク峠道</text>
+  <rect x="454" y="346" width="151" height="23" rx="3" fill="#faedda" stroke="#b68a72"/>
+  <text x="465" y="362" class="warning">地下：圏外がち</text>
+  <rect x="788" y="215" width="84" height="22" rx="3" fill="#f8e5c9" stroke="#b4805e"/>
+  <text x="800" y="230" class="warning">屋内：弱</text>
+  <rect x="673" y="345" width="159" height="24" rx="3" fill="#f4dfbd" stroke="#b78b60"/>
+  <text x="684" y="361" class="warning">夕方ピーク：重い</text>
+ </g>
+ <!-- お客様の声の引出線。札と地点は番号で対応 -->
+ <g class="leader">
+  <path d="M242 105V187L185 209"/>
+  <path d="M525 94V124H422V179"/>
+  <path d="M817 105V135L827 177"/>
+  <path d="M283 394V375L354 306"/>
+  <path d="M580 394V378L574 333"/>
+  <path d="M864 394V331H741L724 293"/>
+  <path d="M1004 394V360L1026 306"/>
+ </g>
+ <g class="pin" transform="translate(185 209)"><path d="m-5 10 5 9 5-9" fill="#ad6b4c"/><circle r="12"/><text y="4">1</text></g>
+ <g class="pin" transform="translate(422 179)"><path d="m-5 10 5 9 5-9" fill="#ad6b4c"/><circle r="12"/><text y="4">2</text></g>
+ <g class="pin" transform="translate(827 177)"><path d="m-5 10 5 9 5-9" fill="#ad6b4c"/><circle r="12"/><text y="4">3</text></g>
+ <g class="pin" transform="translate(354 306)"><path d="m-5 10 5 9 5-9" fill="#ad6b4c"/><circle r="12"/><text y="4">4</text></g>
+ <g class="pin" transform="translate(574 333)"><path d="m-5 10 5 9 5-9" fill="#ad6b4c"/><circle r="12"/><text y="4">5</text></g>
+ <g class="pin" transform="translate(724 293)"><path d="m-5 10 5 9 5-9" fill="#ad6b4c"/><circle r="12"/><text y="4">6</text></g>
+ <g class="pin" transform="translate(1026 306)"><path d="m-5 10 5 9 5-9" fill="#ad6b4c"/><circle r="12"/><text y="4">7</text></g>
+
+ <g transform="translate(1160 53)" stroke="#7d9278" fill="none">
+  <circle r="20" opacity=".55"/><path d="M0-28v56M-28 0h56" opacity=".5"/>
+  <path d="M0-20 6 10 0 5-6 10Z" fill="#718a71"/><path d="M0-20V5l-6 5Z" fill="#eceacf"/>
+  <text x="-4" y="-32" stroke="none" fill="#718a71" font-size="11">N</text>
+ </g>
+ <text x="17" y="488" fill="#879071" font-size="8">CARRIER INC. · REGIONAL FIELD ATLAS</text>
+ <text x="947" y="488" fill="#879071" font-size="8">地形・建物・電波の分布は模式表現 ／ 縮尺不同</text>
+ </svg>
+
+ <article class="voice v1">
+  <div class="meta"><span class="num">01</span>お客様の評判<span class="type">移動中 ／ 圏外</span></div>
+  <p>「ノヴェク峠道で、ナビが読み込めない」</p>
+  <span class="flag">技術本部が稟議を起案中</span>
+ </article>
+ <article class="voice v2">
+  <div class="meta"><span class="num">02</span>お客様の評判<span class="type">地上鉄道 ／ 途切れ</span></div>
+  <p>「山側の区間に入ると、通話が切れる」</p>
+  <div class="sub">フィルネク郊外の幹線鉄道</div>
+ </article>
+ <article class="voice v3">
+  <div class="meta"><span class="num">03</span>お客様の評判<span class="type">商業ビル ／ 屋内</span></div>
+  <p>「モールの中では、動画が止まる」</p>
+  <span class="flag">技術本部が稟議を起案中</span>
+ </article>
+ <article class="voice v4">
+  <div class="meta"><span class="num">04</span>お客様の評判<span class="type">住宅 ／ 屋内</span></div>
+  <p>「外では使えるのに、部屋の奥は弱い」</p>
+  <div class="sub">ルメッカ住宅地 ／ 窓から離れた部屋</div>
+ </article>
+ <article class="voice v5">
+  <div class="meta"><span class="num">05</span>お客様の評判<span class="type">地下鉄 ／ 圏外</span></div>
+  <p>「ネリュカ駅から先で、つながらない」</p>
+  <span class="flag">技術本部が稟議を起案中</span>
+ </article>
+ <article class="voice v6">
+  <div class="meta"><span class="num">06</span>お客様の評判<span class="type">駅前 ／ 混雑</span></div>
+  <p>「夕方の駅前、電波はあるのに遅い」</p>
+  <div class="sub">ポルネ・ヴェク駅 ／ 平日 17–20時</div>
+ </article>
+ <article class="voice v7">
+  <div class="meta"><span class="num">07</span>お客様の評判<span class="type">海岸道路 ／ 弱電波</span></div>
+  <p>「海沿いを走ると、音楽が途切れる」</p>
+  <div class="sub">ミュレフ海岸道路 ／ 住宅のない区間</div>
+ </article>
+ </section>
+
+ <aside class="ledger" aria-labelledby="quality-title">
+  <header><div class="eyebrow">REGIONAL QUALITY / Q24</div><h3 id="quality-title">数字と、使い心地の差<span>自社網</span></h3></header>
+  <section class="population">
+   <div class="stathead"><span>人口カバー率</span><span class="good">居住地はほぼ網羅</span></div>
+   <div class="big">99.9<small>%</small></div>
+   <div class="bar" aria-hidden="true"><i style="width:99.9%"></i></div>
+   <div class="method">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-label="500メートル四方の半分以上を覆うメッシュ" style="flex:none">
+     <rect x="2" y="2" width="39" height="39" fill="#ece6cd" stroke="#9aab86"/>
+     <path d="M2 2h39v15L22 27H2Z" fill="#8aaa79"/>
+     <path d="M15 2v39M28 2v39M2 15h39M2 28h39" stroke="#f6efd9" stroke-width=".8"/>
+    </svg>
+    <p><b>500m四方の半分以上を覆うと、</b><br>その区画の人口を100%算入。<br>屋内・地下の接続や速度は保証しない。</p>
+   </div>
+  </section>
+  <p class="gap">↓ それでも、日常の「使えない」が残る。</p>
+  <dl class="quality">
+   <div><dt>面積カバー率</dt><dd>62.4<small>%</small></dd><div class="bar"><i style="width:62.4%"></i></div></div>
+   <div><dt>屋内でつながる率</dt><dd>68.2<small>%</small></dd><div class="bar"><i style="width:68.2%"></i></div></div>
+   <div><dt>地下でつながる率</dt><dd>23.8<small>%</small></dd><div class="bar"><i style="width:23.8%"></i></div></div>
+   <div><dt>ピーク時の速度</dt><dd>3.2<small>Mbps</small></dd><div class="speed-note">都心・下り中央値 ／ 17–20時</div></div>
+  </dl>
+  <section class="compare">
+   <h4>競合と比べる<small>同じ地点・同じ時間帯</small></h4>
+   <table aria-label="自社とMeridianの体感品質の比較">
+    <thead><tr><th>観測項目</th><th>自社</th><th>Meridian</th></tr></thead>
+    <tbody>
+     <tr><td>人口カバー率</td><td class="own">99.9%</td><td class="rival">99.9%</td></tr>
+     <tr><td>屋内接続</td><td class="own">68.2%</td><td class="rival">96.1%</td></tr>
+     <tr><td>地下接続</td><td class="own">23.8%</td><td class="rival">94.6%</td></tr>
+     <tr><td>ピーク速度</td><td class="own">3.2 Mbps</td><td class="rival">38.5 Mbps</td></tr>
+    </tbody>
+   </table>
+  </section>
+  <section class="reason">
+   <h4>弱点の背景</h4>
+   <p>低い周波数の電波を持っていない<br>（建物を回り込みにくい）。</p>
+   <p>地下鉄の共用設備に未参加。</p>
+   <p>通過エリアの基地局が少ない。</p>
+   <p>都心では夕方の通信需要が設備容量を圧迫。</p>
+  </section>
+ </aside>
+
+ <div class="legend" aria-label="地図の凡例">
+  <b>屋外の電波</b><span>強 <span class="ramp"><i style="background:#548563"></i><i style="background:#8eaf7e"></i><i style="background:#bdcc9c"></i><i style="background:#e0dfbd"></i></span> 弱・圏外</span>
+  <span class="divider"></span><span><i class="hatch"></i>ピーク混雑</span><span><i class="dash"></i>地下・圏外がち</span><span style="color:#9f6447">▣ 屋内の弱点</span>
+  <span class="divider"></span><span><i class="roadkey"></i>幹線道路</span><span><i class="railkey"></i>地上鉄道</span>
+  <span class="divider"></span><span>● 番号ピン＝お客様の評判</span>
+ </div>
+ <p class="mapfoot">屋内・地下接続率＝観測地点での接続成功率。人口・面積カバー率とは母数が異なります。　／　H5・静的完成見本：地名、地形、企業の実績値はすべて架空。</p>
+</main>
+
+<footer class="commandbar">
+ <div class="footer-mark">Ⅳ</div>
+ <div class="command-info"><strong>社長、人口カバー率だけでは、見えない不便があります。</strong><br>地図とお客様の評判を観察する画面です。ここから工事や設備を直接操作することはできません。</div>
+ <div class="note">技術本部が 3 件の稟議を起案中。<br>改善策の判断は、本社に届く稟議から。</div>
+ <nav class="links" aria-label="関連画面への入口"><a href="mock-H2b.html">← 全国の通信網へ</a><a href="customer-reputation.html?region=vernak">お客様の評判を見る ↗</a><a href="head-office.html?region=vernak">地域の稟議を見る ↗</a></nav>
+</footer>
+</div>
+</body>
+</html>

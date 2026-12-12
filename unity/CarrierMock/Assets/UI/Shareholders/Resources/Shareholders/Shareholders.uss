@@ -1,0 +1,161 @@
+.shareholders {
+    --sh-ink: var(--text-body);
+    --sh-muted: var(--text-muted);
+    --sh-paper: var(--surface-paper);
+    --sh-red: var(--line-warn);
+    --sh-rule: var(--line);
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-night);
+    color: var(--sh-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* ここに実時間の 3D の部屋が入る（今は暗い単色の仮。書き出した画像は入れない） */
+.shareholders__room-slot {
+    position: absolute;
+    background-color: var(--surface-night);
+}
+
+/* 議長の机（前面の卓上の物） */
+.shareholders__desk {
+    position: absolute;
+    background-color: var(--surface-desk-wood);
+    border-top-width: 3px;
+    border-top-color: var(--line-desk-wood);
+}
+
+/* 押せる物の影。box-shadow が無いので、後ろに薄い板を置く */
+.shareholders__plate {
+    position: absolute;
+    background-color: var(--overlay-dark-35);
+    border-radius: 8px;
+}
+
+.shareholders__portrait {
+    position: absolute;
+    overflow: hidden;
+}
+
+/* 押せる物の見た目。縁と沈みは hi__card（PersonSheet.uss）と同じ値 */
+.shareholders__press {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--sh-ink);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.shareholders__press:hover {
+    background-color: var(--surface-sheet);
+}
+
+.shareholders__press:active {
+    background-color: var(--surface-binder);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+.shareholders__label {
+    position: absolute;
+    font-size: 14px;
+    color: var(--sh-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.shareholders__label--title {
+    font-size: 18px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.shareholders__label--name {
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.shareholders__label--muted {
+    font-size: 12px;
+    color: var(--sh-muted);
+}
+
+.shareholders__label--center {
+    -unity-text-align: middle-center;
+}
+
+.shareholders__label--against {
+    font-size: 14px;
+    color: var(--sh-red);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+/* 結果の印（朱の輪）。赤は不可逆な事実と注意に使う（fullgame-flow.md H9 の色の決まり） */
+.shareholders__stamp {
+    position: absolute;
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    border-color: var(--text-seal);
+    border-radius: var(--radius-circle);
+    color: var(--text-seal);
+    font-size: 22px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+    rotate: -8deg;
+}
+
+.shareholders__rule {
+    position: absolute;
+    background-color: var(--sh-rule);
+}
+
+/* 役員の顔ぶれの板（卓上の物・押さない） */
+.shareholders__board {
+    position: absolute;
+    background-color: var(--surface-binder);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-color: var(--line-wood);
+    border-radius: var(--radius-panel);
+}
+
+.shareholders__detail {
+    border-radius: var(--radius-panel);
+    position: absolute;
+    background-color: var(--sh-paper);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-color: var(--line-strong);
+}
+
+.shareholders__scrim {
+    position: absolute;
+}
+
+.shareholders__footer {
+    position: absolute;
+    background-color: var(--surface-band);
+}

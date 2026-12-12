@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — 第25四半期 確定号・統計面</title>
+<style>
+:root{--ink:#344f48;--muted:#857a65;--line:#dacbad;--up:#ae5946;--down:#47677c;--serif:"Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:11px/1.4 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p{margin:0}
+.game{position:relative;width:1600px;height:900px;margin:auto;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 3px,#88683d05 3px 4px),linear-gradient(110deg,#ddc8a6,#e9dcc2 55%,#d2b38e)}
+.topbar{height:49px;padding:0 29px;display:flex;align-items:center;background:#304b45;border-bottom:3px solid #243e37;color:#f5ecd5}
+.brand{font:21px Georgia,serif;display:flex;align-items:center;gap:11px}
+.brand-mark{width:27px;height:29px;border:1px solid #9eaf95;text-align:center;font:22px/27px Georgia,serif}
+.top-sub{margin-left:24px;padding-left:24px;border-left:1px solid #718576;font-size:10px;letter-spacing:2px;color:#c0cbb3}
+.top-state{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:11px;color:#c6d0b9}
+.top-state b{color:#f5ecd5;font-weight:500}
+.seal-dot{width:6px;height:6px;border-radius:50%;background:#b9cbaa;display:inline-block;margin-right:6px}
+.paper{position:absolute;left:28px;right:28px;top:69px;height:745px;padding:17px 25px 12px;border:1px solid #bdaa85;background:radial-gradient(ellipse at 15% 10%,#fffdf433,transparent 60%),repeating-linear-gradient(0deg,#94723e04 0 1px,transparent 1px 4px),linear-gradient(105deg,#fff9e9,#f7edd6);box-shadow:0 5px 0 #d3c09e,0 6px 0 #af9875,0 12px 22px #58462c19}
+.masthead{height:51px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between}
+.edition{font-size:11px;line-height:1.5;width:310px}
+.edition small{font:10px Georgia,serif;letter-spacing:1.8px;color:var(--muted)}
+.masthead-title{font:700 29px/1 var(--serif);letter-spacing:8px;padding-left:8px}
+.issue{text-align:right;width:310px;font-size:10px;color:var(--muted)}
+.issue strong{color:var(--ink);font-weight:500}
+.strap{height:39px;display:flex;align-items:center;gap:18px;border-bottom:3px double #9f9b80}
+.strap h1{font:700 19px var(--serif);letter-spacing:2px}
+.strap .sub{font-size:10px;color:var(--muted);border-left:1px solid #c4b698;padding-left:17px}
+.legend{margin-left:auto;display:flex;gap:15px;align-items:center;font-size:10px}
+.legend b{font-weight:500}
+.rows{padding-top:9px;display:grid;grid-template-rows:245px 180px 145px;gap:10px}
+.row{display:grid;min-height:0}
+.row-one{grid-template-columns:2.13fr 1fr;gap:20px}
+.row-two{grid-template-columns:1.03fr 1fr;gap:20px}
+.row-three{grid-template-columns:1.05fr 1.1fr 1fr;gap:20px}
+.panel{min-width:0}
+.panel+.panel{border-left:1px solid #bfb599;padding-left:20px}
+.section-head{height:25px;border-top:2px solid #758572;border-bottom:1px solid #b4b097;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.section-head h2{font:700 16px/1.2 var(--serif);letter-spacing:1px;white-space:nowrap}
+.section-head small{font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap}
+.no{font:12px Georgia,serif;color:#9b825d;margin-right:7px;letter-spacing:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;white-space:nowrap}
+th{height:23px;font-size:10px;font-weight:400;color:#80755e;border-bottom:1px solid #a9a58b;padding:2px 5px}
+td{padding:2px 5px;border-bottom:1px solid var(--line);height:19px}
+th:first-child,td:first-child{text-align:left}
+tbody tr:nth-child(even){background:#9a8b5f06}
+td+td,th+th{border-left:1px solid #c8bb9c38}
+.delta{font-size:10px;margin-left:7px;display:inline-block;min-width:37px;text-align:right;font-weight:400}
+.u{color:var(--up)}
+.d{color:var(--down)}
+.z{color:var(--muted)}
+.total td{background:#d9dfc341;border-top:1px solid #8e9c84;border-bottom:2px solid #8e9c84;font-weight:600}
+.total .delta{font-weight:400}
+.region-table td{height:19px}
+.region-table td:first-child{font-family:var(--serif);font-weight:600;font-size:12px}
+.region-table .delta{min-width:40px;margin-left:5px}
+.region-note{height:20px;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted)}
+.finance th{height:19px}
+.finance td{height:16px;padding:1px 6px;font-size:11px}
+.finance td:first-child{font-size:10px}
+.finance .detail td:first-child{padding-left:17px;color:#81755d}
+.finance .key td{border-top:1px solid #a2a58b;background:#e5e6ce55;font-weight:600}
+.finance .key .delta{font-weight:400}
+.finance .delta{margin:0}
+.company-table th{height:24px}
+.company-table td{height:23px;padding:1px 5px;line-height:1.13}
+.company-table td:first-child{font:12px/1.2 Georgia,serif}
+.company-table .delta{display:block;margin:1px 0 0;font-size:10px;line-height:1;min-width:0}
+.company-table .own{background:#dce3ca70}
+.company-table .own td:first-child{font-weight:700}
+.company-table .own td:first-child small{font:10px "Meiryo",sans-serif}
+.table-note{font-size:10px;color:var(--muted);line-height:15px;padding-top:1px}
+.staff th{height:26px;line-height:1.15}
+.staff td{height:18px;padding:1px 3px;font-size:11px}
+.staff th{padding:1px 3px}
+.staff .delta{margin-left:3px;min-width:20px;font-size:10px}
+.staff td:first-child{font-size:11px}
+.compact th{height:20px}
+.compact td{height:16px;padding:1px 5px;font-size:11px}
+.compact .delta{min-width:34px;margin-left:5px}
+.equipment td{height:14px;padding:0 5px;font-size:11px}
+.equipment th{height:20px}
+.equipment .delta{margin:0}
+.equipment .generation td:first-child{padding-left:17px;color:#81755d}
+.notes .section-head{margin-bottom:4px}
+.briefs{display:grid;grid-template-columns:1.02fr 1fr;gap:13px}
+.brief+.brief{border-left:1px solid var(--line);padding-left:13px}
+.brief h3{font:700 12px/1.5 var(--serif)}
+.brief p{font-size:10px;line-height:1.65;color:#7d725d;margin-top:3px}
+.ranking{list-style:none;margin:4px 0 0;padding:0;font-size:10px}
+.ranking li{padding:3px 0;border-bottom:1px dotted #c5b99b;display:flex;justify-content:space-between;gap:5px}
+.ranking em{font:11px Georgia,serif;color:#9c805d;margin-right:4px}
+.brief .short{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
+.colophon{height:24px;margin-top:9px;border-top:1px solid #a9a58b;display:flex;align-items:center;justify-content:space-between;color:#897b62;font-size:10px}
+.colophon .page{font:11px Georgia,serif;color:#5b6c54;letter-spacing:1px}
+.underpaper{position:absolute;top:824px;left:31px;right:31px;display:flex;justify-content:space-between;font-size:10px;color:#8b775b}
+.footer{position:absolute;bottom:0;left:0;right:0;height:59px;padding:0 29px;background:#304d43;border-top:3px solid #243d34;color:#f1e9cf;display:flex;align-items:center;gap:15px}
+.check{width:29px;height:29px;border:1px solid #8da083;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;color:#d3dfbd}
+.footer-message{font-size:12px}
+.footer-message small{font-size:10px;color:#b8c7af;margin-left:17px}
+.footer-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.page-note{font-size:10px;color:#b8c7af;margin-right:9px}
+button{font:600 12px "Yu Gothic","Meiryo",sans-serif;cursor:pointer;min-width:174px;border-radius:3px;padding:9px 19px;display:flex;justify-content:space-between;gap:24px}
+button:focus-visible{outline:3px solid #e9c18a;outline-offset:4px}
+.previous{background:transparent;color:#e9e3c9;border:1px solid #8da083;min-width:137px}
+.return{background:#eee0bd;border:1px solid #f5e7ca;box-shadow:0 3px 0 #172f27;color:var(--ink)}
+.previous:hover{background:#426052}
+.return:hover{background:#fff0cb}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="topbar">
+ <div class="brand"><span class="brand-mark">Ⅳ</span>The Fourth Carrier</div>
+ <div class="top-sub">四半期リザルト</div>
+ <div class="top-state"><span><i class="seal-dot"></i>第25四半期・確定済み</span><b>Carrier Inc.</b></div>
+</header>
+
+<main class="paper" aria-label="第25四半期の四半期報・統計面">
+ <header class="masthead">
+  <div class="edition">第25四半期 確定号<br><small>THE QUARTERLY CARRIER</small></div>
+  <h2 class="masthead-title">通信市場 四半期報</h2>
+  <div class="issue"><strong>社長室配布版 ／ 統計面</strong><br>環灯国・全9地域　｜　一面からの続き</div>
+ </header>
+
+ <div class="strap">
+  <h1>全国営業・経営統計</h1>
+  <span class="sub">第25期末実績 ／ 右添えの小字は第24期比 ／ すべて確定値</span>
+  <div class="legend" aria-label="増減の凡例">
+   <b class="u">▲ 増加</b><b class="d">▼ 減少</b><b class="z">― 不変</b><span>増減色は良否を示しません</span>
+  </div>
+ </div>
+
+ <div class="rows">
+  <div class="row row-one">
+   <section class="panel" aria-labelledby="regions-title">
+    <div class="section-head"><h2 id="regions-title"><span class="no">01</span>地域別営業欄</h2><small>人口・加入者：万人　／　ARPU：CU・月　／　比率差：pt</small></div>
+    <table class="region-table" aria-label="環灯国9地域の営業実績と前期差">
+     <colgroup><col style="width:11%"><col style="width:13%"><col style="width:14%"><col style="width:12%"><col style="width:14%"><col style="width:12%"><col style="width:12%"><col style="width:12%"></colgroup>
+     <thead><tr><th scope="col">地域</th><th scope="col">人口</th><th scope="col">自社加入者</th><th scope="col">シェア %</th><th scope="col">電波カバー %</th><th scope="col">混雑率 %</th><th scope="col">解約率 %</th><th scope="col">ARPU</th></tr></thead>
+     <tbody>
+      <tr><td>北帆州</td><td>780.0<span class="delta u">▲1.2</span></td><td>40.0<span class="delta u">▲1.0</span></td><td>8.0<span class="delta u">▲0.2</span></td><td>89.0<span class="delta u">▲0.8</span></td><td>42.0<span class="delta u">▲1.0</span></td><td>1.20<span class="delta d">▼0.05</span></td><td>35.8<span class="delta u">▲0.2</span></td></tr>
+      <tr><td>霧杜州</td><td>620.0<span class="delta d">▼0.8</span></td><td>28.0<span class="delta u">▲0.8</span></td><td>7.0<span class="delta u">▲0.2</span></td><td>91.0<span class="delta u">▲0.5</span></td><td>45.0<span class="delta d">▼2.0</span></td><td>1.35<span class="delta d">▼0.03</span></td><td>34.6<span class="delta d">▼0.1</span></td></tr>
+      <tr><td>星央州</td><td>1,820.0<span class="delta u">▲8.0</span></td><td>125.0<span class="delta u">▲4.0</span></td><td>10.0<span class="delta u">▲0.3</span></td><td>98.7<span class="delta u">▲0.3</span></td><td>91.0<span class="delta d">▼3.0</span></td><td>1.08<span class="delta d">▼0.08</span></td><td>43.2<span class="delta u">▲0.6</span></td></tr>
+      <tr><td>穂環州</td><td>1,190.0<span class="delta u">▲2.4</span></td><td>90.0<span class="delta u">▲3.0</span></td><td>10.6<span class="delta u">▲0.4</span></td><td>95.8<span class="delta u">▲0.7</span></td><td>63.0<span class="delta d">▼2.0</span></td><td>1.11<span class="delta d">▼0.04</span></td><td>39.4<span class="delta u">▲0.4</span></td></tr>
+      <tr><td>灯環州</td><td>1,500.0<span class="delta u">▲4.1</span></td><td>140.0<span class="delta u">▲5.0</span></td><td>14.0<span class="delta u">▲0.5</span></td><td>98.2<span class="delta u">▲0.4</span></td><td>79.0<span class="delta d">▼5.0</span></td><td>1.06<span class="delta d">▼0.09</span></td><td>41.0<span class="delta u">▲0.3</span></td></tr>
+      <tr><td>澄枝州</td><td>590.0<span class="delta d">▼0.6</span></td><td>35.0<span class="delta u">▲0.7</span></td><td>8.8<span class="delta u">▲0.2</span></td><td>93.4<span class="delta u">▲0.6</span></td><td>57.0<span class="delta u">▲1.0</span></td><td>1.28<span class="delta u">▲0.02</span></td><td>36.7<span class="delta u">▲0.1</span></td></tr>
+      <tr><td>珊丘州</td><td>720.0<span class="delta u">▲0.2</span></td><td>30.0<span class="delta u">▲0.5</span></td><td>6.0<span class="delta u">▲0.1</span></td><td>90.2<span class="delta u">▲0.8</span></td><td>39.0<span class="delta d">▼1.0</span></td><td>1.42<span class="delta u">▲0.03</span></td><td>34.2<span class="delta d">▼0.2</span></td></tr>
+      <tr><td>湊灯州</td><td>1,286.0<span class="delta u">▲6.0</span></td><td>208.0<span class="delta u">▲8.0</span></td><td>20.8<span class="delta u">▲0.8</span></td><td>95.0<span class="delta u">▲1.4</span></td><td>81.0<span class="delta d">▼6.0</span></td><td>1.15<span class="delta d">▼0.12</span></td><td>40.4<span class="delta u">▲0.5</span></td></tr>
+      <tr><td>砂鈴諸島</td><td>154.0<span class="delta d">▼0.5</span></td><td>12.0<span class="delta u">▲1.0</span></td><td>12.0<span class="delta u">▲1.0</span></td><td>87.3<span class="delta u">▲0.6</span></td><td>54.0<span class="delta u">▲2.0</span></td><td>1.50<span class="delta d">▼0.02</span></td><td>32.8<span class="delta z">―0.0</span></td></tr>
+      <tr class="total"><td>全国・計</td><td>8,660.0<span class="delta u">▲20.0</span></td><td>708.0<span class="delta u">▲24.0</span></td><td>11.8<span class="delta u">▲0.4</span></td><td>95.3<span class="delta u">▲0.7</span></td><td>74.2<span class="delta d">▼3.4</span></td><td>1.15<span class="delta d">▼0.08</span></td><td>39.8<span class="delta u">▲0.4</span></td></tr>
+     </tbody>
+    </table>
+    <p class="region-note"><span>シェアは地域内の全社契約数を分母とする。混雑率＝自社網の繁忙時設備使用率。</span><span>全国値は各指標の対象母数で加重。</span></p>
+   </section>
+
+   <section class="panel" aria-labelledby="finance-title">
+    <div class="section-head"><h2 id="finance-title"><span class="no">06</span>財務欄</h2><small>Carrier Inc. ／ 億 CU</small></div>
+    <table class="finance" aria-label="財務実績と前期差">
+     <colgroup><col style="width:50%"><col style="width:25%"><col style="width:25%"></colgroup>
+     <thead><tr><th scope="col">勘定科目</th><th scope="col">今期</th><th scope="col">前期差</th></tr></thead>
+     <tbody>
+      <tr class="key"><td>売上高</td><td>84.00</td><td><span class="delta u">▲4.00</span></td></tr>
+      <tr><td>営業費用・計</td><td>72.58</td><td><span class="delta u">▲3.22</span></td></tr>
+      <tr class="detail"><td>通信網運営・保守</td><td>18.40</td><td><span class="delta d">▼0.60</span></td></tr>
+      <tr class="detail"><td>人件費</td><td>15.80</td><td><span class="delta u">▲0.90</span></td></tr>
+      <tr class="detail"><td>販売・広告・代理店</td><td>14.20</td><td><span class="delta u">▲0.80</span></td></tr>
+      <tr class="detail"><td>減価償却費</td><td>16.50</td><td><span class="delta u">▲1.10</span></td></tr>
+      <tr class="detail"><td>接続料・その他</td><td>7.68</td><td><span class="delta u">▲1.02</span></td></tr>
+      <tr class="key"><td>営業利益</td><td>11.42</td><td><span class="delta u">▲0.78</span></td></tr>
+      <tr><td>営業利益率</td><td>13.6%</td><td><span class="delta u">▲0.8 pt</span></td></tr>
+      <tr class="key"><td>期末現金</td><td>136.20</td><td><span class="delta u">▲7.60</span></td></tr>
+      <tr><td>有利子負債</td><td>92.00</td><td><span class="delta d">▼4.00</span></td></tr>
+      <tr><td>営業キャッシュフロー</td><td>＋21.70</td><td><span class="delta u">▲3.30</span></td></tr>
+     </tbody>
+    </table>
+   </section>
+  </div>
+
+  <div class="row row-two">
+   <section class="panel" aria-labelledby="competition-title">
+    <div class="section-head"><h2 id="competition-title"><span class="no">02</span>通信5社比較欄</h2><small>加入者・純増：万人 ／ 料金：CU・月 ／ 投資：億 CU</small></div>
+    <table class="company-table" aria-label="自社を含む通信5社の比較と前期差">
+     <colgroup><col style="width:23%"><col style="width:12%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:10%"></colgroup>
+     <thead><tr><th scope="col">会社名</th><th scope="col">加入者</th><th scope="col">シェア %</th><th scope="col">平均料金</th><th scope="col">純増</th><th scope="col">解約率 %</th><th scope="col">設備投資</th><th scope="col">格付</th></tr></thead>
+     <tbody>
+      <tr class="own"><td>Carrier Inc. <small>自社</small></td><td>708.0<span class="delta u">▲24.0</span></td><td>11.8<span class="delta u">▲0.4 pt</span></td><td>40.0<span class="delta u">▲0.2</span></td><td>＋24.0<span class="delta z">―0.0</span></td><td>1.15<span class="delta d">▼0.08 pt</span></td><td>10.1<span class="delta u">▲1.5</span></td><td>BBB+<span class="delta z">― 据置</span></td></tr>
+      <tr><td>Kestrel Mobile</td><td>1,752.0<span class="delta u">▲18.0</span></td><td>29.2<span class="delta u">▲0.3 pt</span></td><td>31.8<span class="delta d">▼1.2</span></td><td>＋18.0<span class="delta u">▲6.0</span></td><td>1.82<span class="delta u">▲0.16 pt</span></td><td>21.4<span class="delta d">▼1.8</span></td><td>A−<span class="delta z">― 据置</span></td></tr>
+      <tr><td>Meridian Telecom</td><td>1,506.0<span class="delta u">▲12.0</span></td><td>25.1<span class="delta u">▲0.2 pt</span></td><td>48.5<span class="delta u">▲0.5</span></td><td>＋12.0<span class="delta u">▲3.0</span></td><td>0.94<span class="delta d">▼0.04 pt</span></td><td>24.8<span class="delta u">▲2.1</span></td><td>A<span class="delta u">▲1段階</span></td></tr>
+      <tr><td>Northwind Comms</td><td>1,170.0<span class="delta d">▼12.0</span></td><td>19.5<span class="delta d">▼0.2 pt</span></td><td>38.2<span class="delta z">―0.0</span></td><td>−12.0<span class="delta d">▼6.0</span></td><td>1.66<span class="delta u">▲0.11 pt</span></td><td>18.6<span class="delta u">▲3.4</span></td><td>BBB<span class="delta z">― 据置</span></td></tr>
+      <tr><td>Halcyon Networks</td><td>864.0<span class="delta d">▼42.0</span></td><td>14.4<span class="delta d">▼0.7 pt</span></td><td>29.4<span class="delta z">―0.0</span></td><td>−42.0<span class="delta d">▼3.0</span></td><td>2.41<span class="delta u">▲0.28 pt</span></td><td>8.2<span class="delta d">▼2.0</span></td><td>BB+<span class="delta d">▼1段階</span></td></tr>
+     </tbody>
+    </table>
+    <p class="table-note">全国契約数 6,000.0万人（<span class="z">―0.0</span>）。純増の小字は「今期の純増 − 前期の純増」。格付は期末時点。</p>
+   </section>
+
+   <section class="panel" aria-labelledby="staff-title">
+    <div class="section-head"><h2 id="staff-title"><span class="no">05</span>社内・部署別欄</h2><small>人数：人 ／ 士気：100点満点 ／ 残業：月平均時間 ／ 起案等：件</small></div>
+    <table class="staff" aria-label="部署別の人員と職場指標、決裁件数と前期差">
+     <colgroup><col style="width:16%"><col style="width:12%"><col style="width:10%"><col style="width:11%"><col style="width:13%"><col style="width:10%"><col style="width:10%"><col style="width:9%"><col style="width:9%"></colgroup>
+     <thead><tr><th scope="col">部署</th><th scope="col">人数</th><th scope="col">士気</th><th scope="col">残業 h</th><th scope="col">離職率 %</th><th scope="col">役職者</th><th scope="col">起案</th><th scope="col">承認</th><th scope="col">専決</th></tr></thead>
+     <tbody>
+      <tr><td>営業本部</td><td>342<span class="delta u">▲18</span></td><td>74<span class="delta u">▲6</span></td><td>21<span class="delta d">▼3</span></td><td>0.9<span class="delta d">▼0.3</span></td><td>26<span class="delta u">▲2</span></td><td>4<span class="delta u">▲1</span></td><td>1<span class="delta z">―0</span></td><td>2<span class="delta u">▲1</span></td></tr>
+      <tr><td>技術本部</td><td>386<span class="delta u">▲6</span></td><td>34<span class="delta d">▼4</span></td><td>42<span class="delta u">▲5</span></td><td>2.1<span class="delta u">▲0.4</span></td><td>31<span class="delta z">―0</span></td><td>5<span class="delta u">▲2</span></td><td>0<span class="delta d">▼1</span></td><td>1<span class="delta z">―0</span></td></tr>
+      <tr><td>設備企画部</td><td>154<span class="delta u">▲8</span></td><td>81<span class="delta u">▲8</span></td><td>27<span class="delta d">▼2</span></td><td>0.7<span class="delta d">▼0.1</span></td><td>14<span class="delta u">▲1</span></td><td>3<span class="delta z">―0</span></td><td>1<span class="delta z">―0</span></td><td>1<span class="delta z">―0</span></td></tr>
+      <tr><td>販売支援部</td><td>208<span class="delta u">▲4</span></td><td>79<span class="delta u">▲5</span></td><td>24<span class="delta u">▲1</span></td><td>1.4<span class="delta u">▲0.2</span></td><td>18<span class="delta u">▲1</span></td><td>3<span class="delta u">▲1</span></td><td>1<span class="delta u">▲1</span></td><td>1<span class="delta z">―0</span></td></tr>
+      <tr><td>財務部</td><td>82<span class="delta u">▲2</span></td><td>86<span class="delta u">▲5</span></td><td>16<span class="delta d">▼4</span></td><td>0.0<span class="delta d">▼1.2</span></td><td>9<span class="delta z">―0</span></td><td>2<span class="delta z">―0</span></td><td>0<span class="delta z">―0</span></td><td>1<span class="delta z">―0</span></td></tr>
+      <tr><td>人事・管理部</td><td>116<span class="delta u">▲2</span></td><td>87<span class="delta u">▲4</span></td><td>18<span class="delta d">▼2</span></td><td>0.9<span class="delta z">―0.0</span></td><td>11<span class="delta z">―0</span></td><td>1<span class="delta d">▼1</span></td><td>0<span class="delta z">―0</span></td><td>1<span class="delta z">―0</span></td></tr>
+      <tr class="total"><td>全社・計</td><td>1,288<span class="delta u">▲40</span></td><td>66<span class="delta u">▲3</span></td><td>28<span class="delta u">▲1</span></td><td>1.3<span class="delta z">―0.0</span></td><td>109<span class="delta u">▲4</span></td><td>18<span class="delta u">▲3</span></td><td>3<span class="delta z">―0</span></td><td>7<span class="delta u">▲1</span></td></tr>
+     </tbody>
+    </table>
+   </section>
+  </div>
+
+  <div class="row row-three">
+   <section class="panel" aria-labelledby="tariff-title">
+    <div class="section-head"><h2 id="tariff-title"><span class="no">03</span>料金帯別欄</h2><small>自社 ／ 単価：CU・月 ／ 人数：万人</small></div>
+    <table class="compact" aria-label="料金帯別の加入者と単価、純増と前期差">
+     <colgroup><col style="width:29%"><col style="width:25%"><col style="width:23%"><col style="width:23%"></colgroup>
+     <thead><tr><th scope="col">月額料金帯</th><th scope="col">加入者</th><th scope="col">平均単価</th><th scope="col">純増</th></tr></thead>
+     <tbody>
+      <tr><td>20 CU 未満</td><td>42.0<span class="delta d">▼2.0</span></td><td>18.0<span class="delta z">―0.0</span></td><td>−2.0<span class="delta d">▼1.0</span></td></tr>
+      <tr><td>20–29 CU</td><td>138.0<span class="delta d">▼1.0</span></td><td>26.0<span class="delta d">▼0.3</span></td><td>−1.0<span class="delta d">▼3.0</span></td></tr>
+      <tr><td>30–39 CU</td><td>210.0<span class="delta u">▲8.0</span></td><td>36.0<span class="delta u">▲0.2</span></td><td>＋8.0<span class="delta u">▲1.0</span></td></tr>
+      <tr><td>40–59 CU</td><td>238.0<span class="delta u">▲13.0</span></td><td>48.0<span class="delta u">▲0.4</span></td><td>＋13.0<span class="delta u">▲3.0</span></td></tr>
+      <tr><td>60 CU 以上</td><td>80.0<span class="delta u">▲6.0</span></td><td>62.4<span class="delta u">▲0.6</span></td><td>＋6.0<span class="delta z">―0.0</span></td></tr>
+      <tr class="total"><td>計・加重平均</td><td>708.0<span class="delta u">▲24.0</span></td><td>40.0<span class="delta u">▲0.2</span></td><td>＋24.0<span class="delta z">―0.0</span></td></tr>
+     </tbody>
+    </table>
+   </section>
+
+   <section class="panel" aria-labelledby="equipment-title">
+    <div class="section-head"><h2 id="equipment-title"><span class="no">04</span>設備・保守欄</h2><small>自社全国網 ／ 重複設置を除く</small></div>
+    <table class="equipment" aria-label="基地局と世代構成、保守実績と前期差">
+     <colgroup><col style="width:48%"><col style="width:27%"><col style="width:25%"></colgroup>
+     <thead><tr><th scope="col">設備・運用指標</th><th scope="col">今期</th><th scope="col">前期差</th></tr></thead>
+     <tbody>
+      <tr><td>稼働基地局数</td><td>12,480 局</td><td><span class="delta u">▲180 局</span></td></tr>
+      <tr class="generation"><td>第3世代比率</td><td>8.0 %</td><td><span class="delta d">▼1.0 pt</span></td></tr>
+      <tr class="generation"><td>第4世代比率</td><td>67.0 %</td><td><span class="delta d">▼1.5 pt</span></td></tr>
+      <tr class="generation"><td>第5世代比率</td><td>25.0 %</td><td><span class="delta u">▲2.5 pt</span></td></tr>
+      <tr><td>工事中基地局</td><td>96 局</td><td><span class="delta d">▼24 局</span></td></tr>
+      <tr><td>保守費（通信網運営費の内数）</td><td>6.20 億 CU</td><td><span class="delta d">▼0.30 億</span></td></tr>
+      <tr><td>通信障害件数</td><td>18 件</td><td><span class="delta d">▼7 件</span></td></tr>
+     </tbody>
+    </table>
+   </section>
+
+   <aside class="panel notes" aria-label="統計欄外記事">
+    <div class="section-head"><h2><span class="no">欄外</span>数字の余白</h2><small>統計部・短報</small></div>
+    <div class="briefs">
+     <article class="brief">
+      <h3>料金の値動き、大きい順</h3>
+      <ol class="ranking">
+       <li><span><em>1</em>Kestrel</span><span class="d">31.8 ／ ▼1.2</span></li>
+       <li><span><em>2</em>Meridian</span><span class="u">48.5 ／ ▲0.5</span></li>
+       <li><span><em>3</em>Carrier</span><span class="u">40.0 ／ ▲0.2</span></li>
+      </ol>
+      <p>平均料金の前期差・絶対値順。<br>無料販促の影響が廉価帯に残る。</p>
+     </article>
+     <div class="brief">
+      <article>
+       <h3>保守改善、負担はなお</h3>
+       <p>障害18件（<span class="d">▼7</span>）の一方、技術の残業は42時間（<span class="u">▲5</span>）。</p>
+      </article>
+      <article class="short">
+       <h3>ことわり書き</h3>
+       <p>単価は割引前、ARPUは割引後。比率の差はpt。端数処理により計・平均が一致しない場合がある。</p>
+      </article>
+     </div>
+    </div>
+   </aside>
+  </div>
+ </div>
+
+ <footer class="colophon">
+  <span>資料：営業集計・設備台帳・人事報告・財務確定帳簿 ／ 競合は公表値を同一基準で集計</span>
+  <span>期末残高と期中実績を併記。承認は社長決裁、専決は役職者決裁の件数。</span>
+  <span class="page">QUARTER 25　·　02</span>
+ </footer>
+</main>
+
+<div class="underpaper"><span>一面の出来事を、数字の行間から。</span><span>H3-2 ／ 静的完成見本・国名、会社、数値は架空</span></div>
+
+<footer class="footer">
+ <span class="check" aria-hidden="true">✓</span>
+ <div class="footer-message">第25四半期の詳細実績です。<small>閲覧のみ。この頁での判断・入力はありません。</small></div>
+ <nav class="footer-right" aria-label="四半期リザルトの頁移動">
+  <span class="page-note">四半期報 ／ 2 / 2 頁</span>
+  <button type="button" class="previous"><span aria-hidden="true">←</span>前の頁</button>
+  <button type="button" class="return">本社へ戻る<span aria-hidden="true">→</span></button>
+ </nav>
+</footer>
+</div>
+</body>
+</html>

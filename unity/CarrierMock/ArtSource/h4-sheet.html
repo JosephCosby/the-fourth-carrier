@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>H4 office export sheet</title>
+<style>
+* { box-sizing: border-box; }
+html, body { width: 1400px; height: 1420px; margin: 0; overflow: hidden; background: transparent; }
+.sheet { display: block; width: 1400px; height: 1420px; }
+</style>
+</head>
+<body>
+<!-- 960x540 上の論理寸法をすべて 2 倍で描画し、JSON の切り出し矩形も 2 倍にする。階の室内は 540x52（人物・机は 0.45 倍・足元 y=47・上 24px は発話記号の領域）。 -->
+<svg class="sheet" viewBox="0 0 1400 1420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="h4-window" width="82" height="54" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="76" height="50" fill="#E5E9CE" stroke="#C0B798"/>
+      <path d="M5 46V32h14V24h15v22m11 0V29h13V19h14v27" fill="#C6CFB2"/>
+      <path d="M40 3v48M3 27h74" fill="none" stroke="#FFF5DD" stroke-width="2"/>
+      <path d="M8 4h17L7 39H4Z" fill="#FFFBEA" opacity=".42"/>
+    </pattern>
+
+    <g id="h4-desk">
+      <ellipse cx="42" cy="62" rx="42" ry="3" fill="#83704E" opacity=".17"/>
+      <path d="M7 43v19m65-19v19" fill="none" stroke="#8C7555" stroke-width="2.5"/>
+      <path d="M2 39h76v7H2Z" fill="#B99462"/>
+      <path d="M2 39h76" stroke="#EFD09A" stroke-width="1.7"/>
+      <rect x="47" y="18" width="23" height="18" rx="2" fill="#526A5C"/>
+      <rect x="50" y="21" width="17" height="10" fill="#ACC8AE"/>
+      <path d="M54 24h9m-9 4h5m4 8v4m-6 0h12" fill="none" stroke="#536553" stroke-width="1.5"/>
+      <path d="M26 39h16" stroke="#F8EFD3" stroke-width="3"/>
+      <rect x="6" y="33" width="6" height="6" fill="#F7EED1"/>
+      <path d="M12 34q5 2 0 4" fill="none" stroke="#E5D5B5"/>
+    </g>
+
+    <g id="h4-worker-green">
+      <path d="M15 44v19h21" fill="none" stroke="#6C7B67" stroke-width="4" stroke-linecap="round"/>
+      <path d="M23 56h13v11m-15-8-3 8" fill="none" stroke="#4E594C" stroke-width="3"/>
+      <path d="M18 28q10-4 15 6l-1 18H18Z" fill="#6B8A7B"/>
+      <path d="m27 34 8 7 10-2" fill="none" stroke="#D6A579" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="26" cy="21" r="8" fill="#DEB38A"/>
+      <path d="M18 21q-4-12 10-10 8 1 6 10l-5-7-10 3" fill="#514C3D"/>
+      <circle cx="31" cy="21" r=".9" fill="#65513D"/>
+      <path d="M20 29 25 40l3-11" fill="#F2E6C9"/>
+    </g>
+
+    <g id="h4-worker-tan">
+      <path d="m15 45-8 18m17-18 9 16" fill="none" stroke="#5B6555" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M13 29h15l2 20H12Z" fill="#A57C63"/>
+      <path d="m14 35-7 12m20-12 10 5" fill="none" stroke="#DEB18A" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="21" cy="21" r="8" fill="#DEB18A"/>
+      <path d="M13 22q-4-12 9-10 9 1 7 10l-7-6-9 3" fill="#635440"/>
+      <rect x="30" y="38" width="10" height="14" rx="1" transform="rotate(-12 30 38)" fill="#F7EFD8" stroke="#C5B48F"/>
+      <path d="M33 42h5m-5 4h4" stroke="#A9AC94"/>
+    </g>
+
+    <g id="h4-worker-phone">
+      <path d="m16 47-3 16m12-16 4 16" fill="none" stroke="#526052" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M12 29h16l3 19H11Z" fill="#AA7B56"/>
+      <path d="m26 33 9-5-5-8m-17 13-6 11" fill="none" stroke="#D9AE83" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="21" cy="21" r="8" fill="#DEB18A"/>
+      <path d="M13 21q-4-12 9-10 10-1 7 11l-6-7-10 3" fill="#61513C"/>
+      <path d="m31 17 2 8" stroke="#415B50" stroke-width="3" stroke-linecap="round"/>
+      <path d="m19 30 3 9 3-9" fill="#FFF2D3"/>
+    </g>
+
+    <g id="h4-worker-coffee">
+      <path d="M13 47v16m12-16 3 16" fill="none" stroke="#626750" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M10 30q10-6 20 0l-2 19H11Z" fill="#B78A59"/>
+      <circle cx="21" cy="21" r="8" fill="#E3B88F"/>
+      <path d="M12 23q-4-12 7-12 11-2 12 15l-7-11-10 6" fill="#70563E"/>
+      <path d="m13 36 7 7 12-8" fill="none" stroke="#E0AF81" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="29" y="28" width="8" height="8" rx="1" fill="#F9F0D6"/>
+      <path d="M37 30q6 2 0 5m-5-9q-3-3 0-6" fill="none" stroke="#B0A78A"/>
+    </g>
+
+    <g id="h4-worker-tired">
+      <use href="#h4-desk"/>
+      <path d="M13 43v17h26" fill="none" stroke="#728473" stroke-width="4"/>
+      <path d="M23 55h13v11m-15-8-3 8" fill="none" stroke="#566554" stroke-width="3"/>
+      <path d="M16 47q-3-21 19-16l7 11-16 10" fill="#6F8A7D"/>
+      <path d="m30 37 18 3" fill="none" stroke="#DCB087" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="39" cy="31" rx="9" ry="7" fill="#DBAF87"/>
+      <path d="M32 36q-11-11 2-15 8-2 11 4l-7 3-2 8" fill="#535448"/>
+    </g>
+
+    <g id="h4-server">
+      <rect width="31" height="49" rx="2" fill="#53685E" stroke="#41574C"/>
+      <path d="M5 10h21M5 20h21M5 30h21M5 40h21" stroke="#879785" stroke-width="4"/>
+      <g fill="#D8CB85"><circle cx="24" cy="10" r="1.3"/><circle cx="24" cy="20" r="1.3"/><circle cx="24" cy="30" r="1.3"/><circle cx="24" cy="40" r="1.3"/></g>
+    </g>
+
+    <g id="h4-plant">
+      <path d="M4 29h18l-3 15H7Z" fill="#B78257"/>
+      <path d="M13 29V5" stroke="#688164" stroke-width="2"/>
+      <path d="M13 21Q-5 18 1 7q13 0 12 14M13 16Q12-1 26 0q2 13-13 16M13 27q2-17 15-14-1 13-15 14" fill="#819667"/>
+    </g>
+
+    <g id="r-base">
+      <rect width="540" height="48" fill="#F6ECD4"/>
+      <g transform="scale(.5)"><rect x="8" y="6" width="1064" height="74" fill="url(#h4-window)"/></g>
+      <rect y="40" width="540" height="8" fill="#DACCAA"/>
+      <path d="M0 47h540" stroke="#C4B591"/>
+      <rect y="48" width="540" height="4" fill="#9B7955"/>
+      <path d="M0 48h540" stroke="#F0D7AD" stroke-width="1.2"/>
+      <rect width="540" height="3" fill="#6B4F30" opacity=".22"/>
+    </g>
+    <g id="r-six"><use href="#r-base"/><ellipse cx="70" cy="41" rx="34" ry="5" fill="#C4A16D" stroke="#A68657"/><g transform="translate(36 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(80 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(130 18) scale(.45)"><use href="#h4-desk"/></g><g transform="translate(170 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><g transform="translate(300 18) scale(.45)"><use href="#h4-worker-phone"/></g><g transform="translate(350 18) scale(.45)"><use href="#h4-desk"/></g><g transform="translate(420 18) scale(.45)"><use href="#h4-worker-coffee"/></g><g transform="translate(488 27) scale(.45)"><use href="#h4-plant"/></g></g>
+    <g id="r-five"><use href="#r-base"/><g transform="translate(60 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><g transform="translate(170 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><rect x="230" y="12" width="44" height="22" fill="#F7F3DD" stroke="#C4B991"/><path d="M236 28h32m-28-4 8-6 7 5 10-8" fill="none" stroke="#889D75" stroke-width="1.5"/><ellipse cx="360" cy="41" rx="34" ry="5" fill="#C4A16D" stroke="#A68657"/><g transform="translate(330 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(380 18) scale(.45)"><use href="#h4-worker-green"/></g><g transform="translate(470 18) scale(.45)"><use href="#h4-worker-phone"/></g></g>
+    <g id="r-four"><use href="#r-base"/><g transform="translate(50 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><g transform="translate(150 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(220 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><rect x="300" y="26" width="22" height="21" fill="#C4B893" stroke="#A69B7B"/><path d="M300 33h22M300 40h22" stroke="#938A70"/><rect x="340" y="35" width="50" height="12" fill="#C4A373" stroke="#A58B61"/><rect x="338" y="33" width="54" height="3" fill="#E6CBA0"/><g transform="translate(420 18) scale(.45)"><use href="#h4-worker-coffee"/></g><g transform="translate(500 27) scale(.45)"><use href="#h4-plant"/></g></g>
+    <g id="r-three"><use href="#r-base"/><rect width="540" height="48" fill="#BCBB9D" opacity=".16"/><g transform="translate(60 18) scale(.45)"><use href="#h4-worker-tired"/></g><g transform="translate(170 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><g transform="translate(270 18) scale(.45)"><use href="#h4-worker-phone"/></g><g transform="translate(320 18) scale(.45)"><use href="#h4-desk"/></g><g transform="translate(380 24) scale(.45)"><use href="#h4-server"/></g><g transform="translate(410 24) scale(.45)"><use href="#h4-server"/></g><g transform="translate(440 24) scale(.45)"><use href="#h4-server"/></g></g>
+    <g id="r-two"><use href="#r-base"/><g transform="translate(50 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><g transform="translate(150 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><g transform="translate(250 18) scale(.45)"><use href="#h4-worker-phone"/></g><g transform="translate(300 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(340 18) scale(.45)"><use href="#h4-worker-coffee"/></g><rect x="430" y="14" width="22" height="33" rx="2" fill="#A87453" stroke="#895F45"/><rect x="433" y="17" width="16" height="14" fill="#E7DCB8"/><path d="M436 21h4m3 0h3m-10 6h4m3 0h3" stroke="#829572" stroke-width="2.5"/><g transform="translate(500 27) scale(.45)"><use href="#h4-plant"/></g></g>
+    <g id="r-one"><use href="#r-base"/><rect x="20" y="35" width="70" height="12" fill="#C4A373" stroke="#A58B61"/><rect x="18" y="33" width="74" height="3" fill="#E6CBA0"/><g transform="translate(40 18) scale(.45)"><use href="#h4-worker-tan"/></g><rect x="130" y="10" width="46" height="37" fill="#D2DFC8" stroke="#A9B296"/><path d="M153 10v37" stroke="#92A58E" stroke-width="1.5"/><g transform="translate(220 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(270 18) scale(.45)"><use href="#h4-worker-phone"/></g><rect x="330" y="28" width="38" height="19" fill="#CEBA92" stroke="#AA9878"/><rect x="334" y="18" width="7" height="10" rx="1.5" fill="#465F54"/><rect x="345" y="18" width="7" height="10" rx="1.5" fill="#465F54"/><rect x="356" y="18" width="7" height="10" rx="1.5" fill="#465F54"/><g transform="translate(400 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(440 18) scale(.45)"><use href="#h4-worker-green"/></g><g transform="translate(500 27) scale(.45)"><use href="#h4-plant"/></g></g>
+    <g id="r-branch-high"><use href="#r-base"/><g transform="translate(50 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><g transform="translate(160 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><ellipse cx="340" cy="41" rx="34" ry="5" fill="#C4A16D" stroke="#A68657"/><g transform="translate(310 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(360 18) scale(.45)"><use href="#h4-worker-green"/></g><g transform="translate(500 27) scale(.45)"><use href="#h4-plant"/></g></g>
+    <g id="r-branch-mid"><use href="#r-base"/><g transform="translate(50 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><g transform="translate(150 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(210 18) scale(.45)"><use href="#h4-desk"/><use href="#h4-worker-green"/></g><g transform="translate(310 18) scale(.45)"><use href="#h4-worker-phone"/></g><g transform="translate(500 27) scale(.45)"><use href="#h4-plant"/></g></g>
+    <g id="r-branch-low"><use href="#r-base"/><rect x="20" y="35" width="70" height="12" fill="#C4A373" stroke="#A58B61"/><rect x="18" y="33" width="74" height="3" fill="#E6CBA0"/><g transform="translate(40 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(160 18) scale(.45)"><use href="#h4-worker-tan"/></g><g transform="translate(220 18) scale(.45)"><use href="#h4-worker-coffee"/></g><rect x="340" y="14" width="22" height="33" rx="2" fill="#A87453" stroke="#895F45"/><rect x="343" y="17" width="16" height="14" fill="#E7DCB8"/><path d="M346 21h4m3 0h3m-10 6h4m3 0h3" stroke="#829572" stroke-width="2.5"/><g transform="translate(420 18) scale(.45)"><use href="#h4-worker-green"/></g><g transform="translate(500 27) scale(.45)"><use href="#h4-plant"/></g></g>
+    <g id="v-0">
+      <path d="M3.5 4.5h20v16h-11l-3 4-1-4h-5Z" fill="#000" opacity=".18"/>
+      <path d="M.5.5h20v16h-11l-3 4-1-4h-5Z" fill="#F3F6DF" stroke="#7E9A74"/>
+      <g fill="#46624B"><circle cx="6" cy="8.5" r="1.7"/><circle cx="10.5" cy="8.5" r="1.7"/><circle cx="15" cy="8.5" r="1.7"/></g>
+    </g>
+    <g id="v-1">
+      <path d="M3.5 4.5h20v16h-11l-3 4-1-4h-5Z" fill="#000" opacity=".18"/>
+      <path d="M.5.5h20v16h-11l-3 4-1-4h-5Z" fill="#F7E5CC" stroke="#C29872"/>
+      <g fill="#90674B"><circle cx="6" cy="8.5" r="1.7"/><circle cx="10.5" cy="8.5" r="1.7"/><circle cx="15" cy="8.5" r="1.7"/></g>
+    </g>
+    <g id="v-2">
+      <path d="M3.5 4.5h20v16h-11l-3 4-1-4h-5Z" fill="#000" opacity=".18"/>
+      <path d="M.5.5h20v16h-11l-3 4-1-4h-5Z" fill="#F2CBB4" stroke="#B5654E"/>
+      <g fill="#934C3C"><rect x="9.2" y="3.5" width="2.6" height="7" rx="1"/><circle cx="10.5" cy="13" r="1.5"/></g>
+    </g>
+    <g id="warn"><path d="M8 1 15 14H1Z" fill="#D9A441" stroke="#8A5A1E" stroke-linejoin="round"/><rect x="7.2" y="5.5" width="1.6" height="4.5" fill="#5A3A12"/><circle cx="8" cy="12" r=".9" fill="#5A3A12"/></g>
+    <g id="roof">
+      <rect x="100" y="8" width="60" height="6" fill="#B0B5A1" stroke="#889684"/><path d="M106 8v6m8-6v6m8-6v6m8-6v6m8-6v6m8-6v6" stroke="#889684"/>
+      <path d="M300 1v13m-6 0 6-13 6 13m-10-8q-5 3 0 6m8-6q5 3 0 6" fill="none" stroke="#617D6E" stroke-width="1.3" stroke-linecap="round"/>
+      <rect x="440" y="5" width="70" height="9" rx="1" fill="#446459" stroke="#29483D"/>
+      <path d="M4 24H624l-12-10H16Z" fill="#A78861" stroke="#785F45"/>
+      <path d="M16 15h596" stroke="#E6C78F" stroke-width="1.2"/>
+      <rect x="0" y="21" width="628" height="3" fill="#785F45"/>
+    </g>
+
+    <g id="h4-person-01">
+      <rect width="40" height="40" rx="9" fill="#5D7665"/>
+      <path d="M5 40v-9q6-9 15-9t15 9v9" fill="#A67859"/>
+      <path d="m14 23 6 12 6-12" fill="#FFF3DB"/>
+      <circle cx="20" cy="16" r="10" fill="#E3B68D"/>
+      <path d="M10 17Q8 3 20 4q13 0 11 15l-5-9q-8 5-15 2z" fill="#5A4A3B"/>
+      <path d="M15 18h3m4 0h3M17 23q3 2 6 0" fill="none" stroke="#775442" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g id="h4-person-02">
+      <rect width="40" height="40" rx="9" fill="#6C7C69"/>
+      <path d="M5 40v-9q6-9 15-9t15 9v9" fill="#7E9A8A"/>
+      <path d="m14 23 6 12 6-12" fill="#F4ECD3"/>
+      <circle cx="20" cy="16" r="10" fill="#E0B088"/>
+      <path d="M10 18q-3-14 10-14 14 1 11 16l-6-9-14 4z" fill="#493F35"/>
+      <path d="M14 18h4m4 0h4M17 23q3 2 6 0" fill="none" stroke="#76503D" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g id="h4-person-03">
+      <rect width="40" height="40" rx="9" fill="#64765E"/>
+      <path d="M5 40v-9q6-9 15-9t15 9v9" fill="#B18470"/>
+      <path d="m14 23 6 12 6-12" fill="#FFF3DB"/>
+      <circle cx="20" cy="16" r="10" fill="#E5BA90"/>
+      <path d="M10 19q-1-15 10-15 13 1 11 16l-5-10-14 5z" fill="#684D3C"/>
+      <path d="M14 18h4m4 0h4M17 24q3 1 6 0" fill="none" stroke="#76503D" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g id="h4-person-04">
+      <rect width="40" height="40" rx="9" fill="#526A5C"/>
+      <path d="M5 40v-9q6-9 15-9t15 9v9" fill="#708A7D"/>
+      <path d="m14 23 6 12 6-12" fill="#F4ECD3"/>
+      <circle cx="20" cy="16" r="10" fill="#DDB087"/>
+      <path d="M9 18q-1-15 12-14 12 2 10 15l-7-9-14 5z" fill="#403C35"/>
+      <path d="M14 18h4m4 0h4M17 24q3 1 6 0" fill="none" stroke="#73503E" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g id="h4-person-05">
+      <rect width="40" height="40" rx="9" fill="#62765F"/>
+      <path d="M5 40v-9q6-9 15-9t15 9v9" fill="#A97969"/>
+      <path d="m14 23 6 12 6-12" fill="#FFF3DB"/>
+      <circle cx="20" cy="16" r="10" fill="#E2B38A"/>
+      <path d="M10 19q-3-14 10-15 14 1 11 15l-6-9-14 5z" fill="#57473B"/>
+      <path d="M14 18h4m4 0h4M17 24q3 1 6 0" fill="none" stroke="#75503D" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g id="h4-person-06">
+      <rect width="40" height="40" rx="9" fill="#617864"/>
+      <path d="M5 40v-9q6-9 15-9t15 9v9" fill="#8A9672"/>
+      <path d="m14 23 6 12 6-12" fill="#F5ECD3"/>
+      <circle cx="20" cy="16" r="10" fill="#E1B58C"/>
+      <path d="M9 18q0-14 11-14 13 1 11 15l-7-9-13 5z" fill="#4C4439"/>
+      <path d="M14 18h4m4 0h4M17 24q3 1 6 0" fill="none" stroke="#76513F" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g id="h4-person-07">
+      <rect width="40" height="40" rx="9" fill="#68755D"/>
+      <path d="M5 40v-9q6-9 15-9t15 9v9" fill="#B78362"/>
+      <path d="m14 23 6 12 6-12" fill="#FFF3DB"/>
+      <circle cx="20" cy="16" r="10" fill="#E7BA91"/>
+      <path d="M9 19q-1-15 11-15 13 2 11 16l-6-10-14 5z" fill="#60483B"/>
+      <path d="M14 18h4m4 0h4M17 24q3 2 6 0" fill="none" stroke="#76503D" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <g transform="translate(20 20) scale(2)"><use href="#r-six"/></g>
+  <g transform="translate(20 140) scale(2)"><use href="#r-five"/></g>
+  <g transform="translate(20 260) scale(2)"><use href="#r-four"/></g>
+  <g transform="translate(20 380) scale(2)"><use href="#r-three"/></g>
+  <g transform="translate(20 500) scale(2)"><use href="#r-two"/></g>
+  <g transform="translate(20 620) scale(2)"><use href="#r-one"/></g>
+  <g transform="translate(20 740) scale(2)"><use href="#r-branch-high"/></g>
+  <g transform="translate(20 860) scale(2)"><use href="#r-branch-mid"/></g>
+  <g transform="translate(20 980) scale(2)"><use href="#r-branch-low"/></g>
+  <g transform="translate(20 1120) scale(2)"><use href="#roof"/></g>
+  <g transform="translate(20 1220) scale(2)"><use href="#v-0"/></g>
+  <g transform="translate(120 1220) scale(2)"><use href="#v-1"/></g>
+  <g transform="translate(220 1220) scale(2)"><use href="#v-2"/></g>
+  <g transform="translate(320 1220) scale(2)"><use href="#warn"/></g>
+  <g transform="translate(20 1300) scale(2)"><use href="#h4-person-01"/></g>
+  <g transform="translate(120 1300) scale(2)"><use href="#h4-person-02"/></g>
+  <g transform="translate(220 1300) scale(2)"><use href="#h4-person-03"/></g>
+  <g transform="translate(320 1300) scale(2)"><use href="#h4-person-04"/></g>
+  <g transform="translate(420 1300) scale(2)"><use href="#h4-person-05"/></g>
+  <g transform="translate(520 1300) scale(2)"><use href="#h4-person-06"/></g>
+  <g transform="translate(620 1300) scale(2)"><use href="#h4-person-07"/></g>
+</svg>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "width": 1920,
+  "height": 3060,
+  "parts": [
+    {"name":"board-bed","x":0,"y":0,"w":1920,"h":1080,"border":[32,32,32,32]},
+    {"name":"board-agenda","x":0,"y":1100,"w":344,"h":648,"border":[24,24,24,24]},
+    {"name":"board-paper","x":364,"y":1100,"w":904,"h":648,"border":[24,24,24,24]},
+    {"name":"board-commandbar","x":0,"y":1768,"w":1920,"h":160,"border":[54,6,54,6]},
+    {"name":"board-portrait-asakura","x":100,"y":1948,"w":64,"h":64,"border":[0,0,0,0]},
+    {"name":"board-portrait-mizuno","x":172,"y":1948,"w":64,"h":64,"border":[0,0,0,0]},
+    {"name":"board-portrait-enomoto","x":244,"y":1948,"w":64,"h":64,"border":[0,0,0,0]},
+    {"name":"board-portrait-kuze","x":316,"y":1948,"w":64,"h":64,"border":[0,0,0,0]},
+    {"name":"board-portrait-aihara","x":388,"y":1948,"w":64,"h":64,"border":[0,0,0,0]},
+    {"name":"board-hall","x":0,"y":2060,"w":1488,"h":320,"border":[0,0,0,0]},
+    {"name":"board-desk","x":0,"y":2400,"w":1440,"h":80,"border":[0,0,0,0]},
+    {"name":"board-ic-seat","x":0,"y":2920,"w":96,"h":96,"border":[0,0,0,0]},
+    {"name":"board-ic-ballot","x":112,"y":2920,"w":96,"h":96,"border":[0,0,0,0]},
+    {"name":"board-ic-tally","x":224,"y":2920,"w":96,"h":96,"border":[0,0,0,0]},
+    {"name":"board-ic-stamp-done","x":448,"y":2920,"w":96,"h":96,"border":[0,0,0,0]},
+    {"name":"board-ic-doc","x":560,"y":2920,"w":96,"h":96,"border":[0,0,0,0]},
+    {"name":"board-ic-next","x":672,"y":2920,"w":96,"h":96,"border":[0,0,0,0]},
+    {"name":"board-ic-arrow-gold","x":1008,"y":2920,"w":96,"h":96,"border":[0,0,0,0]}
+  ]
+}

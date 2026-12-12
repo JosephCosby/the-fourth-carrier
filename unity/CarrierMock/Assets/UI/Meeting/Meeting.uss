@@ -1,0 +1,1437 @@
+:root {
+    --meeting-ink: var(--text-body);
+    --meeting-muted: var(--text-muted);
+    --meeting-paper: var(--surface-paper);
+    --meeting-line: var(--line);
+    --meeting-teal: var(--surface-band);
+    --meeting-gold: var(--color-gold-soft);
+    --meeting-vermilion: var(--line-warn);
+}
+
+.meeting-root {
+    width: 960px;
+    height: 540px;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--surface-desk);
+    color: var(--meeting-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.meeting-page {
+    flex-shrink: 0;
+}
+
+.meeting-workspace {
+    width: 960px;
+    height: 492px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.meeting-label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    white-space: nowrap;
+}
+
+.meeting-button {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-width: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--meeting-ink);
+    white-space: nowrap;
+}
+
+.meeting-room-3d {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+    background-image: url("project://database/Assets/Art/Textures/meeting-room-3d.png");
+}
+
+/* 人の板そのものを押す入口。ふだんは透明。乗せると縁 2px（docs/showcase/rationale.md「押せる見た目」の縁 2px）と白い塗り */
+.meeting-person-hit {
+    position: absolute;
+    color: var(--text-inverse);
+}
+
+/* 白い塗りは HoverTint（UI/Common/HoverTint.cs）が文字色の明るさで選ぶので、文字色を白にしてある */
+.meeting-person-hit:hover {
+    border-width: 2px;
+    border-color: var(--line-paper);
+    border-radius: var(--radius-control);
+}
+
+.meeting-facilitator-badge {
+    width: 36px;
+    height: 16px;
+    position: absolute;
+    background-color: var(--meeting-gold);
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.meeting-person-head-0 {
+    background-image: url("project://database/Assets/Art/Textures/meeting-person-head-0.png");
+}
+
+.meeting-person-head-1 {
+    background-image: url("project://database/Assets/Art/Textures/meeting-person-head-1.png");
+}
+
+.meeting-person-head-2 {
+    background-image: url("project://database/Assets/Art/Textures/meeting-person-head-2.png");
+}
+
+.meeting-person-head-3 {
+    background-image: url("project://database/Assets/Art/Textures/meeting-person-head-3.png");
+}
+
+.meeting-person-head-4 {
+    background-image: url("project://database/Assets/Art/Textures/meeting-person-head-4.png");
+}
+
+.meeting-person-head-5 {
+    background-image: url("project://database/Assets/Art/Textures/meeting-person-head-5.png");
+}
+
+.meeting-policy-cards {
+    position: absolute;
+    left: 202px;
+    top: 260px;
+    width: 496px;
+    height: 228px;
+    background-color: var(--meeting-paper);
+    border-width: 1px;
+    border-color: var(--meeting-line);
+    border-radius: var(--radius-panel);
+}
+
+/* つまみの色は HqProposals.uss の同じ部品と同じ値（ui-policy 原則 1）。最小の高さは本体に書く（Unity が本体の min-height を読む・HqProposals.uss の注） */
+.meeting-policy-cards .unity-scroller__slider {
+    min-height: 24px;
+}
+
+/* 本社の表のスクロール（HqProposals.uss の .hq__table-scroll）と同じ細い線と矢印なし（統一の検収 A-09） */
+.meeting-policy-cards .unity-scroller__slider {
+    background-color: transparent;
+}
+
+.meeting-policy-cards .unity-base-slider__tracker {
+    width: 4px;
+    margin-left: 6px;
+    border-width: 0;
+    background-color: var(--surface-binder);
+}
+
+.meeting-policy-cards .unity-base-slider__dragger {
+    width: 4px;
+    left: 6px;
+    background-color: var(--surface-band-indigo);
+    border-width: 0;
+}
+
+.meeting-policy-cards .unity-scroller__low-button,
+.meeting-policy-cards .unity-scroller__high-button {
+    display: none;
+}
+
+.meeting-side {
+    width: 245px;
+    height: 480px;
+    position: absolute;
+    left: 700px;
+    top: 10px;
+}
+
+/* 紙の右上の端にかける。left 213 では 2 行目の末尾の数字（「あと 3 期」の 3）を覆い、5 に読まれた（ur51・Terra B A-01） */
+.meeting-side-clip {
+    width: 32px;
+    height: 36px;
+    position: absolute;
+    left: 228px;
+    top: -8px;
+    background-image: url("project://database/Assets/Art/Textures/circulation-clip.png");
+}
+
+.meeting-side-page {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.meeting-side-page--initial {
+    width: 180px;
+    height: 262px;
+    left: 65px;
+    top: 0;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    background-color: var(--meeting-paper);
+    border-radius: var(--radius-panel);
+}
+
+/* 結果の塊が無い年（慣らしの年）の紙は、計画の 2 行（上 6〜64px）に合わせて縮める */
+.meeting-side-page--plan-only {
+    height: 77px;
+}
+
+/* 序章の右の紙（今回の判断材料）は上端の「序章を飛ばす」（y 8〜36）の下から始める */
+.meeting-side-page--prologue {
+    top: 30px;
+}
+
+.meeting-prologue-body {
+    position: absolute;
+    left: 10px;
+    top: 6px;
+    width: 152px;
+    bottom: 6px;
+    flex-direction: column;
+}
+
+.meeting-prologue-heading {
+    height: 18px;
+    margin-bottom: 2px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.meeting-prologue-label {
+    margin-top: 6px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.meeting-prologue-value {
+    margin-top: 1px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    white-space: normal;
+}
+
+.meeting-side-heading {
+    width: 112px;
+    height: 18px;
+    position: absolute;
+    left: 12px;
+    top: 19px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.meeting-footer {
+    width: 960px;
+    height: 48px;
+    flex-shrink: 0;
+    position: relative;
+    background-color: var(--meeting-teal);
+    background-image: url("project://database/Assets/Art/Textures/meeting-footer.png");
+}
+
+.meeting-remaining {
+    width: 152px;
+    height: 36px;
+    position: absolute;
+    left: 488px;
+    top: 6px;
+    display: none;
+    background-color: var(--surface-band);
+    border-width: 1px;
+    border-color: var(--line-sage);
+    border-radius: var(--radius-panel);
+}
+
+.meeting-remaining--empty {
+    background-color: var(--surface-muted);
+}
+
+.meeting-remaining--done {
+    background-color: var(--surface-band);
+}
+
+.meeting-remaining--done .meeting-remaining-text {
+    font-size: 13px;
+}
+
+.meeting-footer-seal {
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    left: 8px;
+    top: 5px;
+    background-image: url("project://database/Assets/Art/Textures/meeting-footer-seal.png");
+}
+
+.meeting-remaining-text {
+    width: 110px;
+    height: 24px;
+    position: absolute;
+    left: 38px;
+    top: 5px;
+    color: var(--text-on-dark-gold);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+/* 紙の上辺（260）から 4 下げ、帯の上が紙の縁に付かないようにする。下端 282 は下の導入文の行（281〜）の字の上端（283）より上 */
+.meeting-policy-remaining {
+    left: 480px;
+    top: 264px;
+    width: 184px;
+    height: 18px;
+}
+
+.meeting-policy-remaining .meeting-footer-seal {
+    left: 4px;
+    top: 2px;
+    width: 14px;
+    height: 14px;
+}
+
+.meeting-policy-remaining .meeting-remaining-text {
+    left: 22px;
+    top: 1px;
+    width: 156px;
+    height: 16px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.meeting-confirm {
+    width: 300px;
+    height: 36px;
+    position: absolute;
+    left: 648px;
+    top: 6px;
+    border-width: 1px;
+    border-color: var(--line-soft);
+    border-radius: var(--radius-control);
+    background-color: var(--action-primary-hover);
+    color: var(--text-on-primary);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+/* 確定（取り消せない）から 32px 離し、字を細くして弱い操作に見せる（20261202-5c23c528 の B21） */
+.meeting-secondary {
+    width: 120px;
+    height: 36px;
+    position: absolute;
+    left: 496px;
+    top: 6px;
+    border-width: 1px;
+    border-color: var(--line-paper);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-sheet);
+    color: var(--meeting-teal);
+    font-size: 14px;
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+}
+
+/* 説明は帯の一言（左の上）と重ならない所に置く。主ボタン（.meeting-confirm）の場所と同じ・説明が出る間は主ボタンは隠れている（webgl-verify N3） */
+.meeting-footer-reason {
+    width: 300px;
+    height: 20px;
+    position: absolute;
+    left: 648px;
+    top: 14px;
+    color: var(--text-on-dark-gold);
+    font-size: 12px;
+    -unity-text-align: middle-left;
+}
+
+.meeting-page--newspaper-dimmed {
+    opacity: 0.26;
+}
+
+.meeting-agenda {
+    width: 160px;
+    height: 476px;
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    background-color: var(--surface-sheet);
+    border-width: 1px;
+    border-color: var(--meeting-line);
+    border-radius: var(--radius-panel);
+}
+
+/* 序章の年度の札（上端 8px・高さ 30px）の下から 6px 以上あけて議題を置く（PrologueCheck の AgendaBelowYearTag）。議題の箱の下端は本編と同じ 484（帯の上端 492 の上） */
+.meeting-page--learning .meeting-agenda {
+    top: 48px;
+    height: 436px;
+}
+
+.meeting-agenda-heading {
+    width: 136px;
+    height: 28px;
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: var(--meeting-ink);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.meeting-agenda-item {
+    width: 136px;
+    height: 56px;
+    position: absolute;
+    left: 12px;
+    top: 108px;
+    color: var(--meeting-ink);
+}
+
+.meeting-agenda-status {
+    width: 32px;
+    height: 48px;
+    position: absolute;
+    left: 0;
+    top: 4px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.meeting-agenda-name {
+    width: 100px;
+    height: 48px;
+    position: absolute;
+    left: 32px;
+    top: 4px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    white-space: normal;
+}
+
+/* 議題の列は押せない進み具合の表示。紙の地の札だと押せそうに見えたので、今の議題は左の線と「今」と太字だけで示す（20261202-5c23c528 の B19）。
+   線（4px）の分だけ左へ出し、「済」の議題と字の頭をそろえる */
+.meeting-agenda-item--current {
+    left: var(--space-8);
+    top: 48px;
+    border-left-width: 4px;
+    border-left-color: var(--mark-current);
+    padding-left: 4px;
+    -unity-font-style: bold;
+}
+
+.meeting-open-confirmation {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-color: var(--overlay-dark-60);
+}
+
+.meeting-open-confirmation-card {
+    width: 500px;
+    height: 208px;
+    position: absolute;
+    left: 230px;
+    top: 157px;
+    background-color: var(--surface-paper);
+    border-width: 2px;
+    border-color: transparent;
+    border-radius: var(--radius-panel);
+}
+
+.meeting-open-confirmation-title {
+    width: 436px;
+    height: 30px;
+    position: absolute;
+    left: 32px;
+    top: 20px;
+    color: var(--meeting-ink);
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.meeting-open-confirmation-copy {
+    width: 436px;
+    height: 88px;
+    position: absolute;
+    left: 32px;
+    top: 54px;
+    color: var(--meeting-ink);
+    font-size: 14px;
+    white-space: normal;
+}
+
+.meeting-open-confirmation-open,
+.meeting-open-confirmation-cancel {
+    width: 100px;
+    height: 36px;
+    position: absolute;
+    top: 154px;
+    border-width: 1px;
+    border-bottom-width: 3px;
+    border-radius: var(--radius-control);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.meeting-open-confirmation-open {
+    left: 374px;
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-border);
+    color: var(--text-on-primary);
+}
+
+.meeting-open-confirmation-cancel {
+    left: 262px;
+    background-color: var(--surface-paper);
+    border-color: var(--line-ink);
+    color: var(--text-body-indigo);
+}
+
+.meeting-open-confirmation-open > .unity-button__text {
+    color: var(--text-strong);
+}
+
+.meeting-open-confirmation-cancel > .unity-button__text {
+    color: var(--text-body-indigo);
+}
+
+.meeting-open-confirmation-open:hover {
+    background-color: var(--action-primary-hover);
+}
+
+.meeting-open-confirmation-cancel:hover {
+    background-color: var(--surface-warn-soft);
+}
+
+.meeting-open-confirmation-open:active,
+.meeting-open-confirmation-cancel:active {
+    border-top-width: 3px;
+    border-bottom-width: 1px;
+}
+
+.meeting-open-confirmation-open:active {
+    background-color: var(--action-primary-active);
+}
+
+.meeting-open-confirmation-cancel:active {
+    background-color: var(--surface-binder);
+}
+
+.meeting-start-confirmation {
+    height: 460px;
+    top: 80px;
+    background-color: var(--overlay-dark-35);
+}
+
+.meeting-start-confirmation-card {
+    width: 440px;
+    height: 198px;
+    left: 260px;
+    top: 91px;
+    border-color: transparent;
+}
+
+.meeting-start-confirmation-title {
+    width: 374px;
+    height: 28px;
+    left: 20px;
+    top: 19px;
+    color: var(--text-strong);
+    font-size: 20px;
+    font-family: "Noto Sans JP";
+    -unity-font-style: bold;
+}
+
+.meeting-start-confirmation-copy {
+    width: 400px;
+    height: 17px;
+    left: 20px;
+    color: var(--text-body);
+    font-size: 12px;
+}
+
+.meeting-start-confirmation-copy.meeting-open-confirmation-copy--0 {
+    top: 60px;
+}
+
+/* 未決の件数の行（meeting-confirm-undecided）。copy--0（60〜77）の下で、notice（118）とボタン（148）に重ならない */
+.meeting-start-confirmation-copy.meeting-open-confirmation-copy--1 {
+    top: 84px;
+}
+
+/* 持ち越しの行（meeting-confirm-undecided）。notice（118）は記録待ちのときだけ出るので重ならない */
+.meeting-start-confirmation-copy.meeting-open-confirmation-copy--2 {
+    top: 108px;
+}
+
+.meeting-start-confirmation-open,
+.meeting-start-confirmation-cancel {
+    height: 34px;
+    top: 148px;
+}
+
+.meeting-start-confirmation-open {
+    left: 272px;
+    width: 148px;
+}
+
+.meeting-start-confirmation-cancel {
+    left: 148px;
+    width: 112px;
+}
+
+/* 同梱書体の × は 12px だと字の高さが約 6px で枠の中で弱い。見出しの大きさにして太くし、円は 28px（PaperClose と同じ） */
+.meeting-open-confirmation-close {
+    width: 28px;
+    height: 28px;
+    position: absolute;
+    left: 400px;
+    top: 6px;
+    border-width: 1px;
+    border-color: var(--line-ink);
+    border-bottom-width: 2px;
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-circle);
+    background-color: var(--surface-warn-soft);
+    color: var(--text-body);
+    font-size: var(--font-size-heading);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.meeting-start-confirmation-close {
+    left: 400px;
+    top: 8px;
+}
+
+.meeting-open-confirmation-wait {
+    width: 148px;
+    height: 34px;
+    position: absolute;
+    left: 270px;
+    top: 146px;
+    color: var(--text-wood);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.meeting-start-confirmation-wait {
+    left: 272px;
+    top: 148px;
+}
+
+.meeting-open-confirmation-notice {
+    width: 400px;
+    height: 17px;
+    position: absolute;
+    left: 18px;
+    top: 118px;
+    color: var(--text-wood);
+    font-size: 12px;
+}
+
+.meeting-start-confirmation-notice {
+    left: 20px;
+    top: 118px;
+}
+
+.meeting-current-paper {
+    width: 466px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.meeting-current-paper-art {
+    width: 128px;
+    height: 96px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: none;
+    background-image: url("project://database/Assets/Art/Textures/meeting-policy-paper.png");
+}
+
+.meeting-current-paper.meeting-summary-paper {
+    position: relative;
+}
+
+.meeting-summary-title {
+    width: 440px;
+    height: 26px;
+    margin-left: 15px;
+    margin-top: 8px;
+    color: var(--meeting-ink);
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.meeting-summary-lead {
+    width: 440px;
+    height: 17px;
+    margin-left: 15px;
+    margin-top: 2px;
+    margin-bottom: 6px;
+    color: var(--meeting-muted);
+    font-size: 12px;
+}
+
+.meeting-summary-row {
+    width: 450px;
+    margin-left: 15px;
+    margin-bottom: 6px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border-width: 1px;
+    border-color: var(--line-sage);
+    background-color: var(--surface-sheet);
+    border-radius: var(--radius-panel);
+}
+
+.meeting-summary-row-title {
+    margin-left: 8px;
+    margin-right: 8px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.meeting-summary-row-title--checkable {
+    margin-left: 26px;
+}
+
+.meeting-summary-row-details {
+    margin-left: 8px;
+    margin-right: 8px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    white-space: normal;
+}
+
+.meeting-summary-row-details--checkable {
+    margin-left: 26px;
+}
+
+.meeting-summary-check {
+    width: 14px;
+    height: 14px;
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    border-width: 2px;
+    border-color: var(--meeting-ink);
+    background-color: var(--surface-paper);
+    border-radius: var(--radius-tag);
+}
+
+.meeting-summary-check-mark {
+    width: 6px;
+    height: 6px;
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    background-color: var(--meeting-ink);
+}
+
+.meeting-facilitator-face {
+    width: 26px;
+    height: 26px;
+    position: absolute;
+    left: 10px;
+    top: 3px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.meeting-facilitator-name {
+    width: 400px;
+    height: 17px;
+    position: absolute;
+    left: 44px;
+    top: 3px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.meeting-current-lead {
+    width: 420px;
+    height: 17px;
+    position: absolute;
+    left: 44px;
+    top: 20px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+}
+
+.meeting-policy-column {
+    height: 34px;
+    position: absolute;
+    top: 67px;
+    color: var(--meeting-muted);
+    font-size: 12px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.meeting-policy-column--name {
+    left: 15px;
+    width: 140px;
+}
+
+.meeting-policy-column--scope {
+    left: 158px;
+    width: 104px;
+}
+
+.meeting-policy-column--weight {
+    left: 268px;
+    width: 84px;
+}
+
+.meeting-policy-column--forecast {
+    left: 356px;
+    width: 120px;
+}
+
+.meeting-policy-column--remaining {
+    left: 15px;
+    top: 279px;
+    width: 450px;
+    height: 17px;
+    white-space: nowrap;
+}
+
+/* 上の「使える重み」の帯（下端 282）と 11px あける。top 18 では帯の下端に接した（20261124-0eb6352c k8） */
+/* 説明の行（meeting-current-lead・y 20〜37）の下に置く。top 32 では長い訳（英語）の説明の字に 5px かぶった（20261208-8c110ff4）。下の見出しは y 67 から */
+.meeting-policy-repeat {
+    position: absolute;
+    left: 340px;
+    top: 38px;
+    width: 125px;
+    height: 26px;
+    margin: 0;
+    font-size: 12px;
+}
+
+/* 高さ 20 に下の縁 5 で角 8 が楕円に見えた（統一の検収 A-08）。高さを足し下の縁を細くして角 8 の操作ボタンに見せる */
+.meeting-button.meeting-control.meeting-policy-repeat {
+    border-bottom-width: 3px;
+}
+
+.meeting-policy-rule {
+    width: 450px;
+    height: 1px;
+    position: absolute;
+    left: 15px;
+    top: 104px;
+    background-color: var(--surface-stone);
+}
+
+.meeting-policy-row {
+    width: 450px;
+    height: 23px;
+    position: absolute;
+    left: 15px;
+    border-top-width: 1px;
+    border-top-color: var(--line-soft);
+}
+
+.meeting-policy-row-0 {
+    top: 107px;
+}
+
+.meeting-policy-row-1 {
+    top: 130px;
+}
+
+.meeting-policy-row-2 {
+    top: 171px;
+}
+
+.meeting-policy-row-3 {
+    top: 206px;
+}
+
+.meeting-policy-row-4 {
+    top: 229px;
+}
+
+.meeting-policy-row-5 {
+    top: 252px;
+}
+
+.meeting-policy-row--target {
+    height: 41px;
+}
+
+/* 柱の行は方針の題（高さ 18）の下に置く。題の箱と重ならない行送り（PrologueCheck の字の検査） */
+.meeting-policy-row-target {
+    width: 140px;
+    height: 17px;
+    position: absolute;
+    left: 0;
+    top: 20px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+/* 品質の札の空振りの理由（MeetingController.QualitySeedlessReason）。柱の行（左 0〜140）の右・上の段（高さ 22）の下 */
+.meeting-policy-row-reason {
+    width: 300px;
+    height: 17px;
+    position: absolute;
+    left: 150px;
+    top: 18px;
+    color: var(--meeting-muted);
+    font-size: 11px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.meeting-policy-row-name {
+    width: 140px;
+    height: 18px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-text-align: middle-left;
+}
+
+.meeting-policy-row-scope {
+    width: 86px;
+    height: 22px;
+    position: absolute;
+    left: 143px;
+    top: 0;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.meeting-secondary {
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-width: 2px;
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+}
+
+.meeting-weight-dot {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: 2px;
+    border-width: 2px;
+    border-color: var(--line-stone);
+    border-radius: var(--radius-circle);
+    background-color: var(--surface-paper);
+    color: var(--text-wood-muted);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.meeting-weight-dot--on {
+    border-color: var(--line-ink);
+    background-color: var(--selected);
+    color: var(--text-inverse);
+}
+
+.meeting-weight-dot-0 {
+    left: 253px;
+}
+
+.meeting-weight-dot-1 {
+    left: 283px;
+}
+
+.meeting-weight-dot-2 {
+    left: 313px;
+}
+
+/* 紙の右端の縦の帯（スクロールバー）の手前で終える。left 375・幅 92 では帯の下に字が入り、英語の Moderately more が隠れた（20261208-8c110ff4）。左は重みの印（341〜367）の直後 */
+.meeting-policy-row-forecast {
+    width: 84px;
+    height: 22px;
+    position: absolute;
+    left: 369px;
+    top: 0;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.meeting-policy-stack {
+    width: 26px;
+    height: 20px;
+    position: absolute;
+    left: 341px;
+    top: 1px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.meeting-policy-stack-1 { background-image: url("project://database/Assets/Art/Textures/meeting-stack-1.png"); }
+.meeting-policy-stack-2 { background-image: url("project://database/Assets/Art/Textures/meeting-stack-2.png"); }
+.meeting-policy-stack-3 { background-image: url("project://database/Assets/Art/Textures/meeting-stack-3.png"); }
+.meeting-policy-stack-4 { background-image: url("project://database/Assets/Art/Textures/meeting-stack-4.png"); }
+
+/* 枠（2px・下 5px）は内側に入る。説明文（top 21＋高さ 17）が枠の内側に収まる高さ */
+.meeting-plan-choice {
+    width: 450px;
+    height: 46px;
+    position: absolute;
+    left: 15px;
+    border-width: 1px;
+    border-bottom-width: 2px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    background-color: var(--surface-sheet);
+    border-radius: var(--radius-control);
+}
+
+.meeting-plan-choice--selected {
+    background-color: var(--selected);
+}
+
+.meeting-plan-choice--selected .meeting-plan-radio,
+.meeting-plan-choice--selected .meeting-plan-choice-name,
+.meeting-plan-choice--selected .meeting-plan-choice-forecast {
+    color: var(--text-inverse);
+}
+
+/* 高さ 46 に間 4 を足して 3 つを並べ、最後の下端を紙の高さ 196（MeetingController の _paperContentHeight）に合わせる */
+.meeting-plan-choice-0 {
+    top: 50px;
+}
+
+.meeting-plan-choice-1 {
+    top: 100px;
+}
+
+.meeting-plan-choice-2 {
+    top: 150px;
+}
+
+.meeting-plan-radio {
+    width: 22px;
+    height: 26px;
+    position: absolute;
+    left: 8px;
+    top: 7px;
+    color: var(--text-muted);
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}
+
+.meeting-plan-choice-name {
+    width: 404px;
+    height: 17px;
+    position: absolute;
+    left: 36px;
+    top: 4px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.meeting-plan-choice-forecast {
+    width: 404px;
+    height: 17px;
+    position: absolute;
+    left: 36px;
+    top: 21px;
+    color: var(--meeting-muted);
+    font-size: 12px;
+    -unity-text-align: middle-left;
+}
+
+.meeting-plan-material-heading {
+    width: 152px;
+    height: 17px;
+    position: absolute;
+    left: 10px;
+    top: 6px;
+    white-space: normal;
+}
+
+.meeting-plan-material-label,
+.meeting-plan-material-value,
+.meeting-plan-material-remaining,
+.meeting-plan-material-note {
+    position: absolute;
+    left: 10px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+}
+
+.meeting-plan-material-label {
+    width: 152px;
+    height: 17px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.meeting-plan-material-value {
+    width: 152px;
+    height: 34px;
+    color: var(--meeting-ink);
+    white-space: normal;
+}
+
+.meeting-plan-material-label--first {
+    top: 25px;
+}
+
+.meeting-plan-material-value--first {
+    top: 42px;
+}
+
+.meeting-plan-material-label--second {
+    top: 78px;
+}
+
+.meeting-plan-material-value--second {
+    top: 95px;
+    height: 51px;
+}
+
+.meeting-plan-material-remaining {
+    width: 152px;
+    height: 34px;
+    top: 225px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.meeting-plan-material-note {
+    width: 160px;
+    height: 88px;
+    top: 128px;
+    color: var(--meeting-ink);
+    white-space: normal;
+}
+
+.meeting-plan-material-result-heading {
+    height: 17px;
+    top: 6px;
+}
+
+.meeting-plan-material-result-label--first {
+    top: 25px;
+}
+
+.meeting-plan-material-result-value--first {
+    top: 42px;
+    height: 34px;
+}
+
+.meeting-plan-material-result-label--second {
+    top: 76px;
+}
+
+.meeting-plan-material-result-value--second {
+    top: 93px;
+    height: 34px;
+}
+
+.meeting-plan-material-divider {
+    width: 152px;
+    height: 1px;
+    position: absolute;
+    left: 10px;
+    top: 200px;
+    background-color: var(--meeting-line);
+}
+
+.meeting-plan-material-plan-heading {
+    height: 17px;
+    top: 205px;
+}
+
+.meeting-plan-material-plan-remaining {
+    width: 160px;
+    top: 222px;
+    height: 34px;
+}
+
+/* 目標の横棒（0〜100% を 152px・線は 80%）。色は未達・ぎりぎり・達成の 3 段 */
+.meeting-plan-bar {
+    position: absolute;
+    left: 10px;
+    width: 152px;
+    height: 8px;
+    background-color: var(--meeting-line);
+}
+
+.meeting-plan-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 8px;
+}
+
+.meeting-plan-bar-fill--0 {
+    background-color: var(--meeting-teal);
+}
+
+.meeting-plan-bar-fill--1 {
+    background-color: var(--meeting-gold);
+}
+
+.meeting-plan-bar-fill--2 {
+    background-color: var(--meeting-vermilion);
+}
+
+.meeting-plan-bar-tick {
+    position: absolute;
+    top: -4px;
+    width: 1px;
+    height: 16px;
+    background-color: var(--meeting-ink);
+}
+
+.meeting-plan-material-verdict--0 {
+    color: var(--meeting-teal);
+}
+
+.meeting-plan-material-verdict--2 {
+    color: var(--meeting-vermilion);
+}
+
+.meeting-side-page--voice .meeting-plan-material-value--first {
+    height: 51px;
+}
+
+.meeting-side-page--voice .meeting-plan-material-label--second {
+    top: 96px;
+}
+
+.meeting-side-page--voice .meeting-plan-material-value--second {
+    top: 113px;
+    height: 34px;
+}
+
+.meeting-agenda-item--first { top: 48px; }
+.meeting-agenda-item--second { top: 108px; }
+.meeting-agenda-item--third { top: 168px; }
+.meeting-agenda-item--confirm { top: 168px; }
+.meeting-agenda-item--confirm.meeting-agenda-item--with-topic { top: 228px; }
+.meeting-agenda-item--done {
+    color: var(--meeting-muted);
+    -unity-font-style: bold;
+}
+
+.meeting-agenda-item--voice { top: 168px; }
+.meeting-agenda-item--voice.meeting-agenda-item--after-topic { top: 228px; }
+.meeting-agenda-item--confirm.meeting-agenda-item--with-two-topics { top: 288px; }
+
+.meeting-voice-person {
+    width: 450px;
+    height: 17px;
+    position: absolute;
+    left: 15px;
+    top: 40px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.meeting-voice-quote {
+    width: 450px;
+    height: 17px;
+    position: absolute;
+    left: 15px;
+    top: 78px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+    white-space: normal;
+}
+
+.meeting-current-paper--voice .meeting-plan-choice {
+    height: 62px;
+}
+
+.meeting-current-paper--voice .meeting-plan-choice-0 {
+    top: 98px;
+}
+
+.meeting-current-paper--voice .meeting-plan-choice-1 {
+    top: 163px;
+}
+
+.meeting-current-paper--voice .meeting-plan-choice-forecast {
+    width: 404px;
+    height: 34px;
+    white-space: normal;
+}
+
+.meeting-voice-superior {
+    width: 450px;
+    height: 17px;
+    position: absolute;
+    left: 15px;
+    top: 59px;
+    color: var(--meeting-ink);
+    font-size: 12px;
+}
+
+.meeting-button.meeting-control {
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-strong);
+}
+
+.meeting-button.meeting-control:hover {
+    background-color: var(--surface-cool);
+}
+
+.meeting-button.meeting-control:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-cool);
+}
+
+.meeting-button.meeting-control.meeting-confirm,
+.meeting-button.meeting-control.meeting-open-confirmation-open {
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    background-color: var(--action-primary);
+    color: var(--text-on-primary);
+}
+
+.meeting-button.meeting-control.meeting-confirm:hover,
+.meeting-button.meeting-control.meeting-open-confirmation-open:hover {
+    background-color: var(--action-primary-hover);
+}
+
+.meeting-button.meeting-control.meeting-confirm:active,
+.meeting-button.meeting-control.meeting-open-confirmation-open:active {
+    background-color: var(--action-primary-active);
+}
+
+.meeting-button.meeting-control.meeting-weight-dot {
+    border-radius: var(--radius-circle);
+}
+
+.meeting-button.meeting-control.meeting-summary-row,
+.meeting-button.meeting-control.meeting-confirm,
+.meeting-button.meeting-control.meeting-secondary,
+.meeting-button.meeting-control.meeting-plan-choice {
+    border-radius: var(--radius-control);
+}
+
+.meeting-button.meeting-control.meeting-start-confirmation-open,
+.meeting-button.meeting-control.meeting-start-confirmation-cancel {
+    border-radius: var(--radius-control);
+}
+
+.meeting-button.meeting-control.meeting-summary-row {
+    padding-top: 2px;
+    padding-bottom: 1px;
+}
+
+.meeting-button.meeting-control.meeting-confirm,
+.meeting-button.meeting-control.meeting-secondary,
+.meeting-button.meeting-control.meeting-open-confirmation-open,
+.meeting-button.meeting-control.meeting-open-confirmation-cancel {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.meeting-button.meeting-control.meeting-plan-choice--selected,
+.meeting-button.meeting-control.meeting-weight-dot--on {
+    background-color: var(--selected);
+    color: var(--text-inverse);
+}
+
+.meeting-button.meeting-control.meeting-plan-choice--selected:hover,
+.meeting-button.meeting-control.meeting-weight-dot--on:hover {
+    background-color: var(--data-cool);
+}
+
+.meeting-button.meeting-control.meeting-plan-choice--selected:active,
+.meeting-button.meeting-control.meeting-weight-dot--on:active {
+    background-color: var(--surface-band-indigo);
+}
+
+/* 議題の進みの印（#37 スレッド 62aa2bc1 の A-11）: 済・今を議題の字の中央の高さの丸い印にし、まだの議題は空の輪にする（frames-gap.md:129 済んだ行に印・見るだけの欄なので札にしない＝ui-policy.md 原則 7） */
+.meeting-agenda-name {
+    -unity-text-align: middle-left;
+}
+.meeting-agenda-status {
+    width: 24px;
+    height: 24px;
+    left: 4px;
+    top: 16px;
+    /* まだの議題は印を出さない（空の輪が押せる丸に見えた・Terra 検収 r2）。印は済と今だけ */
+    border-width: 0;
+    border-radius: var(--radius-circle);
+    font-size: 12px;
+}
+.meeting-agenda-item--done > .meeting-agenda-status {
+    border-width: 2px;
+    border-color: var(--meeting-ink);
+    background-color: var(--meeting-ink);
+    color: var(--meeting-paper);
+}
+.meeting-agenda-item--current > .meeting-agenda-status {
+    border-width: 2px;
+    border-color: var(--meeting-ink);
+    background-color: var(--mark-current);
+    color: var(--text-on-primary);
+}
+
+/* 関所の窓の段落の間と、最後の段落と主ボタンの間をあける（本文の下端がボタンに接して見えた・20261123-bcd05bb0 k5 の撮影） */
+.parts__text.meeting-gate__text {
+    margin-bottom: var(--space-16);
+}
+
+/* 部品の .parts-button の margin: 0 より強くする（同じ強さでは読み込み順で負けて 0 のままだった） */
+.parts-button.meeting-gate__button {
+    margin-top: var(--space-8);
+}

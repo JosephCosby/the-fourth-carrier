@@ -1,0 +1,79 @@
+/* 共通部品の見本の並べ方だけ（色・角丸は Common/Parts.uss の変数）。 */
+.psample {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--color-desk);
+}
+
+.psample__title {
+    position: absolute;
+    left: 110px;
+    top: 4px;
+    font-size: var(--font-size-section);
+    -unity-font-style: bold;
+}
+
+.psample__left {
+    position: absolute;
+    left: 12px;
+    top: 28px;
+    width: 600px;
+}
+
+.psample__right {
+    position: absolute;
+    left: 632px;
+    top: 28px;
+    width: 316px;
+}
+
+.psample__heading {
+    margin: var(--space-8) 0 var(--space-4) 0;
+    font-size: var(--font-size-body);
+    -unity-font-style: bold;
+}
+
+.psample__row {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.psample__grid {
+    flex-direction: column;
+}
+
+.psample__rowname {
+    width: 40px;
+    margin: 0;
+}
+
+.psample__cell {
+    width: 90px;
+    margin: 0 var(--space-4) var(--space-4) 0;
+}
+
+.psample__spaced {
+    margin: 0 var(--space-8) 0 0;
+}
+
+.psample__paper {
+    width: 100px;
+    margin: 0 var(--space-8) 0 0;
+    padding: var(--space-12);
+}
+
+.psample__open {
+    align-self: flex-start;
+}
+
+.psample__table {
+    flex-direction: column;
+}
+
+.psample__actions {
+    margin: var(--space-16) 0 0 0;
+}

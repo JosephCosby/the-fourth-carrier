@@ -1,0 +1,2553 @@
+.hq {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    overflow: hidden;
+    color: var(--text-body);
+}
+.hq__label {
+    margin: 0;
+    padding: 0;
+    color: var(--text-body);
+    font-family: "Noto Sans JP";
+    font-size: 12px;
+    white-space: normal;
+}
+.hq__serif {
+    font-family: "Noto Sans JP";
+}
+.hq__view {
+    position: absolute;
+    top: 80px;
+    width: 960px;
+    height: 460px;
+    overflow: hidden;
+}
+/* 3D の部屋を見せる。Button の既定の背景と :hover の灰色を消す */
+.hq__desk {
+    position: absolute;
+    width: 960px;
+    height: 460px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+}
+.hq__desk:hover,
+.hq__desk:active {
+    background-color: transparent;
+}
+/* 未決箱は view の top 14 から下の帯の上端（view 412）まで。頁送りは箱の下端の 34px 上 */
+.hq__tray {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    width: 218px;
+    height: 398px;
+    background-image: url("project://database/Assets/Art/Textures/inbox-tray.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.hq__tray-title {
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    width: 112px;
+    height: 22px;
+    color: var(--text-on-dark-gold);
+    font-size: 16px;
+}
+.hq__case-card {
+    position: absolute;
+    left: 12px;
+    width: 184px;
+    height: 54px;
+    margin: 0;
+    padding: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface-warn-soft);
+    color: var(--text-body);
+}
+.hq__case-card:active > .hq__case-number,
+.hq__case-card:active > .hq__case-title {
+    translate: 0 1px;
+}
+.hq__case-card:hover {
+    background-color: var(--surface-paper);
+}
+.hq__case-card--0 {
+    top: 38px;
+}
+.hq__case-card--1 {
+    top: 98px;
+}
+.hq__case-card--2 {
+    top: 158px;
+}
+.hq__case-card--3 {
+    top: 218px;
+}
+.hq__case-card--4 {
+    top: 278px;
+}
+.hq__case-number,
+.hq__case-title {
+    position: absolute;
+}
+.hq__case-number {
+    left: 6px;
+    top: 5px;
+    width: 38px;
+    height: 18px;
+    color: var(--text-wood);
+    font-size: 13px;
+}
+.hq__case-title {
+    left: 47px;
+    top: 5px;
+    width: 129px;
+    height: 18px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.hq__tray-prev,
+.hq__tray-next,
+.hq__paper-prev,
+.hq__paper-next,
+.hq__decision-approve,
+.hq__decision-return,
+.hq__meeting-secondary,
+.hq__note-option,
+.hq__note-read,
+.hq__table-primary {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-warn-soft);
+    color: var(--text-body);
+    font-family: "Noto Sans JP";
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+.hq__tray-prev:active > .unity-button__text,
+.hq__tray-next:active > .unity-button__text,
+.hq__paper-prev:active > .unity-button__text,
+.hq__paper-next:active > .unity-button__text,
+.hq__decision-approve:active > .unity-button__text,
+.hq__decision-return:active > .unity-button__text,
+.hq__meeting-secondary:active > .unity-button__text,
+.hq__note-option:active > .unity-button__text,
+.hq__note-read:active > .unity-button__text,
+.hq__table-primary:active > .unity-button__text {
+    translate: 0 1px;
+}
+.hq__tray-prev {
+    left: 8px;
+    top: 364px;
+    width: 104px;
+    height: 32px;
+}
+.hq__tray-next {
+    left: 8px;
+    top: 364px;
+    width: 104px;
+    height: 32px;
+}
+.hq__empty-paper,
+.hq__proposal-paper {
+    position: absolute;
+    left: 242px;
+    top: 14px;
+    width: 466px;
+    height: 374px;
+    border-width: 1px;
+    border-color: var(--line-soft);
+    background-image: url("project://database/Assets/Art/Textures/paper-surface.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.hq__paper-body {
+    position: absolute;
+    left: 16px;
+    top: 182px;
+    width: 434px;
+    height: 156px;
+}
+.hq__body-heading {
+    position: absolute;
+    width: 434px;
+    height: 22px;
+    font-size: 16px;
+}
+.hq__body-line {
+    position: absolute;
+    width: 434px;
+    height: 17px;
+}
+.hq__body-line--0 {
+    top: 27px;
+}
+.hq__body-line--1 {
+    top: 44px;
+}
+.hq__paper-footer-line {
+    position: absolute;
+    left: 16px;
+    top: 340px;
+    width: 434px;
+    height: 1px;
+    background-color: var(--surface-rule);
+}
+.hq__paper-prev,
+.hq__paper-next {
+    top: 343px;
+    height: 27px;
+    background-color: var(--surface-warn-soft);
+}
+.hq__paper-prev {
+    left: 0;
+    width: 106px;
+}
+.hq__paper-page-number {
+    position: absolute;
+    left: 110px;
+    top: 348px;
+    width: 92px;
+    height: 17px;
+    color: var(--text-wood);
+    -unity-text-align: middle-center;
+}
+.hq__paper-next {
+    left: 316px;
+    width: 150px;
+}
+.hq__result-heading {
+    position: absolute;
+    left: 80px;
+    top: 0;
+    width: 354px;
+    height: 17px;
+    font-size: 12px;
+}
+/* 下の帯は全画面で同じ位置（top 492・高さ 48・ui-policy.md 型 1 の層 0） */
+/* 下の帯は上の帯（AppHeader の --surface-band）と同じ色（深緑の配色で上下の帯の色が違った・ユーザーの一言 2026-11-28） */
+.hq__footer {
+    position: absolute;
+    top: 492px;
+    width: 960px;
+    height: 48px;
+    border-top-width: 1px;
+    border-top-color: var(--line-cool);
+    background-color: var(--surface-band);
+}
+.hq__decision-approve,
+.hq__decision-return {
+    top: 10px;
+    height: 40px;
+}
+.hq__decision-approve {
+    left: 124px;
+    width: 80px;
+}
+.hq__decision-return {
+    left: 334px;
+    width: 88px;
+}
+.hq__table-primary {
+    left: 724px;
+    top: 8px;
+    width: 220px;
+    height: 34px;
+    background-color: var(--action-primary);
+    border-top-color: var(--line-gold);
+    border-right-color: var(--line-gold);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-gold);
+    color: var(--text-indigo);
+    -unity-font-style: bold;
+}
+.hq__tray-prev:hover,
+.hq__tray-next:hover,
+.hq__paper-prev:hover,
+.hq__paper-next:hover,
+.hq__decision-approve:hover,
+.hq__decision-return:hover,
+.hq__note-option:hover,
+.hq__note-read:hover {
+    background-color: var(--surface-sheet);
+}
+.hq__table-primary:hover {
+    background-color: var(--action-primary-hover);
+}
+.hq__decision-approve.is-selected,
+.hq__decision-return.is-selected {
+    background-color: var(--surface-cool);
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    -unity-font-style: bold;
+}
+.hq__decision-name {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 17px;
+    -unity-text-align: middle-center;
+}
+.hq__decision-name {
+    top: 4px;
+}
+.hq__decision-explanation,
+.hq__primary-instruction {
+    position: absolute;
+    left: 211px;
+    top: 12px;
+    width: 298px;
+    height: 34px;
+    color: var(--text-on-dark-gold);
+}
+.hq__primary-instruction {
+    left: 724px;
+    width: 220px;
+    -unity-text-align: middle-center;
+}
+.hq__note-label {
+    position: absolute;
+    width: 434px;
+    height: 17px;
+    -unity-font-style: bold;
+}
+.hq__note-option,
+.hq__note-read {
+    height: 28px;
+}
+.hq__note-option {
+    width: 214px;
+    -unity-text-align: middle-left;
+}
+.hq__note-option--0 {
+    left: 0;
+    top: 23px;
+}
+/* DESK-GAMEFEEL */
+.hq__case-card {
+    height: 56px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    background-color: var(--surface-paper);
+    color: var(--text-body-indigo);
+}
+.hq__case-number {
+    left: 8px;
+    top: 2px;
+    width: 36px;
+    height: 17px;
+    font-size: 12px;
+}
+.hq__case-title {
+    left: 48px;
+    top: 0;
+    width: 120px;
+    height: 34px;
+    font-size: 12px;
+    line-height: 17px;
+    white-space: normal;
+    overflow: visible;
+}
+.hq__primary-instruction {
+    top: 12px;
+    height: 34px;
+    color: var(--text-on-dark-gold);
+    font-size: 12px;
+    line-height: 17px;
+}
+
+/* DESK-GAMEFEEL3 */
+.hq__comparison-empty {
+    position: absolute;
+    left: 24px;
+    width: 418px;
+}
+.hq__comparison-empty { top: 160px; height: 17px; color: var(--text-body-indigo); }
+.hq__note-read {
+    left: 330px;
+    top: 57px;
+    width: 104px;
+}
+.hq__note-option.is-selected {
+    background-color: var(--surface-cool-indigo);
+}
+/* PEOPLE-1 */
+.hq__empty-paper,
+.hq__proposal-paper {
+    top: 196px;
+    height: 192px;
+}
+.hq__proposal-paper .paper-close {
+    left: 428px;
+    top: 4px;
+    width: 26px;
+    height: 26px;
+}
+.hq__paper-body {
+    left: 16px;
+    top: 34px;
+    height: 123px;
+}
+.hq__paper-heading {
+    position: absolute;
+    left: 16px;
+    top: 6px;
+    width: 402px;
+    height: 17px;
+    font-size: 12px;
+}
+.hq__body-line--0 {
+    top: 0;
+}
+.hq__body-line--1 {
+    top: 17px;
+}
+.hq__paper-footer-line {
+    left: 0;
+    top: 160px;
+    width: 466px;
+}
+.hq__paper-prev,
+.hq__paper-next {
+    top: 161px;
+}
+.hq__paper-page-number {
+    top: 166px;
+}
+.hq__result-heading {
+    display: none;
+}
+.hq__note-label {
+    display: none;
+}
+.hq__note-option {
+    left: 0;
+    width: 434px;
+}
+.hq__note-option--0 {
+    top: 0;
+}
+.hq__table-reference {
+    left: 474px;
+    top: 156px;
+    width: 112px;
+    height: 28px;
+}
+.hq__comparison-empty {
+    left: 16px;
+    top: 34px;
+    width: 434px;
+}
+
+/* DESK-V6 */
+.hq__case-card {
+    background-color: var(--surface-paper);
+    background-image: url("project://database/Assets/Art/Textures/h18-closed-document.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    border-top-color: var(--line-stone);
+    border-right-color: var(--line-stone);
+    border-bottom-color: var(--line-stone);
+    border-left-color: var(--line-stone);
+}
+.hq__case-card:hover {
+    background-color: var(--surface-paper);
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+}
+.hq__proposal-paper,
+.hq__empty-paper,
+.hq__decision-report {
+    background-color: var(--surface-paper);
+    background-image: url("project://database/Assets/Art/Textures/h18-open-document.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-left: 8;
+    -unity-slice-top: 8;
+    -unity-slice-right: 8;
+    -unity-slice-bottom: 8;
+    border-color: var(--line-stone);
+}
+.hq__scroll-heading,
+.hq__scroll-line {
+    width: 100%;
+    height: 17px;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+}
+/* 小見出しは本文（12px）より大きい 14px にし、本文の太字（肯定・否定の色の行）と見分ける。行の高さ 17px のまま、字（高さ約 20px）を行の中央より 1px 下に置き、上下の行への出をそれぞれ 2px 以下にする（序章の字の検査は 3px で重なりとみなす） */
+.hq__scroll-heading {
+    -unity-font-style: bold;
+    font-size: 14px;
+    -unity-text-align: middle-left;
+    padding-top: 1px;
+}
+/* 議長の警告の紙だけ 14px（UI の字の下限・Game Accessibility Guidelines・docs/showcase/rationale.md） */
+/* 人事の候補の札（B6）と見比べるボタン（B7）。机の紙の行の升目（17px）の 2 行分。後ろに高さ 0 の子（hq__scroll-spacer）を置いて行の数えをそろえる */
+.hq__table-scroll .hq__scroll-spacer {
+    height: var(--space-0);
+}
+.hq__table-scroll .parts-candidate.hq__candidate-head {
+    height: 30px;
+    font-size: var(--font-size-body);
+}
+/* 札の間の余白は名前の行の上の 4px だけにし、札 1 枚を 2 行＋1 行のちょうど 51px にする（余白が行の数えの外だと頁の下で切れた） */
+.hq__table-scroll .parts-candidate.hq__candidate-detail {
+    margin-bottom: var(--space-0);
+    font-size: var(--font-size-note);
+}
+.hq__table-scroll .hq__candidate-compare {
+    width: 220px;
+    height: 30px;
+    margin-top: var(--space-4);
+    align-self: flex-start;
+    border-width: var(--border-thin);
+    border-bottom-width: var(--border-state);
+    border-color: var(--line-green);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-body);
+    font-size: var(--font-size-note);
+    -unity-text-align: middle-center;
+}
+.hq__table-scroll .hq__candidate-compare:hover {
+    background-color: var(--overlay-cool-10);
+}
+.hq__scroll-line--large {
+    height: 20px;
+    font-size: 14px;
+}
+.hq__decision-approve,
+.hq__decision-return {
+    top: 6px;
+    height: 24px;
+    background-color: var(--surface-sheet);
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+}
+.hq__decision-approve.is-selected,
+.hq__decision-approve.is-selected,
+.hq__decision-return.is-selected {
+    background-color: var(--surface-cool);
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+}
+
+/* DESK-V7 */
+.hq__case-card--locked {
+    position: absolute;
+    left: 12px;
+    width: 184px;
+    height: 54px;
+    background-color: var(--surface-paper);
+    background-image: url("project://database/Assets/Art/Textures/h18-closed-document.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.hq__proposal-cover-title {
+    position: absolute;
+    left: 16px;
+    width: 434px;
+    height: 17px;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    -unity-text-align: middle-left;
+}
+.hq__proposal-cover-title {
+    top: 18px;
+    -unity-font-style: bold;
+}
+.hq__proposal-paper,
+.hq__empty-paper {
+    height: 148px;
+}
+.hq__empty-paper { height: 192px; }
+.hq__paper-body {
+    height: 102px;
+}
+.hq__case-number,
+.hq__case-title,
+.hq__case-cost {
+    position: absolute;
+    top: 18px;
+    height: 17px;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.hq__case-number { left: 8px; width: 28px; }
+.hq__case-title { left: 40px; width: 96px; }
+.hq__case-title { text-overflow: clip; }
+.hq__case-cost {
+    left: 140px;
+    width: 36px;
+    -unity-text-align: middle-right;
+}
+.hq__table-reference {
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    background-color: var(--surface-sheet);
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    border-radius: var(--radius-control);
+}
+.hq__table-reference:active { translate: 0 1px; }
+.hq__decision-receipt {
+    position: absolute;
+    left: 242px;
+    top: 196px;
+    width: 228px;
+    height: 192px;
+    background-color: var(--surface-paper);
+    background-image: url("project://database/Assets/Art/Textures/h18-open-document.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-left: 8;
+    -unity-slice-top: 8;
+    -unity-slice-right: 8;
+    -unity-slice-bottom: 8;
+    border-width: 1px;
+    border-color: var(--line-stone);
+}
+
+/* V7F: keep the proposal list and paper scrollbars on the design grid. */
+.hq__case-number,
+.hq__case-title,
+.hq__case-cost {
+    top: 10px;
+}
+.hq__case-number {
+    left: 12px;
+    width: 26px;
+}
+.hq__case-title {
+    left: 44px;
+    width: 90px;
+    height: 34px;
+    white-space: normal;
+    overflow: visible;
+    -unity-text-align: middle-left;
+}
+.hq__case-cost {
+    left: 140px;
+    width: 36px;
+    -unity-text-align: middle-right;
+}
+
+/* DESK-V8 */
+.hq__case-number,
+.hq__case-cost {
+    top: 6px;
+}
+.hq__case-number {
+    left: 8px;
+    width: 32px;
+}
+.hq__case-cost {
+    left: 56px;
+    width: 120px;
+}
+.hq__case-title {
+    left: 8px;
+    top: 26px;
+    width: 168px;
+    height: 34px;
+    white-space: normal;
+    overflow: visible;
+}
+.hq__proposal-cover-title {
+    left: 12px;
+    top: 12px;
+    width: 442px;
+    height: 34px;
+    white-space: normal;
+}
+.hq__proposal-cover-fact {
+    position: absolute;
+    left: 12px;
+    width: 442px;
+    height: 17px;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+}
+.hq__proposal-cover-fact--forecast {
+    top: 54px;
+}
+.hq__proposal-cover-fact--reserved {
+    top: 71px;
+}
+.hq__proposal-cover-open {
+    position: absolute;
+    left: 12px;
+    top: 148px;
+    width: 442px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    background-color: var(--surface-sheet);
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    border-radius: var(--radius-control);
+}
+.hq__paper-fact {
+    position: absolute;
+    left: 12px;
+    width: 432px;
+    height: 17px;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+}
+.hq__paper-fact--forecast {
+    top: 34px;
+}
+.hq__paper-fact--reserved {
+    top: 51px;
+}
+.hq__paper-body {
+    left: 12px;
+    top: 68px;
+    width: 432px;
+    height: 119px;
+    overflow: hidden;
+}
+/* 条件の割合を 1 割ずつ変える釦の行（選んだ札の下・design-gap P2-1）。札と同じ縁と高さで、字は真ん中 */
+.hq__condition-step {
+    flex-direction: row;
+    margin-bottom: var(--space-8);
+}
+.hq__condition-step-button {
+    position: relative;
+    width: 96px;
+    height: 28px;
+    margin-right: var(--space-8);
+    -unity-text-align: middle-center;
+}
+.hq__decision {
+    position: absolute;
+    top: 18px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    background-color: var(--surface-sheet);
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    -unity-font-style: bold;
+    border-radius: var(--radius-control);
+}
+.hq__decision-name {
+    top: 11px;
+}
+.hq__decision-0 {
+    left: 242px;
+    width: 108px;
+}
+.hq__decision-1 {
+    left: 358px;
+    width: 108px;
+}
+.hq__decision-2 {
+    left: 474px;
+    width: 112px;
+}
+.hq__right-entry {
+    position: absolute;
+    left: 724px;
+    width: 220px;
+    margin: 0;
+    padding: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    background-color: var(--surface-paper);
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    border-radius: var(--radius-control);
+}
+.hq__right-entry--dismissal {
+    top: 14px;
+    height: 40px;
+}
+.hq__chair-warning-mark {
+    position: absolute;
+    left: 12px;
+    top: 0;
+    width: 52px;
+    height: 38px;
+    color: var(--text-negative);
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+.hq__chair-warning-name {
+    position: absolute;
+    left: 64px;
+    top: 0;
+    width: 144px;
+    height: 38px;
+    color: var(--text-body-indigo);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+.hq__right-scrim {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 960px;
+    height: 412px;
+}
+/* 机の上の紙（稟議書と同じ紙の絵）。縦横比が違うので、角の折れが伸びないよう 9 分割で敷く */
+.hq__right-reference {
+    position: absolute;
+    left: 724px;
+    top: 138px;
+    width: 220px;
+    height: 250px;
+    border-width: 1px;
+    border-color: var(--line-soft);
+    background-image: url("project://database/Assets/Art/Textures/paper-surface.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-left: 32;
+    -unity-slice-right: 32;
+    -unity-slice-top: 32;
+    -unity-slice-bottom: 32;
+    -unity-slice-scale: 0.5px;
+}
+.hq__right-reference-heading {
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    width: 172px;
+    height: 34px;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+}
+.hq__right-reference-close {
+    position: absolute;
+    left: 188px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+}
+.hq__right-reference-scroll {
+    position: absolute;
+    left: 12px;
+    top: 52px;
+    width: 192px;
+    height: 187px;
+}
+/* 判定の行だけ上に 8px 空ける（目標の行群との区切り・根拠 docs/showcase/rationale.md の terra-review (1)） */
+.hq__plan-judgement {
+    margin-top: 8px;
+}
+.hq__consultation-summary {
+    position: absolute;
+    left: 480px;
+    top: 14px;
+    width: 228px;
+    height: 176px;
+    background-color: var(--surface-paper);
+}
+.hq__consultation-heading,
+.hq__consultation-line {
+    position: absolute;
+    left: 12px;
+    width: 204px;
+    height: 17px;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+}
+.hq__consultation-heading {
+    top: 12px;
+    -unity-font-style: bold;
+}
+.hq__consultation-line {
+    top: 38px;
+}
+.hq__consultation-open {
+    position: absolute;
+    left: 120px;
+    top: 144px;
+    width: 108px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    background-color: var(--surface-sheet);
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    border-radius: var(--radius-control);
+}
+
+/* V9A: 本社の机の版 9（前半）。同じ重さの規則は後ろが勝つので、前の層を直さずここで上書きする。座標は _view の内側（画面の y から 80 を引く）。 */
+.hq__case-number {
+    left: 7px;
+    top: 5px;
+    width: 32px;
+}
+.hq__case-cost {
+    left: 55px;
+    top: 5px;
+    width: 100px;
+}
+.hq__case-title {
+    left: 7px;
+    top: 18px;
+    width: 168px;
+}
+.hq__proposal-paper .paper-close {
+    left: 433px;
+    top: 3px;
+    width: 24px;
+    height: 24px;
+}
+.hq__proposal-paper {
+    height: 150px;
+}
+.hq__paper-heading {
+    left: 11px;
+    top: 7px;
+    width: 414px;
+}
+.hq__paper-fact {
+    left: 11px;
+    width: 420px;
+}
+.hq__paper-fact--forecast {
+    top: 33px;
+}
+.hq__paper-fact--reserved {
+    top: 50px;
+}
+.hq__table-body {
+    position: absolute;
+    left: 11px;
+    top: 75px;
+    width: 450px;
+    height: 51px;
+    overflow: hidden;
+}
+.hq__table-scroll {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 450px;
+    height: 51px;
+}
+.hq__table-scroll .hq__scroll-line,
+.hq__table-scroll .hq__scroll-heading,
+.hq__right-reference-scroll .hq__scroll-line {
+    white-space: nowrap;
+}
+.hq__table-scroll .hq__scroll-line,
+.hq__table-scroll .hq__scroll-heading {
+    width: 420px;
+}
+.hq__table-scroll .unity-scroll-view__vertical-scroller,
+.hq__right-reference-scroll .unity-scroll-view__vertical-scroller {
+    position: absolute;
+    right: 4px;
+    top: 0;
+    width: 16px;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+}
+.hq__right-reference-scroll .unity-scroll-view__vertical-scroller {
+    right: 0;
+}
+.hq__table-scroll .unity-scroller__slider,
+.hq__right-reference-scroll .unity-scroller__slider,
+.hq__table-scroll .unity-base-slider__tracker,
+.hq__right-reference-scroll .unity-base-slider__tracker {
+    background-color: transparent;
+}
+.hq__table-scroll .unity-base-slider__tracker,
+.hq__right-reference-scroll .unity-base-slider__tracker {
+    width: 4px;
+    margin-left: 6px;
+    background-color: var(--surface-binder);
+}
+.hq__right-reference-scroll .unity-base-slider__tracker {
+    margin-left: 8px;
+}
+.hq__table-scroll .unity-base-slider__dragger,
+.hq__right-reference-scroll .unity-base-slider__dragger {
+    width: 4px;
+    left: 6px;
+    background-color: var(--surface-band-indigo);
+    border-width: 0;
+}
+.hq__right-reference-scroll .unity-base-slider__dragger {
+    left: 8px;
+}
+.hq__table-scroll .unity-scroller__low-button,
+.hq__table-scroll .unity-scroller__high-button,
+.hq__right-reference-scroll .unity-scroller__low-button,
+.hq__right-reference-scroll .unity-scroller__high-button {
+    display: none;
+}
+/* 414: 紙の右上の × と最初の候補の右上の角が重なって見えた（ab273）。× の左端は候補の左端から約 418px（撮影で実測） */
+.hq__table-note-option {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 414px;
+    height: 28px;
+    margin-bottom: 6px;
+    padding-left: 6px;
+    -unity-text-align: middle-left;
+}
+.hq__decision {
+    top: 354px;
+    height: 32px;
+}
+.hq__decision-name {
+    top: 6px;
+}
+.hq__table-stamp-reason {
+    position: absolute;
+    left: 724px;
+    top: 335px;
+    width: 220px;
+    height: 17px;
+    /* 押せない理由の注意書き。淡い弁柄の地に弁柄の縁と濃い赤の字（墨の帯に紙の字では、何の帯か分からなかった・ユーザーの v40 の指摘） */
+    background-color: var(--surface-warn-soft);
+    border-width: var(--border-thin);
+    border-left-width: var(--border-focus);
+    border-color: var(--line-warn);
+}
+.hq__table-stamp-reason-line {
+    position: absolute;
+    left: 6px;
+    width: 210px;
+    height: 17px;
+    color: var(--text-negative);
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+.hq__table-stamp-reason-line--0 {
+    top: 0;
+}
+.hq__right-entry {
+    padding-left: 11px;
+    padding-right: 11px;
+}
+.hq__right-entry:active { translate: 0 1px; }
+.hq__table-secretary {
+    position: absolute;
+    left: 724px;
+    top: 60px;
+    width: 220px;
+    height: 64px;
+    border-width: 2px;
+    border-color: var(--line-ink);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface-cool);
+}
+.hq__table-secretary-portrait,
+.hq__table-secretary-role,
+.hq__table-secretary-name,
+.hq__table-secretary-speech {
+    position: absolute;
+    color: var(--text-body-indigo);
+}
+.hq__table-secretary-portrait {
+    left: 8px;
+    top: 6px;
+    width: 26px;
+    height: 30px;
+    background-image: url("project://database/Assets/Art/Textures/portrait-miura.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.hq__table-secretary-role,
+.hq__table-secretary-name {
+    top: 6px;
+    height: 17px;
+    font-size: 12px;
+}
+.hq__table-secretary-role {
+    left: 40px;
+    width: 100px;
+}
+.hq__table-secretary-name {
+    left: 148px;
+    width: 60px;
+    -unity-font-style: bold;
+}
+.hq__table-secretary-speech {
+    left: 8px;
+    top: 38px;
+    width: 200px;
+    height: 20px;
+    font-size: 12px;
+    overflow: hidden;
+}
+.hq__table-secretary-close {
+    position: absolute;
+    left: 192px;
+    top: 4px;
+    width: 22px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 11px;
+    background-color: transparent;
+    color: var(--text-body-indigo);
+    font-size: 14px;
+}
+.hq__table-secretary-open {
+    position: absolute;
+    left: 724px;
+    top: 60px;
+    width: 220px;
+    height: 28px;
+    font-size: 12px;
+}
+.hq__right-reference {
+    height: 202px;
+}
+.hq__right-reference-heading {
+    left: 11px;
+    top: 11px;
+    width: 172px;
+    height: 17px;
+}
+.hq__right-reference-close {
+    left: 187px;
+    top: 7px;
+}
+.hq__right-reference-scroll {
+    left: 11px;
+    top: 45px;
+    width: 200px;
+    height: 136px;
+}
+.hq__consultation-summary {
+    height: 172px;
+}
+
+/* V9B: 押印直後・承認後。位置は画面の座標から view の top 80px と紙の縁 1px を引いた値（紙 (242,276,228,192)・(480,276,228,192)・判子 (376,280,78,30)）。 */
+.hq__decision-report {
+    position: absolute;
+    left: 480px;
+    top: 196px;
+    width: 228px;
+    height: 192px;
+    border-width: 1px;
+}
+.hq__receipt-row,
+.hq__report-row {
+    position: absolute;
+    width: 204px;
+    height: 17px;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+}
+.hq__receipt-row {
+    left: 7px;
+}
+.hq__report-row {
+    left: 11px;
+    width: 212px;
+}
+/* 見出しは判（left 146px）の手前で切る。判断の語は判に大きく出るので、番号＋「条件付き承認」が幅を越えたら省略する */
+.hq__receipt-heading {
+    width: 118px;
+    -unity-font-style: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* 判子の無い控え（差し戻し・保留）は判が無いので行の幅いっぱい */
+.hq__receipt-heading--wide { width: 204px; }
+/* 判断控え: 払い予定の 3 行を足して最後の行が紙の下端で切れたので、行の間を 16px に詰める（字は変えない） */
+.hq__receipt-row--0 { top: 7px; }
+.hq__receipt-row--1 { top: 25px; }
+.hq__receipt-row--2 { top: 41px; }
+.hq__receipt-row--3 { top: 57px; }
+.hq__receipt-row--4 { top: 73px; }
+.hq__receipt-row--5 { top: 89px; }
+.hq__receipt-row--6 { top: 105px; }
+.hq__receipt-row--7 { top: 121px; }
+.hq__receipt-row--8 { top: 137px; }
+.hq__receipt-row--9 { top: 153px; }
+.hq__receipt-row--10 { top: 169px; }
+.hq__report-row--0 { top: 7px; }
+.hq__report-row--1 { top: 33px; overflow: hidden; text-overflow: ellipsis; }
+.hq__report-row--2 { top: 84px; }
+.hq__report-row--3 { top: 101px; }
+.hq__report-row--4 { top: 130px; }
+.hq__report-row--wrap {
+    white-space: normal;
+    height: 32px;
+    -unity-text-align: upper-left;
+}
+.hq__report-row--shift {
+    translate: 0 2px;
+}
+.hq__report-row--5 {
+    top: 147px;
+    height: 34px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+/* 決裁の印は回覧の既読の判（56〜62px・字 20px 太字）と同じ大きさ。形は C05 の朱の二重角枠（閲の丸印と分ける）・枠の絵 144×108 の半分 */
+.hq__receipt-stamp {
+    position: absolute;
+    left: 136px;
+    top: 8px;
+    width: 72px;
+    height: 54px;
+}
+.hq__receipt-stamp-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 72px;
+    height: 54px;
+    background-image: url("project://database/Assets/Art/Textures/stamp-frame.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.hq__receipt-stamp-text {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 72px;
+    height: 54px;
+    color: var(--text-seal);
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    /* 1 語の訳（Approve）が語の途中で 2 行に折れた（20261208-8c110ff4）。折り返さず、枠に入らない訳は Terms.Fit が縮める */
+    white-space: nowrap;
+}
+/* 「次期まで保留」は C05 のとおり 2 行で全文を残す */
+.hq__receipt-stamp-text--long {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 13px;
+    white-space: normal;
+}
+
+/* V10（design-delta-v10.md）: 座標は画面（960×540）の値から view の top 80px を引く。箱の内側の子は縁 1px も引く。 */
+.hq__tray-prev,
+.hq__tray-next {
+    left: 8px;
+    top: 364px;
+    width: 104px;
+    height: 32px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.hq__proposal-paper {
+    height: 150px;
+}
+.hq__proposal-paper .paper-close {
+    left: 430px;
+    top: 4px;
+    width: 28px;
+    height: 28px;
+    background-color: var(--surface-sheet);
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    border-bottom-width: 2px;
+    border-top-left-radius: var(--radius-circle);
+    border-top-right-radius: var(--radius-circle);
+    border-bottom-right-radius: var(--radius-circle);
+    border-bottom-left-radius: var(--radius-circle);
+    color: var(--text-body-indigo);
+}
+.hq__proposal-paper .paper-close:hover {
+    background-color: var(--surface-sheet);
+}
+.hq__paper-heading {
+    left: 12px;
+    top: 8px;
+    width: 406px;
+    height: 17px;
+}
+.hq__table-body {
+    left: 12px;
+    top: 76px;
+    width: 446px;
+    height: 51px;
+}
+.hq__table-scroll {
+    left: 0px;
+    top: 0px;
+    width: 446px;
+    height: 51px;
+}
+.hq__table-scroll .unity-scroll-view__vertical-scroller {
+    right: 0px;
+    width: 20px;
+}
+.hq__table-scroll .unity-base-slider__tracker {
+    width: 8px;
+    margin-left: 6px;
+    background-color: var(--surface-cool);
+}
+.hq__table-scroll .unity-base-slider__dragger {
+    width: 8px;
+    left: 6px;
+    background-color: var(--surface-band-indigo);
+}
+/* つまみの最小の高さは、Unity がつまみでなくスライダー本体の min-height から読む（SliderUtilities.AdjustDragElement）。つまみに書くと効かず、本文 3 行では 2px の点になった */
+.hq__table-scroll .unity-scroller__slider {
+    min-height: 24px;
+}
+.hq__decision {
+    top: 356px;
+    height: 28px;
+    -unity-font-style: normal;
+}
+.hq__decision.is-selected {
+    -unity-font-style: bold;
+}
+.hq__decision-name {
+    top: 4px;
+    height: 17px;
+}
+.hq__right-reference-close {
+    left: 183px;
+    top: 7px;
+    width: 28px;
+    height: 28px;
+    background-color: var(--surface-sheet);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    color: var(--text-body-indigo);
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-circle);
+}
+.hq__right-reference-scroll {
+    height: 136px;
+}
+.hq__consultation-summary {
+    height: 176px;
+}
+.hq__report-row--state {
+    top: 67px;
+    -unity-font-style: bold;
+}
+
+/* V11A: 試算の紙には上の事実の 2 行が無いので、本文を見出しのすぐ下から始める */
+/* 判断の頁: 見込み・今期の申請額の 2 行（36・53）の下から、紙の下辺（206）の少し上まで */
+.hq__table-body.hq__table-body--trial {
+    top: 76px;
+    height: 122px;
+}
+.hq__table-body--trial .hq__table-scroll {
+    height: 122px;
+}
+
+/* V12: 座標は画面（960×540）の値から view の top 80px を引く。紙の中の子は、紙の左上と紙の縁 1px を引く（V10 と同じ）。 */
+.hq__tray-heading-band {
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    width: 190px;
+    height: 26px;
+    background-color: var(--surface-sheet);
+}
+.hq__tray-title {
+    left: 20px;
+    top: 12px;
+    width: 116px;
+    height: 17px;
+    color: var(--text-body-indigo);
+}
+.hq__empty-paper {
+    top: 202px;
+    height: 142px;
+}
+.hq__proposal-cover-title {
+    left: 11px;
+    top: 11px;
+    height: 17px;
+}
+.hq__proposal-cover-fact {
+    left: 11px;
+}
+.hq__proposal-cover-fact--forecast {
+    top: 45px;
+    white-space: nowrap;
+}
+.hq__proposal-cover-fact--reserved {
+    top: 62px;
+}
+.hq__proposal-cover-open {
+    left: 11px;
+    top: 99px;
+    height: 28px;
+}
+/* 稟議の紙（読む・判断・結果の頁で同じ位置）。上端 140・高さ 206 は view の座標（画面は 80 を足す）。下端は画面の 426。表紙（.hq__empty-paper）は別の位置のまま */
+.hq__proposal-paper--desk {
+    top: 140px;
+    height: 206px;
+}
+.hq__proposal-paper--desk .paper-close {
+    left: 425px;
+    top: 6px;
+}
+.hq__paper-heading {
+    left: 11px;
+    top: 11px;
+}
+.hq__paper-fact {
+    left: 11px;
+    width: 406px;
+}
+.hq__paper-fact--forecast {
+    top: 36px;
+    white-space: nowrap;
+}
+.hq__paper-fact--reserved {
+    top: 53px;
+}
+.hq__table-body {
+    left: 11px;
+    top: 76px;
+}
+.hq__consultation-summary {
+    height: 108px;
+}
+.hq__consultation-heading {
+    top: 8px;
+}
+.hq__consultation-line {
+    top: 33px;
+}
+.hq__consultation-open {
+    left: 12px;
+    top: 68px;
+    height: 28px;
+}
+.hq__decision-receipt {
+    top: 202px;
+    height: 198px;
+}
+.hq__decision-report {
+    top: 202px;
+    height: 198px;
+}
+.hq__case-card--open {
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 5px;
+    border-left-width: 2px;
+    border-top-color: var(--action-primary-edge);
+    border-right-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-edge);
+    border-left-color: var(--action-primary-edge);
+    border-radius: var(--radius-control);
+    background-image: none;
+    background-color: var(--surface-paper);
+}
+.hq__case-card--open:hover {
+    border-top-color: var(--action-primary-edge);
+    border-right-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-edge);
+    border-left-color: var(--action-primary-edge);
+}
+
+/* V26: 左右の余白は行の margin だけで取る（箱の padding と両方取ると行の幅が縮む） */
+.hq__outcome-box {
+    position: absolute;
+    left: 724px;
+    top: 142px;
+    width: 220px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-width: 1px;
+    border-color: var(--line-stone);
+    background-color: var(--surface-paper);
+    border-radius: var(--radius-panel);
+}
+.hq__outcome-row {
+    margin-left: 8px;
+    margin-right: 8px;
+    width: 202px;
+    height: 17px;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    white-space: nowrap;
+}
+.hq__outcome-heading {
+    -unity-font-style: bold;
+}
+
+/* V47: 議長の警告の欄を下の帯の上（画面 y 466）まで伸ばす。押印が出ている間は伸ばさない（HqProposalView.StampShown） */
+.hq__right-reference--tall {
+    height: 248px;
+}
+.hq__right-reference--tall .hq__right-reference-scroll {
+    height: 182px;
+}
+/* 押せる札（Button）の番号はボタンの中央ぞろえを引き継ぐが、開けない札・開いている札（VisualElement）は左に寄って紙の縦線に重なった（ab286・案内つきの本社） */
+.hq__case-number {
+    -unity-text-align: middle-center;
+}
+.hq3d-bg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.hq__pose-hidden {
+    display: none;
+}
+.hq3d-name-tag {
+    position: absolute;
+    left: 128px;
+    top: 140px;
+    min-width: 120px;
+    height: 20px;
+    padding-left: 6px;
+    background-color: var(--surface-sheet);
+    color: var(--text-strong);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+/* 初回の警告で久世が話す吹き出し（名札の下・顔の左）。押せる物の型は ui-policy.md 原則 1（縁・影・押すと沈む） */
+.hq3d-speech {
+    position: absolute;
+    left: 128px;
+    top: 166px;
+    width: 360px;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 3px;
+    border-left-width: 2px;
+    border-color: var(--line-ink-dark);
+    border-radius: 8px;
+    background-color: var(--surface-sheet);
+    color: var(--text-strong);
+    -unity-text-align: upper-left;
+}
+.hq3d-speech:hover,
+.hq3d-speech:active,
+.hq3d-speech:focus {
+    background-color: var(--surface-sheet);
+    border-top-color: var(--line-ink-dark);
+    border-right-color: var(--line-ink-dark);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink-dark);
+}
+.hq3d-speech:active > .hq3d-speech-body,
+.hq3d-speech:active > .hq3d-speech-mark {
+    translate: 0 1px;
+}
+.hq3d-speech-body {
+    width: 336px;
+    margin: var(--space-8) var(--space-12) 0 var(--space-12);
+    /* 台詞の行数で背が変わると、押す所（印）が 30px 跳んだ（Terra の検収 A-01）。本社の議長の台詞は 3 行までなので 3 行分で固定する（採決の演出は 4 行の台詞があり背が伸びる・印は押せない） */
+    min-height: 90px;
+    flex-direction: column;
+}
+.hq3d-speech-text {
+    width: 336px;
+    height: 30px;
+    color: var(--text-strong);
+    font-size: var(--font-size-speech);
+    -unity-text-align: upper-left;
+}
+.hq3d-speech-mark {
+    width: 336px;
+    height: 26px;
+    margin: 0 var(--space-12) var(--space-8) var(--space-12);
+    color: var(--text-strong);
+    font-size: 20px;
+    -unity-text-align: middle-right;
+}
+.hq3d-speech-mark--close {
+    font-size: 26px;
+    /* × は字形の右の余白が ▶ より 3px ほど広い。右端を ▶ に揃える */
+    margin-left: 15px;
+}
+.hq3d-speech-tail {
+    position: absolute;
+    right: -6px;
+    top: 13px;
+    width: 10px;
+    height: 10px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-color: var(--line-ink-dark);
+    background-color: var(--surface-sheet);
+    rotate: 45deg;
+}
+
+/* 社長（画面外のプレイヤー）の台詞は起案者から離した左下（下の帯 492px の上） */
+.hq3d-speech.hq3d-speech--player {
+    left: 40px;
+    top: 330px;
+}
+.hq3d-name-tag.hq3d-name-tag--player {
+    left: 40px;
+    top: 304px;
+}
+.hq3d-speech--no-tail > .hq3d-speech-tail {
+    display: none;
+}
+
+/* 段 A（稟議の紙・発注 scratch/dec097/comments/order-g1.md）: 座標は紙の内側（紙の左上と縁 1px を引いた値）。上端は画面 104（view 24）・下端は画面 426 のまま。見出しは固定で、本文の窓だけがスクロールする。根拠と座標の扱いは docs/showcase/rationale.md の稟議の紙の行 */
+.hq__proposal-paper--desk {
+    top: 24px;
+    height: 322px;
+}
+.hq__paper-number {
+    position: absolute;
+    left: 11px;
+    top: 6px;
+    width: 96px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    border-width: 1px;
+    border-color: var(--line-ink);
+    background-color: var(--surface-sheet);
+    color: var(--text-body-indigo);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-tag);
+}
+.hq__paper-title {
+    position: absolute;
+    left: 118px;
+    top: 4px;
+    width: 296px;
+    height: 32px;
+    color: var(--text-body-indigo);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+.hq__paper-rule {
+    position: absolute;
+    left: 11px;
+    width: 442px;
+    height: 1px;
+    background-color: var(--surface-band-indigo);
+}
+.hq__paper-rule--0 {
+    top: 44px;
+}
+.hq__paper-rule--1 {
+    top: 88px;
+}
+.hq__paper-fact {
+    left: 11px;
+    width: 442px;
+}
+.hq__paper-fact--forecast {
+    top: 50px;
+}
+.hq__paper-fact--reserved {
+    top: 67px;
+}
+.hq__table-body {
+    left: 11px;
+    top: 92px;
+    width: 446px;
+}
+.hq__table-body.hq__table-body--trial {
+    top: 92px;
+    height: 221px;
+}
+.hq__table-body--trial .hq__table-scroll {
+    height: 221px;
+}
+.hq__forecast-row {
+    flex-direction: row;
+    width: 420px;
+    height: 17px;
+}
+.hq__forecast-cell {
+    height: 17px;
+    margin: 0;
+    padding: 0;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.hq__forecast-name {
+    width: 186px;
+}
+/* 合議の行（人・「：」・賛否）。人は「営業部 三浦 直樹 執行役員」が入る幅 */
+.hq__consult-who {
+    width: 186px;
+}
+.hq__consult-verdict {
+    width: 216px;
+}
+.hq__forecast-colon {
+    width: 18px;
+}
+/* 見込みの段の見出し（得る物・払う物・危うさ・内訳・S01）。行の高さは見込みの行と同じ */
+.hq__forecast-section {
+    -unity-font-style: bold;
+}
+.hq__forecast-rating {
+    width: 54px;
+}
+.hq__forecast-value {
+    width: 162px;
+}
+
+/* 段 B（判断待ちの箱の頁送り・発注 scratch/dec097/comments/order-g1.md）: 座標は箱の内側（箱の左上と縁 1px を引いた値）。頁送りは箱の下端（上 340）に固定。判断記録の入口は右の材料置き場（上 138・view） */
+.hq__tray-arrow--prev {
+    left: 8px;
+    top: 364px;
+    width: 32px;
+    height: 32px;
+}
+.hq__tray-arrow--next {
+    left: 178px;
+    top: 364px;
+    width: 32px;
+    height: 32px;
+}
+.hq__tray-range {
+    position: absolute;
+    left: 44px;
+    top: 364px;
+    width: 130px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    /* 押せない件数の字なので、押せる矢印と同じ縁（下が厚い）を付けない（ur75 の Terra 検収でボタンに見えた・ui-policy 原則 1） */
+    border-width: 0;
+    background-color: var(--surface-sheet);
+    color: var(--text-body-indigo);
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-tag);
+}
+/* 段 C（下の帯の右の枠・発注 scratch/dec097/comments/order-g1.md）: 主ボタンは帯の右の枠（左 724・幅 220・帯の内側の上 6・高さ 34）に 1 つ。中身（経営会議・押印）だけを状態で替える */
+.hq__footer-goal {
+    position: absolute;
+    left: var(--space-16);
+    top: 0px;
+    width: 262px;
+    height: 47px;
+    color: var(--text-on-dark-gold);
+    font-size: 12px;
+    white-space: nowrap;
+}
+.hq__footer-main {
+    left: 724px;
+    top: 6px;
+    width: 220px;
+    height: 34px;
+}
+
+/* 以下は後ろの上書き（座標は view の内側。画面の値から view の top 80px と紙・箱の縁 1px を引いた値）。この節より前の重ね書きは触らない */
+
+/* 未決箱の札: 番号・申請額・題を上へ詰めて題の 2 行目を札の下端から離す。申請額は額だけを右揃えにし、右端を題の右端（175）に揃えて左右の余白を同じ 8px にする（画面の掃き出し N1） */
+.hq__case-number,
+.hq__case-cost {
+    top: 2px;
+}
+/* 番号は最長「営業-10-001」（12px で 67px）。申請額は右揃えで最長「12億3,000万ドル」（93px）。字は 12px 未満にしない（tokens.md） */
+.hq__case-number {
+    width: 68px;
+}
+.hq__case-cost {
+    left: 75px;
+    width: 100px;
+}
+/* 札の題は申請額の行（2〜19）の下から 1 行ずつ。2 行に折れる長い題が申請額に重なった（PrologueCheck の字の検査）。2 行目は 14px 下に置き、札の内側（約 49px）の下枠から離す */
+.hq__case-title {
+    top: 18px;
+    height: 17px;
+}
+.hq__case-title--2 {
+    top: 32px;
+}
+
+/* 実施状況の紙: 見込みの 2 行目が紙の下端で切れた。見出し・題・区切りの行を詰め、見込みの 2 行（窓 184 の中）を紙の内側に収める（字は変えない） */
+.hq__report-row--state {
+    top: 55px;
+}
+.hq__report-row--2 {
+    top: 72px;
+}
+.hq__report-row--3 {
+    top: 89px;
+}
+.hq__report-row--4 {
+    top: 124px;
+}
+.hq__report-row--5 {
+    top: 140px;
+}
+
+/* 秘書の案内の箱を 26px 高くした分、判断記録の入口と、その下の紙・箱を 26px 下げる。警告の札は箱より上なので動かさない。回覧の束は HqProposalView が inline で下の帯（492）の手前に置く（336〜486）ので動かさない（26px 下げると帯に食い込む）。 */
+.hq__right-reference {
+    top: 196px;
+}
+.hq__right-reference--tall {
+    height: 216px;
+}
+.hq__right-reference--tall .hq__right-reference-scroll {
+    height: 150px;
+}
+.hq__outcome-box {
+    top: 196px;
+}
+
+/* 頁送りの矢印は幅 48 以上（docs/ui/tokens.md:62「頁送りは 32 高・48 幅以上」）。箱の内側 218 に 8 + 48 + 範囲 106 + 48 + 8 */
+.hq__tray-arrow--prev {
+    left: 8px;
+    width: 48px;
+}
+.hq__tray-arrow--next {
+    left: 162px;
+    width: 48px;
+}
+.hq__tray-range {
+    left: 56px;
+    width: 106px;
+}
+
+/* 本社の机の右の回覧の束（段 A）。位置は案（撮影で確かめる）。右の欄の空き（y 256〜492）に置く */
+.hq__circ-tray {
+    position: absolute;
+    left: 724px;
+    top: 256px;
+    width: 220px;
+    height: 126px;
+}
+/* 判子置き: 承認・差し戻し・却下の釦（view の top 356・高さ 28・x 242〜586）を載せる浅い木の皿。下の帯（view 412）に掛からない高さ */
+.hq__stamp-tray {
+    position: absolute;
+    left: 234px;
+    top: 349px;
+    width: 360px;
+    height: 39px;
+    background-image: url("project://database/Assets/Art/Textures/stamp-tray.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.hq__circ-tray-art {
+    position: absolute;
+    left: -8px;
+    top: -4px;
+    width: 236px;
+    height: 134px;
+    background-image: url("project://database/Assets/Art/Textures/circ-tray.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.hq__circ-heading {
+    position: absolute;
+    left: 9px;
+    top: 5px;
+    width: 200px;
+    height: 20px;
+    font-size: 13px;
+    color: var(--text-on-dark-gold);
+}
+.hq__circ-tab {
+    position: absolute;
+    left: 6px;
+    width: 204px;
+    height: 36px;
+    overflow: hidden;
+    white-space: normal;
+    background-color: var(--surface-paper);
+    border-width: 1px;
+    border-color: var(--line-stone);
+    color: var(--text-soft);
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    border-radius: var(--radius-control);
+}
+.hq__circ-tab--0 { top: 22px; }
+.hq__circ-empty { position: absolute; left: 10px; top: 30px; width: 200px; height: 22px; font-size: 14px; color: var(--text-on-dark-gold); }
+.hq__circ-empty-note { position: absolute; left: 10px; top: 56px; width: 200px; height: 36px; font-size: 12px; white-space: normal; color: var(--text-on-dark-gold); }
+.hq__circ-tab--1 { top: 62px; }
+.hq__circ-arrow { position: absolute; top: 102px; width: 28px; height: 20px; }
+.hq__circ-arrow--prev { left: 6px; }
+.hq__circ-arrow--next { left: 182px; }
+.hq__circ-range { position: absolute; left: 40px; top: 102px; width: 140px; height: 20px; font-size: 12px; color: var(--text-on-dark-gold); -unity-text-align: middle-center; }
+.hq__circ-layer { position: absolute; left: 0px; top: 0px; width: 960px; height: 540px; background-color: transparent; }
+.hq__circ-close { position: absolute; border-radius: 16px; }
+.hq__circ-paper-prev { position: absolute; left: 710px; top: 404px; width: 40px; height: 56px; }
+.hq__circ-paper-next { position: absolute; left: 880px; top: 404px; width: 40px; height: 56px; }
+.hq__circ-paper-count { position: absolute; left: 754px; top: 430px; width: 112px; height: 24px; font-size: 14px; color: var(--text-soft); -unity-text-align: middle-center; }
+
+/* 本社の机の回覧の既読の一覧（段 B）。位置は案（撮影で確かめる） */
+.hq__circ-read-frame { position: absolute; left: 0px; top: 0px; width: 702px; height: 358px; background-color: var(--surface-paper); border-width: 1px; border-color: var(--line-stone); }
+.hq__circ-read-heading { position: absolute; left: 24px; top: 20px; width: 400px; height: 24px; font-size: 16px; color: var(--text-soft); }
+.hq__circ-read-empty { position: absolute; left: 24px; top: 96px; width: 512px; height: 24px; font-size: 14px; color: var(--text-soft); }
+/* 見出しの left は行の字の left に 25 を足した値（行の left 24 と行の枠 1px）。見出しと行の字の x を合わせ、どちらも左寄せにする */
+.hq__circ-read-column { position: absolute; top: 60px; height: 18px; font-size: 12px; color: var(--text-muted); -unity-text-align: middle-left; }
+.hq__circ-read-column--title { left: 33px; width: 262px; }
+.hq__circ-read-column--deadline { left: 303px; width: 160px; }
+.hq__circ-read-column--state { left: 471px; width: 70px; }
+/* 行は Button なので既定の余白（margin・padding）を 0 にし、行の字の x を見出しと合わせる */
+.hq__circ-read-row { position: absolute; left: 24px; width: 540px; height: 46px; margin: 0px; padding: 0px; background-color: var(--surface-paper); border-width: 1px; border-color: var(--line); border-radius: var(--radius-control); }
+.hq__circ-read-row--0 { top: 80px; }
+.hq__circ-read-row--1 { top: 128px; }
+.hq__circ-read-row--2 { top: 176px; }
+.hq__circ-read-row--3 { top: 224px; }
+.hq__circ-read-row--4 { top: 272px; }
+/* 行の字は Button の中央寄せを継がないよう左寄せを明示する。右端の「›」は押すと本文が開く印（人事情報の札の「›」と同じ 16px 太字） */
+.hq__circ-read-cell { position: absolute; top: 14px; height: 18px; font-size: 12px; color: var(--text-soft); -unity-text-align: middle-left; }
+.hq__circ-read-cell--title { left: 8px; width: 262px; }
+.hq__circ-read-cell--deadline { left: 278px; width: 160px; }
+.hq__circ-read-cell--state { left: 446px; width: 70px; }
+.hq__circ-read-go { position: absolute; left: 516px; top: 13px; width: 16px; height: 20px; font-size: 16px; color: var(--text-soft); -unity-font-style: bold; -unity-text-align: middle-center; }
+.hq__circ-read-range { position: absolute; left: 301px; top: 330px; width: 100px; height: 20px; font-size: 12px; -unity-text-align: middle-center; }
+.hq__circ-read-arrow--prev { left: 260px; top: 326px; }
+.hq__circ-read-arrow--next { left: 442px; top: 326px; }
+
+.hq__decision--approve {
+    background-color: var(--surface-cool-indigo);
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    color: var(--text-indigo);
+    -unity-font-style: bold;
+}
+.hq__decision--return {
+    background-color: var(--surface-warn-soft);
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink);
+    border-left-color: var(--line-ink);
+    color: var(--text-body);
+    -unity-font-style: normal;
+}
+.hq__decision--reject {
+    background-color: var(--surface-rule);
+    border-top-color: var(--line-sage);
+    border-right-color: var(--line-sage);
+    border-bottom-color: var(--line-sage);
+    border-left-color: var(--line-sage);
+    color: var(--text-body);
+    -unity-font-style: normal;
+}
+/* 文字と記号の色: 承認=印の朱・差し戻し=操作位置の茶・却下=墨（tokens.md の色表・20261124-44bbad7d）。保留は記号なしの墨 */
+.hq__decision--approve { color: var(--text-seal); }
+.hq__decision--return { color: var(--text-warn); }
+.hq__decision--reject { color: var(--text-body); }
+.hq__decision--hold { color: var(--text-soft); }
+.hq__decision--approve .hq__decision-name { color: var(--text-seal); }
+.hq__decision--return .hq__decision-name { color: var(--text-warn); }
+.hq__decision--reject .hq__decision-name { color: var(--text-body); }
+.hq__decision--hold .hq__decision-name { color: var(--text-soft); }
+.hq__decision--approve .decision-mark { color: var(--text-seal); }
+.hq__decision--return .decision-mark { color: var(--text-warn); }
+.hq__decision--reject .decision-mark { color: var(--text-body); }
+.hq__decision.is-selected .decision-mark { color: var(--text-on-dark-gold); }
+.hq__decision { flex-direction: row; justify-content: center; align-items: center; }
+/* 記号と字を中央に横並びにする（字の札は既定で幅いっぱいの絶対配置） */
+.hq__decision .hq__decision-name { position: relative; left: auto; top: auto; width: auto; height: auto; white-space: nowrap; flex-shrink: 0; }
+/* 「条件付き承認」は記号と並ぶと幅が足りず 2 行に折れ、釦の地（高さ 32）から出ていた（PrologueCheck の地のはみ出し）。1 行に保つ */
+.hq__decision--approve:hover { background-color: var(--surface-cool); }
+.hq__decision--return:hover { background-color: var(--surface-paper); }
+.hq__decision--reject:hover { background-color: var(--surface-binder); }
+.hq__decision--approve.is-selected,
+.hq__decision--return.is-selected,
+.hq__decision--reject.is-selected {
+    color: var(--text-on-dark-gold);
+    background-color: var(--surface-band-indigo);
+    border-top-color: var(--line-ink-dark);
+    border-right-color: var(--line-ink-dark);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink-dark);
+    -unity-font-style: bold;
+}
+.hq__decision--approve.is-selected .hq__decision-name,
+.hq__decision--return.is-selected .hq__decision-name,
+.hq__decision--reject.is-selected .hq__decision-name { color: var(--text-on-dark-gold); }
+.hq__decision--approve.is-selected:hover,
+.hq__decision--return.is-selected:hover,
+.hq__decision--reject.is-selected:hover { background-color: var(--surface-band-indigo); }
+
+.hq__decision,
+.hq__right-entry,
+.hq__table-primary,
+.hq__footer-main,
+.hq__tray-prev,
+.hq__tray-next,
+.hq__paper-prev,
+.hq__paper-next,
+.hq__circ-arrow,
+.hq__circ-paper-prev,
+.hq__circ-paper-next,
+.hq__circ-read-arrow--prev,
+.hq__circ-read-arrow--next {
+    border-radius: var(--radius-control);
+    border-width: 2px;
+    border-bottom-width: 5px;
+}
+
+.hq__right-entry,
+.hq__tray-prev,
+.hq__tray-next,
+.hq__paper-prev,
+.hq__paper-next,
+.hq__circ-arrow,
+.hq__circ-paper-prev,
+.hq__circ-paper-next,
+.hq__circ-read-arrow--prev,
+.hq__circ-read-arrow--next {
+    background-color: var(--surface-paper);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+}
+
+.hq__right-entry:hover,
+.hq__tray-prev:hover,
+.hq__tray-next:hover,
+.hq__paper-prev:hover,
+.hq__paper-next:hover,
+.hq__circ-arrow:hover,
+.hq__circ-paper-prev:hover,
+.hq__circ-paper-next:hover,
+.hq__circ-read-arrow--prev:hover,
+.hq__circ-read-arrow--next:hover {
+    background-color: var(--surface-cool);
+}
+
+.hq__right-entry:active,
+.hq__tray-prev:active,
+.hq__tray-next:active,
+.hq__paper-prev:active,
+.hq__paper-next:active,
+.hq__circ-arrow:active,
+.hq__circ-paper-prev:active,
+.hq__circ-paper-next:active,
+.hq__circ-read-arrow--prev:active,
+.hq__circ-read-arrow--next:active {
+    background-color: var(--surface-cool);
+}
+
+.hq__table-primary {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    color: var(--text-on-primary);
+}
+
+.hq__table-primary:hover {
+    background-color: var(--action-primary-hover);
+}
+
+.hq__table-primary:active {
+    background-color: var(--action-primary-active);
+}
+
+.hq__decision:active,
+.hq__right-entry:active,
+.hq__table-primary:active,
+.hq__footer-main:active,
+.hq__tray-prev:active,
+.hq__tray-next:active,
+.hq__paper-prev:active,
+.hq__paper-next:active,
+.hq__circ-arrow:active,
+.hq__circ-paper-prev:active,
+.hq__circ-paper-next:active,
+.hq__circ-read-arrow--prev:active,
+.hq__circ-read-arrow--next:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    translate: 0 0;
+}
+
+.hq__right-entry > .unity-button__text {
+    color: var(--text-strong);
+}
+
+.hq__tray-prev > .unity-button__text,
+.hq__tray-next > .unity-button__text,
+.hq__paper-prev > .unity-button__text,
+.hq__paper-next > .unity-button__text,
+.hq__circ-arrow > .unity-button__text,
+.hq__circ-paper-prev > .unity-button__text,
+.hq__circ-paper-next > .unity-button__text,
+.hq__circ-read-arrow--prev > .unity-button__text,
+.hq__circ-read-arrow--next > .unity-button__text {
+    color: var(--text-strong);
+}
+
+.hq__table-primary > .unity-button__text {
+    color: var(--text-strong);
+}
+
+/* 縁の交換による沈みに、既存の文字移動を重ねない。 */
+.hq__decision:active > .unity-button__text,
+.hq__right-entry:active > .unity-button__text,
+.hq__table-primary:active > .unity-button__text,
+.hq__footer-main:active > .unity-button__text,
+.hq__tray-prev:active > .unity-button__text,
+.hq__tray-next:active > .unity-button__text,
+.hq__paper-prev:active > .unity-button__text,
+.hq__paper-next:active > .unity-button__text,
+.hq__circ-arrow:active > .unity-button__text,
+.hq__circ-paper-prev:active > .unity-button__text,
+.hq__circ-paper-next:active > .unity-button__text,
+.hq__circ-read-arrow--prev:active > .unity-button__text,
+.hq__circ-read-arrow--next:active > .unity-button__text {
+    translate: 0 0;
+}
+
+.hq__control {
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    color: var(--text-strong);
+}
+.hq__control:hover { background-color: var(--surface-cool); }
+.hq__control:active {
+    background-color: var(--surface-cool);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    translate: 0 0;
+}
+.hq__control:active > .unity-button__text,
+.hq__case-card:active > .hq__case-number,
+.hq__case-card:active > .hq__case-title { translate: 0 0; }
+
+.hq__control.hq__table-primary {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    color: var(--text-on-primary);
+}
+.hq__control.hq__table-primary:hover { background-color: var(--action-primary-hover); }
+.hq__control.hq__table-primary:active { background-color: var(--action-primary-active); }
+
+/* 却下は地の色だけ分け（3 択を同じ色にしない）、縁は押せる物の藍にそろえる。淡い茶の縁では押せないボタンに見えた（ur75 の Terra 検収・play-intent の押せる物は藍か金の縁） */
+.hq__control.hq__decision--reject {
+    background-color: var(--surface-desk);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    color: var(--text-body);
+}
+.hq__control.hq__decision--reject:hover { background-color: var(--surface-sheet); }
+.hq__control.hq__decision--reject:active { background-color: var(--surface-binder); }
+.hq__control.hq__decision.is-selected {
+    background-color: var(--surface-band-indigo);
+    border-color: var(--line-ink-dark);
+    border-bottom-color: var(--line-ink-dark);
+}
+.hq__control.hq__decision.is-selected:hover { background-color: var(--surface-band-indigo); }
+.hq__control.hq__decision.is-selected:active { background-color: var(--surface-band-indigo); }
+
+.hq__control.hq__case-card { background-image: none; }
+.hq__control.hq__case-card:hover,
+.hq__control.hq3d-speech:hover,
+.hq__control.hq3d-speech:active,
+.hq__control.hq3d-speech:focus {
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+}
+.hq__control.hq3d-speech:focus { background-color: var(--surface-paper); }
+.hq__control.hq3d-speech:hover { background-color: var(--surface-cool); }
+.hq__control.hq3d-speech:active { background-color: var(--surface-cool); }
+.hq__control.hq3d-speech:active > .hq3d-speech-body,
+.hq__control.hq3d-speech:active > .hq3d-speech-mark { translate: 0 0; }
+.hq__control.hq3d-speech > .hq3d-speech-mark { margin-bottom: 6px; }
+.hq__control.hq3d-speech > .hq3d-speech-tail { background-color: var(--surface-paper); border-color: var(--line-ink); }
+.hq__control.hq3d-speech:hover > .hq3d-speech-tail { background-color: var(--surface-cool); }
+.hq__control.hq3d-speech:active > .hq3d-speech-tail { background-color: var(--surface-cool); }
+.hq__control.hq__tray-prev,
+.hq__control.hq__tray-next { border-radius: var(--radius-control); }
+.hq__control.hq__paper-prev,
+.hq__control.hq__paper-next { border-radius: var(--radius-control); }
+.hq__control.hq__proposal-cover-open,
+.hq__control.hq__note-option,
+.hq__control.hq__note-read,
+.hq__control.hq__table-reference,
+.hq__control.hq__consultation-open { border-radius: var(--radius-control); }
+/* 下の帯の左は今年度の目標（〜274px）。理由の一言はその右から */
+.hq__decision-explanation { left: 284px; }
+.hq__control.hq__decision-approve,
+.hq__control.hq__decision-return { border-radius: var(--radius-control); }
+.hq__control.hq__circ-arrow { border-radius: var(--radius-control); }
+
+.hq__control.hq__decision,
+.hq__control.hq__case-card,
+.hq__control.hq__circ-tab,
+.hq__control.hq__circ-paper-prev,
+.hq__control.hq__circ-paper-next,
+.hq__control.hq__circ-read-row,
+.hq__control.hq__right-entry--dismissal {
+    border-radius: var(--radius-control);
+}
+.hq__control.hq__circ-tab { border-bottom-width: 3px; }
+.hq__control.hq__circ-tab:active { border-top-width: 3px; }
+.hq__control.hq__footer-main,
+.hq__control.hq__table-primary { border-radius: var(--radius-control); }
+.hq__control.hq__proposal-cover-open,
+.hq__control.hq__note-option,
+.hq__control.hq__note-read,
+.hq__control.hq__decision-approve,
+.hq__control.hq__decision-return,
+.hq__control.hq__consultation-open,
+.hq__control.hq__table-reference,
+.hq__control.hq__table-primary,
+.hq__control.hq__meeting-secondary,
+.hq__control.hq__paper-prev,
+.hq__control.hq__paper-next,
+.hq__control.hq__right-entry,
+.hq__control.hq__circ-tab { padding-left: 8px; padding-right: 8px; }
+
+/* 経営会議を開く（副の見た目・未決のあいだ・20261111-88cd7002）: 押せる物は藍の縁・cream の地（ui-policy 原則 1・play-intent の色の役割）。
+   .hq__control の既定の hover（#EAEFF0）と押下（#DEE6E7）の灰青に落とさないよう、この 1 か所で状態ごとの地を決める */
+.hq__control.hq__meeting-secondary {
+    background-color: var(--surface-sheet);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 3px;
+    border-left-width: 1px;
+    border-top-color: var(--line-cool);
+    border-right-color: var(--line-cool);
+    border-bottom-color: var(--line-cool);
+    border-left-color: var(--line-cool);
+    color: var(--text-body-indigo);
+    -unity-font-style: bold;
+}
+.hq__control.hq__meeting-secondary:hover { background-color: var(--surface-sheet); }
+.hq__control.hq__meeting-secondary:active {
+    background-color: var(--surface-binder);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+/* 財務の説明の窓（層 2）。_view の原点は画面の (0, 80) なので top 8 が画面の 88。外枠 368・88・576×376、内側の余白 24（design.md §1） */
+.hq__finance-help { position: absolute; left: 144px; top: 8px; width: 648px; height: 376px; }
+/* 年度計画は 16px の金額欄が横に並ぶ幅を取り、画面の中央に置く */
+/* 帯の説明の窓の層（_root の一番上）。.hq__view と同じ位置に置き、中の窓と幕は _view の中と同じ座標で出す */
+.hq__header-help-layer { position: absolute; left: 0px; top: 80px; width: 960px; height: 460px; }
+.hq__plan-help { position: absolute; left: 144px; top: 8px; width: 648px; height: 376px; }
+/* 窓の高さは柱の数（1〜3 本）で決める。柱ごとに 3 行（名前と状態・基準→目標・今の値）で、3 本のときは損失の懸念の行まで入る高さ */
+.hq__plan-help--n1 { height: 280px; }
+.hq__plan-help--n2 { height: 364px; }
+.hq__plan-help--n3 { height: 440px; }
+/* unityroom 版の上場までの道のりと解職までの 2 行（AppHeader.ShowcaseRoadLines）の分。柱 3 本は上場後だけなので 16 期の間は n1・n2 だけ（AnnualReview の PillarCount） */
+.hq__plan-help--road.hq__plan-help--n1 { height: 336px; }
+.hq__plan-help--road.hq__plan-help--n2 { height: 420px; }
+.hq__plan-help-body { position: absolute; left: 24px; right: 24px; top: 84px; flex-direction: column; }
+.hq__plan-help-row { flex-direction: row; align-items: center; margin-top: 12px; }
+.hq__plan-help-name { font-size: 18px; -unity-font-style: bold; color: var(--color-ink); white-space: nowrap; }
+.hq__plan-help-state { margin-left: 16px; font-size: 16px; -unity-font-style: bold; color: var(--color-ink); white-space: nowrap; }
+.hq__plan-help-line { margin-top: 4px; font-size: 16px; color: var(--color-ink); white-space: nowrap; }
+.hq__plan-help-wrap { white-space: normal; }
+
+/* 稟議の重ね窓（hq__view--reading）。座標は view の内側（画面の y から 80 を引く）。窓は 944×404（画面 y 86〜490・下の帯 492 の上）。左に紙、右（x 506〜948）に判断と決裁欄 */
+.hq__reading-scrim { position: absolute; left: 0; top: 0; width: 960px; height: 412px; background-color: var(--overlay-dark-60); }
+.hq__reading-frame {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    width: 944px;
+    height: 404px;
+    border-width: 1px;
+    border-color: var(--line-soft);
+    background-image: url("project://database/Assets/Art/Textures/paper-surface.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-left: 32;
+    -unity-slice-right: 32;
+    -unity-slice-top: 32;
+    -unity-slice-bottom: 32;
+    -unity-slice-scale: 0.5px;
+}
+.hq__view--reading .hq__proposal-paper--desk { left: 22px; top: 18px; }
+.hq__view--reading .hq__stamp-tray { display: none; }
+/* 判断は 4 つ（承認・条件付き承認・差し戻し／次期まで保留・却下）。指で押し間違えないよう高さ 44・間 8（20261202-5c23c528 の B2）。幅 101（「✓ 条件付き承認」14px の太字で 97px）。
+   下の「承認できない理由」（top 62）に当たらないよう上端を 14 に上げる */
+.hq__view--reading .hq__decision { top: 14px; width: 101px; height: 44px; }
+.hq__view--reading .hq__decision-0 { left: 506px; }
+.hq__view--reading .hq__decision-1 { left: 615px; }
+.hq__view--reading .hq__decision-2 { left: 724px; }
+.hq__view--reading .hq__decision-3 { left: 833px; }
+.hq__view--reading .hq__outcome-box { left: 506px; top: 98px; }
+.hq__view--reading .hq__consultation-summary { left: 730px; top: 98px; }
+.hq__view--reading .hq__table-secretary { left: 730px; top: 98px; }
+.hq__view--reading .hq__table-stamp-reason { left: 506px; top: 62px; width: 284px; height: 40px; }
+.hq__view--reading .hq__table-stamp-reason-line { top: 0; width: 268px; height: 38px; white-space: normal; -unity-text-align: middle-left; }
+/* 承認を断る理由の頭の行（読む画面だけ・机の画面の箱は 1 行なので出さない） */
+.hq__table-stamp-reason-head { display: none; }
+.hq__view--reading .hq__table-stamp-reason-head { display: flex; position: absolute; left: var(--space-8); top: var(--space-4); font-size: var(--font-size-caption); -unity-font-style: bold; color: var(--text-negative); }
+.hq__view--reading .hq__table-stamp-reason--headed .hq__table-stamp-reason-line { top: var(--space-16); height: var(--space-24); }
+.hq__seal-box {
+    position: absolute;
+    left: 506px;
+    top: 248px;
+    width: 440px;
+    height: 124px;
+    border-width: 1px;
+    border-color: var(--line-stone);
+    background-color: var(--surface-paper);
+    border-radius: var(--radius-panel);
+}
+.hq__seal-heading { position: absolute; left: 12px; top: 8px; font-size: 13px; -unity-font-style: bold; color: var(--text-body-indigo); }
+.hq__seal-target {
+    position: absolute;
+    left: 12px;
+    top: 32px;
+    width: 96px;
+    height: 80px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+}
+.hq__seal-target-frame {
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    width: 80px;
+    height: 60px;
+    border-width: 2px;
+    border-color: var(--line-warn);
+    border-radius: var(--radius-tag);
+    opacity: 0.85;
+    background-color: var(--overlay-warn-10);
+}
+.hq__seal-target:hover > .hq__seal-target-frame { opacity: 1; }
+.hq__seal-stamp { left: 12px; top: 13px; }
+/* 字の幅は決裁欄の右の縁まで（440 − 124 − 12）。幅が無いと訳の長い「条件付き承認を押印」（ru 369px）が欄の外へ出た。1 行のまま Terms.Fit が縮める */
+.hq__seal-label { position: absolute; left: 124px; top: 46px; width: 304px; white-space: nowrap; font-size: 18px; -unity-font-style: bold; color: var(--text-warn); }
+.hq__seal-label--approve { color: var(--text-seal); }
+.hq__seal-label--reject { color: var(--text-body); }
+.hq__seal-hint { position: absolute; left: 124px; top: 74px; font-size: 12px; color: var(--text-wood); }
+.hq__seal-return { position: absolute; left: 12px; top: 40px; width: 220px; height: 40px; }
+.hq__finance-help-title { position: absolute; left: 24px; top: 24px; width: 466px; height: 44px; }
+.hq__finance-help-close { position: absolute; right: 26px; top: 24px; width: 44px; height: 44px; }
+.hq__finance-cash, .hq__finance-secured, .hq__finance-usable { position: absolute; top: 76px; width: 184px; height: 72px; }
+.hq__finance-cash { left: 24px; }
+/* 帯の並び（現金・使える額・確保済）と同じ順（タスク 20261118-73e1fe2c） */
+.hq__finance-usable { left: 224px; }
+.hq__finance-secured { left: 424px; }
+/* 下の段の確保額・単位も上の 3 語と同じ形（語の下に説明）。上の段の下端 148 から 16 あけた段に、同じ列の左端 24・224 で置く（画面の掃き出し N5） */
+.hq__finance-amount, .hq__finance-unit { position: absolute; top: 164px; width: 184px; height: 72px; }
+.hq__finance-amount { left: 24px; }
+.hq__finance-unit { left: 224px; }
+.hq__finance-entry { position: absolute; left: 24px; top: 306px; width: 224px; height: 44px; }
+
+/* 稟議の紙の目標の印（申請額の行の右寄せ）。位置だけ。字と色は hq__paper-fact */
+.hq__paper-goal-mark {
+    left: 11px;
+    top: 67px;
+    width: 442px;
+    -unity-text-align: middle-right;
+}
+
+/* 稟議書の頁送り（54 点の 211）。本文の窓（上 76px・最大 221px）の下 34px に、人事情報と同じ左右の釦を置く */
+.hq__paper-footer-line.hq__desk-pager-line {
+    left: 12px;
+    top: 270px;
+    width: 446px;
+}
+.hq__paper-prev.hq__desk-pager,
+.hq__paper-next.hq__desk-pager {
+    top: 274px;
+    height: 27px;
+}
+.hq__paper-prev.hq__desk-pager {
+    left: 12px;
+}
+.hq__paper-next.hq__desk-pager {
+    left: 340px;
+    width: 118px;
+}
+.hq__paper-page-number.hq__desk-page-number {
+    left: 186px;
+    top: 279px;
+    width: 92px;
+    -unity-text-align: middle-center;
+}
+
+/* 見込みの表の評価と値・合議の行の肯定・否定の色（共通の .tone--* を、字の色を持つ行の規則に重ねる） */
+.hq__forecast-cell.tone--positive, .hq__scroll-line.tone--positive { color: var(--color-green); -unity-font-style: bold; }
+.hq__forecast-cell.tone--negative, .hq__scroll-line.tone--negative { color: var(--color-vermilion); -unity-font-style: bold; }
+
+/* 項目名と中身の 2 列の行（HqProposalView.AddFieldLine）。行の高さは本文と同じ 17px。項目名は控えめの色 */
+.hq__field-row { flex-direction: row; height: 17px; width: 100%; }
+.hq__table-scroll .hq__field-row .hq__field-label { width: 60px; flex-shrink: 0; color: var(--color-text-muted); }
+.hq__table-scroll .hq__field-row .hq__field-value { width: auto; flex-grow: 1; flex-shrink: 1; }
+
+/* 書類の状態の右上の起案者の顔（HqProposalView.AddStatusLines）。頭の行に重ねて置き、押すと人事情報が開く */
+.hq__proposer-face { position: absolute; right: 4px; top: 0; width: 52px; height: 52px; margin: 0; padding: 0; border-width: 0; background-color: transparent; }
+.hq__proposer-face:hover { opacity: 0.85; }
+/* 未決箱の見出しの右の切り替え（判断待ち・対応済。見た目は Parts.uss の parts-segment） */
+.hq__tray-mode {
+    left: 146px;
+    top: 10px;
+    width: 52px;
+    height: 22px;
+}
+/* 年度計画の窓: 柱ごとの 2 行目を決まった幅の札に分けて縦に揃える・見込みの語の色は帯の札と同じ 3 段 */
+.hq__plan-help-cells { flex-direction: row; margin-top: 4px; }
+.hq__plan-help-cells > .hq__plan-help-line { margin-top: 0; }
+.hq__plan-help-key { color: var(--color-text-muted); }
+/* 億・万を併記した基準値と目標値の間隔を確保し、年度計画の各行を揃える */
+.hq__footer-goal { width: 484px; flex-direction: column; justify-content: center; }
+.hq__footer-goal-line { margin: 0; padding: 0; height: 15px; color: var(--text-on-dark-gold); font-size: 12px; white-space: nowrap; -unity-text-align: middle-left; }
+.hq__footer-goal-row { flex-direction: row; }
+.hq__footer-goal-name { width: 84px; flex-shrink: 0; }
+.hq__footer-goal-now { width: 190px; flex-shrink: 0; }
+.hq__footer-goal-target { width: 210px; flex-shrink: 0; }
+/* 序章の回覧の紙（台本の 1 枚）。枠は回覧の台帳の紙と同じ */
+.hq__script-circ-title { position: absolute; left: 24px; top: 56px; width: 640px; height: 26px; font-size: 18px; -unity-font-style: bold; color: var(--text-soft); }
+.hq__script-circ-line { position: absolute; left: 24px; width: 640px; height: 22px; font-size: 14px; color: var(--text-soft); }
+.hq__script-circ-stamp { position: absolute; left: 24px; top: 200px; width: 200px; height: 40px; }
+
+/* 表紙を出している札（選択中）: 縁を金の太い線にする（会議の今の議題の金と同じ色・#37 の A-03）。左だけ太くすると額の字が右端で切れた */
+.hq__case-card.hq__case-card--cover,
+.hq__case-card.hq__case-card--cover:hover {
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-left-width: 3px;
+    border-top-color: var(--color-gold);
+    border-right-color: var(--color-gold);
+    border-bottom-color: var(--color-gold);
+    border-left-color: var(--color-gold);
+}
+
+/* 秘書を呼ぶ（SecretaryTalk.CallButton）と、秘書に頼んだ稟議の札の印（社長指示）。見た目は Parts.uss、ここは置き場だけ */
+.hq__secretary-call { position: absolute; right: 16px; top: 4px; flex-direction: row; align-items: center; }
+/* 稟議の紙を読んでいる間は決裁の列（画面の上 100〜132）の下に置く（画面の案 版 11 の稟議の紙の場面も決裁の列の下） */
+.hq__view--reading .hq__secretary-call { top: 64px; }
+/* 鈴は Fluent UI System Icons の alert-24-regular（MIT・Assets/Art/Icons）。ユーザーの答え 20261121-f0c011c2「Microsoft のアセットにもない？」 */
+.hq__secretary-bell { width: 20px; height: 20px; margin-right: 6px; background-image: url("project://database/Assets/Art/Icons/alert-24-regular-ink.svg"); }
+/* 札の右下の付箋（題の 2 行目の右の空き）。共通の札より小さく（字は補足の大きさ）。札の内側の .hq__case-card で絞って共通の .parts-tag の寸法に勝たせる */
+.hq__case-card .hq__case-mark { position: absolute; right: 6px; bottom: 4px; padding: 0 var(--space-4); font-size: var(--font-size-caption); }
+
+/* 机の引き出しの札（MisconductDrawer）。秘書を呼ぶの左（幅 120px 前後＋右 16px）に並べ、稟議の紙を読んでいる間は同じく決裁の列の下へ下げる */
+.hq__drawer-tab { position: absolute; right: 152px; top: 4px; }
+.hq__view--reading .hq__drawer-tab { top: 64px; }
+.hq__drawer-scroll { max-height: 280px; }
+.hq__drawer-scroll .parts-definition { margin-bottom: var(--space-8); }
+.hq__drawer-guide { margin-top: var(--space-8); font-size: var(--font-size-body); color: var(--color-ink); white-space: nowrap; }
+
+/* 判断の札の列（HqProposalView.BuildDecisionRow）。札の幅は字の長さで決まり、無い札の分は詰めて列の幅いっぱいに伸ばす。「条件付き承認」が罫に接した（A14）・条件付き承認が無いと承認と差し戻しの間が空いた（A18） */
+.hq__view--reading .hq__decision-row {
+    position: absolute;
+    left: 506px;
+    top: 20px;
+    width: 440px;
+    height: 32px;
+    flex-direction: row;
+}
+.hq__view--reading .hq__decision-row .hq__decision {
+    position: relative;
+    left: 0px;
+    top: 0px;
+    width: auto;
+    flex-grow: 1;
+    /* 訳が長いと札の合計が列の幅を超え、却下が画面の右端の外へ出た（英語で約 23px・20261208-8c110ff4）。列の中で縮め、字は Terms.Fit が縮める */
+    flex-shrink: 1;
+    min-width: 0;
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+    margin-right: var(--space-4);
+}
+.hq__view--reading .hq__decision-row .hq__decision:last-child { margin-right: var(--space-0); }
+/* 札が縮んだとき字の箱も縮め、Terms.Fit が字を縮める（字の箱が縮まないとドイツ語で字が隣の札に当たった） */
+.hq__view--reading .hq__decision-row .hq__decision-name { flex-shrink: 1; min-width: 0; overflow: hidden; }
+
+/* 候補の札: 見出しと最初の札、札と札の間を空ける（見出しの字の下が札の枠に隠れ・札の行間が 2px だった）。3 人で 24px 増えるが、候補の頁は 8 行（136）＋24 で窓（170）に入る */
+.hq__table-scroll .parts-candidate--head { margin-top: var(--space-4); }
+.hq__table-scroll .parts-candidate--detail { margin-bottom: var(--space-4); }
+/* 選んだ札だけ左の縁が 3px で、字が右へ 2px ずれた（画面の掃き出し N7）。どの札も左の縁を 2px にして字の左端をそろえる */
+.hq__table-scroll .parts-candidate,
+.hq__table-scroll .parts-candidate--selected { border-left-width: var(--border-state); }
+
+/* 決裁欄の説明字は本文の大きさ（12px では小さいと言われた） */
+.hq__seal-hint { font-size: var(--font-size-body); }

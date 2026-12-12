@@ -1,0 +1,595 @@
+{
+  "version": 4,
+  "files": {
+    "unity/CarrierMock/Assets/UI/Amend/AmendView.cs": [
+      "ed1a7fd71a4cff44"
+    ],
+    "unity/CarrierMock/Assets/UI/Amend/Resources/Amend/Amend.uss": [
+      "089a5467f7f1a4e1", "08c2958ffeda7819", "0aff0d71cfd05905", "147c2e3303e35d5d", "16d8488997b860b8",
+      "23a1c43e35676559", "292d7264c2d5ac73", "295b22ce94ceaca2", "2ad10a24a7535fe2", "3189702af8c9731e", "3caee9753d51b397", "3de25f2173ae8513", "4035c57cae120733",
+      "40ce1f96df6271e9", "4cf43cdff2e2b0a4", "6060864165002838", "61fdebdbb363f170", "62f1333a7a354822", "70277d96b86543f5", "762612a0cf81f0a6",
+      "8d6e0ec6961d227a", "9285f7f206c61b3e", "95c5eec3eb1fcef7", "ad7a29000bdba87b", "b01e970fb7a8fa13", "c64735b83309ca25", "c76ed49f3b8eb0e6", "cbf037442fa0e26d",
+      "cc5812d7902d32ce", "ccc7fd5758efbb3f", "d2b317e613e99703", "d3a95004f9366980", "d63b09148deaf275", "d67f51a4b561afbd", "da07bce65d5f348c", "e0ad101adacc5ad8",
+      "ef0dbf242af6cfe4", "ef516e36ef1e791c", "f2a89fa145e40538", "f5606f1aef8e48c4", "fb725d6db10cd7b7"
+    ],
+    "unity/CarrierMock/Assets/UI/Area/AreaView.cs": [
+      "37147d86218723df", "8e1093731aca8160", "995076bbd964d0c8", "dd5abb00302f959c"
+    ],
+    "unity/CarrierMock/Assets/UI/Area/Resources/Area/Area.uss": [
+      "00cebe94467daf89", "032c905e3a984dd6", "074ab957032c516d", "090b10cb7acba21b", "0984a362c681a024", "09c98547a7e21e32", "0a9c12b55f366272", "0d1dd2dfae4d8aa8",
+      "0d6ae75bb14cf1a3", "0e47f3332b50a689", "0ee6cdc04e7e0c48", "12bef617b2c2727c", "1b41b3d6620bbd1a", "1b78ff56043d1304",
+      "1ecb0741509e96e2", "1f4a8cf44665c6ed", "2044c36ceb9956f7", "205db6529e69621c", "2334cb2bd15febe3", "2417f0c603b9b639", "2832ca7d434cb8cb",
+      "29428d024110076b", "294f5a77a1ee7eb1", "2cc07dd71777d1eb", "33dd99ca30eebec6", "357641cdbca669e9", "36afad8ca9cb9307", "37380604348bec62",
+      "39dd17a1251121a2", "3f0fcb18cdf1409f", "4005150de61d2b73", "42add85f0e1d6eca", "42eb0549cb77c707", "43920789d8b295e0", "441dc91b67becea9",
+      "443f31a3e6b30c3b", "4782f5b5fb29d585", "4c793673f99cf613", "5067ec9a2d119ad4", "53911ac1f02af8f5", "54e7f0baad9ec8a6",
+      "55f775c6e344f825", "563eef8b577694bf", "5690e3910a2136d1", "59fe2d6e46eb3aa3", "5b370fd23177e7af", "5d68786697f5ea42", "5f89078a9c69abeb",
+      "66ef9359ff804948", "69d631858f2b499a", "6a05f6c688455a10", "722abccd94a0bd35", "7538aa86ef895fca", "77d5ec27f117a63b", "791c3dde889d6dec", "798fd64bec973bbd",
+      "79cba1dc6acf5f26", "7e89b150c57e3952", "7e8c38119422f455", "83316ff9b80a476d", "860d3423e359758c", "863bb6308c1b2097", "86671858e22f7212",
+      "8786881d700dac7e", "8a3557354dbaac2b", "8d4e1a10644a05ae", "8f418171a24a7a92", "8fb04b1a78f52241", "8fb550fe887f161b", "8fcc554d9e7302e1", "9353ef6900032c0a",
+      "955f8eeb90ec52c2", "95a436b2e667aa80", "9632042a3ec96a9a", "964b32cbeb0fc558", "964fbd37cbebf16e", "96a9c385f7c66eb4", "96b090545013faac", "9a467d277cbcd1b9",
+      "a2fac71d462a06d0", "a3b31213d4caaa3c", "a4aa02da6bed0d89", "a6dffc1f3be50c8d", "a7049ba0d9189071", "a763240876a3508b",
+      "a7c45ef6c62b0213", "aa7b615815d90cd4", "ac20136e90c623b8", "aca9793a1a155f43", "b26a63b869854693",
+      "b37836671b964892", "b418f10c44b6e9d5", "b833f6bdb9ca4c2f", "bb235e3930468d49", "bcf4940a90a17f37", "be4deb02d25093dd", "be8c0680f3e1b464",
+      "c1ca3877c6063238", "c2de443d88d784e4", "c3a91c092b971a46", "c508fecd623ef0e6", "c7c3bbf97058a03c", "c982052ace3733e3", "cb5b770f77c5bbf0", "cb9356538fa90262",
+      "d08de3f5f274fb41", "d0ab490defbfbc4c", "d508ed5b1efbea47", "dfbaf9c2f74908b6", "e5f27bdb9cd31a88", "e7627f466aebc114", "e9a2e295b816f468", "ebb7f6057c9202e7",
+      "ee34d17203989865", "f1328d5c101822fe", "f2d89748821c52a1", "f2fcc68dbeaf6a00", "f30b7cfad31819df", "f375b5c303d516f6", "f5185c9f13240c7a",
+      "f6488aa9601ae8a3", "f6ffb6a2bce1cbef", "f7d70bea05cf3de3", "f8785cf3060f8402", "f93b3cf790378ecd", "fb871fe64c1bd5a8",
+      "fd1b82e91cc445d3", "fe9bbffd7ad859ae", "feb75fa3a4996eb3", "fed9b326f9676247"
+    ],
+    "unity/CarrierMock/Assets/UI/Board/BoardMainInput.cs": [
+      "5160dc04452dc599"
+    ],
+    "unity/CarrierMock/Assets/UI/Board/BoardView.cs": [
+      "04ca01cbe555bc2d", "3c5b3e0200d0f756", "3fc75d1a41dd0dc2", "44b1ee2f5eac72a0", "54991a955e98b97e", "79147789563d4d09", "8805972244967c1b", "8d98a7ad7ce89d5f",
+      "8fb506b4085370a6", "997971ae730a8227", "e1dfd495dcf7963a", "f504444855153a67"
+    ],
+    "unity/CarrierMock/Assets/UI/Board/Resources/Board/Board.uss": [
+      "00f21a873659ec32", "063c61bd13490093", "09e03d2b7b8a96d0", "0c7b32922d3b7253", "0e2f1d72413afbc0", "0ed2e21eadeb35a5", "1638ff611b5e238d",
+      "163f4f3e40aad332", "1897da162b713bca", "19dd3f0572020bb1", "1cd69ae371964502", "1d170de693d98380", "1d338d0d66214cde",
+      "1d83451d6dbc3212", "2414e7cc9edad9ad", "2516f4d580557b1a", "25da47f26caac79b", "2835359a715e8302", "28e4fb9dd6af72b9",
+      "33798cb2277f7a00", "34e03d8bdedbe2e4", "3a6867d1172475b4", "3d5d1d2a646b24ef", "3e898150279f9d7d",
+      "3e924f694120b0a4", "3f9d3bd350005b7b", "4370bf9305431af0", "46ab9cb6bd8b1b76", "47700c3ebe7bae3f", "4780cc652b136621",
+      "53e06cb6bddb01f3", "577b4607c135304e", "59263999e15ae4ee", "5b75dfdb0bc81da7", "5d48ee07874945fb", "5f393679c7fff98c",
+      "607ce08eb6901458", "61233612472d3f3c", "618f4e985abc508f", "62e99e373cae3d8d", "6498fe91bf5b525a", "6d2c3566dcc9f200",
+      "728b56c72c3d9ddc", "74ac0506f54962bc", "7574ddd6843150c4", "7574ddd6843150c4", "7eadf5e3241444e2", "86d0645abaea51be", "88103173d90f9894",
+      "88cd122dca5e2598", "8d1e912ae2aa445b", "908dd3bd46531dac", "910ba07c872a0d81", "9242f7025ed47329",
+      "924f713de358ce79", "97e83275d3f2b155", "9d7e052c6a02c747", "9f3773c3f5bc3403", "a6eca5290e983f07", "a85452bb931b8c8e",
+      "a866cccccdbc9d64", "aae1af4dc8a6d172", "ac02a015df5d8622", "aed69b81a8ab598a", "b3c57367f402185b", "b859ff3cbd483b69", "bb8fe7759985fcd8",
+      "bbbbb5d5c4f08f86", "bc231572ca077359", "be3b3f95950e87a7", "c2009301006f28ac", "c79c5a4b8255a26f", "cad809d9663a8faf",
+      "cb321eb59fd4d688", "ce4dc26675e95f0c", "cf41bb880a6e9a25", "d26fec53703b4498", "d4b64d0842de4b4a", "d5e7e1bb09ba4bd3", "d60c096543baaadb",
+      "d771d40c4b653d10", "dc8bb90794f0ef8e", "dea3cc70bc515e90", "deea211af13031a7", "df7de769a3531a0a", "dfc6f2b1fbd34074", "e07c40e4f9042553", "e1ec4f1ec86f5893",
+      "e64706fd62ec373f", "e6a81ecac65af525", "ea396ac5489d6fbc", "eaaa8c246b717ea5", "eb561755555994cb", "ebda8534fd2d42d4",
+      "ec4667612a7a57bb", "f07ca391a5a581f1", "f9dbdc4d6e4b82f9",
+      "fa4121bce79e3ce0", "fb2daa42b6d15a02", "fba9e65abc6117b9"
+    ],
+    "unity/CarrierMock/Assets/UI/Circulation/CirculationView.cs": [
+      "f40a9a8d21557f68"
+    ],
+    "unity/CarrierMock/Assets/UI/Circulation/Resources/Circulation/Circulation.uss": [
+      "029ba00abda30419", "0a770f062a215cff", "10205860558f3c5f", "144eca7b95c6b4de", "1471588ac332c43f", "17ded4a64d9b9074", "1ad4946e4f9d6b95",
+      "1cde7ce8db1d950a", "27a567daf06f19de", "28a5b7b065c3796c", "2c28c5b2762bfe32", "2e7d45debb8214d6", "363420be77d8a992",
+      "382e02f8f1d86eb7", "3b744d04176089cf", "3fdb2b385bb851bb", "476bb84448989677", "4cf1e1432532f8ad", "4d5c45082a2febc0", "4e2090745f5ccced", "51636cd8c9fd99b3",
+      "571414526b229b09", "60c1f8d145849225", "64e7cbd0598557f0", "685c48491e1ca32a", "6f8db65bdb4bf1a2", "725f9db7c918db73",
+      "740242308859a557", "8e61ff5e1420dc0c", "916da24f6f7e863c", "94e2a4c64ad4594b", "981918b962c198da", "9cc1129d52d7810e",
+      "a1a9a17e3e751bb6", "a75e362f29bd33be", "a79cad6154a0346b", "aaaf3c6f60b1f6eb", "ac7a38ae53bc9a34", "af97b6bfac7be6df", "b1b0ca692611042a",
+      "b367214c06f464d0", "b50fcf736b5c25f8", "bc8a7d4ec7a0f2ad", "be7abb3ef58b24c7", "bf7268d1b998822c", "c7f280b04be588ef", "d0044bd71bf57452",
+      "d78717bc77e3bafe", "db207931fde41abd", "dc5729fb72b55bc1", "e2384f8434b65e0d", "e471e5f995b6ab21",
+      "e66a5302c55ef3dc", "e7806da26a53edf0", "e872564c099891e3", "f09990a58841eece", "f1c979ae4effc0a4", "f517274ca9206b61", "f9da67cf260f2dd9", "fabbd1cf06cc11b1",
+      "fe10cc0bd8af8441"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/AppHeader.cs": [
+      "101d24d852a91804", "1235f970a4eb971d", "1ada5644b19c10a7", "5d1b67e96cbe7152", "717946f0f748402f", "bcab666dce75df13", "d54a3bea0d429c28", "ee9f0d170654dedc"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/ClickablePortrait.cs": [
+      "84e6833e741fe8f1"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/CoreLoop.cs": [
+      "0a961405faeb0cf1", "342403bdd18688d8", "aad0b22b2e50c0c9"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/FinancialStatements.cs": [
+      "6c39f91c1f0b13e9", "a4f14496e212b186"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/GameRun.cs": [
+      "8f7a6b94653828a6"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/Limits.cs": [
+      "9ea55aa0440cb6e2"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/LoadingCurtain.cs": [
+      "783f8abff82642ce"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/Money.cs": [
+      "1c917a0897348ad5", "9bba681cf9492e87", "e8587c5532d1a00e"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/PersonSheet.cs": [
+      "2ee4d35cdfffdb0b"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/President.cs": [
+      "7ac352c77cbab84c"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/Resources/Common/AppHeader.uss": [
+      "00b1f21b1980d8b1", "01054b4d515cb8f7", "012263488b209ea2", "05ab54e90723f035", "08524d45bc5f8bfe", "09c2c5e3c0166105", "0b8b31e4258b26d7", "0bf8c939b197b55d",
+      "0c2f053cf7f5e8e2", "13baa8ec97c21e8e", "14d674d8b720cf48", "1af51d111187af36", "1d1f2f8b2aaf3008", "1e613f8b596ba892", "1e8227d375bae855", "2272d4f1a097b2f4",
+      "279d0bae745f78a5", "27b2ebb93da0c3ad", "2e508a0f5ebe318d", "3036a59ef7f4a884", "3457f86ce9a3a512", "3727f9c4f919599c", "384fef14fd27e160", "39b018629a874350",
+      "3c50f4be1b85c2d3", "3d526b7895283f11", "41f9e193bd40a4e3", "48c5b1bd4bf29b46", "49dc83d922d706db", "4a2285ee256002e3", "519ec33d731e463d", "55155b6036a4b699",
+      "5557d0046feea964", "55e9d91eb38c2f2a", "576475ce2a961dcf", "5d05be3473451b8f", "6215d68fee0ab195", "6266008dce464ab3", "632d385bff73e504", "6aa9e2625dabc2cd",
+      "6c4ea66efd7de156", "6d7fbdb483666b0b", "7172bdaab3c4c075", "7172bdaab3c4c075", "7588f68ec909e4ed", "76b897a647282a9d", "7a3ab334dcacaf29", "81e7a333e0a8b621",
+      "81eb906449dcd993", "81fb2014fa47f38c", "821e5a48dcdca7ec", "848e06a27802a793", "891f9d59ddb0e2de", "8992727c37e23bdd", "8a240421ed3b7bed", "8abe121066c53c59",
+      "8b0940508eb3a42f", "8bbc5f775db678eb", "9352aa851a68130e", "95e797f6651e1b8a", "966c594781826733", "9a17dc895d11c332", "9afed487377c0692", "9ceeaf4e6521c976",
+      "a217691737b85f39", "a7b525137848adf3", "a8712340663d733f", "a961d0c54392f0a3", "aa5e3a16dd703fe3", "acb516bc930b6bde", "b367a565a9e06cc2", "b650eada40062674",
+      "b67e059b373d4c15", "b6be9872f6a931ad", "b7c863523a0fa316", "b96dbe2cc80749ed", "ba23822ffa4505f3", "be1ddc3661df2022", "c46c21c0b0ffe448", "c6141a2400eac5ea",
+      "c99d46379a60add5", "cadb9fc95c80364c", "cd8d993f22c1a987", "cdacadcb147e82e5", "ce301920382f0e17", "d0ca928de217c5e1", "d37bb75e9f8337c1", "d3f3f1b4b8ae9284",
+      "d5c7669a214a3e3e", "d8098e2e5eda643d", "d9346d7f65044988", "ea3262cfcbe48f6d", "eb62bcbc7dd91593", "ee4fb9ea5b857174", "ef971ee3aa01f37e", "effb368babe508df",
+      "f2ee0a1119394ebf", "f65bba38df2c286c", "f67ca4bde56440ab", "f917ef677b4fd79b", "f91e942ec150f91c", "fa813c104126381e", "feb54d57618ebac3", "ff91adaed8bc3373"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/Resources/Common/PaperClose.uss": [
+      "25b755bee21382d0", "421e529a4a7d8cad", "5054afbef2d88aa2", "5ebe2eadb98f5ead", "84bbcabc02c89675", "9b7490bc345c3ae5", "ab12f11c283a4f0c", "c1e6ab4c20e8f74b",
+      "d1e7a4efe8f3d8cf", "e35463129bc372dd", "f24db9722e784c21"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/Resources/Common/Parts.uss": [
+      "01e5b83514cd719e", "02df6e63a4780bf1", "0a3cf0774350068a", "0ac8a6fad5164f72", "12f2b26f2b31f510", "1388bf24e4c0afab", "1ae85f78d5347235", "1cbc5b4a0931b1e3",
+      "1e94cd8ad7a222a6", "23bd751039c74b9c", "24f464a6fcf74afa", "389586b81a66f358", "39a71d808ef06fa2", "3a782f01e98fe7d9", "3d4cb6c60f23a9c0", "48c69a3d9d6529d4",
+      "504b1db78adb0e01", "539ce9d7b9f95b9d", "56cf077dc1df8815", "56ec7e6eee211c7e", "58ea96d383910988", "62812f9b258dff48", "67d99c81fecdabfb", "74d814d005b77c33",
+      "76bce3a1d848e8aa", "7db8901d6720c8a0", "802a3f841f638e4c", "82df86b85e24e618", "89257bb6344cc7f4", "8b7565db2035cfec", "9e0b8096e5b04c81", "a22c5fe1922b70c4",
+      "a88e7101dd2b4c19", "a9e2af41c2b651ae", "b4d598442d6be09c", "bec10625f6af5d7f", "becf913e79ce54db", "c56dc7b7493f1378", "c63aa4387cb7f45d", "c79b1e1f8c9b037c",
+      "cb7297750a8503d9", "cf5d1cfe504e1b31", "d109005ee80d6bfa", "d147f8cdd86bbe5a", "d6cbe1c48b9d95e0", "f67d17a9f730b5f1", "f6ef84d92ba08aaa", "fcd72464e77bdd60",
+      "ff7039010fb75095"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/Resources/Common/PersonSheet.uss": [
+      "0124866870055146", "0353d335ffe4f5d4", "0526d78d5462b265", "0d5938eea8e8ba58", "152bcec2f3db0754", "161bd0d2a90bccb8", "175b41793ad0bf73",
+      "2cf8c329bd45eb7f", "3239b3b925307615", "39e8b966d12b1f71", "39ed33667a46b158", "3af5bb1a874b9035", "414a35680bb8e2d0", "4e35a4f38b012d40", "4f5801f31bc80f82",
+      "53076072471b40ef", "58830a975ee6fa11", "5a7418332dfdeaf5", "6ac4840d36a01586", "732492dcc246eb69", "7580d5412f2d9cf7", "759c324bab753b58",
+      "78b1e1ccf106d784", "7ae07fb34844a5db", "7c92e7bdbe022538", "886684087b48d016", "894534cc69a08761", "89f665c5a6bdb7e3", "90af98329c30a0d2", "9302495572702b5c",
+      "96fa740c35ee444a", "9abc519bc876b716", "9f11ccc2c88e6091", "b36dec6b348ba40c", "b5f5bb5f51c26757", "b762b776c40628e7", "b9dca0067d94d245", "ba546a8ecb817512",
+      "c4afd5d6fb909e14", "cc3ec0e39a6c5471", "cfff26d740cbc38a", "d45ec05724882802", "d87f52fb3b87a395", "de82deb470e5fb3c", "e123b9951fe33d84", "e6ba91723ed72e17",
+      "f1a33461f6f03228", "f225fb534db5971b", "ffeb3c862735e7e9"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/Resources/Common/President.uss": [
+      "007f4d780b13794d", "141586ee84880e23", "22df1fb04e37ca8a", "2ae188e0be165fdc", "2bd030ddbcec2f55", "2c111a3dbfcbda2d", "3c46f52b20bd70d6", "3f7526843a131ef8",
+      "3fd2983d58692876", "54684047e31e9500", "636978c8b807cff4", "66833592aa13ef7f", "6722f20706c55afa", "6d7edbfdb9c2c9eb", "7851931f0d8f6c1d", "79b357df561975d2",
+      "79f75d7869cc4ee5", "7f0b72debdcbdd34", "874480340dc80e2d", "8a947eb89d0b1ee2", "8d8c4cf98c64d55c", "946d85ae8a5821b2", "964dc15fbdfcbcd7", "9bffd6c405483055",
+      "9c878962bf06f42f", "b35d4a31477f432e", "b61c57bcb39366c5", "b95919d8bea39cd3", "c6d9efce4f97c4b9", "cc53a3e6502bd36d", "e0566347421c2bd5"
+    ],
+    "unity/CarrierMock/Assets/UI/Common/ShotRunner.cs": [
+      "224351b9422c37b1", "380ba2f3ae2b2a02", "c22af9a8cafee03d"
+    ],
+    "unity/CarrierMock/Assets/UI/Compare/CompareView.cs": [
+      "1efd2ba0769c8b5f"
+    ],
+    "unity/CarrierMock/Assets/UI/Compare/Resources/Compare/Compare.uss": [
+      "17f1a9f46c79e4c0", "1cd270f17c945a49", "327f7fbed8c26e83", "3bd0d2ebdb90974d", "45097349eba80eca", "4beda0319b837a7d", "522bd0cdf0adb3c3",
+      "5757bca46881a382", "643d9d8274c875ed", "6935605dcf87162c", "6f5008e79269a137", "73217c3838df5453", "935fda732ea551ee",
+      "9c49c8d41c72dbff", "bdc4a9d3de3e0fc3", "c2cefa8799087db3", "d5cee7e0cc56776d", "ed5c9e76d15c3ff8", "f834a471f951647c"
+    ],
+    "unity/CarrierMock/Assets/UI/Draft/DraftView.cs": [
+      "e6f97b827808a311"
+    ],
+    "unity/CarrierMock/Assets/UI/Draft/Resources/Draft/Draft.uss": [
+      "0b9655534891fabb", "0eac8808cae90495", "125e4b9f3722d3ee", "12db0cbe5333c6a4", "1376ccfceaab097c", "16db6fb59c9982e0", "1789d0d9b5dc8fea",
+      "1c39deaf4c5827d1", "21a00b68cf81473c", "27b53c77ddb7682e", "2c5478618bc1fdfd", "2f76113768896671", "35a681b3bc2df052", "36620290e4727a71", "37e4c72f4f4b2605",
+      "43147abfc603443a", "4610f15de8ae6331", "48543fbbffc49d07", "49ee01a1146e125a", "573f46a1c05938cc", "5ab6423e720dcb5d",
+      "67d58d76897bceaf", "6a6cbfa1b9c3369d", "6eb99f93cd3592a3", "70fa0bf551781da8", "78ecdc3b2a42d87b", "7e1709e4268c5c04", "89c0dbfb3f4369ca", "8e4f8977d9ae1d0d",
+      "8ef55cf5c7f919c0", "915ded702e4207e0", "94d80b7b06ee30e4", "a70a951e05724564", "a95cdda2f1ef821b", "b56657e3f94d0281",
+      "b7bab2c737443a6c", "bba2ca89b60edec3", "bc809c9deca6fd32", "bee2f972625366d1", "c19330fdf3ab171a", "c3bd3ac4fa153d36", "cca0c3bb2650d485", "d5a02e1555845411",
+      "db2be6d40593705a", "dc01b1e6e49bb1c8", "e6685c556b1e2049", "e9584722288b155a", "f1d3098d2eb749b8", "f3d60562a78c3cff",
+      "feb54a53a8982e21"
+    ],
+    "unity/CarrierMock/Assets/UI/Ending/EndingView.cs": [
+      "80eb4d7eef39da75", "b0af641d82c2fb0d", "e4d51d7d900f8005"
+    ],
+    "unity/CarrierMock/Assets/UI/Ending/IpoCeremonyMovie.cs": [
+      "3af154ccacd4aec0", "4c081e0be2045659", "51241a6375f2fcf9", "599c9d7808cb99b0", "79fcfeddfa8a1b2b", "a1abcadd21cfcb9d", "ba00e3d3ce33c573",
+      "f7f655bf7b584937"
+    ],
+    "unity/CarrierMock/Assets/UI/Ending/Resources/Ending/Ending.uss": [
+      "00ca5e7fbc6f3fc7", "072e32b93aa7eca4", "09a4479fa04ec5f2", "0acf6c359080f15e", "1117512bed3c98a1", "12ca77fb9333b816", "14ad86dbf25309ce", "19a2eb759a67db6c",
+      "31bea0dc51f397d2", "431041ced9eba918", "5415c9e6b65bb502", "556a0b1df8ba0ff3", "5aca5e03b35d315b", "5e8a33ace8239eba", "5f284b79031c6cb7", "6438ecb7113c3308",
+      "735cc64b0bb41db9", "7985eb99750ba7fb", "7b2ef6afbbeff939", "8198d23056679b75", "83ec4a7823e3ed83", "853660c45decb3e7", "89113650756311a9",
+      "95c558f9535e0bbf", "9b35fa027c40c586", "a9879586b25c8580", "aa3307e5ef017f99", "bbd3717d310cf7db", "c291e3b5363ebeae", "c514f5adeeb7359d",
+      "d09889ee88246324", "d70f7cf70e6ddddb", "d7b5b733d8188ba8", "e64865d9cc27f831", "e729e37b09fe3369", "e9db5a6f3cee3775", "ee5e9a1aabaf6ffe", "f066a34f7d6fef30",
+      "f54c69bd32df8298", "f74c8047f94bdd13", "ff0b3ffe1667a9ac"
+    ],
+    "unity/CarrierMock/Assets/UI/Founding/FoundingView.cs": [
+      "06c65d36a38bad89", "1609d67b578b0593", "1f1b328b0c1987d1", "930f4a9f6ae01601", "49a77223b798b2be", "55f39007273b6c07", "628906f8a83af649",
+      "6c578d1712b7f5d7", "6dd87e5ca7623dae", "790b23f13e3899b0", "7b0799ac89c70a80", "e0f2bfb3ed8cdafe", "8110c6f8c6f5ae6d", "81d99f62ce0f01f6", "999d5af26bf91c74",
+      "bff963d9d4750ecb", "c3c930acca542058", "c7aa00c793ebaac4", "d49c10c444faeb47", "ece107c0a0e64561", "f932ae771d2d0d25"
+    ],
+    "unity/CarrierMock/Assets/UI/Founding/Resources/Founding/Founding.uss": [
+      "09c9e926cda0cf24", "0db257fdc5bc9db2", "0db3b7d06ccf9fb2", "12c9cd4567616308", "1397bbebb4af4e56", "3679e4b3e73fee67",
+      "36c2ce366b41b04f", "4b472ce6eae78324", "4f22e546cadcbf78", "517c113bd182c5e6", "522c7a74c716b6c5", "5a34a8cb3cbf34ab", "5bec985a6d5fcd19", "600208319c2b867b",
+      "61339282c6234164", "641f6654630e2090", "6733b2d9e61fff04", "6989d19fe17114d1", "713d7877c59e8516", "74ddc02d83fbdf02",
+      "7c493ad77a20c5dc", "7e3a062d7323d6e8", "81005fb4d812bd94", "8bdd946c4d7cb57b", "8e9df96ef380ca79", "94deade672280665", "94df95fa8e478c51", "980287cc898854d3",
+      "9cd4a909a5ecf3ec", "9d7d2eb476155374", "a6787a457fc30556", "b00b2f1d4d46b90a", "b6a236a3eab82869", "b84e3b5c45350acb", "c1d88bdfaea1c420",
+      "c1e12b677925b7b1", "c335831aef3f3fa1", "c812c298103229de", "cacd4f8090ca5b4f", "d03de974d0ef1386", "d6b10641a493ec01",
+      "dc392bbbad9537f8", "de0d7657f3a8ccbf", "df9a62d16eb7f7ec", "e79db32f804e1888", "e8add9a3f453498f", "edd89f5e717e7120", "eff3779ad10e9b21", "f3d68953ccbee199"
+    ],
+    "unity/CarrierMock/Assets/UI/Gallery/GalleryView.cs": [
+      "21d3561e0ef417d0"
+    ],
+    "unity/CarrierMock/Assets/UI/Gallery/Resources/Gallery/Gallery.uss": [
+      "0757229b76036fb0", "0a889b18bc6a0aac", "0ebbfec755c35446", "0f15423fbc0d0745", "0ffdeceb271e4ec0", "1659dbbb5abda7c8", "1a7d49f758aced93", "1f8774a3ce52e131",
+      "250a0aff5fee7df2", "25706faa0a668ec8", "28253b8b961133af", "32acfa5816c7eac8", "32d6e53e43ab43ec", "42c520d102ac5f95", "4354796db1197096",
+      "47256e4a1aeaa6a5", "48d157b0be5b47b8", "49fb567c6bb2cd15", "4dfefd295a0bd768", "5b3b4d97b4ed1efa", "623e88d4158b5be6", "7fb040e3b35dfd73", "83c6e101b1480e1e",
+      "8bfa850304c07ba2", "98bac1162f9aaaec", "a215b6f98246dbb5", "a507f459ead9b311", "a973b2a3fa9c7ab7", "abe5f945a8d8a155", "af1046bdf0b97d32", "b1b5c66800c29032",
+      "bc88209771cb56e6", "bec6f73aa6443483", "cfdfb85ace3338e3", "d29570f22588a025", "d744a7c9c702fe33", "dbda2c3d860ca12f", "dde2a27d7321ee68", "de125bb3add82d77",
+      "e55ade562dc18c13", "e5de790d6e6ff1d5", "f0c4412188db3ba5", "f66e71fd973bcfe9", "f7b4e88b17070ef8", "ffeb93176130972f"
+    ],
+    "unity/CarrierMock/Assets/UI/Gallery/Resources/Gallery/PartsSample.uss": [
+      "07d3c3c677ae1a26", "3126da4d47e6da16", "87e682a19f51e900", "95f9d6e9c9ce5da4", "aa6a8ebbb33fba6c", "df78fe8c3d0098ce"
+    ],
+    "unity/CarrierMock/Assets/UI/Hq/HqProposalView.cs": [
+      "0edf55c606fb4c9a", "97c31d4c0e3a8100", "a5889efae1f949c8"
+    ],
+    "unity/CarrierMock/Assets/UI/Hq/HqProposals.uss": [
+      "021c0a3117078b23", "0295fd23cc83e333", "042626031e0a7b87", "04ad9013c07a1816", "0617ed7675827ac0", "087f34737aa55f81", "089e428f591f2349", "0ab4258673dcd368",
+      "0b8ce8c576894f70", "0cad3d4b9cf1c287", "0cc8a64c8c996504", "0f81eac773f176fd", "0f97079f10bf3030", "0fef74033c8c0f95", "10ff8dffbe4ad876",
+      "12d2800c47582504", "14694e1a4c578c91", "15728af61b7d5eaf", "15ba0ac113383a48", "167d1a0c7a5cf49a", "168edf46473825f9",
+      "179e9903ec75e0fa", "187ee0b4bc8be6ae", "1883e4b37fa4b694", "194f97c278b83fbe", "1b0038f6e0103bfb", "1bfe2b8bbda3ad2e", "1e02973097840261", "1e4429deb46ca9bb",
+      "1fe2f81ff2fd58fc", "20a967af695d7732", "22ee060c1acb901c", "23115fcf2bca0517", "23721128ae376565", "237afb5f3000c760", "240f082e20869186", "24fec4e70e285f84",
+      "251549d9a08b9404", "2847280e182d9666", "295d02000e641fe2", "2ab5c41eec6f038c", "2acffa3555df992f", "2e9ad571f37708ae", "2f67dee513ec2dc0",
+      "35d3c03016132d7c", "35fda9391af1e0aa", "3604eccd43c1cc76", "36cbb260d4736e66", "39d42ef5fc150e01", "3a16844c1bfdea36", "3ade32e7399f77e6",
+      "3b4aa756b3948e19", "3c64536ea47deaab", "3e0042330d9afed7", "3eb87a989bdf6177", "3f6617baabfe61f9", "41983fc907867ce0", "41b4fc3c8faa3f31", "428e857b6b646e25",
+      "4493ce55b6300f9e", "44e7270a225e9277", "457e073ff9acb18b", "45ae3952e68e3261", "4666737697c017e2", "49d266f6285986c9", "4b8d1f1c0efc799f",
+      "4ca1795856819235", "4e1bf143c86e9599", "4fc88598366d58f5", "502dff8330bf60e0", "512d1fd7e0f5f5b7", "528fe149ff24ff8a",
+      "53972a5691a67cab", "53acfac26fc438fa", "53d183da40e70f5b", "5567db22b50ab20e", "56dac759285c7261",
+      "5781ce05001b01ad", "579ab06c58610508", "59959e294f884dc9", "5ade89f7fc703be7", "5aea335dfff69dd2", "5afd2de47f2a35b5", "5d7663a8ef174c2d",
+      "5d8ec18e54453323", "5dd862fc015af988", "5e9e5826bbf0580b", "5ef0d6e8279ff5a4", "5f37c429e84a71b9", "60475ce8e7865eb1", "61151d05cae8a2ac",
+      "6274e835f8f577d0", "634ce02134dc29b5", "636cef4ba77b737e", "643398bfbef9d6da", "646feb16af65634b", "6499a594fb6e150f", "6512212dbbab67e2", "662d6166edb8ce3f",
+      "66d1fd226ac12f3d", "681edfe0a800550a", "68548f7455f8123a", "68b972ee7a4ff69a", "6e723b9cfd2e5ea0", "6ee1ba3ec3c43b63",
+      "6fe45f365dc4764c", "704e8aa7d24001c9", "70e40a3c6674e403", "712eac592834a177", "72c3be83e710a0c6", "746bf5db24a4c006", "765bd417a2965bc0", "7728b71699635d7f",
+      "786ee857afec5f53", "795716f98bf84b80", "7a1692b17ea8e19a", "7de4e848f2f2f470", "80a7001c9d15795d", "814c7070b27202f7",
+      "841f4c074854d52e", "85c508798670ad5a", "8632bfdfded01d7a", "887b7ac7da236d43", "8bd9dacf82622a27", "8c9204e1a92431b7", "8cdcb9806fbc1064",
+      "8d30997fc1e81013", "8e1bfb334a9d5349", "8f5f76f3e1a3ff34", "8f75aefb6a13035a", "8f9d149002235df9", "92ddf41b11c81c36", "9435104aeb6dfc1c",
+      "9667a5e3762abd42", "992757f93b52e747", "9a2163e80cea242e", "9aa90e52c797a39f",
+      "9afecefd4ec6e656", "9c033f9b31f270ed", "9ce4ef0580c5d2f9", "9f9debf20491d1a7", "a04147fbc6589056", "a2ec90168b1b4b0c",
+      "a6ba399b8101f769", "a72811c0c93a104b", "a9d44bdf61e48363", "aa15e699b7d05a67", "aaeff218ebe350cc", "ab294175bde1d3cd", "ac6686914555f67f", "aceb1148c1b9a0a7",
+      "ae3c048490214626", "ae65e5880480b956", "af94c4124ad51213", "b04443f551ee2586", "b1390a3a865be462", "b16c540769cddcb9", "b23e4634c48a2252",
+      "b3ae3161f737862a", "b4841ee0b74ba7ce", "b743da20eecd3675", "b79bc40f7eabcade",
+      "b7adb3456be0d948", "b8bf0c155e1335ce", "ba66b38b77ab1e0f", "bbbfd822c6693c97", "bdee023a764cf8ec", "bf37f8535fe31309",
+      "c3ca6bd638ae67b3", "c5938cfbfdc69c34", "c803b097bba7ce7f", "c86a79b9d4f55f6d", "cc0db06a365da6f0",
+      "ccd709219e0b45d9", "ce93a6fb46acfd96", "cfdd647f225fc0c4", "d027f5552deaf820", "d0698ccb61795321", "d0b63ae39e297b81", "d19a8960c1224ed5",
+      "d1a8d9c4e22b5066", "d31756dcdba80ec0", "d6a70a5ccaf51787", "d6b2d88d87907e06", "d79ca2b1926fa541", "d7c72b968b48ddbb", "dab75a4eeef86ebd", "dafd8cacde125545",
+      "dc075f5b5b005e59", "dca17f62143839e2", "dcf8b407cd3a4e70", "dd26953c9d71c663", "dea86dc2c71def59", "dfd7b070238a6447", "e079d25f83540102", "e13a5ecce0471cb5",
+      "e299294c963c2ee6", "e40ad0d684ec07a1", "e58d1a2a88d5f5de", "e5ebed827cdabb66", "e8e62e74ca1440d6", "e92944c9621c0a7d",
+      "e99aa640b90cbcdb", "eb3c2162264299b4", "ebd4af7f8c419422", "ec4e136c59acc822", "ecc73fb8585c2396", "f1200c874f34124b", "f174ab926517a257", "f28bc361893c690e",
+      "f32d80f23d3cdf91", "f411589f0d210600", "f536b0a4507419e5", "f67ae5536ca08433", "f6cb38a865b69898", "f9cf90fcffff1fcf", "fbd6487a319b9a49",
+      "fe5eed0fc1e6bbd2", "ff762cba64675c1c", "1c24aebc5022aa3c", "2531ec20dab7d604", "6713d3f3ae6edfeb", "f63b34c87fd3411b", "90cea8260d001f0c"
+    ],
+    "unity/CarrierMock/Assets/UI/Hq/ProposalBridge.cs": [
+      "8b8b11e91bbc2274", "61de631e1af886ad", "d9dec3d8dcefc7a4"
+    ],
+    "unity/CarrierMock/Assets/UI/Hq/SecretaryTalk.Guide.cs": [
+      "ed43fcf65ca2324e"
+    ],
+    "unity/CarrierMock/Assets/UI/Hr/HrInfoView.cs": [
+      "13079e5d74824c4d", "1b2601158f90ae0b"
+    ],
+    "unity/CarrierMock/Assets/UI/Hr/Resources/Hr/HrInfo.uss": [
+      "4190518bdcac33d9", "510692c01a13f518", "559eac57c29b3a6e", "5ac03e6019f02d18", "6426ea9184fb1325", "64d9717cc6f0b246",
+      "8585d8f403c183cf", "93bba9f594520f68", "9aee79d538deba13", "b84701cd086df569", "ca22e3e412f263de", "dd2b280bd9bea53a",
+      "ef4ab5d15109716a", "f58d33d67074c0a7", "faeb0ef8f37e7a5c", "fdd64e4cb6430016"
+    ],
+    "unity/CarrierMock/Assets/UI/Info/InfoView.cs": [
+      "2c03799a903a7bf2", "408ecd6213e0863b", "695e875df6c71afc", "971307c32fa2de55", "98d96fe9ed723952"
+    ],
+    "unity/CarrierMock/Assets/UI/Info/Resources/Info/Info.uss": [
+      "0f0e851fc531ebff", "160dfd234dd241c3", "1d12efa1928a859d", "1f50b53cbe5989fc", "26ec71ca41ffb997", "2eeceae7f224181c", "32aefed35861a1da", "33dfbdeec5c86440",
+      "37bff154872ee935", "3962d4a9fa1949be", "474a11da89581021", "4dadb7dde0df7052", "545918665bdde24f", "616ac01ac1b2e18c", "66fde9ff2d46d02b",
+      "6998afae4c16d687", "6db5fe68d0fa1a5c", "81a3160868900ac4", "87c560f685afe3ed", "8c73c08d91e53c70", "8e7ea46651f997de", "904893046b62423d", "9160b579a0528e2a",
+      "97a7b3229991afbf", "a01f29738da8c636", "a5b8bef46a0a3591", "a6fb479e1932f2f5", "a7d2fd277d8254cf", "ac5a47552bd4b22e", "b29fd50c57214932", "bacdec2f58060249",
+      "bcf044fa6cb878bc", "bd962ab8fc71b04e", "c00176ce8200f701", "c787aa48cfb3bf4d", "cec82db4e00f1375", "ced41967ad0d22fe", "cef7f8e0eb345818", "d1ee9db397c86f75",
+      "d420300a6ffc4520", "da8823f89e5d0925", "dd92bcaecefd3383", "e17595a74f43afb7", "ee99198f9f8bee95", "f7be969d59c48587",
+      "ff6ac7e1599d377c"
+    ],
+    "unity/CarrierMock/Assets/UI/Judge/JudgeView.cs": [
+      "8753c6b8136be031"
+    ],
+    "unity/CarrierMock/Assets/UI/Judge/Resources/Judge/Judge.uss": [
+      "21572d2cc9991f44", "30507b7ba5d989c5", "3719ff3a98ffed01", "3c258289eed157cb", "425b775708751f64", "471b2d54cf01c1ec", "59847c4905043450",
+      "5f4d4b6584258b44", "5f616d89227889df", "6c2de36807f958c7", "6dca58d784c9e4c2", "7229d1584f78c18f", "88ee797f28ed2800", "9ca9445440c4c67a",
+      "b3d0255135bbcfca", "bc1496ca4b787906", "c06ace9923569d40", "c56b0cbeefdd08b0", "cdc67d533aeb6f8e", "cfb289b1ead0b628", "d1d25f9321f7ea32", "d3540408ce9231f5",
+      "e5de3b396b7f9f4f", "e741a7a681a19c68", "e813a5e5ee7e2c5e"
+    ],
+    "unity/CarrierMock/Assets/UI/Leave/LeaveView.cs": [
+      "a2fb217c780723d9", "e771bccd893543c6"
+    ],
+    "unity/CarrierMock/Assets/UI/Leave/Resources/Leave/Leave.uss": [
+      "038f4915b23f4c15", "0b15cd460abb7971", "0b187d76c44a8280", "0b94788373edda65", "0cfe696c2459114c", "0d4177364fc43ca3", "0f9bdacbe292ccef",
+      "1411d2524af1eed0", "18cc8e2616b955f3", "1b1ecdc2c09378ca", "20b29c0e770f453e", "220bc13d20c25779", "34908e52eafc7a26", "39df51d0ed012c57",
+      "3a8aa6e756c1644b", "3cd369cd637f076d", "4010ac497730d13d", "46fc9671f525abe2", "4abb7ebd7bafc017", "4c986a999e0679a3", "5a16ae2f19807e2f",
+      "6250f47e759245bf", "66d46471f40f0158", "67a848122ceb54c8", "6f45fa0a9342f8bc", "71b9b45f9f1b1da8", "721e9b11dc743332", "76654728e86eb180", "77e3a4e7b3549383",
+      "895807840e341ccd", "8c3619cca57b7e75", "8e1af81a6660b703", "913ad851d3b3e3cd", "985e1fff10772229", "9c5ef037273cbf2e", "a5721719eeb5da0d",
+      "a57dea11a4f970c7", "a62f8ad7d6ba185d", "a73b2e38474e630b", "a83babeb5a38fbc1", "aa47a4dda4109830", "aac284a14e602c95", "b2d3b6c2c01cef0b", "b50f3330f92da99b",
+      "b5aeaf75228287a5", "b845b9ba0b52bf44", "ba38b83eafa0ba71", "bd5d736d3200384c", "c1bc67be82166233", "ca84f13c6957ae79", "ca9f12574b00b762",
+      "d4377eedab2c29f5", "d76ce564f08b9e2a", "d84b5b7e7bf56e24", "e9dccbc16cff84f1", "f14d97f23fddaf77", "f4e67daf7411b02d", "f4fa98cd1f24d517", "f9e6d60906a98f8c"
+    ],
+    "unity/CarrierMock/Assets/UI/Map/MapRegions.cs": [
+      "f0dd8a3493518343"
+    ],
+    "unity/CarrierMock/Assets/UI/Map/MapView.cs": [
+      "b23ebe5b8143c699"
+    ],
+    "unity/CarrierMock/Assets/UI/Map/Resources/Map/Map.uss": [
+      "004d5a525ca39d47", "04ec7a329dcf958d", "09262cc07c90cbc3", "0a40daa3e069f1db", "0b483ad02fe9cfb1", 
+      "1f49f49262eb8522", "1facda984ce0e1c3", "28a5b64d7dfb004c", "2ece11eb482da843", "2f4904f81c9c62fe", "35f16937cd432ba4", "3672afd49ae29c45",
+      "3a1ecda693a74b0d", "3ae48d1b738d6a1d", "3d5da6f39b8d2ef3", "3f211bb50a07a48f", "4d4dfbd482dce599", "517cd692320488b5",
+      "58d7599479ddb236", "5baf4e9350ffd842", "5bbda010a52b8fec", "5e07dafd629d45aa", "6170e96c1d5e9ec4", "642001dd768abb5d",
+      "68913e8c7fb4679e", "6976bbc227070bf6", "71d7cc960a15d17b", "73c86bf1e6cb0230", "73ce4e5dfdaa13df", "782ce420c392185e", "80600d915cb77a99", "88caaccebb32a0b6", "91294ef13f3ec708",
+      "a359ede784d27bf7", "a47584ac6d671b7f", "a4a9ebcbe66c2283", "a54714813d72fcf1", "a5909da537d22d8a",
+      "a80ec3a6cd83c5e3", "a8a4814e010b66dc", "b10b9f8e98fddc8f", "bf68ab46382782af", "c5f98b753fae21ba", "c9f1fe5f5ca4ee48",
+      "cb2d3784b2543a81", "cc9fc55389307147", "cf9f7cd56d2b26e9", "cfbd950afda9e10b", "d1dcfd55a6e14ae5", "d33508c364280d1a", "d56fa5b805223893",
+      "da50b72b6482f221", "f233b75bc06f6985", "f3798ffb7b041e4c", "f9f2de0ce2d0e2fa",
+      "fbc52a905284c0a9", "fd0563088acde6b6"
+    ],
+    "unity/CarrierMock/Assets/UI/Meeting/Meeting.uss": [
+      "01020422610f1a64", "0147845c4ee40bc9", "040c7b68099e3309", "07b11ea96a12c39b", "0a722e8c10e3f872", "0f5826265b2d3b61",
+      "0f788f2376ab8d17", "100dbfa59ec2bde2", "11d016f93452d99e", "15f400eef18426e8", "17042378adfeced8", "175f95ebd1bf49e7", "1858d24ace8fc397", "2036c2b9f5e45e1d",
+      "20c9cd9289790bda", "22c8aa6f7b183ac7", "23d9c97baf1e3e64", "24148988101c73db", "25da8ba144e96e27", "272103eb570d9c15", "277f520a90a6168f",
+      "27bf0ba27d88295f", "2b61f6e199fba80f", "2e2408508b257baf", "2f99018983bf94d9", "34fd1674e1414c1b",
+      "3a5e6afd5dc40f4e", "3a9b523472346da7", "42679a3551d8903a",
+      "4c9a41149ba9ca8d", "4dd213618e27a2b4", "504b2c553b24711c", "546fa3d0e72c4a4f", "550ce6510e95fd5e", "5937401d7c8e3a9c", "5deee5ed87b51484",
+      "5f18744f10aab6bd", "5fc0e5e942d1a1d1", "600df11419863ea8", "6457718d1dc07a86", "64d1d87379fe030c", "6861b61f85df49e5",
+      "78c20f19d7b679e1", "7af2ea82ce472101", "7b36c1499d2d6572", "7c68688db3142b34", "7c78dd91a37bcf1d", "7cd6930b8ff45d2b", "7d262bc8de36102f", "7da54a6ff3ef272f",
+      "7f139d06d9328311", "825e084be0fbf6c9", "82f4ff64bdac2c8c", "849334d3a79c1cd4", "860eb8f1029f3ed1", "8773f5ebd66a4994", "88db772bbbd7594c",
+      "89ec66882e8dd017", "96ceb25aa01314cb", "987f0aecdcb2ac25", "98aa9fe16b3c472a", "98dce034d0debd9f", "999b73e6d6d60242",
+      "9f271e3554afc4f5", "a0a14769c5b8c8dc", "a0cbe41d1d0f80de", "a20932b9288e05e8", "a2f3ff817fde74e7", "a51019037b395a4d", "a8bea77dbceb5688", "ad0e31ed1a375d26",
+      "ae7ee1f5c9c69b54", "afec72501d9fbe4e", "b17cdbc2e089b7da", "b3714ac2d54d218f", "b7058391c648998b", "b91b44a8d5a37fd2", "b9764d8f970a5f80",
+      "bbfa7ca148a84c0c", "bc019b4839562b57", "bc98e2c239874efd", "bddeb8c045a19794", "be1723391606b84f", "c423823bd1f463ec", "c593d16265f454be", "c7ce9ca54a920fbf",
+      "d12b638aa9761e29", "d247ed4e532ce91e", "d2e7478e8acd6470", "d30e78b4ecd2d482", "d4e5a413f4c8e1ba", "d603ad3a953023ad",
+      "d723d68ed631101f", "da30883038528638", "dac2f77c32464da2", "dede6597e132ec55", "e2eaf48571c787de", "e4bef04adcf42d81",
+      "e74d424a6fac8ea1", "eb142f43f9d36828", "eb4eba27349dd6f7", "ec45c47ac7482d37", "ec45c47ac7482d37", "ec6f89eb1999f6db", "ef9b7c5fc159ea02", "f18caa8132e65295",
+      "f30f5415913ff0af", "f3e813a242610b26", "f3f9ef7c42c7f6d9", "f425cd906cddd31b", "f4c1e38ce851e72a", "f55d6fa93e0e22a6", "f5ff729d0b025303", "f73a37df503799e7",
+      "f922c79fcc2c807e", "fb1a74217e83607a", "fba3e217c453a329", "fcd22b92e268a3b5", "fe005e1779f21f60", "fe2685751f914448", "fe3a3c0c3623b666"
+    ],
+    "unity/CarrierMock/Assets/UI/Meeting/MeetingController.cs": [
+      "1a1dba641211525b"
+    ],
+    "unity/CarrierMock/Assets/UI/Menu/MenuView.cs": [
+      "be51a4e8888e33e1"
+    ],
+    "unity/CarrierMock/Assets/UI/Menu/Resources/Menu/Menu.uss": [
+      "03c86a2346fc0b27", "04bd63e89c0c0123", "069c03baf4e59a82", "0abb82f9e9627aea", "0fa73eb3521410f0", "11fecd5e6276390d", "17bec863b3eeae3d",
+      "1be550d9c1a83ea9", "1d9d27264939cecd", "2208195572e5d4b1", "23a4933965cf4a75", "268c2facc3bdd3ce", "26da55d1c045fba6", "3325368b3165da7f",
+      "33efc14a78a90732", "3405583167b3173f", "3493b7ea27a8e33d", "3620409607902ef1", "38ae9e9b0cc46f9b", "3933e2be0abf9414", "3a3d6ac101465eb2", "3a6efeacf9d2845d",
+      "3b4368c9023874f1", "40b76b7d90851466", "4c8fdef0485de74e", "4f649c2a6aa600dd", "5712d3d7e8cae6fd", "5bae4f23525875c0", "5be464ac41b04e78", "5e2810604bec2ff7",
+      "62fffe1b145c30b7", "635babe1041bde5f", "643242235a117357", "6475d6be8e9f68ab", "65f4aead435820cc", "66a0583601dec82d", "6b141f4c83b99a9b", "6ed36d9f8f9673ec",
+      "7356be2395b42fbf", "7553df252f348831", "76a5614ebc63a369", "785883000cec631d", "7b5749c91e926fc3", "7b8536d32040222e", "814b2fe3a02258b4", "83aef6aee24e2d23",
+      "8bd8abea3de0b5b5", "90e8ec860445c336", "918c177417563f9f", "9471968c42e6e229", "947805885f0e671a", "955ff5fd34d8aed0", "9f8c07d544203c97", "a10a3b4dda29a1f0",
+      "a301bac996399c0c", "a6fe4cdb3af82e55", "abf868495a225592", "b2fb26f16f5954fd", "b73754707fa956ad", "b85254f4f828797b", "b9ac3fdcea7de5f5",
+      "c01f781e8ac698fc", "c0b3c61134c1b4a6", "d4cd491731b885b4", "d68a13e4d9e6d0e6", "d6e7e9b6b3bc29cd", "da5b4855937e17f4", "da61d9947398b2c4", "dbabb307cc753b79",
+      "dc6d875d5c1787fd", "dc89f53bf6043721", "e068311246724417", "e1abc0d61e118f22", "ea3df344bf44757a", "eb82a0cd15fe77f4", "f1eb7600a6c74fc2", "f46ea0699d860c5d",
+      "fb569ee99454c3cd", "fcca0b5623730496", "ff76c78ecfc5f380"
+    ],
+    "unity/CarrierMock/Assets/UI/Newspaper/Newspaper.uss": [
+      "0048ac083dff9cc4", "017e48f86a0a7ef8", "01ea7489cce84e58", "0254f2de79d9a641", "034eb8615791f17c", "0387ed60a01684b9", "054b3bf16a0e92f8",
+      "06dec886cf1fc668", "081f88d6b8a7240a", "0976f0d72e9533b7", "09a575036eeee7f9", "0ada508b297effb5", "0c3278b052463e40", "0d7ee3c8bc38c265", "0fe55d74485923a5",
+      "127b1a717e54d905", "130e4322a61178f6", "13d4d644799f7038", "154a5b7c4f0e6dd9", "159b36aa658e28ec", "15dbb67efa6fb661", "16046ade393be523", "172c2311f56dc444",
+      "17d771d537b40f51", "17ddf5aab7bd9c4b", "18156ecb8d572376", "1841269bcb822d07", "18e270a7d32be4fd", "1c0dc17d49f4a308", "1c644f8fb38e7f8a", "1c9bb87b01f28eda",
+      "1cb38582b0693a61", "1d4973809772a92d", "2494a43ddbb23ac5", "24dec6ba27afe614", "2b5ee8bba914b632", "2b8826ac8d8fb86a", "2d2019260a918211",
+      "2f4f730191280d0f", "2f8339c1fcde3f6d", "308039675146b1b6", "3103dbb8d137fbd2", "3172dae6a0d8ea1b", "32f9e771d632d770", "335f54ee7be10476", "337879a33638c1f5",
+      "34336e8e043172e4", "35172cc7cf1f4382", "38ac4a7da9fc3b16", "3a3f457cd7929b61", "3a52b7798feba264", "3b116e9ad11150ed", "3b29c69aa26a9df2", "3c171746e0860fdd",
+      "3c6c34ea55e439db", "4171c6f4c124dc53", "417588dfc3be95a7", "41aeb564339d7343", "42cf8de9d3a675c4", "43e21be12dee314a", "457dde7e0acb7f68",
+      "47d8b089a1a35cba", "4a465e045189c955", "51d67fcffc9812b7", "5247d5a50bed893a", "5260aafcfbc7e5de", "544a27cd8fc5bd5f", "5459070aa2d461df", "5635dc8f259e1ff8",
+      "5720f7bb1b515069", "575636dbef10b4a5", "5875b14662852e38", "58fb352d08a8ccdc", "59e542b40490cf23", "5aebd05235895db1", "5c61a4551a73d4fe", "5c9bfc9730bb5d9b",
+      "5e439b061a0ed6cd", "5f487cd7565f677b", "601fccf05b2887b8", "60a480aa16f261cf", "63b7f2e679f93c68", "645b043c5cfcc8c8", "65430340f4847cfc", "654b16f638efaf71",
+      "65cd446835004107", "65f797383dfc2dc6", "6604b0d1dca7d052", "6622507d48a188bd", "6688102f125ac5c6", "67c318383fb9e893", "67cc93f242147732", "6808909ab0921630",
+      "69cc2852fc84c82f", "6c40d1bf7896156a", "6db7792b1e2f6a81", "6e1c899ab473c591", "6e71e51dce39c080", "6ef2beef1960f4f3", "6f2a5d050f519643", "71a2f22a55e7225d",
+      "7486f2ba09b126c8", "75c57d4cab251852", "78c3c190a95c6ae8", "7988ec92399a0926", "79c3baa6a2c52f04", "7acf6f8539f8b1bb", "7e0aecf8f7617509", "7e8cf00ed0e090f4",
+      "7f52c616157e9b19", "80a54386b5d345db", "829042d7bee20a9d", "82ef98b531cb778a", "8337898fe94c7fb6", "8369cd9a80ee6e99", "83dc0787a473432f", "8440a8f9e2bae0e6",
+      "8443b0579ae7eafa", "8451a7b0edfc7054", "84b90a5159ba1619", "8637729f64af5bd5", "86e438e6857ee474", "8724bf51195451fe", "87e2d39aadd4255e", "899085e8f020cf84",
+      "8c8151ad9d8bbfb8", "8c84fb40d5c06a5e", "8cb450c0af164d66", "8d04f3a56bbadea1", "8dcbf5b3123f941f", "8ea4b4deb3e35cb2", "8f5255dd4499bea1", "90a7a8ab215fccbe",
+      "90d46f2ae21a0a80", "90e63873562572aa", "91217c784a2f543a", "9152d681f4bbfb2b", "96429409c9f482e9", "96efda3d5413494c", "979f3c3f865d5f7e", "98224c0b3b56b13b",
+      "9a8eac103d1f5373", "9b08a620a712b368", "9b2081d3390d16be", "9b2e46dfce532007", "9e707bf461033e46", "9fba070d3ed37747", "a0277ded4bf2131e", "a07e090f3f198815",
+      "a4abf69216239056", "a5a80aac4ae9197d", "a7e2ef5906261a2a", "aacadcd324f582c6", "ab2baddca9d504d8", "adaeeb5d55955efa", "afda1c7f14141a01", "b12624b40d234959",
+      "b1e1785cd0a3aa57", "b3d31fcaaddd53f9", "b4174fdc89d3d57c", "b4a464ec6250f8f3", "b7364d091074c3b0", "b7d3998198c8e948", "b833317a3d406b1a",
+      "b8aa137085fa010f", "b9cc14979464d85c", "b9d456e080b60930", "ba3887d6fd763824", "bb05282bf75a96df", "bcd0b29f1ba45fee", "bd1dc1e648da98c0", "bd52f963acc23c39",
+      "bdb0683e0bc872ae", "be70dcaee791ee34", "bed1b3404ca9db3e", "bf1981a33ff8ac01", "c127c0018456dfe0", "c1a1a48d86dc14e5", "c1e3a834b6dab103",
+      "c22026a7b1d9df6e", "c2425d3a49dcf986", "c2f50350d17e25af", "c34df6e92f60aebf", "c638c845afa74988", "c6dace6e3b78e599", "c762f406b41cc0e6", "c77041ed7f1ab159",
+      "c820031682bcec37", "c82394e1c2a51fbe", "c8e06cb7995756cd", "c9447e04bbcfe0bf", "ca7e56c1648d3b9e", "caefb546ea1d066f", "cb35345155894653", "cbeb556dabfbfccc",
+      "cd6dc8ebaecb5b6f", "d037681734b3ec65", "d0578cff64017b80", "d18278eb65c2dda2", "d3adbe4c17e26c28", "d562f5303baacb8d", "d5af9112770f362c",
+      "d6ca443c12b8f26b", "d7424a7843c90694", "d7962b89792ab1b0", "d88da3ff4f1baaf9", "dad22734ba6b471f", "dbd8b99776e4c1e0", "dcd2c8963eb3cb41", "dcd7f63db18e33b6",
+      "ddaaf46766c58bae", "ddc1f9a94d0ec0f4", "de32ccc856e09503", "dfeeb6a808de941e", "e026902e9fc06456", "e37a90fc274d5298", "e417ae25d6487830", "e50a3eecdfd85f41",
+      "e5a5eb598d99a6c4", "e696f300be91c1f6", "e8a0a94da74a9a16", "ea6d0090283979c2", "eb54a70a008f7821", "eb8c33ee9643929f", "f043a06369fd599d", "f133d0bba2360fc5",
+      "f29e5a6b1b8207a1", "f34989acd687a6e5", "f55d7aa67fcce168", "f638deba97102770", "f67dc71c45d7dc42", "f6d2e1662064140d", "f7744e152b1c1130", "f78ff8b993514eb3",
+      "f80d77ab5234179d", "f9757f96eb5918b9", "fda2fe833c870891", "fe0f8ae1ae1bb41a"
+    ],
+    "unity/CarrierMock/Assets/UI/Newspaper/NewspaperView.cs": [
+      "6a80e97065fa74ae", "759f0f8ff0a0a639", "d521beb3a6f094b9"
+    ],
+    "unity/CarrierMock/Assets/UI/Office/OfficeView.cs": [
+      "917b37a6dbf73da2"
+    ],
+    "unity/CarrierMock/Assets/UI/Office/Resources/Office/Office.uss": [
+      "020af13fc98689b9", "03593a01ed25ce9f", "036afe0609c6f87b", "03747ae40dde7596", "069de891cdcd5429", "090ae63528570107", "0cc45718cea1badb",
+      "0d6b8e5cfcb66c79", "0df82a0e2a2f9311", "0e890ebf2ca18d0c", "0f5283ce00f92020", "0fcc44d0ebe89d81", "133f15c83b171f70", "157a46b4c074a14a",
+      "15b866177cdcddd0", "172c108730479942", "188ac982ce00f13e", "19b2ba51b7ca0650", "1edb978a76d9a66e", "2015d9af4319a301", "2135a57f4c176139",
+      "21b74e674bf513e0", "22d5ce757067c045", "2ad46416aeb838b0", "2d84ef08a5e55e68", "3194f22b0b9d906c", "352e2bf606b30a91", "37a9c7e854ba3045",
+      "3c72f7e62edf3af3", "3d181ec4ea797921", "3eba4e86f58e16ee", "407e7642d47fe7d9", "43b47f888699d9fc", "468cda3c0da2313d", "4759b713dfc07f82", "47e9a09e20962257",
+      "4d55b0c485797d13", "5434c292f067cd05", "54d4216350972ca2", "55b489d890c4f57c", "56e5ca56b5f39251", "5728e277179b01ae",
+      "5a07045f455c29c5", "5eec20221ae4696a", "5f42202c37012da2", "5fc2d87b7331ec44", "60935b89bf735519", "63d56a0d00176017",
+      "6428ff07d243d298", "67d8d148bd8950d1", "6921e8b9121d257c", "6d1fbba029c8b228", "6e00031669fa38e2", "6e4b618be66d5937", "6e64b8d23b2fcb47", "6f0d60267d1780ba",
+      "6f6193c5742f255a", "70751d691cd39909", "718d12f967b77eda", "719367c90e92db55", "735f8e5242a9bd18", "7418c232f45cfc29", "785b5d2c0ad3ac5a", "787e4979dfb7212b",
+      "78f332c6d71cc162", "7b253dbb203544f4", "7b5053aab56b1582", "7dde2b365a6dc635", "80c796c986b96bf0", "81accc925b72ca33", "820f849866448e0d", "836c73a7b21b7623",
+      "83c4d5bcd196dd41", "86ff83b1c5100568", "874898878c310dee", "89228d2d6c612458", "90324f55dfe6352d", "942875dc99436214", "952a6df61563d9a2",
+      "9537ff9b65068ae0", "a6c9f442e4f7acbc", "a988f3679ff052ed", "a9d6308c85de0175", "aa85a03f02c5e0d0",
+      "ab4c1fef1a800cd2", "abd98b9c09cc30aa", "ac5b2935f546e7ac", "acabb634deb31fae", "af1de5592b0494b1", "b1846bd99573d4f6", "b1ae1bc28182384b", "b5f8c7361168d959",
+      "ba9adfdfeadc0217", "bf18dd75e5e5a65a", "bf313f9d744b096b", "bf84aed99ec67738", "c36f201e09a2cc1d", "c4c24a4a09ba16ad",
+      "cbd7af7fecd3b3cd", "d03af2b1f5f4257c", "d228d332f4f486e8", "d9e1566e6f8863b5", "da4e2d5193d21ad0",
+      "da4fb4ef94c5d0a2", "dacd83f83c93f0a0", "daf5da0d530af737", "dcad0db9e6025c41", "dfe8b808aee6626a", "e1366148e58f0e72", "e3d57bea45390d30",
+      "e602cfd01b364d6d", "e6e5a60dda7bea39", "e8a580d166f223d2", "ebb221869ffdb425", "ec8649510200ffe3", "edfdc2f262feb5d8", "ef7c0c45f73c4b25",
+      "f1942d94313ea5ec", "f38b9b167f77f9e1", "f434db22bf96695a", "f5a45b109a80e7b2", "f6e6f800348daa1f", "f893057db8e2ba2e", "f984dae4fc78a254", "f9a402c0b25773fc",
+      "fb00aad92188bbe7", "fb625a91b256a7ef", "fc8a71730a6b37bb", "fdfba198acdfd341", "fdfcb896965408dc"
+    ],
+    "unity/CarrierMock/Assets/UI/Opening/OpeningView.cs": [
+      "60bcf0aee3700eb9", "e9d046bc63b4e0da", "fe8d09c0514fd29e"
+    ],
+    "unity/CarrierMock/Assets/UI/Opening/Resources/Opening/Opening.uss": [
+      "0116c31c6a121f52", "0236d19e42d0f560", "0415c2592309d06c", "060c134cd0b3e36c", "0a2e86544087a15b", "0a9d8bcfc4279912", "0b9a16baedd4ef44", "0cc618ff05647ce0",
+      "0ce0d34d018857e3", "0cf9488e9f1735c5", "0e6bca4e28ddc783", "10dcacf0892d3aa0", "152f05f727e92e5d", "1f77624040e866d3", "22b09d88995385a5", "25d054f81b7109be",
+      "26bca3ce360a3d05", "2cc521880761d927", "2d4087923bfc52ce", "2d7827d600cc2355", "393e287ee4b9c8a5", "3deb378192593154",
+      "42abd3089f1917b4", "437b1b2a7555f012", "439a4c848be92f4f", "43e6bf18033c2c14", "44d9c628dc0b6c96", "49455b69c0e10228", "4c9e164e96d20c5f", "5691cd8085d78637",
+      "58a8b40ae824bb79", "5ad3a430ae11dc20", "5af360545025f9e5", "5ee9f80d0ebab59c", "5f4cace57134d10d", "5fd16ea76dac8db2",
+      "6736c57f3a68bb68", "69c427436733df5a", "6d54981d7a396000", "748a817c53b07188", "84b28c84d0cbe1aa", "852b8edc9fb69143",
+      "8601b99c27be0f42", "8672316dd31381e2", "868e0098bdcb2cd9", "910e3f10d2b6dd2a", "91d525cc27872a9c", "93d41778610a368a", "9787967f4fe341f1", "97cd83fc8f470a13",
+      "97fcc8865bf1fcad", "a3d8a730b4b02777", "a4d24b19e864f1b3", "a61914b423aaf22a", "ad19767b05925148", "ad44c2eb696f46e8", "b40f725cafbd1a16", "be5a9362901afa76",
+      "bea0495ef071b1b8", "bfff777eeb8b9f13", "c25cbb42be46a0ce", "c46a58365901e588", "c60c13373f544fa6", "cb2ca4b696ff4043", "cdce4efd41c0b49b",
+      "d1b7289e69c93dff", "daf09325cdf5729c", "db188b9f5578eb96", "dd6b1035a3a417a9", "de5747e05d88bf33", "e2117a0423fb0801", "e3d9035689da7093",
+      "e52564668250bdc9", "e78884a855c3478e", "e9a08476793bcb09", "ec69fedb6d1d4114", "f49edc7e3417540b"
+    ],
+    "unity/CarrierMock/Assets/UI/Plan/PlanView.cs": [
+      "0d0bafaec1d7ef07", "905cedf7a4544049"
+    ],
+    "unity/CarrierMock/Assets/UI/Plan/Resources/Plan/Plan.uss": [
+      "03d87bbf3b81cdd3", "0764cb515c71a92a", "0be7f5e9f04cba00", "0d1f83a80f48a694", "103779b64a56e161", "104ece8c690a7c78", "1232ef11ff29c776", "16b2ddaa72433815",
+      "17a657fbf480c89b", "1cfeec490b1bfd8b", "1e77677684278079", "216e028aeb22985a", "23f41d8e7a9427f3", "24268f9b9898bebb", "2990786b0c971a63", "2ffb3f6a36a8c680",
+      "334dc52a4ef15c49", "38598702ab2571f6", "431257f4e697e840", "48bd5c5883de5586", "499a1bc853ee0750", "4f3bbc3172928105", "536146480fb708d1",
+      "5d79d0830e3f6a01", "63127ce20582b497", "749fc6bb3aab30a3", "7b4e569149d85bb6", "7b965475a3b64600", "7ee4008b339fbca8", "7f0061f3aff8ad88",
+      "84496c44fe8e296e", "8bb7e1545e934073", "8fcb6af528d49ca7", "9db210914104ec0b", "a444a6313a4e68e1", "ab39d190c5850f86", "b30a1393354daeda", "bee00b4b36c27b25",
+      "c435fa6d2f6d6a45", "c515a35bbf590747", "c8431f4b81d0d8ba", "d17f7ee39f175f8a", "d1ecdad961d36de2", "d4b532292290e6d9", "dae01e4f86b8427d", "e05d64c450f7c00b",
+      "e36e617b09cce2b2", "e652fca1b7eeea5e", "e7c712d9c2544698", "e8bde3812dc4eaf1", "eb72f819a67b7779"
+    ],
+    "unity/CarrierMock/Assets/UI/Progress/ProgressView.cs": [
+      "e7bd07b35d201275"
+    ],
+    "unity/CarrierMock/Assets/UI/Progress/Resources/Progress/Progress.uss": [
+      "23040553eca68357", "24af6893564eeeca", "2d6f73f86d7481ba", "2e92766190bb2f7e", "46711eda9e98262d", "4f9d0fc2181a7b0d", "53c32fb74de511c5",
+      "566870153a0cf459", "589e1a7643a23d90", "5b7d47420a357656", "5e998be245b181f7", "66022d181fd46f66", "6bd1ea935e28e1d8", "708bbef3c9f17121", "723ba151feef97a7",
+      "79f629ab471d1f54", "7fe561c30bf602b7", "86d47a6f49f6af96", "96883ceb0de5e4bb", "99520dfba2cdd9e2", "a0372aa2c8d89086", "a299f4feb6a2d4c6",
+      "b82405a98acbc035", "bc4984fc66f1af29", "cca7174ed3f5bc14", "d2fdbb007247eee0", "dfd815757df4ed12", "ef88441912f49f19"
+    ],
+    "unity/CarrierMock/Assets/UI/Prologue/PrologueView.cs": [
+      "f8cfce64c3ac31bc"
+    ],
+    "unity/CarrierMock/Assets/UI/Prologue/Resources/Prologue/Prologue.uss": [
+      "0756615d045f367c", "2c48bac8e274322a"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/AreaColors.cs": [
+      "00cce737ce110f93", "06b1f0e91b290a31", "15326fe2e26fce58", "2374300206006cad", "259f9275041eade9", "26ccc3df2a03e9a2", "2a0b3d060ca3f650", "404357ffbfe1fdfc", "488834b1e07b3b2d", "4a923fe86444c1bd", "5de6f73842179e4d", "6c90a6b074e44801", "769a5ac1ce97902d", "7f60d073b647691d", "80f36402acb28d3a", "83a82f532085ac60", "96031388be88e6c9", "a853755d500f5129", "bece1a8dbc4ff625", "e0a05d06dcae2818", "e0d987f45eb6246e", "eda8c09c7492f2d2", "f2e347487de76a89"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/CeremonyText.cs": [
+      "1bc70618a3e25b42", "42f7cd228e6c4f40", "43ff4c4ee6b18e61", "4acb2d22848a097d", "4b05ae186f45cfe3", "4ddbf6d7dd4fcf19", "58f1f1d4bb98669b", "65b14fed0133ce7f",
+      "6c50fe1818e567ce", "712bd00f68d811e8", "7c46d12b1d98e656", "7ce78298d00f2f58", "9e61245747c362a1", "9eb422ec631819f6", "a3a59a1260a698fa", "b48c148e5cd8e564",
+      "c79faedc6dff2be3", "c8c2c6d11bb5915d", "d2cabb2525a3e391", "d2ef4507a506811e", "d6f4fb5f21b27a3c", "da05e638dc36b86c", "ef22ff6898816951", "f75f0ce0fd382b97"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/HqRoomBuilder.cs": [
+      "000fc3992b9facfd", "00236d088130f027", "021ba69ca222d8b7", "03045032d788bdd1", "0c002c99c5bb40ab", "1084c76b37408c21", "16e70dc4428d344c", "1a8e72911ac4b44c",
+      "1b3d91bd7c3c0da9", "1e1a8facf8c43b43", "21546f53574ad40c", "21cb61940b0171aa", "227ab96f3199eca0", "22f9a010a057d308", "2929ed2806be9a15", "2c7d6f2fa46f5024",
+      "2c7d6f2fa46f5024", "32df0551da7ac451", "3d0109b5da95c296", "3d8b76e591eae2f3", "47c99418e9debaae", "4ad85bfd18115477", "4c85d50bd2a5a305", "57649cc725cce173",
+      "58ac1950e9acc5fc", "64ac096b796592c4", "68456b8a4db22bf5", "6e3d080a8a9d3eb0", "70f751710ed0e83e", "77e734e6f71a699e", "78d5c81c08174323", "7e8ce44c4940cc21",
+      "81b20c09960dbd26", "82055bc655964420", "83ed0d87271134c3", "8e468885714a1319", "90e45bbf5bf9a993", "9414bde9a6b4448c", "98eb4156775b894b", "9a2e7e1ea4e3855f",
+      "a1fab65b853fa8a2", "a27a8e2047ccdcbf", "a2f319a429bd8373", "a9e43e3adc83a1b8", "b33c5f56680fa76e", "b46a9bebedc93193", "bbb56e30b5456240", "bd46cafe4dca6be4",
+      "c3e02df751d373e2", "c40fb9c3827d27e9", "cfa6ce2a2fd4800e", "d0b23089a9a2fa18", "d64dcc3a9d220fdc", "d94ae267e2e7c19a", "db57d24c5e28350c", "e0616fbfb105f88b",
+      "e12f495a946b40d2", "e7ff5bc7cad2f998", "eabdf1e94213eee9", "f06354acfb42fa7c", "f0f29f9dc009858d", "f2740b20dd1b8e6c", "f69d81b9a4b9e1d3", "f785f08f34d14805",
+      "f85015f63af6e349", "f8f10ff1f9f6bbf6", "fb97ef90299b01ed", "fba92c69c270681b", "fd310cb2658f4339"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/IntroColors.cs": [
+      "063cc6ab506a5523", "072ad45e231ee4fb", "0d1316d93d0e7ef4", "120d60102df55f41", "18a314c1f0a8de44", "1f19532becab1b12", "29fa16f420d12cd7", "2a53432df4636e73", "3e45bc23ba1be1bc", "3e67a92f8a4d219d", "41916c697fc96bad", "46ee542ab0ce490c", "4dce52ebc10aaff5", "53328cc4c6759541", "6611c9197867a1aa", "6ce2f60cfe410929", "75f5f25c0da1fbad", "7b1c374c6e94605b", "832c06c59867ae0f", "8adcda9fa47807e7", "90bf32fd02cc7c98", "9f5258eb153a7b40", "a6b5e169cbb15a58", "afde855371ad2a6e", "b28cd1e430a70aae", "b28fb627d65c5a6d", "b668b9327694ad0b", "be536d74ad976664", "d10c95afeded7afc", "ebfc264708f8523a", "fccc63c533823ae9", "fe6af1784aeeea36"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/IntroHallBuilder.cs": [
+      "56ee866d74b531ca", "f2cadaa8750b7eac"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/IpoCeremonyBuilder.cs": [
+      "001cc8fcdc2603fe", "048ed377c332a011", "0561a6f4023847de", "056bfc21b8195e52", "0a3dfde260300ca9", "0e0b1c7c3d57200f", "0f6149a081142b80", "10ac8b3cdec22c15",
+      "1234b3f1f4968a77", "12a19088ae0bbdee", "1ab635a934a45569", "1e39ceb68418b737", "1e3fe4bdcc5d8ba3", "277da658ac78e811", "30985d2a62f51d5e", "33612513ce9f30ba",
+      "368489db6539fc63", "3881baaa948b74ec", "3d8c92b9a1259227", "4f3320abf46ea758", "523eb019dae9db28", "5714e92d6b0403a9", "598886e61fa4124f", "62a3b4ff7428af93",
+      "68823a7431e2b117", "757705096f74091c", "7a4491802e76363a", "7c01e9cd128edd11", "99026f65719ce8c6", "9a4a1036ec2e5e3d", "a96bb8af71f0c7ce", "af9f945407503cd3",
+      "af9f945407503cd3", "af9f945407503cd3", "af9f945407503cd3", "b87fa00178740a8b", "c1e21132e7cc7a94", "c20e032911b88354", "cbda81f7eccbfa88", "cea81d86f73842ae",
+      "d01f26b7492b79cc", "dd08a24c297078e7", "deebee12c715549d", "efbb1253c4d9bd44", "f118b0a8b94a9187", "f57ec7ca26ff8e74", "f845cd2cd848d2fe", "fe27e0069c1b41e5"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/MapColors.cs": [
+      "203c5b3b3fbf7db9", "3496f1daa757e284", "48ee20c5f93180ad", "54be2e64b9593e08", "6d1dbfb44a1e02c8", "7b8ef1d5ca738383", "7da36d84b7c08fa4", "8b12010844e2d230", "8c291779c2cff759", "90c9e913dde0a2d2", "91ced7893f0e14dc", "987b7ec7773927ea", "ad3f77c45c84c280", "d7bcff4a0efded7b"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/MeetingRoomBuilder.cs": [
+      "03a5fe358c6500e6", "06e636431874fcf9", "0d424a4adac8e9c3", "16bd1b1769bafb51", "2638b3a900821c26", "3daff27b17babff2", "46a5c0985a4ce142", "4a8eeb9658a07366",
+      "4d1abb359f07329c", "4dfe49d3fe139eb6", "535f3e8a9f3b2778", "56e2234293b43055", "59e402a42ccf3bac", "5adc1a8ca7780bd7", "611245b4840dd326", "7b8d7d4fbc5597e7",
+      "87fa1df1959b4e25", "89e57634702e8702", "9f3b87f646d1d0d0", "a5eaf4bc39cabbe4", "aa6a3d553553504b", "b5b75689baf971d0", "b5b75689baf971d0",
+      "bbbae5d0c4780c01", "bc354e7f4831533c", "c9beafac4509e349", "cd8a04a09b4d0e6f", "cdbed33fd94a8961", "d415aaa454088984", "e205406eb13ee023", "e7c52fbf1a73f47f",
+      "eab95b4da24c7ea5", "eb7784a332f2eac8", "f33d51e56e086ca5", "fe36986129537c45"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/MeetingRoomView.cs": [
+      "0ab15001f502afbe", "52689cfcd6f83fab", "71104d0d07351715", "931c35acd8900707", "c71f6a2ba816ea1f"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/OfficeColors.cs": [
+      "01a9602cbf4e6089", "044f6d96eb77abde", "06766cce08466d30", "09a437dde1b2468f", "0d855deafdc5bf24", "197f5a2e3f3538cd", "1daf270df67a8c9d", "1fbb3fd256c93ec8", "27c45eb825f52c8f", "2c833899f3f698a1", "2d11abf08df2c571", "419098288e16d424", "4240bcb214ed088a", "424eff1bbcba0c0f", "434c4076fe1fb0b0", "4a2c0c37699c76fb", "4b05088dbe66045b", "5576a72870bf7d51", "67beec05e16532a7", "6a24c6e740286a91", "6fdca03ab9153149", "77b36872a27592f2", "7dcd594df043ccef", "801ec4c14d78aa3e", "86ea8211c3b9e62d", "871150f9882f8408", "97fb23063f1dcce8", "999fe69f35af9825", "9f917d0b321cef1b", "a07c9958fe53e5b0", "af478abdc2c59482", "b8749449e92f4e7d", "bd0ead931030f60c", "cbd026c619ee9199", "d8c0e07eab587177", "df3e2f8b8e49e738", "e638b168adb28402", "ee23f3537878bfff", "efd20c5eef49c574", "f6a9ffb58961b077", "face12409413eb7a"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/RoomMsaa.cs": [
+      "1ee34b4a3f6a4a6a"
+    ],
+    "unity/CarrierMock/Assets/UI/Room3D/RoomRough.cs": [
+      "070deef6adfd2946", "3321c19bb46a7e6e", "7054b0503c1ec231", "8109a90899eabffd", "925c884cbff853f7", "c084bc3fb9282ebd", "cf5ef5fd42403404",
+      "e5230bd63176d1d2", "e5230bd63176d1d2", "e5230bd63176d1d2", "e5230bd63176d1d2", "e5230bd63176d1d2", "f5a2b98b6db5d5ad", "f9c63dcc1d091748"
+    ],
+    "unity/CarrierMock/Assets/UI/Roster/Resources/Roster/Roster.uss": [
+      "032b089c09df1541", "06a4600692398d14", "0ad75f806edf13a9", "1537c57ac1af7517", "1737b4418c72507e", "1f091d79adf7316e", "2004b4c322821eac", "2188fadb318ff66b",
+      "36a5fb66bfbb3819", "4e014440afab6aa4", "4f4206f2c48e78b3", "5c746b9ce07e6ff7", "640d708b9db6c069", "68e5244fdb14c4ea", "6b8a8d5e7785a3f1",
+      "6c73fd16dac0dbed", "6d15f7d625e25cf4", "7aa7230f20920125", "8228445b3b5e9fb8", "84ba861129ef49d9", "8881cab904d22a24", "8e0a47d9734ddebc", "94eb9cce5822e3af",
+      "9c621baf0b81ead2", "a0ab091e2eb5a636", "bc84ee82d40c9b32", "c6b992aaa6676bfd", "d9f91b8e44f3ea6a", "d9fa930b18797957", "e63f18654a11ba7b"
+    ],
+    "unity/CarrierMock/Assets/UI/Roster/RosterView.cs": [
+      "bff02a39424f1bd0"
+    ],
+    "unity/CarrierMock/Assets/UI/Rules/LimitEditor.cs": [
+      "3e8f48e5bc30b7b5"
+    ],
+    "unity/CarrierMock/Assets/UI/Rules/Resources/Rules/Rules.uss": [
+      "006d5522a1a45a9a", "0643374435a6af9a", "07c37d786848faab", "09d72938b27921ce", "09f2a4da2e4174bd", "0c183128a47e2ead", "0c3f03ee2bea374b",
+      "125251f0e58c30d2", "145a7a02c1091f88", "14851628b52b7dd2", "1750b265b4b250eb", "18eb68a68449d5c6", "1dd063f1abbf4af4", "22166b5b31a36e4c",
+      "23360d2423876655", "252a2d1fd9440e2e", "25b9d87671078e7f", "2773abfe49914cc8", "2961eade6a99ee1c", "2dfc3c825cf6c405", "2fbef5a5b68afbb9", "392e63621e092e53",
+      "3b4495c21ca323f6", "3d971f5bac090460", "3e983908aeef496a", "4180394b3e98a82a", "429ed405438516a7", "4bddef3965629695", "4f83d628399ec3ce",
+      "4fbfc598690cab47", "5493fb4440858428", "55725ba846cba27e", "59615124ded8ba61", "596f11ef63d0816b", "5b2877035bc0474a", "5cd2f2b8931ee73d",
+      "5d2e1e31e7636f41", "601a9cc598895039", "61c2d90c0ef6220d", "6280ac707131e582", "632dba4ed607d666", "65f9e07b65964645", "6a21b6b76e90c878",
+      "6c0bf1333a84f51b", "735327017c62002a", "7dd0c30fbe407c90", "805a863d225dc56d", "8466020616a679c6",
+      "8932eab504996de5", "8a9c7a6ea60df204", "909a210c87d86d85", "918d262a2a235e03", "92df2157edf9f5c3", "96bee3d2ea040aa1", "9864b8cfb09f6e61", "99e2bb52555658a9",
+      "9cbe22800c1260fb", "a1092c9086dc8f7a", "ae00a543441908a4",
+      "b2c4639bd9126801", "b5230a08509cdbe6", "bbca0b2fef38b38a", "bdfec86f296e0f1e", "c091d8dc9a447ea9", "c17b244c5cb37fb4", "c18131a2a93aa073", "c5c9090eb8ee0a2c",
+      "c5cac24aa15b46a4", "c76126a49b0220e2", "c8876e894ab281b6", "c8b8357caa394eec", "cb21bf9bae084403", "ce69e678ac777a2f", "ce80944c780c96b3", "cf7f8118a008e823",
+      "d12e347c1fd4a17f", "d43a7d677691472b", "d75370b8f0a2ea2c", "d9f2988161561c32", "dbf1948f33bcc4f0", "dbf1948f33bcc4f0", "dc248d2c4f35556a",
+      "e15ccfb37cc536d0", "e18f0e7236ae7e5e", "e3b27dce115a5b53", "e48ba526d17e6c28", "e5f350922ac11f7e", "e836b9ea9edebace", "e8573f6452a04875",
+      "eebbea22f42b42e7", "eebe25f8ecba2708", "f083348dbbecff5e", "f5c9638e5dd0819f", "f6b85c3ce21f5e29", "faf9a08e26ab8e4a", "fec60f5f866b9944"
+    ],
+    "unity/CarrierMock/Assets/UI/Rules/RulesView.cs": [
+      "7d8f7ddfc56d2a7c"
+    ],
+    "unity/CarrierMock/Assets/UI/Shareholders/Resources/Shareholders/Shareholders.uss": [
+      "01cdd9bc0aaa882c", "08aee9ecba2b4ebf", "0ae20125ff2deb1e", "22a79fc6c5931cca", "360738b7059e0996", "37b832fee3cf7fab", "409dae5f8e6e192c",
+      "458d49a769dd6166", "479016999867cbf1", "486dd00d492e3610", "4a2e8c1a0b57be58", "4b5d8e8d34878e3c", "4bb219542aef432b", "5692fd9d93964e00", "676238c85d420998",
+      "6ab83d1482f3b42f", "72b0130b2fbec0e5", "783b2c42a3bcc2ad", "798fd14ba817c75c", "7e03d2b72840326b", "818452af9ff4f51b", "874327edda0b78d3",
+      "8ac4079b1edfaac6", "99ca00ddabd7e475", "9c6bc1336a21a9ce", "aaa6a6cc2c59ee5b", "b064dad43d48c6e6", "b845eec7cdc9677c", "c02740b1406fdba2",
+      "ce04377ec4d57105", "cfa4bce11c095b1e", "f25d215f2c9dd617", "f68ce3ceef7113e5"
+    ],
+    "unity/CarrierMock/Assets/UI/Shareholders/ShareholdersView.cs": [
+      "c424bc882160ed7a"
+    ],
+    "unity/CarrierMock/Assets/UI/Title/Resources/Title/Title.uss": [
+      "00ada49ef336f791", "0305aac18c960531", "039a05896c2da3ee", "0841a8d1fc86811b", "0e7d942a0f81aed1", "11001a5d6f6a2296", "19c560a138c66f3b",
+      "1a3802ecd1b04aa1", "237109a452df6e7b", "2b0fb279699eb665", "2b6537a3ed0763fe", "2ba25b5e310a6b19", "2d30fbd90f7bed0e", "3251ef04a63d13ca",
+      "336ccfc410cb06b5", "36172468cdb12b6a", "496e76ba186384d6", "597ac6b1f98ac3ff", "5c8e2e54249be87b", "5df7cf0eed06995f", "67be115bae1e75e7", "6b56443577519dfe", "6d2185148811cfce", "722a564cfb513f99", "7321306a84f3fb4a", "76d6c0f74a82949a", "8069ad42ab27600e", "83ce113384b5c36b", "8a7a1a3b7e2c0076", "938278754a091d97", "949e5588380c21fc", "95bb2db69989115e", "96ce3418fed8bb50",
+      "96fe39c1e02a7347", "a26929e0c76ee687", "a52311a45c4f265c", "a673ed6c503f98e2", "b5c73cceee7dc7d9", "b97223b5d48432fc",
+      "c34466baec9da8f0", "c7c50948a0d59242", "d0495ed61a589f8f", "d1ae5445a47a2ff2", "d38f065517bf3d2f", "d6325eb7754511fc", "d8e47883ae63278f",
+      "ebd41489ca20a375", "ef3bcadd0897f9a8", "ef4d80d0958d3c72", "ef607822e4aaaf2f", "f3a08ea58496f54c", "fd35922f99945c15"
+    ],
+    "unity/CarrierMock/Assets/UI/Title/TitleView.cs": [
+      "2b4b0feeb50130b6", "2d4854a3c49e5fa3", "2e6fac4036d42b93", "8b9af31595796f80", "b91cd6abe68082ab", "dba9aaf539c97584"
+    ],
+    "unity/CarrierMock/Assets/UI/Voices/Resources/Voices/Voices.uss": [
+      "01bd5f95b8d863e5", "0b9b9f8472b04125", "15128a9db66177b2", "1d6188b5f642398b", "1f81e53fd031c823", "20a1353f49a32f39", "280b9066ca7b0840",
+      "314f7118682c7165", "31f2de96b0fe1612", "3286d3b084965d64", "4840ab53b0d10399", "4a16fddd914f2c0d", "721d1dcc3299d43c", "7c06d54176f74faa", "8bdb0a9b9af326fc",
+      "8d03e4dcb3434414", "8d9e3cda65e437d0", "8ee49b93d4754406", "a22f1b3a86ba1e9f", "a45d2c9470f6ed85", "ae4611c9347696b3", "bade43f22ddc4f1e",
+      "beb1b3fd2f1a4479", "c9287306e9e7ad08", "ce1cc756adad6c9b", "daee93f41706cb8d", "e69f583a9d9c0e0e", "ead7e7d5f2a0f7cb", "fccde2f0b2fcd3cd"
+    ],
+    "unity/CarrierMock/Assets/UI/Voices/VoicesView.cs": [
+      "6383e3e485369faf"
+    ],
+    "unity/CarrierMock/Assets/UI/Watch/Resources/Watch/Watch.uss": [
+      "00c03143c86145b4", "01c81367662f2a97", "0bd212ee289deed9", "129910fd7f49c5cd", "131e13810123c55f", "15eb7458a14b8773", "1c14c37927b59467", "2832fa5ff72d4804",
+      "312a7263b002d564", "32dd8321a1ffbfa4", "36b7d56685277628", "3f462cbd1239358c", "411b909e2448e641", "468fc83128bb8c2d", "4c0f52a0887510aa", "53c8ebbfd250bd80",
+      "53f53a71407cb8f9", "590d013e9c597431", "59bb2f41487d5b23", "5d25eb54c2ff29cb", "60eaacd5a4884341", "6d80599721580cf4",
+      "6fcf29b7b6ac5ea8", "730a6075720540d8", "7341d36ad4622037", "765e85c67dc48247", "76892353eb9e49ba", "772ddcc0383af99f", "8089bd203c4bfa50", "8e3653437f11347e",
+      "933663f68b212936", "939825ed96a0e9a2", "94be6278ddc3c5ef", "9c9407c39e9138aa", "b790ede33c7e9bfd", "bc291bfa1c26a91e", "bc6bbaa2d49dea0d", "bf4b03d0ed3d08a7",
+      "c69a1f4ae54bda52", "c6afae1ffaac9511", "e876a9cb6b4a66ca", "ec2c3b8e63f080f1", "ecb3dccf8fc9d24d", "f8817b02ac6722ae", "fb70d8f1d6acf72e", "fd8b52d0e74850fd"
+    ],
+    "unity/CarrierMock/Assets/UI/Watch/WatchView.cs": [
+      "470808016423ab79"
+    ]
+  }
+}

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あけぼの通信 — 本社・稟議書</title>
+<style>
+:root{--ink:#344f48;--paper:#fff9e9;--green:#3e6659;--red:#ae5946;--line:#dacbad;--gold:#edc58a;--muted:#7c715e}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:16px/1.5 "Yu Gothic","Meiryo",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b48142;outline-offset:2px}
+button{border-radius:3px}
+h1,h2,h3,p{margin:0}
+svg{display:block}
+.game{width:390px;max-width:100%;height:844px;margin:auto;position:relative;overflow:hidden;background:#e7dbc3;display:grid;grid-template-rows:24px minmax(48px,auto) minmax(48px,auto) minmax(56px,auto) minmax(0,1fr) minmax(124px,auto) minmax(64px,auto) 36px}
+.safe-top,.safe-bottom{background:#304b45}
+.topbar{display:flex;align-items:center;gap:9px;padding:0 12px;background:#304b45;color:#fff1d6;border-bottom:2px solid #243e37}
+.brandmark{width:29px;height:31px;border:1px solid #a8b397;display:grid;place-items:center;font:24px Georgia,serif;flex:none}
+.company{flex:1}
+.company strong{font-size:1rem;letter-spacing:.05em}
+.company small{display:block;font-size:.75rem;color:#c7d1bb;line-height:1.3}
+.period{text-align:right;font-size:.75rem;line-height:1.6;white-space:nowrap}
+.period span{color:#c7d1bb}
+.menu{width:44px;min-height:44px;padding:10px;background:none;border:0;color:#f8edcf}
+.menu svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6}
+.pager{display:flex;align-items:center;gap:6px;padding:0 10px;background:#f7eed8;border-bottom:1px solid var(--line)}
+.back{min-height:44px;border:0;background:none;padding:0 4px;font-size:.875rem;font-weight:600}
+.pager .position{margin-left:auto;font-size:.75rem;color:var(--muted)}
+.position b{color:var(--ink);font-size:1rem}
+.arrow{width:44px;min-height:44px;border:1px solid #d6c7a9;background:#fff8e6;font-size:1.3rem;line-height:1}
+.funds{display:grid;grid-template-columns:repeat(3,1fr);padding:5px 12px;background:#eee4cd;border-bottom:1px solid #caba98}
+.fund{padding-left:12px;border-left:1px solid #d4c4a4}
+.fund:first-child{padding-left:0;border:0}
+.fund small{font-size:.75rem;color:var(--muted);display:block;line-height:1.4}
+.fund strong{font:22px/1.15 Georgia,serif;font-variant-numeric:tabular-nums}
+.fund em{font-size:.75rem;font-style:normal;margin-left:4px}
+.workspace{min-height:0;display:flex;flex-direction:column;padding:0 10px;background:repeating-linear-gradient(0deg,transparent 0 75px,#9474470b 76px,#fff6df15 78px),linear-gradient(110deg,#ddc8a6,#e9dcc2 55%,#d2b38e)}
+.office-state{min-height:28px;display:flex;align-items:center;justify-content:space-between;font-size:.75rem;color:#75664f}
+.office-state b{font-weight:500;color:#86533e}
+.paper-wrap{min-height:0;flex:1;padding:4px 4px 0;background:#a36b51;border:1px solid #895e45;border-radius:3px 3px 0 0;box-shadow:2px 2px 0 #b49b77}
+.paper{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a99776 #eee2c6;background:linear-gradient(100deg,#fffbed,var(--paper));padding:10px 13px 22px;border:1px solid #e2d3b4}
+.paper::-webkit-scrollbar{width:5px}
+.paper::-webkit-scrollbar-track{background:#eee2c6}
+.paper::-webkit-scrollbar-thumb{background:#a99776;border-radius:3px}
+.doc-head{position:relative;padding-right:39px}
+.eyebrow{font-size:.75rem;line-height:18px;color:#8a7659}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:1.375rem;line-height:29px;letter-spacing:.02em;white-space:normal}
+.doc-stamp{position:absolute;right:0;top:3px;width:32px;height:36px;border:1px solid var(--red);outline:1px solid #ae594644;outline-offset:-4px;color:var(--red);font-family:"Yu Mincho",serif;font-size:.75rem;display:grid;place-items:center;transform:rotate(5deg)}
+.author{display:flex;align-items:center;gap:8px;min-height:36px;margin-top:4px}
+.portrait{width:30px;height:32px;background:#ded0ad;border:1px solid #cdbb96;border-radius:50%;overflow:hidden;flex:none}
+.author span{font-size:.875rem}
+.author small{font-size:.75rem;margin-left:auto;color:var(--muted)}
+.traits{display:flex;gap:6px;min-height:30px;align-items:center;margin-bottom:5px}
+.trait{padding:2px 7px;border:1px solid #c6d0b5;background:#e7ecd9;color:#536b50;font-size:.75rem;min-height:26px}
+.trait.warm{border-color:#ddcaab;background:#f1e4cb;color:#856747}
+.cost-box{background:#f2ead6;border:1px solid #e2d4b5;border-left:3px solid #8fa085;padding:5px 9px 6px}
+.costs{display:grid;grid-template-columns:1fr 1fr}
+.costs>div+div{border-left:1px solid var(--line);padding-left:13px}
+.costs small{display:block;font-size:.875rem;line-height:20px}
+.costs strong{font:27px/29px Georgia,serif;color:#805b40}
+.costs span{font-size:.75rem;margin-left:5px}
+.execution{font-size:.75rem;line-height:18px;margin-top:3px;color:#6d6553}
+.execution b{color:var(--ink);font-weight:600}
+.forecast{padding:7px 0 6px;border-bottom:1px solid var(--line)}
+.forecast-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.forecast-top span{font-size:.875rem}
+.forecast-top strong{font-size:1.125rem;color:var(--green)}
+.forecast p{font-size:.75rem;color:var(--muted);line-height:18px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-top:6px;margin-bottom:3px}
+.section-heading h2{font-size:.875rem;letter-spacing:.08em}
+.section-heading span{font-size:.75rem;color:var(--muted)}
+.consult{border-bottom:1px solid #e5d8bc}
+.consult summary{list-style:none;cursor:pointer;display:flex;gap:9px;align-items:center;min-height:54px;padding:5px 0}
+.consult summary::-webkit-details-marker{display:none}
+.seal{width:40px;height:40px;flex:none;border:1.5px solid var(--red);outline:1px solid #ae594666;outline-offset:-4px;border-radius:50%;color:var(--red);display:flex;align-items:center;justify-content:center;flex-direction:column;font:.75rem/1.2 "Yu Mincho",serif;transform:rotate(-8deg)}
+.seal.concern{color:#77796c;border-color:#898c7b;outline-color:#898c7b70;transform:rotate(6deg)}
+.consult-text{flex:1;font-size:.875rem;line-height:1.5}
+.consult .chevron{font-size:.75rem;color:#978467}
+.detail-note{font-size:1rem;padding:4px 0 12px 49px}
+.section{padding:12px 0;border-bottom:1px solid var(--line)}
+.section h2{font-size:1rem;margin-bottom:7px}
+.section p{font-size:1rem;line-height:1.7}
+.evidence summary{min-height:44px;cursor:pointer;font-size:.875rem;display:flex;align-items:center;justify-content:space-between}
+.evidence .badge{border:1px solid #acb69c;background:#e8ecd9;padding:2px 8px;color:#496b51}
+.evidence p{padding:6px 0}
+.material{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:8px 10px;background:#f4ecd8;border:1px solid var(--line);margin-top:7px;font-size:.875rem}
+.document-foot{font-size:.75rem;color:var(--muted);padding-top:15px}
+.scroll-cue{min-height:22px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:.75rem;color:#746047;background:#e8d7b9;border-top:1px solid #cab38b}
+.decision{padding:5px 12px 7px;background:#f7eed9;border-top:2px solid #b39973;box-shadow:0 -3px 8px #65452c14;z-index:1}
+.decision-title{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px;margin-bottom:4px;font-size:.75rem}
+.decision-title strong{font-weight:600}
+.decision-title span{color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+.actions button{min-height:44px;padding:7px 5px;font-size:1rem;font-weight:600;border:1px solid #bba989;background:#eee3cc;box-shadow:0 1px 0 #bba989}
+.actions .approve{background:var(--green);border-color:#315346;color:#fff7e3;box-shadow:0 1px 0 #294c3e}
+.actions .conditional{background:#f0dfb5;border-color:#bea069;color:#735b34}
+.actions .reject{background:#fff6e7;border-color:var(--red);color:var(--red)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#304b45;border-top:2px solid #243e37}
+.tabs button{min-height:62px;border:0;border-radius:0;background:none;color:#c2ceb8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.75rem}
+.tabs .active{background:#415f51;color:#ffedc6;box-shadow:inset 0 3px var(--gold)}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.safe-bottom{border-top:1px solid #426055}
+[popover]{width:390px;max-width:100vw;max-height:844px;border:1px solid #b7a17e;padding:0;color:var(--ink);background:var(--paper);box-shadow:0 10px 50px #15251d66}
+[popover]::backdrop{background:#1a2e2780}
+.panel{height:min(844px,100dvh);margin:auto;overflow-y:auto}
+.panel-header{display:flex;align-items:center;gap:10px;min-height:72px;padding:24px 12px 5px;background:#304b45;color:#fff1d6}
+.panel-header button{min-width:44px;min-height:44px;border:1px solid #8e9b82;background:none;color:inherit}
+.panel-header h2{font-size:1.125rem}
+.panel-content{padding:18px}
+.panel-content h3{font-family:"Yu Mincho",serif;font-size:1.25rem;margin:5px 0 12px}
+.small{font-size:.75rem;color:var(--muted)}
+.panel-content p{margin-bottom:12px}
+.field-title{display:block;font-size:.875rem;font-weight:600;margin:18px 0 8px}
+.field-value{padding:12px;border:1px solid var(--line);background:#f1e8d1}
+.ratios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;margin:0}
+.ratios label{position:relative}
+.ratios input{position:absolute;opacity:0}
+.ratios span{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);background:#f5ecd7;border-radius:3px}
+.ratios input:checked+span{color:#fff7e3;background:var(--green);border-color:var(--green)}
+.ratios input:focus-visible+span{outline:3px solid #b48142}
+.difference{background:#eee5ce;border-left:3px solid var(--green);padding:12px;margin:16px 0}
+.difference output{display:none}
+#conditions:has(#r1:checked) .v1,#conditions:has(#r2:checked) .v2,#conditions:has(#r3:checked) .v3,#conditions:has(#r4:checked) .v4,#conditions:has(#r5:checked) .v5,#conditions:has(#r6:checked) .v6,#conditions:has(#r7:checked) .v7,#conditions:has(#r8:checked) .v8,#conditions:has(#r9:checked) .v9{display:block}
+.difference strong{display:block;font-size:1.25rem;margin:5px 0}
+.wide{width:100%;min-height:48px;background:var(--green);color:#fff6df;border:1px solid #315346;padding:10px}
+.dialog-content{padding:20px}
+.dialog-content h2{font-size:1.125rem;margin-bottom:12px}
+.dialog-content p{margin-bottom:16px}
+.close{min-height:44px;padding:8px 16px;border:1px solid #bba989;background:#efe3c8}
+.wood{padding:12px;background:repeating-linear-gradient(2deg,#0000 0 36px,#6b4a2f12 37px 39px),#947453;border:1px solid #806446;box-shadow:0 4px #79583c}
+.wood h3{color:#fff1d3}
+.list-sheet{background:#fff8e6;padding:12px;margin:10px 0;border-left:4px solid var(--red)}
+.list-sheet button{width:100%;text-align:left;min-height:44px;border:0;background:none;font-size:1rem;padding:0}
+.progress{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.progress button:disabled{width:100%;min-height:44px;background:#e7ddc8;color:#857961;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="game">
+  <div class="safe-top" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brandmark" aria-label="The Fourth Carrier">Ⅳ</div>
+    <div class="company"><strong>あけぼの通信</strong><small>本社 ／ 社長</small></div>
+    <div class="period">4年度 第3四半期<br><span>✓ 保存済み</span></div>
+    <button class="menu" type="button" aria-label="メニューを開く" popovertarget="menu-panel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </header>
+
+  <nav class="pager" aria-label="未決稟議の移動">
+    <button class="back" type="button" popovertarget="inbox">‹ 未決一覧へ</button>
+    <span class="position">3件中 <b>2</b> 件目</span>
+    <button class="arrow" type="button" aria-label="前の稟議">‹</button>
+    <button class="arrow" type="button" aria-label="次の稟議">›</button>
+  </nav>
+
+  <section class="funds" aria-label="会社の資金概要。すべて受信値、現在の承認済み予約を反映">
+    <div class="fund"><small>現金・受信値</small><strong>2,400</strong><em>CU</em></div>
+    <div class="fund"><small>予約・受信値</small><strong>960</strong><em>CU</em></div>
+    <div class="fund"><small>余力・受信値</small><strong>1,440</strong><em>CU</em></div>
+  </section>
+
+  <main class="workspace">
+    <div class="office-state" aria-label="本社の進行状態"><b>Ⅱ 未決3件・会議未確定</b><span>回覧 7件</span></div>
+    <div class="paper-wrap">
+      <article class="paper" id="document-043-02-v2" tabindex="0" aria-label="稟議043-02、第2版。本文は縦にスクロールできます">
+        <header class="doc-head">
+          <p class="eyebrow">通常稟議 ／ 043–02　・　第2版</p>
+          <h1>キリハマの混雑緩和</h1>
+          <span class="doc-stamp">未決</span>
+        </header>
+        <div class="author">
+          <svg class="portrait" viewBox="0 0 64 70" aria-hidden="true">
+            <path d="M1 70V59q10-16 31-15 21-1 31 15v11" fill="#466d62"/>
+            <path d="m22 46 10 24 11-24" fill="#fff2d4"/><path d="m31 51-4 7 5 12 5-12-4-7" fill="#ad7251"/>
+            <path d="M26 36v12q6 6 13 0V36" fill="#c18b65"/>
+            <ellipse cx="32" cy="26" rx="18" ry="21" fill="#dba97f"/>
+            <path d="M14 28Q4 6 23 3L45 0q15 8 7 30l-5-15-14 3-14-3-1 14" fill="#443f35"/>
+            <path d="m21 26 6-2m10 0 6 2" stroke="#554333" stroke-width="2"/>
+            <path d="M25 35q8 6 15-1" fill="none" stroke="#965f45" stroke-width="1.5"/>
+          </svg>
+          <span>起案　<strong>森川課長</strong></span>
+          <small>当期差し戻し 1／3回</small>
+        </div>
+        <div class="traits" aria-label="起案者の人物評">
+          <button class="trait" type="button" popovertarget="traits-panel">現場に強い ＋</button>
+          <button class="trait warm" type="button" popovertarget="traits-panel">やや楽観的 ＋</button>
+        </div>
+
+        <section class="cost-box" aria-label="申請費用と実行時期">
+          <div class="costs">
+            <div><small>当期支出</small><strong>420</strong><span>CU</span></div>
+            <div><small>4期支出</small><strong>420</strong><span>CU</span></div>
+          </div>
+          <p class="execution"><b>承認時は予約のみ。現金はまだ動きません。</b><br>今期末の実行に向けて予約します。</p>
+        </section>
+
+        <section class="forecast" aria-label="起案者の主観見込み">
+          <div class="forecast-top"><span>主観見込み</span><strong>品質 ＋2～5</strong></div>
+          <p>森川課長の見立て ／ 成果は未観測</p>
+        </section>
+
+        <section aria-labelledby="consensus-heading">
+          <div class="section-heading"><h2 id="consensus-heading">合議</h2><span>賛成1・懸念1 ／ タップで詳細</span></div>
+          <details class="consult">
+            <summary>
+              <span class="seal concern"><span>財務</span><span>懸念</span></span>
+              <span class="consult-text">他の承認済み投資との<br>資金余力を確認したい</span>
+              <span class="chevron">＋</span>
+            </summary>
+            <p class="detail-note">本社の予約状況と併せて確認してください。賛成印ではなく、確認を求める懸念です。</p>
+          </details>
+          <details class="consult">
+            <summary>
+              <span class="seal"><span>技術</span><span>賛成</span></span>
+              <span class="consult-text">増設案に賛成</span>
+              <span class="chevron">＋</span>
+            </summary>
+            <p class="detail-note">技術部門は設備の増設案に賛成しています。成果の観測は実行後です。</p>
+          </details>
+        </section>
+
+        <section class="section">
+          <h2>目的・対象</h2>
+          <p>キリハマの混雑を、設備の増設で緩和する計画です。</p>
+          <p class="small">操作対象：キリハマの地域設備のみ。全社広告・全社設定の変更は含みません。</p>
+        </section>
+
+        <section class="section">
+          <h2>混雑の根拠</h2>
+          <details class="evidence">
+            <summary><span>混雑状況の確認</span><span class="badge">実測 ＋</span></summary>
+            <p>混雑の根拠は実測です。品質＋2～5は起案者の予測であり、実測された成果ではありません。</p>
+          </details>
+        </section>
+
+        <section class="section">
+          <h2>関連資料</h2>
+          <button class="material" type="button" popovertarget="measurement"><span>キリハマ・混雑実測資料</span><span>↗</span></button>
+          <button class="material" type="button" popovertarget="reservations"><span>承認済み投資・資金予約</span><span>↗</span></button>
+          <p class="small" style="margin-top:8px">資料を閉じると、この文書・版・本文位置に戻ります。</p>
+        </section>
+        <p class="document-foot">文書ID 043–02 ／ 第2版<br>当期差し戻し 1／3回。3回使用後は条件付き承認が不可となり、明示保留の入口に切り替わります。</p>
+      </article>
+    </div>
+    <div class="scroll-cue"><span>↓</span> 続き：技術の合議・実測・関連資料</div>
+  </main>
+
+  <section class="decision" aria-label="表示中の稟議に対する社長判断">
+    <div class="decision-title"><strong>決裁：キリハマの混雑緩和</strong><span>043–02／第2版</span></div>
+    <div class="actions">
+      <button class="approve" type="button">承認</button>
+      <button class="conditional" type="button" popovertarget="conditions">条件付き承認</button>
+      <button type="button">差し戻し</button>
+      <button class="reject" type="button">却下</button>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="主タブ">
+    <button class="active" type="button" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5M4 9h16M6 10v9m6-9v9m6-9v9M3 21h18"/></svg>本社
+    </button>
+    <button type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 3 6-2v16l-6 2-6-3-6 2ZM9 3v16m6-13v16"/></svg>地図
+    </button>
+    <button type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5ZM8 9h8M8 13h8m-8 4h6M15 3v4h4"/></svg>資料
+    </button>
+    <button type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h15M6 12h15M6 19h15M2 5h1m-1 7h1m-1 7h1"/></svg>記録
+    </button>
+  </nav>
+  <div class="safe-bottom" aria-hidden="true"></div>
+</div>
+
+<section id="conditions" class="panel" popover aria-labelledby="condition-title">
+  <header class="panel-header">
+    <button type="button" popovertarget="conditions" popovertargetaction="hide" aria-label="元の本文位置へ戻る">‹</button>
+    <h2 id="condition-title">条件付き承認</h2>
+  </header>
+  <div class="panel-content">
+    <p class="small">通常稟議 043–02 ／ 第2版</p>
+    <h3>キリハマの混雑緩和</h3>
+    <p>対象・割合・変更内容を確認して、条件を付けます。</p>
+    <span class="field-title">対象</span>
+    <div class="field-value">キリハマの設備増設費<br><span class="small">地域設備のみ ／ 全社設定の変更なし</span></div>
+    <span class="field-title">申請額の何割にするか</span>
+    <fieldset class="ratios" aria-label="申請額の1割から9割">
+      <label><input id="r1" name="ratio" type="radio"><span>1割</span></label>
+      <label><input id="r2" name="ratio" type="radio"><span>2割</span></label>
+      <label><input id="r3" name="ratio" type="radio"><span>3割</span></label>
+      <label><input id="r4" name="ratio" type="radio"><span>4割</span></label>
+      <label><input id="r5" name="ratio" type="radio"><span>5割</span></label>
+      <label><input id="r6" name="ratio" type="radio"><span>6割</span></label>
+      <label><input id="r7" name="ratio" type="radio" checked><span>7割</span></label>
+      <label><input id="r8" name="ratio" type="radio"><span>8割</span></label>
+      <label><input id="r9" name="ratio" type="radio"><span>9割</span></label>
+    </fieldset>
+    <div class="difference" aria-live="polite">
+      <output class="v1">設備増設費を1割に減額<strong>420 → 42 CU</strong>差分 −378 CU</output>
+      <output class="v2">設備増設費を2割に減額<strong>420 → 84 CU</strong>差分 −336 CU</output>
+      <output class="v3">設備増設費を3割に減額<strong>420 → 126 CU</strong>差分 −294 CU</output>
+      <output class="v4">設備増設費を4割に減額<strong>420 → 168 CU</strong>差分 −252 CU</output>
+      <output class="v5">設備増設費を5割に減額<strong>420 → 210 CU</strong>差分 −210 CU</output>
+      <output class="v6">設備増設費を6割に減額<strong>420 → 252 CU</strong>差分 −168 CU</output>
+      <output class="v7">設備増設費を7割に減額<strong>420 → 294 CU</strong>差分 −126 CU</output>
+      <output class="v8">設備増設費を8割に減額<strong>420 → 336 CU</strong>差分 −84 CU</output>
+      <output class="v9">設備増設費を9割に減額<strong>420 → 378 CU</strong>差分 −42 CU</output>
+      <p class="small" style="margin:6px 0 0">当期支出・4期支出とも同額に変更</p>
+    </div>
+    <p class="small">品質見込みは比例計算しません。成果は未観測です。承認時は予約のみで、実行は今期末です。</p>
+    <button class="wide" type="button">この条件で承認</button>
+    <p class="small" style="margin-top:12px">戻る操作では条件を確定しません。元の文書・版・スクロール位置を保ちます。</p>
+  </div>
+</section>
+
+<section id="traits-panel" popover aria-labelledby="traits-title">
+  <div class="dialog-content">
+    <h2 id="traits-title">森川課長の人物評</h2>
+    <p><strong>現場に強い</strong><br>現場の状況を踏まえた提案が得意です。</p>
+    <p><strong>やや楽観的</strong><br>成果の見立ては前向き。主観見込みと実測を分けて確認してください。</p>
+    <button class="close" type="button" popovertarget="traits-panel" popovertargetaction="hide">本文へ戻る</button>
+  </div>
+</section>
+
+<section id="measurement" class="panel" popover aria-labelledby="measurement-title">
+  <header class="panel-header"><button type="button" popovertarget="measurement" popovertargetaction="hide" aria-label="同じ稟議の本文へ戻る">‹</button><h2 id="measurement-title">混雑実測資料</h2></header>
+  <div class="panel-content">
+    <p class="small">参照元：043–02 ／ 第2版</p>
+    <h3>キリハマ・混雑の根拠</h3>
+    <div class="field-value">根拠区分：実測</div>
+    <p style="margin-top:16px">混雑は実測に基づきます。一方、増設後の品質＋2～5は森川課長の主観見込みです。</p>
+    <p>増設の成果は、まだ観測されていません。</p>
+    <button class="close" type="button" popovertarget="measurement" popovertargetaction="hide">元の本文位置へ戻る</button>
+  </div>
+</section>
+
+<section id="reservations" popover aria-labelledby="reservations-title">
+  <div class="dialog-content">
+    <h2 id="reservations-title">承認済み投資・資金予約</h2>
+    <p class="small">本社からの受信値 ／ CU</p>
+    <p>現金 <strong>2,400</strong><br>予約 <strong>960</strong><br>余力 <strong>1,440</strong></p>
+    <p>この未決稟議の420 CUは、現在の予約に含まれていません。承認時に予約し、現金の支出は今期末の実行時です。</p>
+    <button class="close" type="button" popovertarget="reservations" popovertargetaction="hide">元の本文位置へ戻る</button>
+  </div>
+</section>
+
+<section id="inbox" class="panel" popover aria-labelledby="inbox-title">
+  <header class="panel-header"><button type="button" popovertarget="inbox" popovertargetaction="hide" aria-label="開いていた稟議へ戻る">‹</button><h2 id="inbox-title">本社・未決一覧</h2></header>
+  <div class="panel-content">
+    <p class="small">4年度 第3四半期 ／ 社長</p>
+    <div class="wood">
+      <h3>未決箱　3件</h3>
+      <p style="color:#fff1d3">現在開いている稟議：2件目</p>
+      <div class="list-sheet">
+        <span class="small">043–02 ／ 第2版</span>
+        <button type="button" popovertarget="inbox" popovertargetaction="hide">キリハマの混雑緩和　›</button>
+        <span class="small">森川課長 ／ 当期支出420 CU</span>
+      </div>
+    </div>
+    <section class="progress">
+      <h3>四半期の進行</h3>
+      <p>回覧7件<br><strong>停止理由：未決3件・会議未確定</strong></p>
+      <button type="button" disabled>第3四半期を確定</button>
+      <p class="small" style="margin-top:8px">未決の判断と経営会議の確定を先に確認してください。</p>
+    </section>
+  </div>
+</section>
+
+<section id="menu-panel" popover aria-labelledby="menu-title">
+  <div class="dialog-content">
+    <h2 id="menu-title">あけぼの通信・本社</h2>
+    <p>4年度 第3四半期 ／ 社長<br>✓ 保存済み</p>
+    <p>未決3件・回覧7件<br>経営会議は未確定です。</p>
+    <p class="small">静的完成見本。決裁・前後移動・主タブの操作は未接続です。本文、詳細、関連資料、条件設定は操作できます。</p>
+    <button class="close" type="button" popovertarget="menu-panel" popovertargetaction="hide">閉じる</button>
+  </div>
+</section>
+</body>
+</html>

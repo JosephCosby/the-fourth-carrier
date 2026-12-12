@@ -1,0 +1,437 @@
+.ah {
+    position: relative;
+    width: 960px;
+    height: 80px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: var(--surface-sheet);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.ah__abs {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    white-space: nowrap;
+}
+
+.ah__top {
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 44px;
+    background-color: var(--surface-band);
+}
+
+.ah__company {
+    left: 52px;
+    top: 5px;
+    width: 220px;
+    height: 20px;
+    color: var(--text-on-dark-gold);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+}
+
+.ah__role {
+    left: 52px;
+    top: 25px;
+    width: 220px;
+    height: 14px;
+    color: var(--text-on-dark-gold);
+    font-size: 11px;
+    -unity-text-align: middle-left;
+}
+
+.ah__emblem {
+    left: 12px;
+    top: 6px;
+    width: 32px;
+    height: 32px;
+}
+
+.ah__second {
+    left: 0;
+    top: 44px;
+    width: 960px;
+    height: 34px;
+    background-color: var(--surface-sheet);
+}
+
+.ah--special {
+    height: 36px;
+}
+
+.ah--special > .ah__second {
+    top: 0;
+}
+
+.ah__second-line {
+    left: 0;
+    top: 35px;
+    width: 960px;
+    height: 1px;
+    background-color: var(--surface-stone);
+}
+
+.ah__btn {
+    border-top-width: 0;
+    border-right-width: 0;
+    border-left-width: 0;
+    border-bottom-width: 3px;
+    border-bottom-color: transparent;
+    border-radius: 0;
+    background-color: transparent;
+    -unity-text-align: middle-center;
+    /* 左右の内側を 4px に揃える（訳の長い札で字を縮めすぎない・予告の検収 shots-v7） */
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+}
+
+.ah__main {
+    top: 4px;
+    height: 36px;
+    color: var(--text-on-dark-gold);
+    font-size: 14px;
+}
+
+.ah__main--sel {
+    background-color: var(--selected-green);
+    border-bottom-color: var(--line-paper);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.ah__sub {
+    top: 0;
+    height: 36px;
+    color: var(--text-strong);
+    font-size: 12px;
+}
+
+.ah__sub--sel {
+    background-color: var(--surface-desk);
+    border-bottom-color: var(--line-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.ah__cash {
+    left: 440px;
+    top: 0;
+    width: 508px;
+    height: 36px;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-color: var(--line-ink);
+    border-radius: 8px;
+    background-color: var(--surface-sheet);
+}
+
+.ah__cash:active {
+    padding-top: 1px;
+    border-bottom-width: 1px;
+}
+
+.ah__reference-unavailable {
+    border-width: 0;
+    background-color: transparent;
+}
+
+/* 社内の人数の横の丸い「？」（President.uss の .help）と同じ色・円の形。帯ごと押せるので小さい円にする（統一の検収 A-02） */
+.ah__cash-hint {
+    position: relative;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0 0 0 6px;
+    padding: 0;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    border-radius: 9px;
+    background-color: var(--surface-desk);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    color: var(--text-strong);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.ah__cash-slot {
+    position: relative;
+    flex-shrink: 0;
+    height: 17px;
+    overflow: hidden;
+}
+
+.ah__cash-slot--changing {
+    background-color: var(--surface-cool);
+}
+
+.ah__cash-part {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 6px;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    height: 15px;
+    -unity-text-align: middle-left;
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ah__cash-slot--primary .ah__cash-part {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    font-size: 16px;
+}
+
+.ah__cash-slot .ah__cash-part {
+    position: relative;
+    left: 0;
+    top: 0;
+}
+
+.ah__cash-slot .ah__cash-part--incoming {
+    position: absolute;
+    left: 12px;
+    top: 0;
+}
+
+/* 指で押せるよう帯（36px）いっぱいの高さ（20261202-5c23c528 の B26。40px は帯を使う 8 画面の配置を全部ずらすので帯の中で最大に） */
+.ah__back {
+    left: 12px;
+    top: 1px;
+    width: 112px;
+    height: 34px;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--text-strong);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.ah__issue {
+    left: 136px;
+    top: 4px;
+    width: 248px;
+    height: 28px;
+    color: var(--text-strong);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+}
+
+.ah__right {
+    left: 704px;
+    top: 4px;
+    width: 244px;
+    height: 28px;
+    color: var(--text-strong);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-right;
+}
+
+.ah__period {
+    left: 762px;
+    top: 4px;
+    width: 116px;
+    height: 36px;
+}
+
+.ah__period-line {
+    left: 0;
+    width: 116px;
+    height: 14px;
+    color: var(--text-on-dark-gold);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-right;
+}
+
+.ah__period-line--name { top: 2px; }
+.ah__period-line--state { top: 20px; }
+
+.ah__plan {
+    left: 586px;
+    top: 4px;
+    width: 194px;
+    height: 36px;
+    overflow: hidden;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    border-radius: 8px;
+    background-color: var(--surface-sheet);
+    justify-content: center;
+    align-items: center;
+    padding-top: 0;
+    padding-right: 7px;
+    padding-bottom: 0;
+    padding-left: 7px;
+}
+
+.ah__plan-row {
+    flex-direction: row;
+    align-items: center;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.ah__plan-rest {
+    height: 14px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ah__plan > .ah__plan-rest {
+    width: 176px;
+    height: 15px;
+    flex-shrink: 0;
+    -unity-text-align: middle-center;
+}
+
+.ah__plan-rest--name { -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset"); }
+.ah__plan-rest--status { color: var(--text-muted); }
+
+.ah__plan-rest {
+    color: var(--text-strong);
+    -unity-text-align: middle-left;
+}
+
+.ah__plan,
+.ah__back {
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    border-radius: 8px;
+}
+
+/* 押せない年度計画の札は縁を消す（現金の札と同じ・根拠: fable-review full-world W-02）。地は残す（上の帯の地に字が沈むため）。2 つのクラスで上の .ah__plan の縁に勝つ */
+.ah__plan.ah__reference-unavailable { border-width: 0; }
+
+.ah__plan:active,
+.ah__back:active { translate: 0 1px; }
+
+.ah__btn {
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: 8px;
+    background-color: var(--surface-desk);
+    color: var(--text-strong);
+}
+
+.ah__main--sel,
+.ah__sub--sel {
+    background-color: var(--surface-cool);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    color: var(--text-strong);
+}
+
+.ah__btn:hover { background-color: var(--surface-sheet); }
+/* 選んだ札は指やマウスが乗っていても選んだ色のまま（押した直後に乗った色が残り、選んでいないように見えた・検収 20261204） */
+.ah__main--sel:hover,
+.ah__sub--sel:hover { background-color: var(--surface-cool); }
+.ah__btn:active {
+    background-color: var(--surface-binder);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+Button.ah__cash {
+    border-width: 2px;
+    border-bottom-width: 3px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: 8px;
+    background-color: var(--surface-paper);
+}
+
+/* 16px の現金の字は高さ 15 だとカンマの下が切れてピリオドに見えた（20261121-eaea139a）。字の大きさに合わせて段ごとに高さを取る */
+.ah__cash-slot { height: 17px; flex-shrink: 0; }
+.ah__cash-slot--primary { height: 23px; }
+.ah__cash-slot--primary .ah__cash-part { height: 23px; }
+Button.ah__cash:hover { background-color: var(--surface-cool); }
+Button.ah__cash:active {
+    padding-top: 0;
+    background-color: var(--surface-cool);
+    border-top-width: 3px;
+    border-bottom-width: 2px;
+}
+
+Button.ah__plan,
+.ah__back {
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: 8px;
+    background-color: var(--surface-paper);
+}
+
+.ah__back { border-radius: 8px; }
+Button.ah__plan:hover,
+.ah__back:hover { background-color: var(--surface-cool); }
+Button.ah__plan { border-bottom-width: 3px; }
+Button.ah__plan:active,
+.ah__back:active {
+    translate: 0 0;
+    background-color: var(--surface-cool);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+Button.ah__plan:active { border-top-width: 3px; }
+
+/* 社章を包む設定の入口（AppHeader）。社章の絵と配置は .ah__emblem のまま、押せる範囲を社章の周り 52×44 にする */
+.ah__settings { left: 0; top: 0; width: 52px; height: 44px; margin: 0; padding: 0; border-width: 0; background-color: transparent; }
+.ah__settings:hover { opacity: 0.85; }
+
+/* 帯の右端の設定の札（期の字 762〜878 の右の空き）。絵は Microsoft Fluent UI System Icons の Settings 24 Regular（MIT・色だけ帯の字の色に替えた） */
+.ah__gear { left: 914px; top: 8px; width: 28px; height: 28px; margin: 0; padding: 0; border-width: 0; background-color: transparent; background-image: url("project://database/Assets/Art/Icons/settings-24-regular.svg"); -unity-background-scale-mode: scale-to-fit; }
+.ah__gear:hover { opacity: 0.85; }
+
+/* 年度計画の札の 2 行目（印・見込みの語｜判定まであと N 期）。字の色は語だけ段で変える */
+.ah__plan-status { flex-direction: row; justify-content: center; align-items: center; width: 176px; height: 15px; flex-shrink: 0; }
+.ah__plan-icon { width: 12px; height: 12px; margin-right: 3px; -unity-background-scale-mode: scale-to-fit; }
+.ah__plan-icon--ok { background-image: url("project://database/Assets/Art/Icons/checkmark-circle-16-filled-green.svg"); }
+.ah__plan-icon--warn { background-image: url("project://database/Assets/Art/Icons/warning-16-filled-amber.svg"); }
+.ah__plan-icon--ng { background-image: url("project://database/Assets/Art/Icons/dismiss-circle-16-filled-red.svg"); }
+.ah__plan-word, .ah__plan-period { margin: 0; padding: 0; font-size: 12px; -unity-text-align: middle-left; }
+.ah__plan-word { -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset"); }
+.ah__plan-word--ok { color: var(--text-positive); }
+.ah__plan-word--warn { color: var(--text-wood-muted); }
+.ah__plan-word--ng { color: var(--text-warn); }
+.ah__plan-period { color: var(--text-muted); }

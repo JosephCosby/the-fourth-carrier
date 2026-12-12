@@ -1,0 +1,171 @@
+/* 稟議の確かめの紙（C08）。紙と字の作りは Newspaper/Newspaper.uss に合わせた（色・字体の値を写した）。
+   根拠: docs/showcase/ui-policy.md 原則 1（押せる物は藍の縁、押せない札は縁なし） */
+:root {
+    --judge-ink: var(--text-body);
+    --judge-body: var(--surface-band);
+    --judge-muted: var(--text-wood-muted);
+    --judge-line: var(--line-stone);
+    --judge-paper: var(--surface-sheet);
+    --judge-indigo: var(--line-green);
+}
+
+.judge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ここに実時間の 3D の部屋が入る（room-slot--president-office）。今は暗い単色の仮。 */
+.judge__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--surface-night);
+}
+
+.judge__layer {
+    position: relative;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.judge__host {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.judge__footer {
+    position: relative;
+    height: 48px;
+    flex-shrink: 0;
+    background-color: var(--surface-rule);
+}
+
+.judge__paper {
+    position: absolute;
+    left: 60px;
+    top: 12px;
+    width: 840px;
+    height: 376px;
+    overflow: hidden;
+    background-color: var(--judge-paper);
+    border-width: 1px;
+    border-color: var(--judge-line);
+    border-radius: var(--radius-paper);
+}
+
+.judge__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    font-size: 12px;
+    color: var(--judge-body);
+    white-space: normal;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    -unity-text-align: middle-left;
+}
+
+.judge__heading {
+    font-size: 20px;
+    color: var(--judge-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.judge__case {
+    font-size: 13px;
+    color: var(--judge-body);
+}
+
+.judge__small {
+    font-size: 12px;
+    color: var(--judge-muted);
+}
+
+.judge__line {
+    font-size: 13px;
+    color: var(--judge-body);
+}
+
+.judge__card {
+    position: absolute;
+    border-radius: 3px;
+}
+
+/* 選んだ条件は状態の札。押せる縁（藍の縁）を付けない */
+.judge__card--chosen {
+    background-color: var(--surface-desk);
+}
+
+.judge__card-text {
+    font-size: 14px;
+    color: var(--judge-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.judge__row {
+    position: absolute;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--judge-line);
+}
+
+.judge__row--head {
+    border-bottom-color: var(--judge-ink);
+}
+
+.judge__cell {
+    position: absolute;
+    top: 0;
+    font-size: 12px;
+    color: var(--judge-body);
+}
+
+.judge__cell--name {
+    color: var(--judge-ink);
+}
+
+/* 押せる理由の札は藍の縁。押すと沈み、選んだ札は ✓ と薄い藍の地 */
+.judge__chip {
+    position: absolute;
+    border-width: 2px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-bottom-width: 5px;
+    border-radius: var(--radius-control);
+    padding-left: 8px;
+    padding-right: 8px;
+    background-color: var(--surface-paper);
+    color: var(--text-body-indigo);
+    font-size: 13px;
+    -unity-text-align: middle-center;
+}
+
+.judge__chip:hover {
+    background-color: var(--surface-cool);
+}
+
+.judge__chip:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-cool);
+}
+
+.judge__chip.is-selected {
+    background-color: var(--surface-cool);
+}
+
+.judge__chip.is-selected:hover { background-color: var(--surface-cool); }
+.judge__chip.is-selected:active { background-color: var(--surface-cool); }

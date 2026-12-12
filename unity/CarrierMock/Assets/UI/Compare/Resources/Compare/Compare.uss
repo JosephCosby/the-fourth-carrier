@@ -1,0 +1,154 @@
+/* 人事提案の候補比較（H13）。配置は CompareView.cs の Place（compare__abs）で行う。
+   色は H13 の絵柄（docs/showcase/fullgame-flow.md「絵柄」）と既存の Meeting.uss・PaperClose.uss の値。 */
+:root {
+    --cp-ink: var(--text-body);
+    --cp-muted: var(--text-muted);
+    --cp-paper: var(--surface-paper);
+    --cp-card: var(--surface-paper);
+    --cp-green: var(--line-green);
+    --cp-line: var(--line);
+    --cp-gold: var(--action-primary-hover);
+    --cp-gold-edge: var(--line-taupe);
+    --cp-gold-hover: var(--action-primary-soft);
+    --cp-indigo: var(--surface-band-indigo);
+    --cp-indigo-hover: var(--surface-sheet);
+    --cp-room: var(--surface-night);
+    --cp-band: var(--surface-desk);
+}
+
+/* 背景の部屋の差し込み口（今は暗い単色の仮。ここに実時間の 3D の部屋が入る） */
+.compare {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    color: var(--cp-ink);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.compare__abs {
+    position: absolute;
+}
+
+.compare__room-slot {
+    background-color: var(--cp-room);
+}
+
+.compare__paper {
+    background-color: var(--cp-paper);
+    border-width: 1px;
+    border-color: var(--cp-line);
+    border-radius: var(--radius-paper);
+}
+
+.compare__card {
+    background-color: var(--cp-card);
+    border-width: 1px;
+    border-color: var(--cp-line);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+}
+
+/* 再推薦の予告の札（形で分ける。色だけに頼らない） */
+.compare__card--next {
+    border-width: 2px;
+    border-color: var(--cp-green);
+    border-radius: var(--radius-panel);
+}
+
+.compare__text {
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.compare__head {
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.compare__name {
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.compare__body {
+    font-size: 14px;
+}
+
+.compare__small {
+    font-size: 12px;
+}
+
+.compare__note {
+    font-size: 12px;
+    color: var(--cp-muted);
+}
+
+.compare__bold {
+    -unity-font-style: bold;
+}
+
+.compare__value {
+    font-size: 14px;
+    -unity-text-align: middle-right;
+}
+
+.compare__band {
+    background-color: var(--cp-band);
+    border-top-width: 1px;
+    border-top-color: var(--cp-line);
+}
+
+.compare__btn {
+    margin: 0;
+    padding: 0 8px;
+    font-size: 14px;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-radius: var(--radius-control);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+/* 主の操作は金の塗り（1 画面に 1 つ） */
+.compare__btn--primary {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    color: var(--text-on-primary);
+    -unity-font-style: bold;
+}
+
+.compare__btn--primary:hover {
+    background-color: var(--action-primary-hover);
+}
+
+.compare__btn--primary:active {
+    background-color: var(--action-primary-active);
+}
+
+/* 押せるほかの物は藍の縁 */
+.compare__btn--secondary {
+    background-color: var(--surface-paper);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    color: var(--text-body-indigo);
+    font-size: 12px;
+}
+
+.compare__btn--secondary:hover {
+    background-color: var(--surface-cool);
+}
+
+.compare__btn--secondary:active {
+    background-color: var(--surface-cool);
+}
+
+.compare__btn:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}

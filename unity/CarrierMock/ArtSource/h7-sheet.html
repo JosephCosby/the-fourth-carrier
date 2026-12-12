@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>H7 export sheet</title>
+<style>
+:root {
+  --ink:#344f48;
+  --paper:#fff9e9;
+  --line:#dacbad;
+  --red:#a85440;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' viewBox='0 0 64 48'%3E%3Cg fill='%239b8a67' fill-opacity='.07'%3E%3Ccircle cx='7' cy='8' r='.6'/%3E%3Ccircle cx='25' cy='17' r='.45'/%3E%3Ccircle cx='49' cy='9' r='.55'/%3E%3Ccircle cx='14' cy='37' r='.5'/%3E%3Ccircle cx='39' cy='32' r='.45'/%3E%3Ccircle cx='58' cy='42' r='.55'/%3E%3C/g%3E%3C/svg%3E");
+}
+* { box-sizing:border-box; }
+html,body { margin:0; background:transparent; }
+.sheet { position:relative; width:1920px; height:2520px; overflow:hidden; background:transparent; }
+
+.bed { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; background:repeating-linear-gradient(0deg,transparent 0 164px,#88603913 168px,#fff4d923 172px),linear-gradient(105deg,#d5bd98,#e4d0ad 50%,#cbb18a); }
+.bed:before { content:""; position:absolute; left:0; right:0; top:0; height:116px; background:linear-gradient(180deg,#e6d2ad66,transparent); }
+.bed:after { content:""; position:absolute; left:0; right:0; bottom:0; height:190px; background:linear-gradient(0deg,#b89a6d24,transparent); }
+
+.book { position:absolute; left:0; top:1100px; width:1288px; height:760px; overflow:hidden; border:2px solid #aa906b; border-radius:14px 18px 10px 10px; background:linear-gradient(90deg,#f9f1dc 0%,#fff9e9 47%,#e4d6b9 50%,#fff8e5 53%,#fbf2dc 100%),var(--grain); box-shadow:0 8px 0 #e5d6b7,0 10px 0 #b29b74,4px 18px 22px #6f583a29; }
+.book:before { content:""; position:absolute; left:24px; top:18px; bottom:22px; width:8px; border-left:2px solid #b4664c55; border-right:2px solid #b4664c24; }
+.book:after { content:""; position:absolute; left:638px; top:0; bottom:0; width:14px; background:linear-gradient(90deg,#d8c8a6aa,#9f8c6e55,#fff7df66); }
+.book-pages { position:absolute; left:58px; top:64px; width:1172px; height:612px; opacity:.58; background:repeating-linear-gradient(0deg,transparent 0 50px,#dbc9a255 52px,#fff9e922 54px); }
+.book-pages:before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:#bc6e5344; }
+.book-pages:after { content:""; position:absolute; right:0; top:0; bottom:0; width:2px; background:#d1be97; }
+
+.comparison-paper { position:absolute; left:1320px; top:1100px; width:560px; height:560px; border:2px solid #c3b18c; border-radius:6px; background-color:#f9f1dc; background-image:var(--grain); box-shadow:4px 8px 0 #baa17c55; }
+.comparison-paper:before { content:""; position:absolute; top:4px; right:30px; width:14px; height:28px; border:4px solid #8d9680; border-radius:16px; transform:rotate(8deg); }
+.comparison-paper:after { content:""; position:absolute; left:0; right:0; bottom:0; height:7px; background:linear-gradient(to bottom,#d7c6a0 0 4px,#ac9061 4px 7px); }
+
+.warning { position:absolute; left:1320px; top:1680px; width:560px; height:176px; overflow:hidden; border:2px solid #d4b774; background:linear-gradient(115deg,#f7df9f,#f0d596); box-shadow:4px 8px 0 #b99d6240; }
+.warning:before { content:""; position:absolute; top:-12px; left:240px; width:122px; height:30px; border-left:2px solid #f6e9bd88; border-right:2px solid #f6e9bd88; background:#e6cf969e; transform:rotate(3deg); }
+.warning:after { content:""; position:absolute; right:0; bottom:0; width:0; height:0; border-top:26px solid #e1bd70; border-left:26px solid transparent; }
+
+.portrait { position:absolute; top:1880px; width:72px; height:80px; overflow:hidden; }
+.ono { left:0; }
+.kuroda { left:92px; }
+.sakaki { left:184px; }
+.mori { left:276px; }
+.table-ruled { position:absolute; left:0; top:1980px; width:776px; height:412px; }
+.annotation { position:absolute; left:800px; top:1980px; width:150px; height:52px; }
+.stamp { position:absolute; left:980px; top:1980px; width:200px; height:100px; }
+.history-binding { position:absolute; left:1210px; top:1980px; width:24px; height:500px; }
+.icon { position:absolute; top:1980px; width:32px; height:32px; }
+.i-lock { left:1300px; } .i-warn { left:1350px; } .i-undo { left:1400px; } .i-play { left:1450px; }
+.desk { position:absolute; top:2040px; width:240px; height:180px; }
+.desk-low { left:1300px; } .desk-high { left:1560px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="bed"></div>
+  <div class="book"><div class="book-pages"></div></div>
+  <div class="comparison-paper"></div>
+  <div class="warning"></div>
+
+  <svg class="portrait ono" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M1 70V59q8-15 31-15t31 15v11" fill="#a38d61"/><path d="m22 46 10 24 11-24" fill="#fff3d7"/><path d="m30 51-3 6 5 13 5-13-4-6" fill="#69765a"/><path d="M26 36v12h13V36" fill="#bf916f"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e3b88f"/><path d="M14 29Q7 7 24 3q27-7 29 16l-3 12-5-17-12-3-15 8v12" fill="#554f3e"/><path d="M21 26h6m10 0h6" stroke="#5b4d39" stroke-width="2"/><path d="M27 36q5 3 10 0" fill="none" stroke="#9c7153" stroke-width="1.4"/>
+  </svg>
+  <svg class="portrait kuroda" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M1 70V59q7-15 30-15 24 0 32 15v11" fill="#657c77"/><path d="m22 46 10 24 11-24" fill="#f8ecd2"/><path d="m30 50-3 7 6 13 4-13-4-7" fill="#56584f"/><path d="M26 36v12h13V36" fill="#c59874"/><ellipse cx="32" cy="26" rx="18" ry="21" fill="#dfb28a"/><path d="M14 30Q6 8 20 5q22-13 33 7l-3 19-5-17Q33 6 21 15l-3 16" fill="#767466"/><g stroke="#56584b" stroke-width="1.5" fill="none"><rect x="19" y="24" width="11" height="8" rx="2"/><rect x="34" y="24" width="11" height="8" rx="2"/><path d="M30 27h4m-7 11h11"/></g>
+  </svg>
+  <svg class="portrait sakaki" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#5c5547"/><path d="M1 70V59q9-14 31-14t31 14v11" fill="#747c63"/><path d="m22 46 11 20 11-20" fill="#fff3db"/><path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e0b28a"/><path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#5c5547"/><path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/><path d="M27 36h11" fill="none" stroke="#a46c51" stroke-width="1.4"/>
+  </svg>
+  <svg class="portrait mori" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M1 70V59q10-16 31-15 21-1 31 15v11" fill="#466d62"/><path d="m22 46 10 24 11-24" fill="#fff2d4"/><path d="m31 51-4 7 5 12 5-12-4-7" fill="#ad7251"/><path d="M26 36v12q6 6 13 0V36" fill="#c18b65"/><ellipse cx="32" cy="26" rx="18" ry="21" fill="#dba97f"/><path d="M14 28Q4 6 23 3L45 0q15 8 7 30l-5-15-14 3-14-3-1 14" fill="#443f35"/><path d="m21 26 6-2m10 0 6 2" stroke="#554333" stroke-width="2"/><path d="M25 35q8 6 15-1" fill="none" stroke="#965f45" stroke-width="1.5"/>
+  </svg>
+
+  <svg class="table-ruled" viewBox="0 0 776 412" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="776" height="412" fill="#fff9e9"/>
+    <rect width="776" height="48" fill="#ece4cd"/>
+    <rect x="2" y="2" width="772" height="408" fill="none" stroke="#9d8e6e" stroke-width="4"/>
+    <g fill="none" stroke="#cdbc99" stroke-opacity=".75" stroke-width="2">
+      <path d="M176 0v412M326 0v412M476 0v412M626 0v412"/>
+      <path d="M0 48h776M0 100h776M0 152h776M0 204h776M0 256h776M0 308h776M0 360h776"/>
+    </g>
+    <path d="M0 100h776" stroke="#a95b44" stroke-opacity=".34" stroke-width="4"/>
+    <path d="M8 102v48" stroke="#a95b44" stroke-width="6"/>
+  </svg>
+  <svg class="annotation" viewBox="0 0 150 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="3" y="3" width="144" height="46" rx="5" fill="none" stroke="#a85440" stroke-width="4"/>
+    <path d="M9 12c29-9 98-9 132 0M11 43c31 7 98 7 128 0" fill="none" stroke="#b95d46" stroke-opacity=".68" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="138" cy="10" r="5" fill="#ad5943"/>
+  </svg>
+  <svg class="stamp" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="3" y="3" width="194" height="94" fill="#fff8e8" fill-opacity=".82" stroke="#a4513d" stroke-width="4"/>
+    <rect x="14" y="14" width="172" height="72" fill="none" stroke="#a4513d" stroke-width="2"/>
+    <path d="M24 25h152M24 75h152" fill="none" stroke="#a4513d" stroke-width="2" stroke-dasharray="8 6"/>
+    <circle cx="100" cy="50" r="26" fill="none" stroke="#a4513d" stroke-width="3"/>
+  </svg>
+  <svg class="history-binding" viewBox="0 0 24 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M12 0v500" stroke="#8a7654" stroke-width="4"/>
+    <path d="M5 24h14M5 84h14M5 144h14M5 204h14M5 264h14M5 324h14M5 384h14M5 444h14" stroke="#d7bf91" stroke-width="6" stroke-linecap="round"/>
+    <path d="M5 26h14M5 86h14M5 146h14M5 206h14M5 266h14M5 326h14M5 386h14M5 446h14" stroke="#735d3d" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <svg class="icon i-lock" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 14v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#7b725f" stroke-width="3"/><rect x="6" y="14" width="20" height="14" rx="2" fill="#7b725f"/><circle cx="16" cy="21" r="2.5" fill="#d6d2c6"/></svg>
+  <svg class="icon i-warn" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16 3 30 28H2z" fill="#a85440"/><rect x="14.5" y="11" width="3" height="9" fill="#fff3d7"/><circle cx="16" cy="23.5" r="1.8" fill="#fff3d7"/></svg>
+  <svg class="icon i-undo" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11 8 4 14l7 6" fill="none" stroke="#d6dec5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 14h14a8 8 0 0 1 0 16h-6" fill="none" stroke="#d6dec5" stroke-width="3" stroke-linecap="round"/></svg>
+  <svg class="icon i-play" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#fff9e9" stroke="#a85440" stroke-width="3"/><path d="M13 9v14l11-7z" fill="#a85440"/></svg>
+  <svg class="desk desk-low" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g transform="translate(3 3)" fill="#000" fill-opacity=".25"><path d="M20 100 62 72h170l-24 32H20z"/><rect x="26" y="104" width="12" height="62"/><rect x="192" y="104" width="12" height="62"/></g>
+    <path d="M20 100 62 72h170l-24 32H20z" fill="#b98a58" stroke="#6f5233" stroke-width="3"/>
+    <rect x="20" y="100" width="188" height="14" fill="#8c6840" stroke="#6f5233" stroke-width="3"/>
+    <rect x="26" y="114" width="12" height="52" fill="#8c6840" stroke="#6f5233" stroke-width="3"/><rect x="192" y="114" width="12" height="52" fill="#8c6840" stroke="#6f5233" stroke-width="3"/>
+    <rect x="82" y="92" width="58" height="7" rx="1" fill="#fff9e9" stroke="#9d8e6e" stroke-width="1.5"/><rect x="85" y="85" width="58" height="7" rx="1" fill="#f1e5c6" stroke="#9d8e6e" stroke-width="1.5"/>
+  </svg>
+  <svg class="desk desk-high" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g transform="translate(3 3)" fill="#000" fill-opacity=".25"><path d="M20 100 62 72h170l-24 32H20z"/><rect x="26" y="104" width="12" height="62"/><rect x="192" y="104" width="12" height="62"/></g>
+    <path d="M20 100 62 72h170l-24 32H20z" fill="#b98a58" stroke="#6f5233" stroke-width="3"/>
+    <rect x="20" y="100" width="188" height="14" fill="#8c6840" stroke="#6f5233" stroke-width="3"/>
+    <rect x="26" y="114" width="12" height="52" fill="#8c6840" stroke="#6f5233" stroke-width="3"/><rect x="192" y="114" width="12" height="52" fill="#8c6840" stroke="#6f5233" stroke-width="3"/>
+    <rect x="82" y="92" width="58" height="7" rx="1" fill="#fff9e9" stroke="#9d8e6e" stroke-width="1.5"/><rect x="85" y="85" width="58" height="7" rx="1" fill="#f1e5c6" stroke="#9d8e6e" stroke-width="1.5"/><rect x="82" y="78" width="58" height="7" rx="1" fill="#fff9e9" stroke="#9d8e6e" stroke-width="1.5"/><rect x="85" y="71" width="58" height="7" rx="1" fill="#f1e5c6" stroke="#9d8e6e" stroke-width="1.5"/><rect x="82" y="64" width="58" height="7" rx="1" fill="#fff9e9" stroke="#9d8e6e" stroke-width="1.5"/><rect x="85" y="57" width="58" height="7" rx="1" fill="#f1e5c6" stroke="#9d8e6e" stroke-width="1.5"/>
+  </svg>
+</div>
+</body>
+</html>

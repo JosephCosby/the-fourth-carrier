@@ -1,0 +1,306 @@
+.founding {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    background-color: var(--surface-ground);
+    color: var(--text-strong);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.founding__abs {
+    position: absolute;
+}
+
+.founding__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+}
+
+.founding__center {
+    -unity-text-align: middle-center;
+}
+
+.founding__bold {
+    -unity-font-style: bold;
+}
+
+.founding__muted {
+    color: var(--text-muted);
+}
+
+.founding__eyebrow {
+    font-size: var(--font-size-caption);
+}
+
+.founding__note {
+    white-space: normal;
+}
+
+.founding__panel {
+    background-color: var(--surface-paper);
+    border-width: 1px;
+    border-color: var(--line-stone);
+    border-radius: var(--radius-panel);
+}
+
+.founding__line {
+    height: 1px;
+    background-color: var(--surface-stone);
+}
+
+.founding__board {
+    border-width: 1px;
+    border-color: var(--line-ink);
+    border-radius: var(--radius-panel);
+}
+
+.founding__link {
+    background-color: var(--surface-band-indigo);
+}
+
+.founding__map {
+    overflow: hidden;
+    border-width: 1px;
+    border-color: var(--line-stone);
+    border-radius: var(--radius-none);
+    background-color: var(--surface-binder);
+}
+
+.founding__atlas {
+    background-image: url("project://database/Assets/Art/Textures/h5-atlas.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.founding__chip {
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    color: var(--text-muted);
+    background-color: transparent;
+    border-width: 0;
+    border-radius: var(--radius-none);
+}
+
+.founding__chip--now {
+    color: var(--text-body-indigo);
+    -unity-font-style: bold;
+    border-bottom-width: 2px;
+    border-bottom-color: var(--line-ink);
+}
+
+.founding__dept {
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    color: var(--text-body);
+    background-color: var(--surface-desk);
+    border-width: 0;
+    border-radius: 0;
+}
+
+.founding__face {
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.founding__face-asakura { background-image: url("project://database/Assets/Art/Textures/board-portrait-asakura.png"); }
+.founding__face-mizuno { background-image: url("project://database/Assets/Art/Textures/board-portrait-mizuno.png"); }
+.founding__face-enomoto { background-image: url("project://database/Assets/Art/Textures/board-portrait-enomoto.png"); }
+
+.founding__card {
+    background-color: var(--surface-desk);
+    border-width: 1px;
+    border-color: var(--line-stone);
+    border-radius: var(--radius-panel);
+}
+
+.founding__badge {
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--text-body-indigo);
+    background-color: transparent;
+    border-radius: var(--radius-none);
+}
+
+.founding__body {
+    font-size: 12px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.founding__btn {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 5px;
+    border-left-width: 2px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    color: var(--text-body);
+    background-color: var(--surface-desk);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.founding__btn:hover {
+    background-color: var(--surface-sheet);
+}
+
+.founding__btn:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-binder);
+}
+
+.founding__btn--main,
+.founding__btn--emblem-confirm {
+    font-size: 16px;
+    color: var(--text-on-primary);
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+}
+
+.founding__btn--main:hover,
+.founding__btn--emblem-confirm:hover {
+    background-color: var(--action-primary-hover);
+}
+
+.founding__btn--main:active,
+.founding__btn--emblem-confirm:active {
+    background-color: var(--action-primary-active);
+}
+
+.founding__btn--sub,
+.founding__btn--emblem {
+    border-radius: var(--radius-control);
+    color: var(--text-strong);
+    background-color: var(--surface-paper);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+}
+
+.founding__btn--sub:hover,
+.founding__btn--emblem:hover { background-color: var(--surface-cool); }
+.founding__btn--sub:active,
+.founding__btn--emblem:active { background-color: var(--surface-cool); }
+
+.founding__btn--sub { font-size: 16px; }
+.founding__btn--emblem { font-size: 12px; }
+.founding__emblem-choice,
+.founding__emblem-color-choice,
+.founding__emblem-name-choice { font-size: 14px; }
+
+.founding__emblem-shadow {
+    background-color: var(--overlay-dark-10);
+}
+
+
+.founding__emblem-title {
+    font-size: 22px;
+    color: var(--text-body-indigo);
+    -unity-font-style: bold;
+}
+
+.founding__emblem-preview-paper {
+    background-color: var(--surface-warn-soft);
+    border-width: 1px;
+    border-color: var(--line);
+}
+
+.founding__emblem-name {
+    font-size: 20px;
+    color: var(--text-body-indigo);
+    -unity-font-style: bold;
+}
+
+.founding__emblem-choice-label {
+    color: var(--text-body-indigo);
+    -unity-text-align: middle-left;
+}
+
+.founding__emblem-choice-icon,
+.founding__emblem-choice-text,
+.founding__emblem-swatch,
+.founding__emblem-color-text {
+    position: absolute;
+}
+
+.founding__emblem-choice-text,
+.founding__emblem-color-text {
+    color: var(--text-body-indigo);
+    -unity-text-align: middle-left;
+}
+
+.founding__emblem-choice--selected,
+.founding__emblem-name-choice--selected {
+    color: var(--text-inverse);
+    background-color: var(--selected);
+}
+
+.founding__emblem-choice--selected .founding__emblem-choice-text {
+    color: var(--text-inverse);
+}
+
+.founding__emblem-color-choice--selected {
+    background-color: var(--selected);
+}
+
+.founding__emblem-choice--selected:hover,
+.founding__emblem-color-choice--selected:hover,
+.founding__emblem-name-choice--selected:hover { background-color: var(--selected); }
+
+.founding__emblem-choice--selected:active,
+.founding__emblem-color-choice--selected:active,
+.founding__emblem-name-choice--selected:active { background-color: var(--selected); }
+
+.founding__emblem-color-choice--selected .founding__emblem-color-text {
+    color: var(--text-inverse);
+}
+
+/* 藍の見本が藍の塗りに溶けないように白で縁取る */
+.founding__emblem-color-choice--selected .founding__emblem-swatch {
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-color: var(--line-paper);
+}
+
+/* 色の札の四角は紋章を描く色と同じ役（F1 でも紋章は変えない） */
+.founding__emblem-swatch--indigo { background-color: var(--emblem-indigo); }
+.founding__emblem-swatch--blue { background-color: var(--emblem-blue); }
+.founding__emblem-swatch--purple { background-color: var(--emblem-purple); }
+.founding__emblem-swatch--gray { background-color: var(--emblem-gray); }
+
+.founding__emblem-note {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.founding__goal-text {
+    color: var(--text-strong);
+    font-size: var(--font-size-body);
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+}
+/* 会社名の入力欄（共通部品 parts-input）。字は紙の会社名の行と同じ 18px */
+.founding__company-input .unity-text-field__input { font-size: 18px; }

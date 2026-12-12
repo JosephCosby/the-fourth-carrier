@@ -1,0 +1,3 @@
+.layer-scrim {
+    background-color: var(--overlay-dark-35);
+}

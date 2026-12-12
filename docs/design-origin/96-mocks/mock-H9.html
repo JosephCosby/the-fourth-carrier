@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H9 関連稟議書・事後稟議</title>
+<style>
+:root{--ink:#344f48;--muted:#857a65;--paper:#fff9e9;--teal:#3e6659;--red:#ae5946;--line:#dacbad;--gold:#edc58a}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:16px/1.5 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ad6d3f;outline-offset:3px}
+svg{display:block}
+.game{position:relative;width:1600px;height:900px;margin:0 auto;overflow:hidden;background:#e7dbc3}
+.game:before{content:"";position:absolute;inset:164px 0 0;background:repeating-linear-gradient(0deg,transparent 0 77px,#95774c12 78px,#fff5d91a 80px),linear-gradient(110deg,#ddc8a6,#e9dcc2 45%,#d2b38e)}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:32px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px;flex:none}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:4px}
+.nav button{min-width:110px;border:0;background:none;color:#c3d0ba;font-size:12px;padding:0 20px}
+.nav button.active{background:#415f51;border-bottom:3px solid var(--gold);color:#fff0ce}
+.nav button span{margin-right:9px;opacity:.7}
+.topright{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:11px;color:#c1cfb8}
+.period{color:#f8ebce;font-size:13px;white-space:nowrap}
+.period b{font:22px Georgia,serif;margin:0 4px}
+.topright button{background:none;border:1px solid #7f927c;border-radius:3px;padding:5px 11px;color:#e6e7cf;font-size:11px}
+.overview{position:relative;display:flex;align-items:center;height:78px;padding:0 28px;background:#f8f0dc;border-bottom:1px solid #d9c9a8}
+.company{width:308px}
+.company h1{font:27px "Yu Mincho","Meiryo",serif;letter-spacing:2px}
+.company p{font-size:10px;color:var(--muted);margin-top:3px}
+.metric{padding:0 30px;border-left:1px solid #d9ccb2;min-width:222px}
+.metric small{display:block;font-size:10px;color:#7f7863}
+.metric strong{font:28px Georgia,serif}
+.metric em{font-style:normal;font-size:11px;margin-left:7px}
+.metric .change{font-size:10px;color:#648266;margin-left:12px}
+.metric.credit{min-width:171px}
+.state{margin-left:auto;font-size:10px;color:#7c7c65;line-height:1.8;text-align:right}
+.state b{font-weight:500;color:#526d53}
+.market{height:28px;background:#e9dfc7;position:relative;display:flex;align-items:center;padding:0 28px;gap:20px;font-size:10px;color:#77715d;border-bottom:1px solid #cabc9c}
+.market b{color:#516657}
+.market .separator{color:#b5a789}
+.market .market-note{margin-left:auto;color:#8c6c4d}
+.workspace{position:absolute;top:182px;left:26px;right:26px;height:602px;display:grid;grid-template-columns:330px 1fr;gap:22px}
+.tray{position:relative;padding:0 12px 12px;background:repeating-linear-gradient(2deg,transparent 0 48px,#74563916 49px,#c2a17b16 51px),#927354;border:1px solid #806446;border-radius:5px;box-shadow:0 5px 0 #78583d,0 8px 12px #62482e20}
+.tray:before{content:"";position:absolute;inset:48px 8px 13px;background:#b39770;border:1px solid #ab8b63;transform:rotate(-.5deg);box-shadow:0 2px 0 #72573f}
+.tray-head{height:51px;position:relative;display:flex;align-items:center;justify-content:space-between;color:#fff2d7}
+.tray-head h2{font-size:21px;font-weight:500;letter-spacing:3px}
+.tray-head span{font-size:12px;color:#e8d4b3}
+.bundle{position:relative;background:var(--paper);border:1px solid #d7c6a2;box-shadow:2px 3px 0 #dfcfb0,0 5px 0 #6f553e;padding:12px 13px 10px}
+.small{font-size:12px;color:var(--muted)}
+.bundle-label{font-size:12px;letter-spacing:1px;color:#8c7558}
+.bundle h3{font-size:17px;margin:3px 0 8px}
+.series{display:flex;justify-content:space-between;font-size:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;margin-bottom:8px}
+.doc-link{width:100%;display:flex;gap:9px;text-align:left;align-items:center;border:0;border-bottom:1px solid #e4d8bd;background:none;padding:6px 0;font-size:14px}
+.doc-link .icon{font-size:18px;color:#8b8e76}
+.doc-link small{font-size:12px;color:var(--muted);display:block}
+.doc-link .arrow{margin-left:auto;color:#8c8067}
+.doc-link.selected{background:#f3e7cf;border:1px solid #c9b48c;border-left:4px solid var(--red);padding:7px;margin:8px 0 0}
+.doc-link.selected b{font-size:14px}
+.tag{display:inline-block;border:1px solid #c8cbb1;background:#edf0df;color:#58715a;padding:1px 6px;font-size:12px}
+.timeline{position:relative;margin-top:13px;padding:10px 12px 9px;background:#f4ead5;border:1px solid #c8b28c}
+.timeline h3{font-size:13px;letter-spacing:1px;margin-bottom:6px}
+.event{position:relative;margin-left:4px;padding:0 0 7px 13px;border-left:1px solid #c5b492;font-size:12px;line-height:1.45}
+.event:before{content:"";position:absolute;top:5px;left:-3px;width:5px;height:5px;background:#8c9479;border-radius:50%}
+.event b{display:block;font-weight:600}
+.event.fact b{color:var(--red)}
+.event.fact:before{background:var(--red)}
+.event:last-child{padding-bottom:0}
+.other{position:relative;margin-top:12px}
+.other-heading{font-size:12px;color:#f4e5c9;margin-bottom:5px;display:flex;justify-content:space-between}
+.other-case{display:flex;gap:8px;align-items:center;width:100%;padding:7px 9px;text-align:left;border:1px solid #d3c09b;background:#f7eed9;box-shadow:0 2px 0 #6f553e;margin-bottom:6px}
+.other-case .kind{font-size:13px;border:1px solid #9eaa8f;color:#57705c;padding:2px 4px;flex:none}
+.other-case strong{font-size:13px;display:block;font-weight:500}
+.other-case small{font-size:11px;color:#86775e;display:block}
+.other-case .chevron{margin-left:auto;color:#998b72}
+.folder{position:relative;background:#a36b51;border:1px solid #8e5a43;border-radius:3px 5px 5px 5px;padding:8px;box-shadow:3px 5px 0 #b39b78,0 9px 17px #674a2924}
+.folder-tab{position:absolute;top:-15px;left:18px;height:17px;background:#a36b51;border-radius:5px 5px 0 0;color:#fff1d7;font-size:10px;letter-spacing:1px;padding:1px 15px}
+.paper{height:584px;background:linear-gradient(100deg,#fffbed,var(--paper));border:1px solid #e2d3b4;padding:12px 21px;position:relative;box-shadow:0 2px 3px #64412744}
+.paper:after{content:"";position:absolute;top:-12px;right:31px;width:10px;height:29px;border:3px solid #909b89;border-radius:8px;transform:rotate(9deg);box-shadow:1px 1px 0 #c1c4ae}
+.references{display:flex;align-items:center;gap:16px;height:25px;font-size:12px}
+.references .crumb{color:#8b7a60;letter-spacing:1px}
+.references .ref-group{margin-left:auto;display:flex;gap:9px;padding-right:36px}
+.text-button{background:none;border:0;border-bottom:1px solid #a7ad93;padding:0 0 1px;font-size:12px;color:#496b59}
+.document-heading{display:flex;align-items:center;gap:15px;height:66px}
+.doc-mark{flex:none;color:var(--red);border:2px solid var(--red);outline:1px solid #ae594660;outline-offset:-5px;padding:8px 14px;font:26px/1.3 "Yu Mincho","Meiryo",serif;letter-spacing:3px;transform:rotate(-2deg);background:#fff9e950}
+.heading-main{flex:1}
+.eyebrow{font-size:12px;color:#927858;letter-spacing:1px;margin-bottom:3px}
+.document-heading h2{font:600 23px/1.4 "Yu Mincho","Meiryo",serif;letter-spacing:.3px}
+.doc-state{font-size:12px;border:1px solid #d1be98;background:#f1e6ca;color:#8a795b;padding:4px 9px;align-self:flex-start;margin-top:10px}
+.meta{display:flex;align-items:center;gap:12px;height:30px;border-bottom:1px solid #c8b99b;font-size:12px;color:#86785f}
+.meta b{font-weight:500;color:var(--ink)}
+.meta time{margin-left:auto}
+.portrait{height:26px;width:26px;border-radius:50%;border:1px solid #cdbb96;background:#e0d1ae;overflow:hidden}
+.lineage{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:0;margin-top:8px;border:1px solid var(--line);font-size:12px;background:#f5edd9}
+.lineage>div{padding:5px 10px;border-right:1px solid var(--line)}
+.lineage>div:last-child{border-right:0}
+.lineage span{color:#8b7759;margin-right:9px}
+.lineage b{font-weight:500}
+.comparison{margin-top:9px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.section-heading h3{font-size:13px;letter-spacing:1px}
+.section-heading span{font-size:12px;color:var(--muted)}
+.compare-grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;border:1px solid var(--line)}
+.compare-cell{padding:9px 12px;font-size:14px;line-height:1.55;border-right:1px solid var(--line);min-height:132px}
+.compare-cell:last-child{border-right:0}
+.compare-cell h3{font-size:14px;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.compare-cell h3 .num{font:16px Georgia,serif;color:#94886f}
+.compare-cell.planned{background:#f7f0df}
+.compare-cell.actual{background:#f7e9d7;border-top:3px solid var(--red);padding-top:6px}
+.compare-cell.judgment{background:#edf0e1;border-top:3px solid #7e947a;padding-top:6px}
+.unapproved{font-size:12px;font-weight:500;border:1px dashed #aa9f86;padding:0 5px}
+.stamp{color:var(--red);font-size:18px;font-weight:600;letter-spacing:1px}
+.amounts{display:flex;align-items:baseline;gap:7px;margin-top:2px}
+.amounts strong{font:27px/1.25 Georgia,serif;color:#995540}
+.amounts span{font-size:12px}
+.amounts .split{margin-left:4px;color:#775f4b}
+.compare-cell .note{font-size:12px;color:#8a7a60;margin-top:4px}
+.reason{margin-top:10px}
+.reason-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.reason-text{font-size:16px;line-height:1.55}
+.reason-text p{margin-bottom:5px}
+.reason-text .label{display:inline-block;font-size:12px;color:#8b7759;margin-right:8px}
+.reason-text .loss{padding-top:5px;border-top:1px solid var(--line);font-size:14px}
+.reason-facts{font-size:14px;border-top:1px solid var(--line)}
+.reason-row{display:grid;grid-template-columns:126px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);line-height:1.45}
+.reason-row dt{color:#887556;font-size:12px}
+.reason-row dd{font-size:14px}
+.related-note{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
+.accountability{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;padding-top:8px;border-top:1px solid #c8b99b}
+.account-card{display:grid;grid-template-columns:128px 1fr;gap:10px;font-size:12px;line-height:1.55}
+.account-card h3{font-size:13px;font-weight:600}
+.account-card h3 small{font-size:11px;font-weight:400;display:block;color:#8b7e64}
+.account-card p b{font-weight:600}
+.account-card.reporting{border-right:1px solid var(--line);padding-right:12px}
+.reporting h3{color:#4b705a}
+.desk-caption{position:absolute;left:28px;right:28px;top:788px;font-size:10px;color:#826e53;display:flex;justify-content:space-between}
+.decision-bar{position:absolute;bottom:0;left:0;right:0;height:96px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;padding:10px 27px;gap:23px;color:#edf0d8}
+.decision-type{width:330px;flex:none;padding-right:18px;border-right:1px solid #6a816b}
+.decision-type .caption{font-size:12px;color:#c1cfb6}
+.decision-type strong{display:block;font-size:21px;letter-spacing:1px;color:#f2d19e;margin:2px 0}
+.decision-type .sub{font-size:12px;color:#c1cfb6}
+.decision-cautions{flex:1}
+.decision-cautions p{font-size:16px;line-height:1.65}
+.decision-cautions p:first-child{color:#ffe0b1}
+.decision-cautions .small{color:#bac8ae;font-size:12px;margin-top:2px}
+.decision-actions{display:flex;align-items:center;gap:12px}
+.action{height:55px;width:168px;border-radius:3px;font-size:21px;font-weight:600;letter-spacing:3px;box-shadow:0 3px 0 #1f382d}
+.action.approve{background:#edc58a;border:1px solid #ffe4b3;color:#3c5142}
+.action.deny{background:#f6ecd6;border:1px solid #d0c3a6;color:#465b4c}
+.action:hover{filter:brightness(1.05)}
+.seal-box{width:48px;height:55px;display:grid;place-items:center;border:1px dashed #82937d;font:12px/1.5 "Yu Mincho",serif;color:#c0c8af;text-align:center;margin-left:3px}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">Ⅳ</div>
+    <div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div>
+  </div>
+  <nav class="nav" aria-label="主要画面">
+    <button type="button" class="active" aria-current="page"><span>▦</span>本社</button>
+    <button type="button"><span>⌖</span>全国地図</button>
+    <button type="button"><span>▤</span>資料</button>
+    <button type="button"><span>≡</span>記録</button>
+  </nav>
+  <div class="topright">
+    <span class="period"><b>4</b> 年度　第 <b>3</b> 四半期</span>
+    <span>Ⅱ　決裁待ち・時間停止中</span>
+    <button type="button">保存・読込</button>
+    <button type="button">メニュー</button>
+  </div>
+</header>
+
+<section class="overview" aria-label="会社の状態">
+  <div class="company"><h1>あけぼの通信</h1><p>本社 ／ 社長執務室　・　前四半期末の確定値</p></div>
+  <div class="metric"><small>現金</small><strong>128.6</strong><em>億 CU</em></div>
+  <div class="metric"><small>加入者</small><strong>684.0</strong><em>万人</em><span class="change">＋24.0</span></div>
+  <div class="metric"><small>営業キャッシュフロー</small><strong>＋18.4</strong><em>億 CU / 期</em></div>
+  <div class="metric credit"><small>信用格付</small><strong>BBB+</strong><span class="change">安定的</span></div>
+  <div class="state"><b>● 資金繰りに余裕</b><br>営業利益率 12.8%　／　社員 1,248 人</div>
+</section>
+<div class="market" aria-label="業務状況">
+  <b>本社業務</b><span>稟議決裁</span><span class="separator">／</span><span>関連文書の照合</span>
+  <span class="separator">／</span><span>契約管理連携：有効を想定</span>
+  <span class="market-note">撮影用データ　・　契約金額の単位は CU（億 CU ではありません）</span>
+</div>
+
+<main class="workspace">
+<aside class="tray" aria-label="案件綴り">
+  <header class="tray-head"><h2>案件綴り</h2><span>関連文書　03</span></header>
+  <section class="bundle">
+    <div class="bundle-label">契約系列 ／ K–042</div>
+    <h3>監視サービス契約</h3>
+    <div class="series"><span>原契約 → 更新事実 → 事後判断</span></div>
+    <button class="doc-link" type="button">
+      <span class="icon">▤</span><span>元契約・承認記録<small>K–042 ／ 原契約 v1・締結済み</small></span><span class="arrow">↗</span>
+    </button>
+    <button class="doc-link" type="button">
+      <span class="icon">▤</span><span>自動更新・支払記録<small>E–042 ／ 条項・請求・出金</small></span><span class="arrow">↗</span>
+    </button>
+    <button class="doc-link selected" type="button" aria-pressed="true">
+      <span><b>事後　更新失念の報告</b><small>H9–043 ／ 第1版・決裁待ち</small></span><span class="arrow">開封中</span>
+    </button>
+  </section>
+
+  <section class="timeline" aria-labelledby="timeline-title">
+    <h3 id="timeline-title">発見日・実行／契約記録</h3>
+    <div class="event"><b>4年度 第2四半期末</b>更新通知期限 ／ 通知なし</div>
+    <div class="event fact"><b>4年度 第3四半期 初日</b>条項により4期分が自動更新</div>
+    <div class="event"><b>当期 5日　出金記録 P–031</b>30 CU 支払済み ／ 残額 90 CU</div>
+    <div class="event"><b>当期 8日　発見・同日報告</b>後任担当 青木 美緒 ／ 請求照合時</div>
+  </section>
+
+  <section class="other" aria-label="別案件の関連稟議例">
+    <div class="other-heading"><span>別案件の綴り</span><span>本文は閉じています</span></div>
+    <button class="other-case" type="button">
+      <span class="kind">変更</span><span><strong>ミレナ局・増設計画　v2</strong><small>原案／承認版／実績／変更案・差分のみ判断</small></span><span class="chevron">›</span>
+    </button>
+    <button class="other-case" type="button">
+      <span class="kind">訂正</span><span><strong>ノルテア局・台帳訂正　v1</strong><small>誤12台 → 正10台・当期6日発見／実績維持</small></span><span class="chevron">›</span>
+    </button>
+  </section>
+</aside>
+
+<section class="folder" aria-label="開いた関連稟議書">
+  <div class="folder-tab">関連稟議 ／ 総務部　H9–043号　・　社長決裁待ち</div>
+  <article class="paper">
+    <div class="references">
+      <span class="crumb">関連文書　／　事実の記録と判断を分ける</span>
+      <div class="ref-group">
+        <button type="button" class="text-button">▤ 元の記録を見る ↗</button>
+        <button type="button" class="text-button">経緯を見る ↗</button>
+      </div>
+    </div>
+
+    <header class="document-heading">
+      <div class="doc-mark">事後稟議</div>
+      <div class="heading-main">
+        <p class="eyebrow">件名 ／ H9–043　更新失念に伴う事後報告</p>
+        <h2>監視サービス契約の更新失念に関する事後稟議</h2>
+      </div>
+      <span class="doc-state">未決</span>
+    </header>
+
+    <div class="meta">
+      <svg class="portrait" viewBox="0 0 64 70" aria-hidden="true">
+        <path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#68513d"/>
+        <path d="M1 70V59q9-14 31-14t31 14v11" fill="#8d9370"/>
+        <path d="m22 46 11 20 11-20" fill="#fff3db"/>
+        <path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/>
+        <ellipse cx="32" cy="26" rx="17" ry="21" fill="#e6b88e"/>
+        <path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#68513d"/>
+        <path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/>
+        <path d="M27 36q6 4 11-1" fill="none" stroke="#a46c51" stroke-width="1.4"/>
+      </svg>
+      <span>起案者　<b>総務部・後任担当　青木 美緒</b></span>
+      <span class="tag">発見者本人の報告</span>
+      <time>起案：4年度 第3四半期 9日</time>
+    </div>
+
+    <div class="lineage" aria-label="共通の系列・版・根拠欄">
+      <div><span>系列</span><b>K–042 ／ 原契約に関連</b></div>
+      <div><span>版</span><b>本書 第1版 ／ 更新の承認版なし</b></div>
+      <div><span>根拠</span><b>契約第8条・引継ぎ簿・更新記録 E–042・出金 P–031</b></div>
+    </div>
+
+    <section class="comparison" aria-labelledby="compare-title">
+      <div class="section-heading">
+        <h3 id="compare-title">照合欄 ／ 予定・事実・判断対象</h3>
+        <span>原契約の承認と、今回の更新の承認は別の記録です</span>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-cell planned">
+          <h3><span class="num">01</span>本来の予定 <span class="unapproved">未承認</span></h3>
+          <p>前四半期末までに更新停止を通知し、<br>当期以降の契約を終了する予定。</p>
+          <p class="note">担当内の予定のみ。申請・承認は未了。<br>存在しない「承認済み更新停止案」は置かない。</p>
+        </div>
+        <div class="compare-cell actual">
+          <h3><span class="num">02</span>発生した事実 <span class="stamp">自動更新済み</span></h3>
+          <p>当期から4期分の契約が成立。</p>
+          <div class="amounts"><span>追加支払義務</span><strong>120</strong><span>CU</span><span class="split">済 30 ／ 未払 90</span></div>
+          <p class="note">契約・出金は既存の事実。今回の決裁で取り消さない。</p>
+        </div>
+        <div class="compare-cell judgment">
+          <h3><span class="num">03</span>今回判断できること</h3>
+          <p>発生済みの更新について、<br><b>社内上の追認／不承認を記録する。</b></p>
+          <p class="note">新規契約・支払の実行承認ではありません。<br>解除・復旧の実行は本書の対象外です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reason" aria-labelledby="reason-title">
+      <div class="section-heading"><h3 id="reason-title">理由書</h3><span>起案者の報告 ／ 契約・会計記録と照合</span></div>
+      <div class="reason-grid">
+        <div class="reason-text">
+          <p><span class="label">経緯</span>担当異動後の引継ぎ漏れにより、更新通知期限を失念。停止通知が届かず、契約条項に基づき自動更新されました。</p>
+          <p class="loss"><span class="label">回避可能損失</span>期限内に停止できていれば、追加負担 <b>120 CU</b> は回避可能でした。現時点での回避可能額は <b>0 CU</b>（中途解約不可）。</p>
+        </div>
+        <dl class="reason-facts">
+          <div class="reason-row"><dt>更新期間</dt><dd>4年度 第3四半期 ～ 5年度 第2四半期（4期）</dd></div>
+          <div class="reason-row"><dt>解約可能時点</dt><dd>5年度 第2四半期末に終了可能。<br>通知期限：5年度 第1四半期末</dd></div>
+          <div class="reason-row"><dt>再発防止の担当・期限</dt><dd>総務部長 原 直子 ／ 当期20日まで<br>期限台帳の二名確認・異動時の引継ぎ照合を導入</dd></div>
+        </dl>
+      </div>
+      <div class="related-note">
+        <span>解除・復旧は別案件で判断。本書に契約・支払の再実行操作はありません。</span>
+        <button type="button" class="text-button">関連稟議 R–044：満了時の契約終了 ↗</button>
+      </div>
+    </section>
+
+    <section class="accountability" aria-label="発見者の報告姿勢と失念責任の分離">
+      <div class="account-card reporting">
+        <h3>発見者の報告姿勢<small>失念責任とは分離</small></h3>
+        <p><b>青木 美緒 ／ 後任担当</b><br>当期8日、請求照合で発見し同日報告。証憑を添付。<br>自発的な報告として記録し、失念の実行者とは扱わない。</p>
+      </div>
+      <div class="account-card">
+        <h3>失念責任の確認<small>報告姿勢とは分離</small></h3>
+        <p><b>失念の実行者：前任担当 石井 誠 ／ 監督者：原 直子</b><br>通知期限の引継ぎ漏れと、監督時の照合不足を記録。<br>責任評価は別途確認。追認しても責任を免除しない。</p>
+      </div>
+    </section>
+  </article>
+</section>
+</main>
+
+<div class="desk-caption">
+  <span>共通枠：系列・版・根拠を保持　／　変更は追加差分のみ、訂正は正誤・発見時点を記録し実績を巻き戻さない　／　区分ごとに判断帯を切替</span>
+  <span>H9 静的完成見本・契約データは仕様検討用／既存Core接続済みを意味しません</span>
+</div>
+
+<footer class="decision-bar" aria-label="事後稟議の決裁欄">
+  <div class="decision-type">
+    <div class="caption">社長決裁 ／ 事後稟議専用</div>
+    <strong>保留・差し戻し不可</strong>
+    <div class="sub">既に起きた事実への判断を残します。</div>
+  </div>
+  <div class="decision-cautions">
+    <p>不承認でも契約事実・支払義務・損失は消えません</p>
+    <p>追認しても元の契約・支払いを再実行しません</p>
+    <div class="small">どちらの判断でも、契約記録・30 CUの支払済み記録・90 CUの未払残高を保持します。</div>
+  </div>
+  <div class="decision-actions">
+    <button class="action approve" type="button">追認</button>
+    <button class="action deny" type="button">不承認</button>
+    <div class="seal-box" aria-label="社長印、未押印">社長<br>印</div>
+  </div>
+</footer>
+</div>
+</body>
+</html>

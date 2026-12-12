@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H1b 本社・稟議決裁</title>
+<style>
+:root{--ink:#344f48;--muted:#857a65;--paper:#fff9e9;--teal:#3e6659;--red:#ae5946;--line:#dacbad;--gold:#edc58a}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:13px/1.45 "Yu Gothic","Meiryo",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #ad6d3f;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+svg{display:block}
+.game{position:relative;width:1600px;height:900px;margin:0 auto;overflow:hidden;background:#e7dbc3}
+.game:before{content:"";position:absolute;inset:164px 0 63px;background:repeating-linear-gradient(0deg,transparent 0 77px,#95774c12 78px,#fff5d91a 80px),linear-gradient(110deg,#ddc8a6,#e9dcc2 45%,#d2b38e);pointer-events:none}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:32px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:4px}
+.nav button{min-width:110px;border:0;background:none;color:#c3d0ba;font-size:12px;padding:0 20px}
+.nav button.active{background:#415f51;border-bottom:3px solid #edc58a;color:#fff0ce}
+.nav button span{margin-right:9px;opacity:.7}
+.topright{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:11px;color:#c1cfb8}
+.period{color:#f8ebce;font-size:13px}
+.period b{font:22px Georgia,serif;margin:0 5px}
+.topright button{background:none;border:1px solid #7f927c;border-radius:3px;padding:5px 12px;color:#e6e7cf;font-size:11px}
+.overview{position:relative;display:flex;align-items:center;height:78px;padding:0 28px;background:#f8f0dc;border-bottom:1px solid #d9c9a8}
+.company{width:308px}
+.company h1{font:28px Georgia,serif}
+.company p{font-size:10px;color:var(--muted);margin-top:3px}
+.metric{padding:0 30px;border-left:1px solid #d9ccb2;min-width:222px}
+.metric small{display:block;font-size:10px;color:#7f7863;margin-bottom:1px}
+.metric strong{font:28px Georgia,serif;font-variant-numeric:tabular-nums}
+.metric em{font-style:normal;font-size:11px;margin-left:7px}
+.metric .change{font-size:10px;color:#648266;margin-left:12px}
+.metric.credit{min-width:171px}
+.state{margin-left:auto;font-size:10px;color:#7c7c65;line-height:1.8;text-align:right}
+.state b{font-weight:500;color:#526d53}
+.market{height:28px;background:#e9dfc7;position:relative;display:flex;align-items:center;padding:0 28px;gap:20px;font-size:10px;color:#77715d;border-bottom:1px solid #cabc9c}
+.market b{font-size:10px;color:#516657}
+.market .rival{color:#96573f}
+.market .separator{color:#b5a789}
+.market .market-note{margin-left:auto;color:#8c6c4d}
+.workspace{position:absolute;top:180px;left:26px;right:26px;display:grid;grid-template-columns:876px 650px;gap:22px;height:640px}
+.left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.inbox{height:504px;position:relative;padding:0 12px;background:#927354;border:1px solid #806446;border-radius:5px;box-shadow:0 5px 0 #78583d,0 8px 12px #62482e20}
+.inbox:before{content:"";position:absolute;left:11px;right:11px;top:43px;bottom:23px;border:1px solid #ab8b63;background:#b39770;transform:rotate(-.5deg);box-shadow:0 2px 0 #72573f}
+.inbox-heading{height:49px;display:flex;align-items:center;gap:11px;color:#fff2d7;position:relative}
+.inbox-heading h2{font-size:20px;font-weight:500;letter-spacing:3px}
+.total{font:26px Georgia,serif;color:#ffdda0;display:flex;gap:4px;align-items:baseline}
+.total small{font:10px "Meiryo",sans-serif;color:#e5d5b8}
+.tray-label{font-size:9px;letter-spacing:1px;color:#dac6a7;border-left:1px solid #bea07b;padding-left:12px;line-height:1.5}
+.flow{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:10px;color:#dfceb1}
+.flow .done{color:#f2e2c5}
+.flow b{border:1px solid #e4bd7a;background:#796044;color:#ffdda0;padding:3px 8px;border-radius:2px;font-weight:500}
+.cases{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,100px);gap:7px 10px}
+.case{position:relative;text-align:left;min-width:0;display:block;border:1px solid #d7c6a2;border-left:4px solid #b5a07b;border-radius:2px;padding:7px 10px;background:linear-gradient(110deg,#fff8e6,#f6edd7);box-shadow:0 2px 0 #644d38,2px 4px 0 #dfcfb0;transition:background .15s}
+.case:hover{background:#fffbed}
+.case.selected{border:2px solid #e7bf7b;border-left:5px solid #a55a43;padding:6px 9px;background:#fffbea;box-shadow:0 2px 0 #644d38,2px 4px 0 #e1cda8}
+.case.risky{background:linear-gradient(105deg,#f9ebd5,#f5e4cc);border-left-color:#b97753}
+.case:after{content:"";position:absolute;right:2px;bottom:2px;width:0;height:0;border-top:8px solid transparent;border-right:8px solid #d4c19a}
+.case-title{display:flex;align-items:center;gap:7px;height:21px;white-space:nowrap}
+.case-title .number{font:12px Georgia,serif;color:#a29276}
+.case-title h3{font-size:14px;font-weight:600;letter-spacing:.1px}
+.selected .case-title h3{color:#92533c}
+.case-title .open{margin-left:auto;color:#aa6349;font-size:10px}
+.senderline{display:flex;align-items:center;gap:7px;height:28px;white-space:nowrap}
+.portrait{width:29px;height:29px;border-radius:50%;background:#e0d1ae;border:1px solid #cdbb96;flex:none;overflow:hidden}
+.senderline .sender{font-size:10px;color:#746e5b}
+.senderline .sender b{font-weight:500;color:#4e6152}
+.trait{font-size:9px;padding:1px 5px;background:#eee2c9;border:1px solid #dfceb0;color:#8b704f;border-radius:2px}
+.trait.green{color:#567359;background:#e7ecd9;border-color:#c8d2b7}
+.bundleline{display:flex;gap:4px;align-items:center;height:21px}
+.op{display:inline-flex;gap:3px;align-items:center;font-size:9px;line-height:15px;color:#617361}
+.op svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6}
+.op+.op{margin-left:4px}
+.cost{margin-left:auto;font-size:10px;color:#867358}
+.cost b{font-size:13px;color:#55604d;font-weight:600}
+.case.risky .cost b{color:#a05641}
+.effectline{height:16px;display:flex;align-items:center;gap:5px}
+.effect{font-size:10px;color:#81765f;white-space:nowrap}
+.align-tag{display:inline-block;font-size:9px;line-height:15px;color:#496b51;background:#e4e9ce;border:1px solid #c4cfab;padding:0 4px}
+.mini-seals{margin-left:auto;display:flex;gap:4px;align-items:center;padding-right:3px}
+.mini-seal{width:22px;height:22px;display:grid;place-items:center;border:1.5px solid #b1604d;outline:1px solid #b1604d55;outline-offset:-4px;border-radius:50%;color:#a45543;font:9px/1 "Yu Mincho","Hiragino Mincho ProN",serif;transform:rotate(-9deg);background:#fff9e63b}
+.mini-seal:nth-child(2){transform:rotate(7deg)}
+.mini-seal.concern{border-color:#858678;outline-color:#85867866;color:#787b71}
+.inbox-bottom{position:relative;height:32px;display:flex;align-items:center;justify-content:space-between;color:#e4d3b7;font-size:9px}
+.inbox-bottom button{background:none;border:0;border-bottom:1px solid #d9bc91;padding:0 0 1px;color:#fff0cf;font-size:11px}
+.seal-legend{display:flex;align-items:center;gap:7px}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:#b86750}
+.dot.gray{background:#aaa99a;margin-left:4px}
+.utility-row{height:124px;display:grid;grid-template-columns:1.13fr 1fr;gap:12px}
+.utility{position:relative;background:#f5ebd5;border:1px solid #c4b28e;border-radius:4px;padding:11px 14px;box-shadow:0 3px 0 #baa17c40;overflow:hidden}
+.utility h3{font-size:13px;letter-spacing:1px;margin-bottom:6px}
+.utility .topline{display:flex;align-items:center;justify-content:space-between}
+.utility .topline button{border:0;background:none;color:#747959;font-size:10px;padding:0;border-bottom:1px solid #aaa685}
+.authority p{font-size:11px;color:#6e705a;line-height:1.8}
+.authority p b{font-weight:600;color:#455e4c}
+.authority-foot{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font-size:10px}
+.authority-foot button{padding:0;background:none;border:0;color:#9b6042;font-size:10px}
+.tiny-note{font-size:8px;color:#94846b;margin-top:3px}
+.policy{padding-right:108px;background:#efe5cb}
+.policy h3{margin-bottom:4px}
+.policy-tag{display:inline-block;padding:3px 9px;background:#e0e5cc;border:1px solid #b6c2a2;color:#466348;font-size:12px;box-shadow:1px 2px 0 #c5bf9a40;transform:rotate(-1deg)}
+.policy p{font-size:9px;color:#8b7d61;margin-top:5px}
+.meeting-button{margin-top:6px;background:none;border:0;padding:0;border-bottom:1px solid #a99875;font-size:11px;color:#5e7157}
+.meeting-art{position:absolute;width:104px;height:110px;right:0;bottom:0;opacity:.95}
+.folder{position:relative;background:#a36b51;border:1px solid #8e5a43;border-radius:3px 5px 5px 5px;padding:9px;box-shadow:3px 5px 0 #b39b78,0 9px 17px #674a2924}
+.folder-tab{position:absolute;top:-14px;left:18px;height:17px;background:#a36b51;border-radius:5px 5px 0 0;color:#fff1d7;font-size:9px;letter-spacing:1px;padding:2px 16px}
+.paper{height:620px;background:linear-gradient(100deg,#fffbed,#fff8e5);border:1px solid #e2d3b4;padding:17px 20px;position:relative;box-shadow:0 2px 3px #64412744}
+.paper:after{content:"";position:absolute;top:-12px;right:31px;width:11px;height:31px;border:3px solid #909b89;border-radius:8px;transform:rotate(9deg);box-shadow:1px 1px 0 #c1c4ae}
+.document-heading{height:47px;display:flex;align-items:flex-start;gap:11px}
+.doc-mark{width:38px;height:39px;border:1px solid #a85c465e;color:#ac624c;text-align:center;font:13px/17px "Yu Mincho","Hiragino Mincho ProN",serif;padding-top:2px;transform:rotate(-4deg);flex:none}
+.document-heading .eyebrow{font-size:9px;letter-spacing:2px;color:#927858;margin-bottom:2px}
+.document-heading h2{font-family:"Yu Mincho","Hiragino Mincho ProN","Meiryo",serif;font-size:21px;letter-spacing:.6px;color:#394f43;line-height:1.35}
+.document-heading .doc-state{margin-left:auto;white-space:nowrap;font-size:9px;border:1px solid #dac8a4;padding:3px 6px;color:#978266;background:#f1e6ca;margin-top:4px}
+.meta{height:28px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #c8b99b;font-size:10px;color:#86785f}
+.meta .portrait{width:23px;height:23px}
+.meta b{font-weight:500;color:#4a5e4c}
+.meta time{margin-left:auto;font-size:10px}
+.doc-section-title{font-size:10px;color:#8b7656;font-weight:600;letter-spacing:1px}
+.purpose{height:44px;display:flex;gap:13px;padding-top:8px}
+.purpose .doc-section-title{white-space:nowrap;padding-top:1px}
+.purpose p{font-size:11px;color:#56614e;line-height:1.65}
+.measures{height:96px;background:#f0ead7;border-left:3px solid #9ba98b;padding:7px 11px}
+.measures-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.measures-heading span{font-size:9px;color:#918369}
+.measure{display:flex;align-items:center;height:21px;gap:9px;font-size:11px;color:#56604d}
+.measure .op{width:39px;flex:none;font-size:10px}
+.measure strong{font-weight:600}
+.measure .amount{margin-left:auto;color:#8b7759;font-size:10px}
+.forecast{height:64px;display:flex;align-items:center;border-bottom:1px solid #d9c9a9;gap:17px}
+.spend{padding-right:17px;border-right:1px solid #d9c9a9;min-width:136px}
+.spend small{font-size:9px;color:#8a7b61;display:block}
+.spend strong{font:28px Georgia,serif;color:#865c40}
+.spend em{font-size:10px;font-style:normal;margin-left:5px}
+.estimates{flex:1}
+.estimates .figures{display:flex;gap:23px;font-size:10px;color:#7b765f}
+.estimates .figures b{font:18px Georgia,serif;color:#496b50;margin-left:5px}
+.estimates p{font-size:9px;color:#93836a;margin-top:4px}
+.consensus{height:91px;padding-top:7px}
+.consensus-head{display:flex;justify-content:space-between;align-items:center}
+.consensus-head span{font-size:9px;color:#9a896d}
+.consensus-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.consult{display:flex;align-items:center;gap:7px;min-width:0}
+.seal{height:43px;width:43px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2px solid #b05c49;border-radius:50%;outline:1px solid #b05c4977;outline-offset:-5px;color:#a95543;font:10px/12px "Yu Mincho","Hiragino Mincho ProN",serif;transform:rotate(-8deg)}
+.seal b{font-weight:500;font-size:12px;letter-spacing:2px;padding-left:2px}
+.seal.gray{border-color:#929081;outline-color:#92908180;color:#828174;transform:rotate(6deg)}
+.consult strong{font-size:10px;font-weight:500;display:block;color:#56624f;margin-bottom:3px}
+.consult p{font-size:9px;line-height:1.5;color:#8c7c63}
+.decision{height:114px;border-top:1px solid #c7b797;padding-top:7px}
+.decision-top{display:flex;gap:12px;align-items:flex-start;height:56px}
+.condition{flex:1;min-width:0}
+.condition label{display:block;font-size:10px;color:#7b6c52;margin-bottom:4px}
+.condition label b{font-weight:600;letter-spacing:1px;color:#5d664f;margin-right:11px}
+.condition input{height:28px;width:100%;background:#fffcf1;border:1px solid #ccb994;border-radius:2px;padding:4px 8px;font-size:10px;color:#52634f}
+.condition input::placeholder{color:#a99a80}
+.president-box{width:51px;height:49px;border:1px dashed #baaa8b;position:relative;display:grid;place-items:center;flex:none}
+.president-box:before{content:"";position:absolute;border:1px solid #ded1b4;border-radius:50%;height:37px;width:37px}
+.president-box span{font-size:9px;color:#b5a68a;z-index:1;text-align:center;line-height:1.3}
+.decisions{display:grid;grid-template-columns:.82fr 1.48fr 1fr .82fr;gap:7px}
+.decisions button{position:relative;height:35px;border:1px solid #b8a888;border-radius:3px;background:#eee3c9;font-size:12px;font-weight:600;box-shadow:0 2px 0 #b9a584;overflow:hidden}
+.decisions .approve{background:#436b59;border-color:#355844;color:#fff5da;box-shadow:0 2px 0 #294f3c}
+.decisions .conditional{background:#f0dfb5;border-color:#bf9e63;color:#7a5e31}
+.decisions .reject{background:#f4e6d0;border-color:#b89073;color:#9c5943}
+.decisions button:active{transform:translateY(2px);box-shadow:none}
+.decisions button:after{content:"決";position:absolute;right:5px;top:3px;width:25px;height:25px;border:2px solid currentColor;border-radius:50%;font:16px/22px "Yu Mincho",serif;transform:scale(1.4) rotate(-15deg);opacity:0;transition:transform .15s,opacity .15s}
+.decisions button:hover:after{opacity:.3;transform:scale(1) rotate(-15deg)}
+.decision-foot{font-size:8px;color:#95856a;display:flex;justify-content:space-between;margin-top:5px}
+.desk-caption{position:absolute;left:28px;top:825px;font-size:9px;color:#8b785c;letter-spacing:.2px}
+.desk-caption span{margin-right:19px}
+.commandbar{position:absolute;bottom:0;left:0;right:0;height:63px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;padding:0 27px;gap:18px;color:#edf0d8}
+.secretary{width:36px;height:39px;border-radius:18px 18px 3px 3px;overflow:hidden;border:1px solid #8a9e80;background:#aaba94;flex:none}
+.command-info{font-size:11px;line-height:1.8;color:#c3ceb4}
+.command-info strong{color:#f6e9c8;font-weight:500}
+.command-info .count{color:#efc88b;font:17px Georgia,serif;margin:0 3px}
+.commandbar .note{border-left:1px solid #6a816b;padding-left:19px;margin-left:10px;color:#b6c5ac;font-size:10px}
+.advance-group{margin-left:auto;display:flex;align-items:center;gap:18px}
+.carry{font-size:10px;color:#c5cfb5;text-align:right;line-height:1.7}
+.carry b{font-weight:500;color:#f0dfb9}
+.advance{height:41px;border:1px solid #fae2ad;border-radius:3px;background:#ecc58a;color:#3b4b38;padding:0 24px;box-shadow:0 3px 0 #8e7446;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="game">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="price" viewBox="0 0 16 16"><path d="M2 3h7l5 5-6 6-6-6Z"/><circle cx="5" cy="6" r="1"/><path d="m8 6 3 3"/></symbol>
+  <symbol id="equipment" viewBox="0 0 16 16"><path d="m8 5-4 9m4-9 4 9M5 11h6M8 5v9M5 2Q1 5 5 8m6-6q4 3 0 6"/><circle cx="8" cy="4" r="1"/></symbol>
+  <symbol id="advert" viewBox="0 0 16 16"><path d="m2 6 5-1 6-3v11L7 10l-5-1ZM5 10l1 4h3l-2-4M13 6h2"/></symbol>
+  <symbol id="people" viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.5"/><path d="M1 14v-2q0-4 5-4t5 4v2M11 3q4 1 1 5m0 1q4 0 3 5"/></symbol>
+  <symbol id="partner" viewBox="0 0 16 16"><path d="m6 4 2-2q2-2 4 0l2 2q2 2 0 4l-2 2M4 6 2 8q-2 2 0 4l2 2q2 2 4 0l2-2M5 11l6-6"/></symbol>
+  <symbol id="takase" viewBox="0 0 64 70">
+    <path d="M12 46Q5 5 30 2q28-3 24 44" fill="#51483a"/>
+    <path d="M2 70V58q8-15 29-14 21 0 31 16v10" fill="#a9714f"/>
+    <path d="m21 46 12 23 12-23" fill="#fff2d5"/>
+    <path d="M26 36v13q7 7 13 0V36" fill="#c58d68"/>
+    <ellipse cx="32" cy="26" rx="17" ry="21" fill="#e5b38a"/>
+    <path d="M15 29Q6 5 30 1q27-1 21 29l-9-16q-12 8-23 2l1 14" fill="#51483a"/>
+    <path d="M22 27h4m11 0h4" stroke="#554637" stroke-width="2"/>
+    <path d="M27 36q5 4 11-1" stroke="#a1664b" fill="none" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="mori" viewBox="0 0 64 70">
+    <path d="M1 70V59q10-16 31-15 21-1 31 15v11" fill="#466d62"/>
+    <path d="m22 46 10 24 11-24" fill="#fff2d4"/><path d="m31 51-4 7 5 12 5-12-4-7" fill="#ad7251"/>
+    <path d="M26 36v12q6 6 13 0V36" fill="#c18b65"/>
+    <ellipse cx="32" cy="26" rx="18" ry="21" fill="#dba97f"/>
+    <path d="M14 28Q4 6 23 3L45 0q15 8 7 30l-5-15-14 3-14-3-1 14" fill="#443f35"/>
+    <path d="m21 26 6-2m10 0 6 2" stroke="#554333" stroke-width="2"/>
+    <path d="M25 35q8 6 15-1" fill="none" stroke="#965f45" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="kuroda" viewBox="0 0 64 70">
+    <path d="M1 70V59q7-15 30-15 24 0 32 15v11" fill="#657c77"/>
+    <path d="m22 46 10 24 11-24" fill="#f8ecd2"/><path d="m30 50-3 7 6 13 4-13-4-7" fill="#56584f"/>
+    <path d="M26 36v12h13V36" fill="#c59874"/>
+    <ellipse cx="32" cy="26" rx="18" ry="21" fill="#dfb28a"/>
+    <path d="M14 30Q6 8 20 5q22-13 33 7l-3 19-5-17Q33 6 21 15l-3 16" fill="#767466"/>
+    <g stroke="#56584b" stroke-width="1.5" fill="none"><rect x="19" y="24" width="11" height="8" rx="2"/><rect x="34" y="24" width="11" height="8" rx="2"/><path d="M30 27h4m-7 11h11"/></g>
+  </symbol>
+  <symbol id="aoki" viewBox="0 0 64 70">
+    <path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#68513d"/>
+    <path d="M1 70V59q9-14 31-14t31 14v11" fill="#8d9370"/>
+    <path d="m22 46 11 20 11-20" fill="#fff3db"/>
+    <path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/>
+    <ellipse cx="32" cy="26" rx="17" ry="21" fill="#e6b88e"/>
+    <path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#68513d"/>
+    <path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/>
+    <path d="M27 36q6 4 11-1" fill="none" stroke="#a46c51" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="sato" viewBox="0 0 64 70">
+    <path d="M1 70V59q10-14 31-14t31 14v11" fill="#b68a55"/>
+    <path d="m23 46 9 24 11-24" fill="#fff4dc"/><path d="m31 52-4 5 5 13 5-13-4-5" fill="#a85a43"/>
+    <path d="M26 37v12h13V37" fill="#c88e68"/>
+    <ellipse cx="32" cy="27" rx="19" ry="21" fill="#e9b38a"/>
+    <path d="M14 29Q5 12 16 5q15-8 29-2l9 9-3 19-8-17Q34 23 19 17l-1 14" fill="#524331"/>
+    <path d="m20 28 7-3m11 0 7 3" stroke="#60482e" stroke-width="2"/>
+    <path d="M24 35q8 12 17-1Z" fill="#fff4d7" stroke="#a57151"/>
+  </symbol>
+  <symbol id="hara" viewBox="0 0 64 70">
+    <path d="M12 45Q3 5 27 3 50-5 55 30l-4 17" fill="#6c6550"/>
+    <path d="M1 70V59q8-15 31-15t31 15v11" fill="#9b7769"/>
+    <path d="m21 46 11 22 12-22" fill="#fcf2da"/>
+    <path d="M26 36v13h13V36" fill="#c89973"/>
+    <ellipse cx="32" cy="27" rx="18" ry="21" fill="#e1b48c"/>
+    <path d="M14 28Q6 5 31 2q26-1 21 29L42 13Q24 24 19 18l-1 13" fill="#6c6550"/>
+    <path d="M21 27q3-3 6 0m10 0q3-3 6 0" fill="none" stroke="#5f513c" stroke-width="1.8"/>
+    <path d="M26 36q7 5 13 0" fill="none" stroke="#a07151" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="ishii" viewBox="0 0 64 70">
+    <path d="M1 70V59q8-15 31-15t31 15v11" fill="#657a85"/>
+    <path d="m22 46 10 24 11-24" fill="#fff3d7"/><path d="m30 51-3 6 5 13 5-13-4-6" fill="#536452"/>
+    <path d="M26 36v12h13V36" fill="#bf916f"/>
+    <ellipse cx="32" cy="26" rx="17" ry="21" fill="#dcb08a"/>
+    <path d="M14 29Q7 7 24 3q27-7 29 16l-3 12-5-17-12-3-15 8v12" fill="#46483e"/>
+    <path d="M21 26h7m9 0h7" stroke="#5b4d39" stroke-width="2"/>
+    <path d="M26 36h13" stroke="#9c7153" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="endo" viewBox="0 0 64 70">
+    <path d="M1 70V59q9-14 31-14t31 14v11" fill="#648474"/>
+    <path d="m22 47 10 22 12-22" fill="#e4debd"/>
+    <path d="M26 36v12h13V36" fill="#b98760"/>
+    <ellipse cx="32" cy="27" rx="19" ry="21" fill="#d8a77d"/>
+    <path d="M13 28Q8 4 23 4l7-4 8 3 9-1q9 9 5 28l-6-16H19l-1 16" fill="#4c4c3e"/>
+    <path d="M20 26h8m9 0h8" stroke="#56482f" stroke-width="2.4"/>
+    <path d="M26 37q6-2 13 0" fill="none" stroke="#936447" stroke-width="1.5"/>
+  </symbol>
+</defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">Ⅳ</div>
+    <div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div>
+  </div>
+  <nav class="nav" aria-label="主要画面">
+    <button type="button" class="active" aria-current="page"><span>▦</span>本社</button>
+    <button type="button"><span>⌖</span>全国地図</button>
+    <button type="button"><span>▤</span>資料</button>
+    <button type="button"><span>≡</span>記録</button>
+  </nav>
+  <div class="topright">
+    <span class="period">第 <b>25</b> 四半期</span>
+    <span>Ⅱ　決裁待ち・時間停止中</span>
+    <button type="button">保存・読込</button>
+    <button type="button">メニュー</button>
+  </div>
+</header>
+
+<section class="overview" aria-label="会社の状態">
+  <div class="company"><h1>Carrier Inc.</h1><p>本社 ／ 社長執務室　・　第24四半期末の確定値</p></div>
+  <div class="metric"><small>現金</small><strong>128.6</strong><em>億 CU</em></div>
+  <div class="metric"><small>加入者</small><strong>684.0</strong><em>万人</em><span class="change">＋24.0</span></div>
+  <div class="metric"><small>営業キャッシュフロー</small><strong>＋18.4</strong><em>億 CU / 期</em></div>
+  <div class="metric credit"><small>信用格付</small><strong>BBB+</strong><span class="change">安定的</span></div>
+  <div class="state"><b>● 資金繰りに余裕</b><br>営業利益率 12.8%　／　社員 1,248 人</div>
+</section>
+<div class="market" aria-label="市場の一行要約">
+  <b>市場の定点観測</b><span>全国・前期比</span>
+  <span class="rival">Kestrel Mobile：廉価帯を値下げ</span><span class="separator">／</span>
+  <span>Meridian Telecom：法人契約が好調</span><span class="separator">／</span>
+  <span>Northwind Comms：地方増設</span><span class="separator">／</span>
+  <span>Halcyon Networks：料金据え置き</span>
+  <span class="market-note">価格競争、やや強まる</span>
+</div>
+
+<main class="workspace">
+<div class="left">
+<section class="inbox" aria-labelledby="inbox-title">
+  <header class="inbox-heading">
+    <h2 id="inbox-title">未決箱</h2><span class="total">11 <small>件</small></span>
+    <span class="tray-label">各部からの稟議書<br>社長決裁を待っています</span>
+    <div class="flow"><span class="done">起案</span><span>→</span><span class="done">合議・押印</span><span>→</span><b>社長決裁</b></div>
+  </header>
+  <div class="cases">
+    <button type="button" class="case selected" aria-pressed="true" aria-label="稟議01 中核都市の獲得を、収益重視へ。開いています">
+      <div class="case-title"><span class="number">01</span><h3>中核都市の獲得を、収益重視へ</h3><span class="open">開封中 →</span></div>
+      <div class="senderline"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#takase"/></svg><span class="sender">営業企画部　<b>部長 高瀬 茜</b></span><span class="trait green">数字に強い</span></div>
+      <div class="bundleline"><span class="op"><svg><use href="#price"/></svg>料金</span><span class="op"><svg><use href="#equipment"/></svg>設備</span><span class="op"><svg><use href="#advert"/></svg>広告</span><span class="cost">費用 <b>8.4</b> 億 CU</span></div>
+      <div class="effectline"><span class="align-tag">方針に沿う</span><span class="effect">利益率 ＋0.8〜1.4pt 見込み</span><span class="mini-seals" aria-label="営業賛成、技術賛成、財務懸念"><span class="mini-seal">営</span><span class="mini-seal">技</span><span class="mini-seal concern">財</span></span></div>
+    </button>
+
+    <button type="button" class="case" aria-pressed="false">
+      <div class="case-title"><span class="number">02</span><h3>低廉価格の新サービス「ライト」</h3></div>
+      <div class="senderline"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#mori"/></svg><span class="sender">商品本部　<b>執行役員 森 圭介</b></span><span class="trait">攻め</span></div>
+      <div class="bundleline"><span class="op"><svg><use href="#price"/></svg>料金</span><span class="op"><svg><use href="#advert"/></svg>広告</span><span class="op"><svg><use href="#partner"/></svg>提携</span><span class="cost">費用 <b>12.6</b> 億 CU</span></div>
+      <div class="effectline"><span class="effect">若年層の新規加入 ＋18万人を狙う</span><span class="mini-seals" aria-label="営業賛成、渉外賛成、財務懸念"><span class="mini-seal">営</span><span class="mini-seal">渉</span><span class="mini-seal concern">財</span></span></div>
+    </button>
+
+    <button type="button" class="case" aria-pressed="false">
+      <div class="case-title"><span class="number">03</span><h3>夕方の通信混雑を、重点解消</h3></div>
+      <div class="senderline"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#kuroda"/></svg><span class="sender">技術本部　<b>本部長 黒田 修</b></span><span class="trait green">慎重</span></div>
+      <div class="bundleline"><span class="op"><svg><use href="#equipment"/></svg>設備</span><span class="op"><svg><use href="#people"/></svg>人事</span><span class="cost">費用 <b>6.8</b> 億 CU</span></div>
+      <div class="effectline"><span class="effect">首都圏の解約率 −0.3pt 見込み</span><span class="mini-seals" aria-label="営業賛成、人事賛成、財務賛成"><span class="mini-seal">営</span><span class="mini-seal">人</span><span class="mini-seal">財</span></span></div>
+    </button>
+
+    <button type="button" class="case" aria-pressed="false">
+      <div class="case-title"><span class="number">04</span><h3>地域量販店と、地方の販売網づくり</h3></div>
+      <div class="senderline"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#aoki"/></svg><span class="sender">渉外部　<b>課長 青木 美緒</b></span><span class="trait">調整上手</span></div>
+      <div class="bundleline"><span class="op"><svg><use href="#partner"/></svg>提携</span><span class="op"><svg><use href="#advert"/></svg>広告</span><span class="cost">費用 <b>3.2</b> 億 CU</span></div>
+      <div class="effectline"><span class="effect">地方都市の加入者 ＋5万人を狙う</span><span class="mini-seals" aria-label="営業賛成、法務賛成、財務賛成"><span class="mini-seal">営</span><span class="mini-seal">法</span><span class="mini-seal">財</span></span></div>
+    </button>
+
+    <button type="button" class="case risky" aria-pressed="false">
+      <div class="case-title"><span class="number">05</span><h3>全国一斉 0 円キャンペーン</h3></div>
+      <div class="senderline"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#sato"/></svg><span class="sender">販売促進部　<b>課長 佐藤 亮</b></span><span class="trait">調子がいい</span></div>
+      <div class="bundleline"><span class="op"><svg><use href="#price"/></svg>料金</span><span class="op"><svg><use href="#advert"/></svg>広告</span><span class="cost">費用 <b>42.0</b> 億 CU</span></div>
+      <div class="effectline"><span class="effect">「加入100万人増！」／ 財務：回収根拠なし</span><span class="mini-seals" aria-label="営業賛成、技術懸念、財務懸念"><span class="mini-seal">営</span><span class="mini-seal concern">技</span><span class="mini-seal concern">財</span></span></div>
+    </button>
+
+    <button type="button" class="case" aria-pressed="false">
+      <div class="case-title"><span class="number">06</span><h3>顧客サポートの増員と拠点再編</h3></div>
+      <div class="senderline"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#hara"/></svg><span class="sender">人事部　<b>部長 原 直子</b></span><span class="trait">世話好き</span></div>
+      <div class="bundleline"><span class="op"><svg><use href="#people"/></svg>人事</span><span class="op"><svg><use href="#equipment"/></svg>設備</span><span class="cost">費用 <b>4.1</b> 億 CU</span></div>
+      <div class="effectline"><span class="effect">応答時間を短縮、解約の抑制を見込む</span><span class="mini-seals" aria-label="営業賛成、技術賛成、財務懸念"><span class="mini-seal">営</span><span class="mini-seal">技</span><span class="mini-seal concern">財</span></span></div>
+    </button>
+
+    <button type="button" class="case" aria-pressed="false">
+      <div class="case-title"><span class="number">07</span><h3>法人向け、端末込みの長期契約</h3></div>
+      <div class="senderline"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#ishii"/></svg><span class="sender">法人営業部　<b>部長 石井 誠</b></span><span class="trait green">堅実</span></div>
+      <div class="bundleline"><span class="op"><svg><use href="#price"/></svg>料金</span><span class="op"><svg><use href="#partner"/></svg>提携</span><span class="cost">費用 <b>5.6</b> 億 CU</span></div>
+      <div class="effectline"><span class="effect">安定収益の積み上げ、法人 ＋3万回線</span><span class="mini-seals" aria-label="渉外賛成、法務懸念、財務賛成"><span class="mini-seal">渉</span><span class="mini-seal concern">法</span><span class="mini-seal">財</span></span></div>
+    </button>
+
+    <button type="button" class="case" aria-pressed="false">
+      <div class="case-title"><span class="number">08</span><h3>旧世代設備の整理と保守班の再配置</h3></div>
+      <div class="senderline"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#endo"/></svg><span class="sender">技術本部　<b>設備課長 遠藤 岳</b></span><span class="trait">職人気質</span></div>
+      <div class="bundleline"><span class="op"><svg><use href="#equipment"/></svg>設備</span><span class="op"><svg><use href="#people"/></svg>人事</span><span class="cost">費用 <b>2.7</b> 億 CU</span></div>
+      <div class="effectline"><span class="effect">保守費 −0.6億 CU / 期、移行中の負荷増</span><span class="mini-seals" aria-label="技術賛成、人事懸念、財務賛成"><span class="mini-seal">技</span><span class="mini-seal concern">人</span><span class="mini-seal">財</span></span></div>
+    </button>
+  </div>
+  <div class="inbox-bottom">
+    <span class="seal-legend"><span class="dot"></span>朱印＝賛成<span class="dot gray"></span>灰印＝懸念 <span>／ 効果は各起案者の見立て</span></span>
+    <button type="button">ほか 3 件をめくる　→</button>
+  </div>
+</section>
+
+<div class="utility-row">
+  <section class="utility authority" aria-label="権限と専決">
+    <div class="topline"><h3>権限と専決</h3><button type="button">決裁権限表を開く ↗</button></div>
+    <p>設備投資 <b>5 億 CU 未満</b> → 技術本部長が専決<br>料金改定・部門間の人員異動 → <b>社長決裁</b></p>
+    <div class="authority-foot"><span>今四半期の専決済み <b>7 件</b></span><button type="button">記録で見る →</button></div>
+    <div class="tiny-note">金額 × 案件種別を社長が設定。社長関与の閾値を下げるほど、役職者へ。</div>
+  </section>
+
+  <section class="utility policy" aria-label="社長方針と経営会議">
+    <h3>社長方針</h3>
+    <span class="policy-tag">利益率を高めたい</span>
+    <p>経営会議の方針は、次の稟議の傾向に反映。</p>
+    <button class="meeting-button" type="button">経営会議を開く　→</button>
+    <svg class="meeting-art" viewBox="0 0 110 115" aria-hidden="true">
+      <path d="M9 14h91v66H9Z" fill="#dfd0ae" stroke="#b2a17f"/>
+      <path d="M16 20h33v40H16Zm41 0h35v40H57Z" fill="#eec994" stroke="#c1b28c"/>
+      <path d="M18 57V43h9V32h11v24m23 1V36h10V25h11v32" fill="#a5ae91"/>
+      <path d="M16 40h77M52 20v40" stroke="#f9edcf" stroke-width="3"/>
+      <path d="M16 78 55 63l46 19-41 24Z" fill="#62806a" opacity=".2"/>
+      <path d="M29 77v23m49-18v20M49 63v27" stroke="#8e7650" stroke-width="4"/>
+      <path d="M19 71 51 57l46 18-34 19Z" fill="#d1ac76" stroke="#9e8055"/>
+      <path d="M19 71v5l44 23v-5" fill="#b18959"/>
+      <g transform="translate(54 66)"><path d="M-8-3v-15h16v17" fill="#5d7665"/><circle cy="-23" r="7" fill="#dcad80"/><path d="M-7-24q-2-11 9-7l5 8" fill="#585441"/></g>
+      <g transform="translate(27 86)"><path d="M-9 0v-15h18V1" fill="#a77854"/><circle cy="-21" r="7" fill="#dfb087"/><path d="M-7-22q-1-12 10-6l4 9" fill="#66503c"/></g>
+      <g transform="translate(81 97)"><path d="M-9 0v-16H8V1" fill="#647d75"/><circle cy="-22" r="7" fill="#ddb088"/><path d="M-7-22q-1-12 10-7l4 9" fill="#655f4d"/></g>
+      <path d="m42 72 10-4 12 5-11 5Z" fill="#fff4d7" stroke="#c4af86"/>
+      <path d="m51 83 10-4 10 4-9 5Z" fill="#fff4d7" stroke="#c4af86"/>
+    </svg>
+  </section>
+</div>
+</div>
+
+<aside class="folder" aria-label="開いた稟議書">
+  <div class="folder-tab">決裁待ち ／ 営業企画部　第25–001号</div>
+  <article class="paper">
+    <header class="document-heading">
+      <div class="doc-mark">稟議<br>決裁</div>
+      <div><p class="eyebrow">件名 ／ 第25–001号</p><h2>中核都市の獲得を、収益重視へ</h2></div>
+      <span class="doc-state">未決</span>
+    </header>
+    <div class="meta">
+      <svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#takase"/></svg>
+      <span>起案　<b>営業企画部長 高瀬 茜</b></span><span class="trait green">数字に強い</span>
+      <time>起案日：第25四半期</time>
+    </div>
+
+    <section class="purpose" aria-label="目的">
+      <h3 class="doc-section-title">目的</h3>
+      <p>値引き頼みの獲得から、通信品質で選ばれる営業へ転換します。<br>中核6都市に投資を絞り、加入者増と利益率改善の両立を狙います。</p>
+    </section>
+
+    <section class="measures" aria-label="施策の内訳">
+      <div class="measures-heading"><h3 class="doc-section-title">施策の内訳</h3><span>一括の計画として承認を申請</span></div>
+      <div class="measure"><span class="op"><svg><use href="#price"/></svg>料金</span><span>中核6都市・S標準　月額 <strong>32 → 34 CU</strong></span><span class="amount">移行費 2.0 億</span></div>
+      <div class="measure"><span class="op"><svg><use href="#equipment"/></svg>設備</span><span>混雑エリア <strong>24 局</strong>を増強、今期から順次稼働</span><span class="amount">5.2 億 CU</span></div>
+      <div class="measure"><span class="op"><svg><use href="#advert"/></svg>広告</span><span>品質訴求へ切替、対象6都市に <strong>予算を集中</strong></span><span class="amount">1.2 億 CU</span></div>
+    </section>
+
+    <section class="forecast" aria-label="費用と見込み">
+      <div class="spend"><small>今期の申請総額</small><strong>8.4</strong><em>億 CU</em></div>
+      <div class="estimates">
+        <div class="figures"><span>加入者 <b>＋6〜10</b> 万人</span><span>利益率 <b>＋0.8〜1.4</b> pt</span></div>
+        <p>2四半期後の見込み。起案者の試算であり、成果は保証されません。<br>値上げによる離反、競合の追随によって下振れする可能性があります。</p>
+      </div>
+    </section>
+
+    <section class="consensus" aria-label="合議欄">
+      <div class="consensus-head"><h3 class="doc-section-title">合議欄</h3><span>関係部長の回覧完了　／　賛成 2 ・ 懸念 1</span></div>
+      <div class="consensus-cards">
+        <div class="consult">
+          <div class="seal"><span>営業</span><b>賛成</b></div>
+          <div><strong>営業部長 ／ 宮本</strong><p>品質訴求なら戦える。<br>販売員への説明を急ぐ。</p></div>
+        </div>
+        <div class="consult">
+          <div class="seal" style="transform:rotate(5deg)"><span>技術</span><b>賛成</b></div>
+          <div><strong>技術部長 ／ 西村</strong><p>24局の工期は確保済み。<br>混雑改善を優先する。</p></div>
+        </div>
+        <div class="consult">
+          <div class="seal gray"><span>財務</span><b>懸念</b></div>
+          <div><strong>財務部長 ／ 小林</strong><p>解約増の感応度が不足。<br>途中の検証を条件に。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="decision" aria-label="社長決裁欄">
+      <div class="decision-top">
+        <div class="condition">
+          <label for="condition-note"><b>決裁欄 ／ 社長</b>条件付き承認には、一言を添える</label>
+          <input id="condition-note" type="text" placeholder="例：1四半期後に解約率を再検証し、営業利益率と併せて報告する">
+        </div>
+        <div class="president-box" aria-label="社長の決裁印は未押印"><span>社長<br>印</span></div>
+      </div>
+      <div class="decisions">
+        <button type="button" class="approve">承認</button>
+        <button type="button" class="conditional">条件付き承認</button>
+        <button type="button">差し戻し</button>
+        <button type="button" class="reject">却下</button>
+      </div>
+      <div class="decision-foot"><span>判断すると社長印を押し、起案部署へ返送します。</span><span>差し戻し＝再起案を依頼 ／ 却下＝取り下げ</span></div>
+    </section>
+  </article>
+</aside>
+</main>
+
+<div class="desk-caption">
+  <span>社員が増えると起案も増加。役職者を増やし権限を渡すと、社長の決裁は減ります。</span>
+  <span>起案の質と方向性は、役職者の能力・性格によって変わります。</span>
+  <span>H1b ／ 静的完成見本・数値は架空</span>
+</div>
+
+<footer class="commandbar">
+  <svg class="secretary" viewBox="0 0 64 70" aria-hidden="true"><use href="#aoki"/></svg>
+  <div class="command-info"><strong>社長、未決の稟議が <span class="count">11</span> 件届いています。</strong><br>計画の細部は各部に。社長は、進めるかどうかをご判断ください。</div>
+  <div class="note">起案件数に上限はありません。<br>今期の専決済み 7 件は、各責任者が処理しています。</div>
+  <div class="advance-group">
+    <div class="carry"><b>未決が残っていても確定できます</b><br>残りの稟議は、次の四半期へ持ち越し</div>
+    <button class="advance" type="button">第 25 四半期を確定　→</button>
+  </div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,354 @@
+:root {
+    --info-ink: var(--text-strong);
+    --info-muted: var(--text-muted);
+    --info-paper: var(--surface-sheet);
+    --info-line: var(--line-strong);
+    --info-indigo: var(--surface-band-indigo);
+    --info-hover: var(--surface-paper);
+    --info-selected: var(--surface-desk);
+}
+
+.info {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-ground);
+    color: var(--info-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* 下地は根の白樺の木目を見せる（社内の画面と揃える・ユーザーの v40 の指摘） */
+.info__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+}
+
+.info__board {
+    position: absolute;
+    background-color: var(--surface-rule);
+}
+
+.info__plate {
+    position: absolute;
+}
+
+.info__sheet {
+    position: absolute;
+    background-color: var(--info-paper);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: var(--info-line);
+    border-right-color: var(--info-line);
+    border-bottom-color: var(--info-line);
+    border-left-color: var(--info-line);
+}
+
+.info__rule {
+    position: absolute;
+    background-color: var(--info-line);
+}
+
+.info__text {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    color: var(--info-ink);
+    -unity-text-align: middle-left;
+}
+
+.info__page-title {
+    font-size: 20px;
+    -unity-font-style: bold;
+}
+
+.info__heading {
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.info__body {
+    font-size: 14px;
+}
+
+.info__body--muted {
+    color: var(--info-muted);
+}
+
+/* 「未取得」の説明（InfoView.UnavailableNote） */
+.info__note {
+    font-size: 12px;
+    color: var(--info-muted);
+    -unity-text-align: middle-left;
+}
+
+/* 格付の目盛りの升（InfoView.AddRatingMeter）。塗った升が今の段 */
+.info__meter-cell {
+    position: absolute;
+    border-width: var(--border-thin);
+    border-color: var(--line-ink);
+    background-color: var(--surface-paper);
+}
+.info__meter-cell--on {
+    background-color: var(--selected);
+}
+.info__meter-word {
+    color: var(--text-body);
+    -unity-font-style: bold;
+}
+
+.info__row-label {
+    color: var(--info-muted);
+}
+
+.info__row-value {
+    -unity-font-style: bold;
+}
+
+.info__shelf,
+.info__btn {
+    position: absolute;
+    margin: 0;
+    padding: 0 8px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 5px;
+    border-left-width: 2px;
+    border-top-color: var(--line-taupe);
+    border-right-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-left-color: var(--line-taupe);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--info-ink);
+    font-size: 14px;
+    -unity-text-align: middle-left;
+}
+
+.info__shelf {
+    padding-left: 12px;
+}
+
+.info__shelf--sel {
+    background-color: var(--info-selected);
+    border-left-color: var(--info-indigo);
+    color: var(--info-indigo);
+    -unity-font-style: bold;
+}
+
+.info__btn {
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    background-color: var(--surface-paper);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.info__shelf:hover {
+    background-color: var(--surface-sheet);
+}
+
+.info__btn:hover {
+    background-color: var(--surface-cool);
+}
+
+.info__shelf:active,
+.info__btn:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+.info__shelf:active {
+    background-color: var(--surface-binder);
+}
+
+.info__btn:active {
+    background-color: var(--surface-cool);
+}
+
+.info__footer {
+    position: absolute;
+    left: 0;
+    top: 492px;
+    width: 960px;
+    height: 48px;
+    background-color: var(--surface-band);
+}
+
+/* 財務の三表（InfoView.BuildFinance）。タブは info__btn の見た目に、選んだ物を info__tab--sel で示す */
+.info__tab {
+    border-radius: var(--radius-control);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.info__tab--sel {
+    background-color: var(--info-selected);
+    -unity-font-style: bold;
+}
+
+.info__fin-toggle {
+    min-height: 20px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    -unity-text-align: middle-left;
+}
+
+.info__fin-toggle:hover {
+    background-color: var(--info-hover);
+}
+
+.info__fin-toggle--open {
+    background-color: var(--info-selected);
+}
+
+.info__fin-toggle:active {
+    background-color: var(--info-selected);
+}
+
+.info__fin-explain {
+    background-color: var(--info-selected);
+}
+
+.info__fin-explain-line {
+    position: absolute;
+    font-size: 12px;
+    color: var(--info-ink);
+    -unity-text-align: middle-left;
+}
+
+.info__fin-caption {
+    font-size: 12px;
+    color: var(--info-muted);
+    white-space: normal;
+}
+
+.info__fin-head {
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+}
+
+.info__fin-scroll {
+    position: absolute;
+    background-color: transparent;
+}
+
+/* InfoView.FinanceScrollerWidth と同じ値 */
+.info__fin-scroll .unity-scroll-view__vertical-scroller {
+    width: 24px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+}
+
+.info__fin-row {
+    flex-direction: row;
+    height: 20px;
+    align-items: center;
+}
+
+.info__fin-cell {
+    font-size: 13px;
+    margin: 0;
+    padding: 0;
+    color: var(--info-ink);
+}
+
+.info__fin-cell--strong {
+    -unity-font-style: bold;
+}
+
+/* 三表の一番下の注（前期の記録が無い期）。字は全画面の最小の 12px */
+.info__fin-note {
+    font-size: 12px;
+    color: var(--info-muted);
+}
+
+/* 財務の箱の図（InfoView.BuildFinanceChart）。色はユーザーが示した図の配り（資産・費用は紙の白・負債は黄・純資産は淡い黄・売上は淡い青緑・利益は淡い桃・損は濃い桃） */
+.info__chart-head,
+.info__chart-name {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: var(--info-ink);
+}
+
+.info__chart-value {
+    font-size: 12px;
+    color: var(--info-ink);
+}
+
+.info__account {
+    position: absolute;
+    border-width: 1px;
+    border-color: var(--line-strong);
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.info__account--asset,
+.info__account--cost { background-color: var(--surface-paper); }
+.info__account--liability { background-color: var(--data-gold-soft); }
+.info__account--equity { background-color: var(--data-gold-pale); }
+.info__account--sales { background-color: var(--data-cool-pale); }
+.info__account--profit { background-color: var(--data-good-pale); }
+.info__account--loss { background-color: var(--data-bad-pale); }
+.info__account-name,
+.info__account-value {
+    position: relative;
+    -unity-text-align: middle-center;
+}
+.info__account-name {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: var(--info-ink);
+}
+.info__account-value {
+    font-size: 12px;
+    color: var(--info-ink);
+}
+
+/* 市場の表（InfoView.BuildMarket）。自社の列は地を塗り、上端を線で示す */
+/* 会社の名は最長「ノースウィンド」7 字（12px の太字で 84px・列 84px） */
+.info__mkt-head {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: var(--info-ink);
+    -unity-text-align: middle-center;
+}
+
+.info__mkt-name {
+    font-size: 13px;
+    color: var(--info-ink);
+    -unity-text-align: middle-left;
+    padding-left: 8px;
+}
+
+.info__mkt-val {
+    font-size: 12px;
+    color: var(--info-ink);
+    -unity-text-align: middle-right;
+}
+
+.info__mkt-own {
+    position: absolute;
+    background-color: var(--info-selected);
+}
+
+.info__mkt-own-top {
+    position: absolute;
+    background-color: var(--info-indigo);
+}

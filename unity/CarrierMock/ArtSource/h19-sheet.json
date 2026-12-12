@@ -1,0 +1,8 @@
+{
+  "width": 1000,
+  "height": 600,
+  "parts": [
+    { "name": "circ-tray", "x": 0, "y": 0, "w": 472, "h": 268, "border": [8, 8, 8, 8] },
+    { "name": "stamp-tray", "x": 0, "y": 300, "w": 736, "h": 88, "border": [8, 8, 8, 8] }
+  ]
+}

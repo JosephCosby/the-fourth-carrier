@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Carrier.Verification</AssemblyName>
+    <RootNamespace>Carrier.Verification</RootNamespace>
+    <!-- R-4: リリース構成でも有効（NFR-012／013）。docs/core/architecture.md §4.1 -->
+    <DefineConstants>$(DefineConstants);CARRIER_VERIFICATION_ENABLED</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Carrier.Core\Carrier.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Noto Sans JP', sans-serif"><title>中央証券取引所 — bell.svg</title><defs><pattern id="checks" width="236.8" height="236.8" patternUnits="userSpaceOnUse"><g transform="scale(.592)"><rect x="0" y="0" width="200" height="200" fill="#f4efdc"/><g transform="translate(64 27) scale(0.18)" color="#b9534f"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"><path d="M200 62 A138 138 0 0 1 338 200 M200 338 A138 138 0 0 1 62 200"/><path d="M200 106 294 200 200 294 106 200Z"/><circle cx="200" cy="200" r="29"/></g></g><text x="100" y="136" font-size="18" fill="#b9534f" text-anchor="middle" >中央証券取引所</text><rect x="200" y="0" width="200" height="200" fill="#b9534f"/><g transform="translate(264 27) scale(0.18)" color="#f4efdc"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"><path d="M200 62 A138 138 0 0 1 338 200 M200 338 A138 138 0 0 1 62 200"/><path d="M200 106 294 200 200 294 106 200Z"/><circle cx="200" cy="200" r="29"/></g></g><text x="300" y="136" font-size="18" fill="#f4efdc" text-anchor="middle" >中央証券取引所</text><rect x="0" y="200" width="200" height="200" fill="#b9534f"/><g transform="translate(64 227) scale(0.18)" color="#f4efdc"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"><path d="M200 62 A138 138 0 0 1 338 200 M200 338 A138 138 0 0 1 62 200"/><path d="M200 106 294 200 200 294 106 200Z"/><circle cx="200" cy="200" r="29"/></g></g><text x="100" y="336" font-size="18" fill="#f4efdc" text-anchor="middle" >中央証券取引所</text><rect x="200" y="200" width="200" height="200" fill="#f4efdc"/><g transform="translate(264 227) scale(0.18)" color="#b9534f"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"><path d="M200 62 A138 138 0 0 1 338 200 M200 338 A138 138 0 0 1 62 200"/><path d="M200 106 294 200 200 294 106 200Z"/><circle cx="200" cy="200" r="29"/></g></g><text x="300" y="336" font-size="18" fill="#b9534f" text-anchor="middle" >中央証券取引所</text></g></pattern></defs><rect width="960" height="540" fill="#d4c9ac"/>
+<path d="M0 0H960V62H0Z" fill="#b7aa90"/>
+<path d="M0 19H960M0 51H960" stroke="#8c8272" stroke-width="2"/>
+<path d="M0 57H960V65H0Z" fill="#eee5cd"/>
+<path d="M0 91H960V353H0Z" fill="#e6ddc2"/>
+<g fill="#f5efd5" stroke="#9b9580" stroke-width="2"><path d="M24 99H184V338H24Z"/><path d="M778 99H935V338H778Z"/></g>
+<g stroke="#b6ad95" stroke-width="5"><path d="M104 100V336M856 100V336M24 209H184M778 209H935"/></g>
+<path d="M0 358H960V373H0Z" fill="#b3a489"/>
+<path d="M0 374H960V448H0Z" fill="#c6b99e"/>
+<path d="M0 448H960V540H0Z" fill="#888982"/>
+<path d="M0 506 303 448M960 512 676 448M480 448V540" stroke="#707971" stroke-width="1"/>
+<path d="M20 338 179 338 389 540 202 540Z" fill="#f8efd2" opacity=".18"/>
+<path d="M782 338 934 338 900 540 690 540Z" fill="#f8efd2" opacity=".15"/><path d="M218 445H754L900 540H94Z" fill="#ad514b" stroke="#8c5650" stroke-width="1.5"/>
+<path d="M233 453H745L850 528H140Z" fill="#bc6357"/>
+<path d="M185 96 774 99 781 444 181 444Z" fill="#716c5f" opacity=".2"/>
+<path d="M178 87H775V444H178Z" fill="#e9dfc7" stroke="#8b7968" stroke-width="2"/>
+<g transform="translate(180 89)"><rect width="592" height="352" fill="url(#checks)"/></g><g fill="none" stroke="#997261" opacity=".23"><path d="M299 89Q294 264 300 441M418 89Q423 265 416 441M536 89Q532 260 538 441M655 89Q662 260 654 441"/></g>
+<path d="M174 442H780V450H174Z" fill="#985b4f"/>
+<ellipse cx="455" cy="491" rx="140" ry="16" fill="#655c50" opacity=".19"/>
+<path d="M350 414H502L531 480H320Z" fill="#eee9d8" stroke="#938b77" stroke-width="1.4"/>
+<path d="M320 480H531V504H320Z" fill="#d4ceba" stroke="#938b77"/>
+<path d="M350 414H502L494 424H359Z" fill="#fcf5df"/>
+<path d="M365 416V226C365 122 397 61 425 59C454 61 487 122 487 226V416" fill="none" stroke="#64574a" stroke-width="16"/>
+<path d="M363 412V224C363 124 397 65 424 64C453 64 483 126 483 225V413" fill="none" stroke="#95806a" stroke-width="8"/>
+<path d="M360 409V224C360 138 386 84 406 72" fill="none" stroke="#b6a18a" stroke-width="2"/>
+<path d="M426 65V136" stroke="#786653" stroke-width="10"/>
+<path d="M426 132V152L415 166 425 178 436 165 426 152" fill="none" stroke="#514f43" stroke-width="3"/>
+<path d="M412 181V172Q425 164 438 172V181" fill="#938b6e" stroke="#686851" stroke-width="1.5"/>
+<path d="M410 180Q382 187 382 213C381 242 375 262 354 281Q425 296 497 281C475 263 470 242 469 213Q469 187 439 180Z" fill="#aba68a" stroke="#626552" stroke-width="1.7"/>
+<path d="M410 184Q389 194 391 215L386 249 371 274 401 279Q416 253 409 220Z" fill="#c6c0a0"/>
+<path d="M441 185Q466 194 461 218L466 250 485 278 449 283Q457 246 443 218Z" fill="#8b8c72" opacity=".65"/>
+<path d="M382 217Q425 228 469 217M378 243Q425 255 474 244M357 279Q425 292 494 279" fill="none" stroke="#777c65" stroke-width="1.3"/>
+<path d="M389 201Q414 187 450 201M390 207 406 209M400 239 425 242M441 265 460 264" fill="none" stroke="#e1d9b8" stroke-width="1.5" opacity=".65"/>
+<ellipse cx="425" cy="284" rx="70" ry="7" fill="#626956" stroke="#77735d"/>
+<path d="M423 285V296" stroke="#635a46" stroke-width="5"/>
+<circle cx="423" cy="296" r="5" fill="#817353"/>
+<g fill="#b7ab8b" stroke="#675d4d"><circle cx="365" cy="326" r="3"/><circle cx="486" cy="326" r="3"/><circle cx="365" cy="402" r="3"/><circle cx="486" cy="402" r="3"/></g>
+<g transform="translate(402 431) scale(0.1125)" color="#b9534f"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"><path d="M200 62 A138 138 0 0 1 338 200 M200 338 A138 138 0 0 1 62 200"/><path d="M200 106 294 200 200 294 106 200Z"/><circle cx="200" cy="200" r="29"/></g></g><text x="425" y="490" font-size="12" fill="#394d4c" text-anchor="middle" >中央証券取引所</text></svg>

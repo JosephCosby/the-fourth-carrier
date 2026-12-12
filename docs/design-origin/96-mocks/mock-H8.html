@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H8 取締役会</title>
+<style>
+:root{--ink:#344f48;--paper:#fff9e9;--green:#3e6659;--red:#ae5946;--line:#dacbad;--gold:#edc58a;--muted:#857a65}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:16px/1.5 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button:disabled{cursor:not-allowed}
+svg{display:block}
+.game{width:1600px;height:900px;position:relative;margin:0 auto;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 83px,#88603913 84px,#fff4d923 86px),linear-gradient(105deg,#d5bd98,#e4d0ad 50%,#cbb18a)}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:25px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;align-items:center;gap:11px;width:305px;flex:none}
+.brand-mark{width:33px;height:33px;border:1px solid #a9b69a;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:3px}
+.nav button{border:0;background:none;min-width:100px;color:#c3d0ba;padding:0 14px;font-size:12px}
+.nav button.active{background:#415f51;border-bottom:3px solid var(--gold);color:#fff0ce}
+.nav button span{margin-right:8px;opacity:.7}
+.topright{margin-left:auto;display:flex;align-items:center;gap:19px;white-space:nowrap;font-size:12px;color:#c1cfb8}
+.topright button{background:none;border:1px solid #7f927c;border-radius:3px;color:#e6e7cf;padding:5px 11px;font-size:11px}
+.saved{color:#e8d5a9}
+.overview{height:66px;padding:0 28px;display:flex;align-items:center;gap:26px;background:#f8f0dc;border-bottom:1px solid #d9c9a8}
+.company{width:308px;flex:none}
+.company h1{font:26px/1.25 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:2px}
+.company p{font-size:11px;color:var(--muted);margin-top:4px}
+.context{padding-left:26px;border-left:1px solid #d9ccb2}
+.context small{display:block;font-size:11px;color:var(--muted)}
+.context strong{font-size:17px;font-weight:600}
+.context .quarter{font:22px Georgia,serif;margin:0 3px}
+.context.permission{margin-left:auto}
+.context.permission strong{font-size:14px}
+.state-tag{display:inline-block;background:#e8ebd7;border:1px solid #b8bea2;padding:4px 12px;font-size:13px;color:#52694e}
+.meeting-head{height:68px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;background:linear-gradient(90deg,#f4ebd7,#e9ddc3);border-bottom:1px solid #c6b28e}
+.heading-line{display:flex;align-items:center;gap:14px}
+.heading-line h2{font:26px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:4px}
+.heading-line span{font-size:12px;color:#867354;border-left:1px solid #cdbb9a;padding-left:14px}
+.meeting-head p{font-size:12px;color:#82745a;margin-top:4px}
+.process{display:flex;align-items:center;gap:16px}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;color:#857a65}
+.step b{display:block;font-size:14px;font-weight:600}
+.step .number{width:29px;height:29px;border:1px solid #b3b79b;border-radius:50%;display:grid;place-items:center;font:17px Georgia,serif}
+.step.done{color:#536e56}
+.step.done .number{background:#e2e8d4}
+.step.current{color:var(--red)}
+.step.current .number{background:var(--red);border-color:#934e3b;color:var(--paper)}
+.arrow{font-size:20px;color:#a49373}
+.workspace{position:absolute;top:208px;left:24px;right:24px;height:580px;display:grid;grid-template-columns:244px 836px 440px;gap:16px}
+.paper{background:linear-gradient(110deg,#fffbed,#fff7e4);border:1px solid #c7b18b;box-shadow:0 3px 0 #ede0c5,0 4px 0 #bda27a,2px 7px 10px #71553226}
+.eyebrow{font-size:11px;letter-spacing:1.8px;color:#928064}
+.agenda{position:relative;background:linear-gradient(95deg,#eee3c9,#f8eed7);border:1px solid #bca57e;box-shadow:2px 4px 4px #765c382b;padding:17px 12px 14px}
+.agenda:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:#c6b38e55}
+.agenda header{padding:0 8px 12px;border-bottom:1px solid #cfbf9e}
+.agenda h2{font:21px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:2px;margin-top:3px}
+.agenda header p:last-child{font-size:12px;color:#8b7d64;margin-top:4px}
+.agenda-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.agenda-item{position:relative;min-height:85px;padding:10px 11px 9px 36px;border:1px solid #d4c5a7;background:#f8f0de}
+.agenda-item.selected{min-height:101px;background:#fff9e9;border-color:#b7755c;box-shadow:2px 3px 0 #b69a7340}
+.agenda-item.selected:before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:4px;background:var(--red)}
+.agenda-num{position:absolute;left:10px;top:10px;font:17px Georgia,serif;color:#9b8a6d}
+.agenda-item.selected .agenda-num{color:var(--red)}
+.agenda-item h3{font-size:15px;font-weight:600}
+.agenda-item p{font-size:12px;color:#86785f;margin-top:3px}
+.status{display:inline-block;margin-top:5px;font-size:11px;color:#6b7c59}
+.status.request{color:var(--red);border-bottom:1px solid #c68e75}
+.status.pending{color:#9b8b6e}
+.agenda-note{margin:15px 7px 0;padding-top:11px;border-top:1px solid #cdbd9e;font-size:12px;line-height:1.75;color:#87775a}
+.agenda-note b{font-weight:600;color:#657359}
+.document{position:relative;padding:16px 22px 13px 29px}
+.document:before{content:"";position:absolute;left:12px;top:15px;bottom:15px;border-left:1px solid #deccb0}
+.binding{position:absolute;left:-8px;top:24px;width:17px;height:40px;border:3px solid #929480;border-radius:9px;transform:rotate(-5deg);box-shadow:1px 1px 1px #fff6dc}
+.doc-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8d7c61;height:21px}
+.lock-label{display:flex;align-items:center;gap:6px;color:#715d40;background:#f0e4cb;border:1px solid #d4c09c;padding:2px 8px;font-size:12px}
+.lock-icon{width:13px;height:15px;flex:none}
+.doc-heading{position:relative;padding:6px 110px 10px 0;border-bottom:2px solid #b4bda0}
+.doc-heading h2{font:27px/1.4 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:1px}
+.doc-heading h2 span{font-size:20px}
+.doc-heading p{font-size:12px;color:#8a7a5e;margin-top:4px}
+.stamp{position:absolute;right:5px;top:7px;transform:rotate(6deg);border:3px double var(--red);padding:4px 8px;color:var(--red);font:17px/1.3 "Yu Mincho",serif;letter-spacing:2px;opacity:.94}
+.comparison{width:100%;border-collapse:collapse;font-size:14px;margin-top:11px;table-layout:fixed}
+.comparison th,.comparison td{text-align:left;border:1px solid var(--line);padding:8px 11px;vertical-align:middle}
+.comparison thead th{background:#eee7d1;font-size:12px;color:#7c735b;font-weight:500;padding:5px 11px}
+.comparison thead th:last-child{background:#e6ecd9;color:#48674f}
+.comparison th:first-child{width:29%}
+.comparison tbody th{font-weight:500;background:#faf2df;font-size:13px}
+.comparison td:last-child{background:#f2f5e6}
+.amount{font:24px/1 Georgia,serif;font-weight:600;margin-right:3px}
+.amended{color:var(--green);font-weight:600}
+.keep{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:13px}
+.keep b{flex:none;padding:1px 7px;border:1px solid #c2c9ad;background:#e9eedb;font-size:12px;font-weight:500}
+.reason{display:flex;gap:13px;font-size:14px;line-height:1.6;margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+.reason strong{flex:none;font-size:12px;color:#847458;padding-top:2px}
+.timing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;padding:8px 11px;background:#f0e7d1;border-left:3px solid #b49a6d}
+.timing small{display:block;font-size:11px;color:#8c795a}
+.timing strong{font-size:14px;font-weight:600}
+.timing .effective strong{color:var(--red)}
+.evidence{position:relative;margin-top:13px;padding:11px 14px 10px;background:repeating-linear-gradient(0deg,transparent 0 26px,#c7b58f15 27px),#fffcef;border:1px solid #c5b28e;box-shadow:2px 3px 0 #ded0b2;transform:rotate(-.35deg)}
+.evidence:before{content:"";position:absolute;right:27px;top:-9px;width:9px;height:24px;border:2px solid #969a83;border-radius:7px;transform:rotate(9deg)}
+.evidence-head{display:flex;align-items:center;gap:10px}
+.evidence-head h3{font:18px "Yu Mincho",serif;letter-spacing:1px}
+.evidence-tag{font-size:11px;padding:1px 6px;color:#617054;background:#eaf0dc;border:1px solid #bbc8a8}
+.evidence-head .ref{margin-left:auto;font-size:11px;color:#968469;margin-right:9px}
+.evidence-sub{font-size:12px;color:#88775d;margin-top:4px}
+.evidence-numbers{display:grid;grid-template-columns:1.35fr 1fr;gap:13px;margin-top:7px}
+.result{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#f1ecd9;border:1px solid #d9cfb1;font-size:13px}
+.result strong{font-size:19px;font-weight:600;white-space:nowrap}
+.result strong em{font-style:normal;color:var(--green)}
+.result small{font-size:11px;font-weight:400}
+.evidence-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:12px}
+.evidence-bottom b{font-weight:600;color:#557053}
+.evidence-bottom span{font-size:11px;color:#968469}
+.doc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:#8a775c}
+.doc-foot b{color:#77664e;font-weight:500}
+.directors{padding:13px 13px 11px;background:linear-gradient(100deg,#e6d5b6,#eddfc4);border:1px solid #bfa57e;box-shadow:inset 0 0 20px #b79a6820}
+.directors-head{display:flex;justify-content:space-between;align-items:flex-start;padding:0 3px 10px}
+.directors-head h2{font:21px "Yu Mincho",serif;letter-spacing:2px}
+.directors-head p{font-size:12px;color:#857354;margin-top:3px}
+.attendance{font-size:12px;padding-top:3px;text-align:right;color:#6d755c}
+.attendance strong{font-size:18px;color:#4e6653}
+.people{display:flex;flex-direction:column;gap:7px}
+.person{display:flex;align-items:center;gap:10px;padding:7px 9px;background:#fff7e5;border:1px solid #cab590;border-radius:3px;box-shadow:0 2px 0 #b5a07b35;min-height:74px}
+.face-frame{width:51px;height:57px;flex:none;background:#d6c7a4;border:2px solid #889079;border-radius:17px 17px 6px 6px;overflow:hidden;box-shadow:0 2px 0 #b6a080}
+.face{width:48px;height:55px}
+.person-copy{flex:1;min-width:0}
+.person-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:#84755b}
+.person-meta b{font-size:13px;color:#4f6554;font-weight:600}
+.person-meta .role{margin-left:auto;font-size:10px;border:1px solid #c9ccb0;background:#eaf0dc;color:#627657;padding:0 4px;white-space:nowrap}
+.person p{font-size:14px;margin-top:4px;line-height:1.5}
+.person.ask{min-height:112px;border:1px solid #b8785e;background:#fff9eb;position:relative}
+.person.ask:before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--red)}
+.person.ask .face-frame{border-color:#a58264}
+.person.ask p{font-size:16px;line-height:1.5;color:#705443}
+.ask-caption{font-size:11px;color:var(--red);margin-top:4px}
+.vote-record{margin-top:11px;padding:9px 11px;border:1px solid #c9b694;background:#f7efd9}
+.vote-line{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.vote-line b{font-weight:600}
+.unvoted{font-size:12px;color:#967452;border:1px dashed #c7b492;padding:1px 8px}
+.vote-record p{font-size:12px;color:#8c7d61;margin-top:4px}
+.caption{position:absolute;top:795px;left:28px;right:28px;display:flex;justify-content:space-between;color:#816e50;font-size:11px}
+.commandbar{position:absolute;left:0;right:0;bottom:0;height:88px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;padding:0 27px;gap:20px;color:#edf0d8}
+.command-status{width:342px;flex:none}
+.command-status .label{font-size:11px;color:#b9c7ae;letter-spacing:1px}
+.command-status strong{font-size:17px;font-weight:500;color:#f2d099;margin-left:10px}
+.command-status p{font-size:12px;color:#c9d2bb;margin-top:5px}
+.action-group{display:flex;align-items:center;gap:12px}
+.primary{height:43px;background:var(--gold);border:1px solid #fae2ad;border-radius:3px;color:#3b4b38;padding:0 20px;font-size:16px;font-weight:600;box-shadow:0 3px 0 #8e7446}
+.primary span{margin-right:12px;font-size:19px}
+.secondary{height:43px;background:#e9e1c9;border:1px solid #cbb98f;border-radius:3px;padding:0 15px;font-size:14px;box-shadow:0 3px 0 #536052}
+.close-note{font-size:11px;color:#c1cdb3;line-height:1.7;width:176px}
+.next-group{margin-left:auto;display:flex;align-items:center;gap:16px;padding-left:21px;border-left:1px solid #6a816b}
+.next-note{font-size:13px;color:#e5c796;text-align:right;white-space:nowrap}
+.next-note small{font-size:11px;color:#b9c8af;display:block;margin-top:3px}
+.next{height:43px;padding:0 18px;background:#53675b;color:#aebba6;border:1px solid #73816b;border-radius:3px;font-size:15px;box-shadow:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="game">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="lock" viewBox="0 0 18 22">
+<path d="M5 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="2" y="9" width="14" height="11" rx="2" fill="currentColor"/>
+<path d="M9 13v4" stroke="#f5e9ce" stroke-width="2"/>
+</symbol>
+<symbol id="mori" viewBox="0 0 64 70">
+<path d="M1 70V59q10-16 31-15 21-1 31 15v11" fill="#466d62"/><path d="m22 46 10 24 11-24" fill="#fff2d4"/><path d="m31 51-4 7 5 12 5-12-4-7" fill="#ad7251"/><path d="M26 36v12q6 6 13 0V36" fill="#c18b65"/><ellipse cx="32" cy="26" rx="18" ry="21" fill="#dba97f"/><path d="M14 28Q4 6 23 3L45 0q15 8 7 30l-5-15-14 3-14-3-1 14" fill="#443f35"/><path d="m21 26 6-2m10 0 6 2" stroke="#554333" stroke-width="2"/><path d="M25 35q8 6 15-1" fill="none" stroke="#965f45" stroke-width="1.5"/>
+</symbol>
+<symbol id="ishii" viewBox="0 0 64 70">
+<path d="M1 70V59q8-15 31-15t31 15v11" fill="#657a85"/><path d="m22 46 10 24 11-24" fill="#fff3d7"/><path d="m30 51-3 6 5 13 5-13-4-6" fill="#536452"/><path d="M26 36v12h13V36" fill="#bf916f"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#dcb08a"/><path d="M14 29Q7 7 24 3q27-7 29 16l-3 12-5-17-12-3-15 8v12" fill="#46483e"/><path d="M21 26h7m9 0h7" stroke="#5b4d39" stroke-width="2"/><path d="M26 36h13" stroke="#9c7153" stroke-width="1.4"/>
+</symbol>
+<symbol id="takase" viewBox="0 0 64 70">
+<path d="M12 46Q5 5 30 2q28-3 24 44" fill="#51483a"/><path d="M2 70V58q8-15 29-14 21 0 31 16v10" fill="#a9714f"/><path d="m21 46 12 23 12-23" fill="#fff2d5"/><path d="M26 36v13q7 7 13 0V36" fill="#c58d68"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e5b38a"/><path d="M15 29Q6 5 30 1q27-1 21 29l-9-16q-12 8-23 2l1 14" fill="#51483a"/><path d="M22 27h4m11 0h4" stroke="#554637" stroke-width="2"/><path d="M27 36q5 4 11-1" stroke="#a1664b" fill="none" stroke-width="1.4"/>
+</symbol>
+<symbol id="kuroda" viewBox="0 0 64 70">
+<path d="M1 70V59q7-15 30-15 24 0 32 15v11" fill="#657c77"/><path d="m22 46 10 24 11-24" fill="#f8ecd2"/><path d="m30 50-3 7 6 13 4-13-4-7" fill="#56584f"/><path d="M26 36v12h13V36" fill="#c59874"/><ellipse cx="32" cy="26" rx="18" ry="21" fill="#dfb28a"/><path d="M14 30Q6 8 20 5q22-13 33 7l-3 19-5-17Q33 6 21 15l-3 16" fill="#767466"/><g stroke="#56584b" stroke-width="1.5" fill="none"><rect x="19" y="24" width="11" height="8" rx="2"/><rect x="34" y="24" width="11" height="8" rx="2"/><path d="M30 27h4m-7 11h11"/></g>
+</symbol>
+<symbol id="hara" viewBox="0 0 64 70">
+<path d="M12 45Q3 5 27 3 50-5 55 30l-4 17" fill="#6c6550"/><path d="M1 70V59q8-15 31-15t31 15v11" fill="#9b7769"/><path d="m21 46 11 22 12-22" fill="#fcf2da"/><path d="M26 36v13h13V36" fill="#c89973"/><ellipse cx="32" cy="27" rx="18" ry="21" fill="#e1b48c"/><path d="M14 28Q6 5 31 2q26-1 21 29L42 13Q24 24 19 18l-1 13" fill="#6c6550"/><path d="M21 27q3-3 6 0m10 0q3-3 6 0" fill="none" stroke="#5f513c" stroke-width="1.8"/><path d="M26 36q7 5 13 0" fill="none" stroke="#a07151" stroke-width="1.5"/>
+</symbol>
+</defs>
+</svg>
+
+<header class="topbar">
+<div class="brand">
+<div class="brand-mark">Ⅳ</div>
+<div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div>
+</div>
+<nav class="nav" aria-label="主要画面">
+<button type="button"><span>▦</span>本社</button>
+<button type="button"><span>◉</span>経営会議</button>
+<button type="button" class="active" aria-current="page"><span>▤</span>取締役会</button>
+<button type="button"><span>⌖</span>全国地図</button>
+<button type="button"><span>≡</span>記録</button>
+</nav>
+<div class="topright"><span>Ⅱ　会議中・時間停止中</span><span class="saved">✓ 議事・根拠 保存済み</span><button type="button">保存・読込</button><button type="button">メニュー</button></div>
+</header>
+
+<section class="overview" aria-label="会社と会議の状態">
+<div class="company"><h1>あけぼの通信</h1><p>上場済み ／ 本社・取締役会議室</p></div>
+<div class="context"><small>対象決算</small><strong><span class="quarter">4</span> 年度　第 <span class="quarter">4</span> 四半期</strong></div>
+<span class="state-tag">決算済み ／ 取締役会</span>
+<div class="context"><small>今期の適用規程</small><strong>決裁規程　第3版</strong></div>
+<div class="context permission"><small>操作資格</small><strong>代表取締役社長 ／ 提案・説明・議決参加</strong></div>
+</section>
+
+<section class="meeting-head">
+<div>
+<div class="heading-line"><h2>取締役会</h2><span>第4年度 定例最終回</span></div>
+<p>決算を受けて職務を報告し、重要事項を正式に決める。</p>
+</div>
+<div class="process" aria-label="報告から次期への進行">
+<div class="step done"><span class="number">✓</span><div><b>職務報告</b>完了・記録済み</div></div>
+<span class="arrow">→</span>
+<div class="step current"><span class="number">2</span><div><b>議案の審議</b>説明要求</div></div>
+<span class="arrow">→</span>
+<div class="step"><span class="number">3</span><div><b>決議・議事録</b>未確定</div></div>
+<span class="arrow">→</span>
+<div class="step"><span class="number">4</span><div><b>次期開始</b>議事完了後</div></div>
+</div>
+</section>
+
+<main class="workspace">
+<aside class="agenda" aria-labelledby="agenda-title">
+<header>
+<p class="eyebrow">議事録綴り ／ 04–Q4</p>
+<h2 id="agenda-title">本日の議事次第</h2>
+<p>報告 1 件・議案 2 件・予定確認</p>
+</header>
+<ol class="agenda-list">
+<li class="agenda-item">
+<span class="agenda-num">01</span><h3>職務報告</h3>
+<p>決算後の執行状況・残課題</p>
+<span class="status">✓ 報告完了 ／ 議事録収載</span>
+</li>
+<li class="agenda-item selected" aria-current="step">
+<span class="agenda-num">02</span><h3>決裁規程改定</h3>
+<p>第3版 → 第4版</p>
+<span class="status request">審議中 ／ 説明要求</span>
+</li>
+<li class="agenda-item">
+<span class="agenda-num">03</span><h3>中計の年次確認</h3>
+<p>進捗と前提の見直し</p>
+<span class="status pending">未審議 ／ 独立した別議案</span>
+</li>
+<li class="agenda-item">
+<span class="agenda-num">04</span><h3>次期予定</h3>
+<p>第5年度 第1四半期</p>
+<span class="status pending">未確認</span>
+</li>
+</ol>
+<div class="agenda-note">
+<b>会議を閉じるには</b><br>
+各議案の決議、または継続審議の記録と、次期予定の確認が必要です。
+</div>
+</aside>
+
+<article class="document paper" aria-labelledby="document-title">
+<div class="binding" aria-hidden="true"></div>
+<div class="doc-top">
+<span>第02号議案 ／ 社長提出</span>
+<span class="lock-label"><svg class="lock-icon" aria-hidden="true"><use href="#lock"/></svg>取締役会の決議</span>
+</div>
+<header class="doc-heading">
+<h2 id="document-title">決裁規程 <span>第3版 → 第4版</span></h2>
+<p>設備投資の権限移譲と、任意合議の待ち時間の短縮</p>
+<div class="stamp">説明要求</div>
+</header>
+
+<table class="comparison" aria-label="決裁規程の現行と改定案">
+<thead><tr><th>改定対象</th><th>現行 ／ 第3版</th><th>改定案 ／ 第4版</th></tr></thead>
+<tbody>
+<tr><th scope="row">執行役員の<br>設備投資限度額</th><td><span class="amount">20</span> U</td><td class="amended"><span class="amount">25</span> U</td></tr>
+<tr><th scope="row">財務・法務の任意合議</th><td>財務 → 法務 ／ 順次</td><td class="amended">財務 ＋ 法務 ／ 並列</td></tr>
+</tbody>
+</table>
+
+<div class="keep"><b>変更なし</b><span>法令・資金等の機械検証 ／ 取締役会留保</span></div>
+<div class="reason"><strong>改定理由</strong><p>定型投資を執行側で処理し、社長への集中と合議待ちを減らす。<br>必須の検証と、重要事項を取締役会に留保する範囲は維持する。</p></div>
+
+<div class="timing">
+<div><small>審議期限</small><strong>本取締役会の閉会前</strong><small>未決の場合は継続審議として記録</small></div>
+<div class="effective"><small>発効時期 ／ 第5年度 第1四半期</small><strong>承認されても発効は次期開始</strong><small>今期の適用規程は第3版</small></div>
+</div>
+
+<section class="evidence" aria-labelledby="evidence-title">
+<div class="evidence-head">
+<h3 id="evidence-title">添付一　保存済み試走の根拠紙</h3>
+<span class="evidence-tag">保存済み</span>
+<span class="ref">資料 02-A</span>
+</div>
+<p class="evidence-sub">直近4期・対象28件　／　同じ保存案件を第3版・第4版で比較</p>
+<div class="evidence-numbers">
+<div class="result"><span>社長到達</span><strong>8件 → <em>5件</em><small> ／期</small></strong></div>
+<div class="result"><span>期限超過</span><strong>2件 → <em>2件</em><small> ／対象全体</small></strong></div>
+</div>
+<div class="evidence-bottom"><b>予測ではなく保存案件による試走</b><span>期限超過の増加なし ※将来の保証ではありません</span></div>
+</section>
+<div class="doc-foot"><b>この保存根拠を提示し、期限超過への懸念を説明する。</b><span>議案書 1 / 1</span></div>
+</article>
+
+<aside class="directors" aria-labelledby="directors-title">
+<header class="directors-head">
+<div><h2 id="directors-title">取締役の発言</h2><p>現在の意見 ／ 確定票ではありません</p></div>
+<div class="attendance">取締役 <strong>5</strong> 人<br>うち独立社外 2 人</div>
+</header>
+
+<div class="people">
+<article class="person">
+<div class="face-frame"><svg class="face" viewBox="0 0 64 70" aria-hidden="true"><use href="#mori"/></svg></div>
+<div class="person-copy"><div class="person-meta"><b>森 圭介</b><span>代表取締役社長</span><span class="role">あなた</span></div><p>「保存案件の比較で説明します。」</p></div>
+</article>
+<article class="person">
+<div class="face-frame"><svg class="face" viewBox="0 0 64 70" aria-hidden="true"><use href="#ishii"/></svg></div>
+<div class="person-copy"><div class="person-meta"><b>石井 誠</b><span>取締役・財務担当</span></div><p>「資金検証は、現行どおり残します。」</p></div>
+</article>
+<article class="person">
+<div class="face-frame"><svg class="face" viewBox="0 0 64 70" aria-hidden="true"><use href="#takase"/></svg></div>
+<div class="person-copy"><div class="person-meta"><b>高瀬 茜</b><span>取締役・事業担当</span></div><p>「合議待ちを減らせる点を確認しました。」</p></div>
+</article>
+<article class="person ask">
+<div class="face-frame"><svg class="face" viewBox="0 0 64 70" aria-hidden="true"><use href="#kuroda"/></svg></div>
+<div class="person-copy"><div class="person-meta"><b>黒田 修</b><span>取締役</span><span class="role">独立社外</span></div><p>「社長に届く件数は減りますが、<br>期限超過は増えませんか。」</p><div class="ask-caption">説明要求 → 期限超過の比較根拠を提示</div></div>
+</article>
+<article class="person">
+<div class="face-frame"><svg class="face" viewBox="0 0 64 70" aria-hidden="true"><use href="#hara"/></svg></div>
+<div class="person-copy"><div class="person-meta"><b>原 直子</b><span>取締役</span><span class="role">独立社外</span></div><p>「留保事項を変えない点も記録を。」</p></div>
+</article>
+</div>
+
+<section class="vote-record" aria-label="議決要件と確定票">
+<div class="vote-line"><b>議決参加可能 5人 ／ 出席 5人</b><span class="unvoted">未採決</span></div>
+<p>可決には <b>3票以上</b>。確定票・決議結果はまだありません。<br>社長も議決参加。提案者であることによる除外なし。</p>
+</section>
+</aside>
+</main>
+
+<div class="caption"><span>議事録作成中 ／ 説明・再審議・決議を順に記録します。</span><span>H8 静止見本 ／ 数値は撮影用の固定値</span></div>
+
+<footer class="commandbar">
+<div class="command-status">
+<div><span class="label">現在の審議状態</span><strong>説明要求</strong></div>
+<p>保存根拠を示して説明し、同じ議案を再審議します。</p>
+</div>
+<div class="action-group">
+<button class="primary" type="button"><span>▤</span>根拠を示して再審議</button>
+<button class="secondary" type="button">継続審議にする</button>
+</div>
+<div class="close-note">継続審議は本議案を正式に閉じ、<br>次回へ持越し。改定は発効せず、<br>残りの議事へ進みます。</div>
+<div class="next-group">
+<div class="next-note">議事が未完了<small>全議事を正式に閉じるまで進めません</small></div>
+<button class="next" type="button" disabled>次期へ進む　→</button>
+</div>
+</footer>
+</div>
+</body>
+</html>

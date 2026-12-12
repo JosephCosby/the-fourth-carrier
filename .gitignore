@@ -1,0 +1,66 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.tmp
+TestResults/
+src/TestResults/
+test_run*.txt
+src/test_run*.txt
+src/out-*/
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs and temporary files
+/*.log
+.tmp-*/
+*.csproj.old
+
+# Local work area (screenshots, probe output, scratch scripts)
+scratch/
+
+# Unity (generated)
+unity/*/Library/
+unity/*/Temp/
+unity/*/Logs/
+unity/*/obj/
+unity/*/UserSettings/
+unity/*/Build/
+unity/*/*.csproj
+unity/*/*.sln
+!unity/cscheck-editor/
+!unity/cscheck-editor/cscheck-editor.csproj
+!unity/cscheck/cscheck.csproj
+
+# Carrier.Core / Carrier.Persistence are built from src/ and copied here (see README)
+unity/CarrierMock/Assets/Plugins/Carrier/*.dll
+unity/CarrierMock/Assets/Plugins/Carrier/*.pdb
+
+# Third-party assets are not part of this repository; install them as described in ASSETS.md
+unity/CarrierMock/ArtSource/fonts/
+unity/CarrierMock/Assets/Fonts/*
+!unity/CarrierMock/Assets/Fonts/MeetingTextSettings.asset
+!unity/CarrierMock/Assets/Fonts/MeetingTextSettings.asset.meta
+unity/CarrierMock/Assets/Resources/Bgm/
+unity/CarrierMock/Assets/Resources/Sfx/
+unity/CarrierMock/Assets/Resources/Foley/
+unity/CarrierMock/Assets/Resources/Ambient/
+unity/CarrierMock/Assets/Resources/AreaKenney/
+unity/CarrierMock/Assets/Resources/TitleKenney/
+unity/CarrierMock/Assets/Resources/Room3D/office-shelf-wood.*
+unity/CarrierMock/Assets/Resources/Room3D/president-chair.*
+unity/CarrierMock/Assets/Art/Icons/
+unity/CarrierMock/Assets/Art/Textures/emote_dots3.png*
+unity/CarrierMock/Assets/Art/Textures/emote_exclamation.png*
+unity/CarrierMock/Assets/UI/Common/Resources/Common/name-locale.txt*
+unity/CarrierMock/Assets/UI/Common/Resources/Common/name-romaji.txt*
+unity/CarrierMock/Assets/StreamingAssets/intro/office.mp4*
+
+# Ranking HMAC key (written by the build script only while building, never committed)
+unity/CarrierMock/Assets/Resources/UnityroomHmac.txt*

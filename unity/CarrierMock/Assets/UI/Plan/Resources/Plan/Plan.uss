@@ -1,0 +1,221 @@
+:root {
+    --plan-ink: var(--text-body);
+    --plan-paper: var(--surface-paper);
+    --plan-deep: var(--line-green);
+    --plan-rule: var(--line);
+    --plan-sub: var(--text-wood);
+    --plan-gold: var(--action-primary-hover);
+    --plan-footer: var(--surface-band);
+    --plan-light: var(--surface-sheet);
+    --plan-gilt: var(--action-primary-hover);
+}
+
+.plan {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-night);
+    color: var(--plan-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* ここに実時間の 3D の部屋が入る（取締役会の室）。今は暗い単色の仮。書き出した画像は入れない */
+.plan__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: var(--surface-night);
+}
+
+.plan__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-text-align: upper-left;
+    white-space: normal;
+}
+
+.plan__intro {
+    position: absolute;
+    font-size: 14px;
+    color: var(--plan-light);
+}
+
+.plan__now {
+    position: absolute;
+    font-size: 12px;
+    color: var(--plan-gilt);
+}
+
+.plan__plate {
+    position: absolute;
+    background-color: var(--overlay-dark-20);
+    border-radius: 8px;
+}
+
+.plan__paper,
+.plan__button {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+}
+
+.plan__button {
+    border-radius: var(--radius-control);
+}
+
+.plan__paper:hover,
+.plan__button:hover {
+    background-color: var(--surface-cool);
+}
+
+.plan__paper:active,
+.plan__button:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-cool);
+}
+
+.plan__paper {
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+    padding-right: 12px;
+    padding-bottom: 10px;
+    padding-left: 12px;
+    overflow: hidden;
+}
+
+.plan__paper--selected {
+    background-color: var(--surface-cool);
+}
+
+.plan__button {
+    padding-top: 0;
+    padding-right: 12px;
+    padding-bottom: 0;
+    padding-left: 12px;
+    font-size: 14px;
+    color: var(--plan-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.plan__paper-head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 26px;
+}
+
+.plan__paper-title {
+    font-size: 18px;
+    color: var(--plan-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+/* 状態の札。押せる見た目（縁・板）は使わない */
+.plan__tag {
+    padding-top: 2px;
+    padding-right: 6px;
+    padding-bottom: 2px;
+    padding-left: 6px;
+    border-radius: 3px;
+    background-color: var(--plan-deep);
+    color: var(--plan-paper);
+    font-size: 12px;
+}
+
+.plan__paper-rule {
+    height: 1px;
+    margin-bottom: 6px;
+    background-color: var(--plan-rule);
+}
+
+.plan__row {
+    margin-bottom: 4px;
+}
+
+.plan__row-label {
+    font-size: 12px;
+    color: var(--plan-sub);
+}
+
+.plan__row-value {
+    font-size: 14px;
+    color: var(--plan-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.plan__row-note {
+    font-size: 12px;
+    color: var(--plan-ink);
+}
+
+/* 読むだけの紙（押せない）。縁は細く、板は付けない */
+.plan__side {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding-top: 12px;
+    padding-right: 14px;
+    padding-bottom: 12px;
+    padding-left: 14px;
+    border-width: 1px;
+    border-color: var(--plan-rule);
+    border-radius: 0;
+    background-color: var(--plan-paper);
+    overflow: hidden;
+}
+
+.plan__side-head {
+    margin-top: 8px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: var(--plan-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.plan__side-line {
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--plan-ink);
+}
+
+.plan__footer {
+    position: absolute;
+    left: 0;
+    top: 492px;
+    width: 960px;
+    height: 48px;
+    background-color: var(--plan-footer);
+}
+
+/* 主の操作（下の帯の右・金）。押せる見た目は .plan__button と同じ */
+.plan__submit {
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    background-color: var(--action-primary);
+    color: var(--text-on-primary);
+}
+
+.plan__submit:hover { background-color: var(--action-primary-hover); }
+.plan__submit:active { background-color: var(--action-primary-active); }

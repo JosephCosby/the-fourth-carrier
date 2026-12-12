@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — 人事稟議の候補比較</title>
+<style>
+:root{--ink:#344f48;--paper:#fff9e9;--green:#3e6659;--red:#ae5946;--line:#dacbad;--gold:#edc58a;--muted:#83785f}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:16px/1.5 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,h4,p,dl,dd{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+svg{display:block}
+.game{position:relative;width:1600px;height:900px;margin:auto;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 91px,#9e805413 92px,#fff9e91c 94px),linear-gradient(105deg,#deceb0,#eadfc7 53%,#dbc7a5)}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:25px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px;flex:none}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:3px}
+.nav button{min-width:96px;border:0;background:none;color:#c3d0ba;font-size:12px;padding:0 15px}
+.nav button.active{background:#415f51;border-bottom:3px solid var(--gold);color:#fff0ce}
+.nav button span{margin-right:8px;opacity:.7}
+.topright{margin-left:auto;display:flex;align-items:center;gap:17px;font-size:11px;color:#c1cfb8;white-space:nowrap}
+.topright button{background:none;border:1px solid #7f927c;border-radius:3px;padding:5px 11px;color:#e6e7cf;font-size:11px}
+.companybar{height:54px;padding:0 26px;background:#f8f0dc;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:25px}
+.companybar h1{font:23px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:2px}
+.companybar .period{border-left:1px solid var(--line);padding-left:24px;font-size:16px}
+.period b{font:23px Georgia,serif;margin:0 4px}
+.companybar .location{font-size:12px;color:var(--muted)}
+.companybar .pause{margin-left:auto;font-size:12px;color:#698066}
+.pagehead{height:74px;padding:10px 26px;background:linear-gradient(90deg,#f4ebd7,#e9ddc3);border-bottom:1px solid #c7b38f;display:flex;justify-content:space-between;align-items:center}
+.back{padding:0;border:0;background:none;font-size:12px;color:#796c53}
+.titleline{display:flex;align-items:center;gap:16px;margin-top:3px}
+.titleline h2{font:27px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:3px}
+.titleline p{font-size:12px;color:var(--muted)}
+.counter{display:flex;align-items:center;gap:18px}
+.counter-text{font-size:12px;text-align:right;color:var(--muted)}
+.counter-box{background:#f9f0da;border:1px solid #c7b28e;padding:5px 15px;display:flex;align-items:center;gap:14px;font-size:12px}
+.counter-box strong{font:27px Georgia,serif;color:var(--red)}
+.counter-box strong small{font-size:17px;color:#8c8067}
+.workspace{position:absolute;left:24px;right:24px;top:200px;height:624px;display:grid;grid-template-columns:280px 912px 328px;gap:16px}
+.paper{background:linear-gradient(110deg,#fffbed,var(--paper));border:1px solid #c5b28e;box-shadow:2px 4px 0 #a88c6230,0 4px 8px #745b3512;position:relative}
+.paper:before{content:"";position:absolute;top:-6px;right:22px;width:9px;height:24px;border:2px solid #8f9780;border-radius:7px;transform:rotate(8deg);z-index:2}
+.eyebrow{font-size:12px;color:var(--muted);letter-spacing:1px}
+.summary{height:624px;padding:16px}
+.document-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.document-no{font:15px Georgia,serif;letter-spacing:1px}
+.revision{font-size:12px;border:1px solid var(--line);padding:1px 7px;background:#f1e7d1}
+.summary h3{font:21px/1.5 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.3px}
+.statuses{display:flex;gap:7px;margin:9px 0 12px}
+.tag{font-size:12px;line-height:1.6;border:1px solid var(--line);padding:1px 7px;background:#f4eddc;color:#7b715d}
+.tag.red{color:var(--red);border-color:#ceaa95;background:#f7e9d9}
+.tag.green{color:var(--green);background:#eaf0df;border-color:#becbb0}
+.proposer{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0 10px}
+.proposer .who{display:flex;align-items:center;gap:9px;margin-top:5px}
+.avatar-small{width:40px;height:45px;border:1px solid #c9b999;background:#e1d5b8;border-radius:18px 18px 3px 3px;overflow:hidden;flex:none}
+.proposer b{font-size:16px}
+.proposer .affiliation{font-size:12px;color:var(--muted)}
+.proposer .review{font-size:12px;margin-top:5px;color:#6e735b}
+.flow-title{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px}
+.flow-title h4{font-size:16px}
+.flow-title span{font-size:12px;color:var(--red)}
+.bundle{position:relative;padding:9px 10px;background:#f0ead8;border:1px solid var(--line);border-left:3px solid #78917b}
+.move{font-size:12px}
+.move+.move{border-top:1px dashed #c6b998;padding-top:8px;margin-top:8px}
+.move strong{font-size:15px}
+.move .path{margin-top:3px;display:flex;align-items:center;justify-content:space-between}
+.move .path span{padding:3px 5px;border:1px solid #d3c6a8;background:#fffaeb}
+.move .path i{font-style:normal;color:var(--red)}
+.move small{display:block;font-size:12px;color:#7d725b;margin-top:4px}
+.bundle-foot{font-size:12px;color:#69785d;margin-top:6px}
+.schedule{margin-top:11px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.schedule b{font-size:14px}
+.guard{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
+.guard strong{font-size:14px;color:var(--red)}
+.guard p{font-size:12px;line-height:1.65;margin-top:3px}
+.unchanged{margin-top:9px;font-size:12px;background:#e9eddc;border:1px solid #c5cbb0;padding:5px 7px;text-align:center}
+.comparison{height:624px}
+.section-heading{height:32px;display:flex;align-items:flex-start;justify-content:space-between}
+.section-heading h3{font-size:16px;letter-spacing:1px}
+.section-heading p{font-size:12px;color:#796f58;padding-top:3px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;height:476px}
+.candidate{height:476px;background:var(--paper);border:1px solid #c7b695;box-shadow:2px 3px 0 #a98f6a36;position:relative;padding:10px 12px 9px}
+.candidate.recommended{border-top:4px solid var(--red);padding-top:7px}
+.candidate.forecast{border:2px solid var(--green);padding:9px 11px 8px;background:linear-gradient(135deg,#fffced,#f7f5e5)}
+.candidate.forecast:before{content:"";position:absolute;top:-6px;right:16px;width:8px;height:22px;border:2px solid #8e9980;border-radius:8px;transform:rotate(8deg)}
+.identity{height:91px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.portrait{width:66px;height:75px;border:1px solid #c6b491;background:linear-gradient(130deg,#e1d6b9,#c9cfb3);border-radius:25px 25px 3px 3px;overflow:hidden;flex:none}
+.identity-text{flex:1;min-width:0}
+.identity-text .ribbon{font-size:12px;color:#897a5e;line-height:1.5}
+.recommended .ribbon{color:var(--red)}
+.forecast .ribbon{color:var(--green);font-weight:700}
+.identity h4{font:23px/1.4 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:2px}
+.identity .trait{font-size:12px;color:#7c735e}
+.identity .qualified{font-size:12px;color:#587255;margin-top:1px}
+.current-role{height:79px;padding:7px 0 6px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.role-row{display:flex;gap:6px}
+.role-row .label{color:var(--muted);font-size:12px;width:40px;flex:none;padding-top:1px}
+.role-row .grade{font-size:12px;color:var(--muted);margin-left:auto}
+.role-row .grade b{color:var(--ink);font-size:14px;font-weight:500;padding-left:5px}
+.block-label{font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.skills{height:96px;padding:7px 0 5px;border-bottom:1px solid var(--line)}
+.skill{display:grid;grid-template-columns:130px 1fr 27px;align-items:center;gap:7px;height:21px;font-size:14px}
+.skill .bar{height:5px;background:#e5dcc4}
+.skill .bar span{display:block;height:100%;background:#8c9e84}
+.skill b{font:16px Georgia,serif;text-align:right;font-variant-numeric:tabular-nums}
+.skill.key{color:var(--green);font-weight:600;background:#e6edd9;margin:0 -5px;padding:0 5px;height:23px}
+.skill.key .bar span{background:var(--green)}
+.record{height:67px;padding:6px 0 5px;border-bottom:1px solid var(--line)}
+.record p{font-size:14px;line-height:1.5}
+.record .warn{color:var(--red)}
+.record .dot{font-size:11px;margin-right:5px;color:#8c9b77}
+.impact{height:76px;padding:7px 0 6px}
+.impact p{font-size:14px;line-height:1.5}
+.impact .caution{font-size:12px;color:#8b775c}
+.detail-button{height:34px;width:100%;padding:4px 8px;border:1px solid #bdc3a5;background:#f0f1df;text-align:left;font-size:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 0 #d8d5be}
+.comparison-foot{margin-top:12px;height:104px;padding:10px 13px;background:#f8f2df;border:1px solid #c5b28e;box-shadow:1px 3px 0 #a88c6225}
+.target-role{display:flex;gap:12px;align-items:center;font-size:14px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.target-role strong{font-size:12px;background:#3e6659;color:#f7f0db;padding:3px 7px;font-weight:500;white-space:nowrap}
+.target-role .field{color:var(--muted);font-size:12px}
+.target-role .field b{color:var(--ink);font-size:14px;font-weight:500;margin-left:5px}
+.target-role .authority{margin-left:auto}
+.comparison-notes{display:flex;justify-content:space-between;padding-top:7px;font-size:12px;line-height:1.6;color:#7b715a}
+.comparison-notes strong{font-weight:500;color:var(--green)}
+.decision{height:624px;padding:15px 16px 13px}
+.decision .section-title{display:flex;gap:9px;align-items:center;margin:2px 0 8px}
+.section-title h3{font:22px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:1px}
+.seal{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--red);outline:1px solid #ae59464d;outline-offset:-5px;border-radius:50%;color:var(--red);font:12px "Yu Mincho",serif;transform:rotate(-12deg)}
+.decision .lead{font-size:12px;color:var(--muted);margin-bottom:10px}
+.reason-list{display:flex;flex-direction:column;gap:7px}
+.reason{width:100%;height:35px;display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:5px 10px;background:#faf4e4;text-align:left;font-size:14px}
+.radio{width:14px;height:14px;border:1px solid #b8ae93;border-radius:50%;flex:none;background:#fffbed}
+.reason.selected{height:44px;border:2px solid var(--green);background:#e6eddc;font-size:16px;font-weight:600}
+.reason.selected .radio{border:4px solid var(--green);background:#fff9e9}
+.preview{margin-top:13px;padding:10px 11px;background:#eaf0df;border:1px solid #b7c5a9;position:relative}
+.preview:before{content:"";width:10px;height:10px;position:absolute;top:-6px;left:29px;border-top:1px solid #b7c5a9;border-left:1px solid #b7c5a9;background:#eaf0df;transform:rotate(45deg)}
+.preview-label{font-size:12px;color:#65765b}
+.preview-person{display:flex;align-items:center;justify-content:space-between;margin:3px 0 4px}
+.preview-person b{font:24px "Yu Mincho",serif;letter-spacing:2px}
+.preview-person span{font-size:12px;border:1px solid #b4c3a3;padding:1px 6px}
+.preview p{font-size:14px;line-height:1.6}
+.preview small{display:block;font-size:12px;color:#768268;margin-top:5px;padding-top:5px;border-top:1px solid #c8d2b7}
+.difference{margin-top:11px}
+.difference h4{font-size:14px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.difference dl{font-size:12px}
+.difference dl>div{display:flex;gap:7px;border-bottom:1px solid #e5d9bd;padding:5px 0}
+.difference dt{width:54px;flex:none;color:var(--muted)}
+.difference dd{flex:1}
+.difference dd b{font-weight:600}
+.return-note{font-size:12px;color:#7c715a;line-height:1.65;margin-top:10px}
+.return-note b{color:var(--red);font-weight:600}
+.caption{position:absolute;left:26px;right:26px;top:827px;font-size:10px;color:#857356;display:flex;justify-content:space-between}
+.commandbar{position:absolute;left:0;right:0;bottom:0;height:60px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;padding:0 25px;gap:15px;color:#edf0d8}
+.command-info{font-size:12px;color:#c4ceb7;line-height:1.7}
+.command-info strong{font-size:14px;font-weight:500;color:#f7eccf}
+.command-info b{color:var(--gold)}
+.footer-rule{border-left:1px solid #6c8069;padding-left:18px;margin-left:14px;font-size:12px;color:#c5ceb8;line-height:1.6}
+.actions{display:flex;align-items:center;gap:12px;margin-left:auto}
+.cancel{height:39px;background:transparent;border:1px solid #8f9d80;color:#e3e9cd;padding:0 15px;font-size:14px;border-radius:3px}
+.primary{height:42px;border:1px solid #fae2ad;border-radius:3px;background:var(--gold);color:#3b4b38;padding:0 20px;box-shadow:0 3px 0 #8e7446;font-size:16px;font-weight:600}
+.primary span{display:inline-grid;place-items:center;width:23px;height:23px;border:1px solid #956c48;border-radius:50%;font:12px "Yu Mincho",serif;margin-right:8px;transform:rotate(-9deg)}
+</style>
+</head>
+<body>
+<div class="game">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="onishi" viewBox="0 0 64 70">
+<path d="M12 46Q5 5 30 2q28-3 24 44" fill="#51483a"/>
+<path d="M2 70V58q8-15 29-14 21 0 31 16v10" fill="#a9714f"/>
+<path d="m21 46 12 23 12-23" fill="#fff2d5"/>
+<path d="M26 36v13q7 7 13 0V36" fill="#c58d68"/>
+<ellipse cx="32" cy="26" rx="17" ry="21" fill="#e5b38a"/>
+<path d="M15 29Q6 5 30 1q27-1 21 29l-9-16q-12 8-23 2l1 14" fill="#51483a"/>
+<path d="M22 27h4m11 0h4" stroke="#554637" stroke-width="2"/>
+<path d="M27 36q5 4 11-1" stroke="#a1664b" fill="none" stroke-width="1.4"/>
+</symbol>
+<symbol id="yuzuki" viewBox="0 0 64 70">
+<path d="M1 70V59q10-16 31-15 21-1 31 15v11" fill="#466d62"/>
+<path d="m22 46 10 24 11-24" fill="#fff2d4"/>
+<path d="m31 51-4 7 5 12 5-12-4-7" fill="#ad7251"/>
+<path d="M26 36v12q6 6 13 0V36" fill="#c18b65"/>
+<ellipse cx="32" cy="26" rx="18" ry="21" fill="#dba97f"/>
+<path d="M14 28Q4 6 23 3L45 0q15 8 7 30l-5-15-14 3-14-3-1 14" fill="#443f35"/>
+<path d="m21 26 6-2m10 0 6 2" stroke="#554333" stroke-width="2"/>
+<path d="M25 35q8 6 15-1" fill="none" stroke="#965f45" stroke-width="1.5"/>
+</symbol>
+<symbol id="manabe" viewBox="0 0 64 70">
+<path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#68513d"/>
+<path d="M1 70V59q9-14 31-14t31 14v11" fill="#8d9370"/>
+<path d="m22 46 11 20 11-20" fill="#fff3db"/>
+<path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/>
+<ellipse cx="32" cy="26" rx="17" ry="21" fill="#e6b88e"/>
+<path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#68513d"/>
+<path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/>
+<path d="M27 36q6 4 11-1" fill="none" stroke="#a46c51" stroke-width="1.4"/>
+</symbol>
+<symbol id="hara" viewBox="0 0 64 70">
+<path d="M12 45Q3 5 27 3 50-5 55 30l-4 17" fill="#6c6550"/>
+<path d="M1 70V59q8-15 31-15t31 15v11" fill="#9b7769"/>
+<path d="m21 46 11 22 12-22" fill="#fcf2da"/>
+<path d="M26 36v13h13V36" fill="#c89973"/>
+<ellipse cx="32" cy="27" rx="18" ry="21" fill="#e1b48c"/>
+<path d="M14 28Q6 5 31 2q26-1 21 29L42 13Q24 24 19 18l-1 13" fill="#6c6550"/>
+<path d="M21 27q3-3 6 0m10 0q3-3 6 0" fill="none" stroke="#5f513c" stroke-width="1.8"/>
+<path d="M26 36q7 5 13 0" fill="none" stroke="#a07151" stroke-width="1.5"/>
+</symbol>
+</defs>
+</svg>
+
+<header class="topbar">
+<div class="brand">
+<div class="brand-mark">Ⅳ</div>
+<div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div>
+</div>
+<nav class="nav" aria-label="主要画面">
+<button type="button"><span>▦</span>本社</button>
+<button type="button" class="active" aria-current="page"><span>◉</span>経営会議</button>
+<button type="button"><span>⌖</span>全国地図</button>
+<button type="button"><span>▤</span>資料</button>
+<button type="button"><span>≡</span>記録</button>
+</nav>
+<div class="topright"><span>Ⅱ　決裁中・時間停止中</span><button type="button">保存・読込</button><button type="button">メニュー</button></div>
+</header>
+
+<section class="companybar" aria-label="会社と現在の期">
+<h1>あけぼの通信</h1>
+<div class="period"><b>4</b> 年度　第 <b>3</b> 四半期</div>
+<div class="location">本社 ／ 社長室 ／ 人事稟議</div>
+<div class="pause">● 未承認の案を比較中　・　所属・給与・権限は今は変わりません</div>
+</section>
+
+<section class="pagehead">
+<div>
+<button type="button" class="back">‹ 人事稟議 R-041／第2版 に戻る</button>
+<div class="titleline"><h2>部長候補を比較する</h2><p>能力だけでなく、人・役割・実績と、一括異動の影響を読む。</p></div>
+</div>
+<div class="counter">
+<div class="counter-text">候補の閲覧・比較では消費しません<br>差し戻したときだけ、1回を使用</div>
+<div class="counter-box"><span>当期差し戻し</span><strong>1 <small>／ 3 回</small></strong></div>
+</div>
+</section>
+
+<main class="workspace">
+<aside class="summary paper" aria-labelledby="proposal-title">
+<div class="document-head"><span class="document-no">R-041 / PERSONNEL</span><span class="revision">第2版</span></div>
+<h3 id="proposal-title">ネットワーク部長交代と<br>専門職転換</h3>
+<div class="statuses"><span class="tag red">未承認</span><span class="tag">未内示</span><span class="tag">社内異動</span></div>
+
+<section class="proposer" aria-label="起案者">
+<p class="eyebrow">起案者</p>
+<div class="who">
+<svg class="avatar-small" viewBox="0 0 64 70" aria-hidden="true"><use href="#hara"/></svg>
+<div><b>原 直子</b><p class="affiliation">人事部 ／ 人事部長</p></div>
+</div>
+<p class="review">人物評：世話好き。現場の声をよく拾う。</p>
+</section>
+
+<div class="flow-title"><h4>一括異動の束</h4><span>2人で1件</span></div>
+<div class="bundle">
+<div class="move">
+<strong>① 瀬尾 航</strong>
+<div class="path"><span>ネットワーク部長</span><i>→</i><span>上級専門員</span></div>
+<small>コース：管理職 → 専門職<br>等級：M4 → S4<br>権限：部長職の専決権を外す</small>
+</div>
+<div class="move">
+<strong>② 新部長候補</strong>
+<div class="path"><span>現在のポスト</span><i>→</i><span>ネットワーク部長</span></div>
+<small>第2版の推薦：大西 恵<br>候補の変更は、この束全体の改版へ。</small>
+</div>
+</div>
+<p class="bundle-foot">↳ 瀬尾の専門職転換は、どの候補でも共通。</p>
+
+<div class="schedule"><span>標準予定</span><b>次期開始 ／ 4年度 第4四半期</b></div>
+<div class="guard">
+<strong>二人まとめて発令</strong>
+<p>一人でも資格・在籍条件を失えば<br>全体を未発令に戻す。</p>
+<p>専門職への転換だけでは、瀬尾に<br>専決権は付きません。</p>
+</div>
+<div class="unchanged">現在の所属・給与・権限は据え置き</div>
+</aside>
+
+<section class="comparison" aria-labelledby="comparison-title">
+<div class="section-heading">
+<h3 id="comparison-title">人事台帳から　固定候補 3人</h3>
+<p>資格適合は判定済みの表示データ ／ 総合点・順位は付けません</p>
+</div>
+
+<div class="cards">
+<article class="candidate recommended" aria-labelledby="onishi-name">
+<header class="identity">
+<svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#onishi"/></svg>
+<div class="identity-text">
+<div class="ribbon">第2版の現推薦者</div>
+<h4 id="onishi-name">大西 恵</h4>
+<p class="trait">人物評：決断が早い</p>
+<p class="qualified">✓ 部長資格に適合</p>
+</div>
+</header>
+<div class="current-role" aria-label="現在の役割">
+<div class="role-row"><span class="label">所属</span><span>ネットワーク部</span></div>
+<div class="role-row"><span class="label">コース</span><span>管理職</span><span class="grade">等級<b>M3</b></span></div>
+<div class="role-row"><span class="label">ポスト</span><span>工事課長</span></div>
+<div class="role-row"><span class="label">権限</span><span>工事課内の決裁</span></div>
+</div>
+<section class="skills" aria-label="関係能力">
+<div class="block-label"><span>関係能力 3項目</span><span>／100</span></div>
+<div class="skill"><span>管理</span><div class="bar"><span style="width:78%"></span></div><b>78</b></div>
+<div class="skill"><span>ネットワーク専門性</span><div class="bar"><span style="width:74%"></span></div><b>74</b></div>
+<div class="skill"><span>調整</span><div class="bar"><span style="width:58%"></span></div><b>58</b></div>
+</section>
+<section class="record">
+<div class="block-label"><span>実績抜粋</span><span>2項目</span></div>
+<p><span class="dot">●</span>工事完了 2件</p>
+<p class="warn"><span class="dot">●</span>引継ぎ遅延 1件</p>
+</section>
+<section class="impact">
+<div class="block-label"><span>玉突き・引継ぎへの影響</span></div>
+<p>工事課長のポストが空く。</p>
+<p class="caution">工事案件の引継ぎ体制を確認。</p>
+</section>
+<button type="button" class="detail-button" aria-label="大西恵の人事情報の詳細へ">人事情報の詳細へ <span>→</span></button>
+</article>
+
+<article class="candidate forecast" aria-labelledby="yuzuki-name">
+<header class="identity">
+<svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#yuzuki"/></svg>
+<div class="identity-text">
+<div class="ribbon">選択理由による再推薦予告</div>
+<h4 id="yuzuki-name">柚木 修</h4>
+<p class="trait">人物評：対話を重ねる</p>
+<p class="qualified">✓ 部長資格に適合</p>
+</div>
+</header>
+<div class="current-role" aria-label="現在の役割">
+<div class="role-row"><span class="label">所属</span><span>ネットワーク部</span></div>
+<div class="role-row"><span class="label">コース</span><span>管理職</span><span class="grade">等級<b>M3</b></span></div>
+<div class="role-row"><span class="label">ポスト</span><span>運用課長</span></div>
+<div class="role-row"><span class="label">権限</span><span>運用課内の決裁</span></div>
+</div>
+<section class="skills" aria-label="関係能力">
+<div class="block-label"><span>関係能力 3項目</span><span>／100</span></div>
+<div class="skill"><span>管理</span><div class="bar"><span style="width:68%"></span></div><b>68</b></div>
+<div class="skill"><span>ネットワーク専門性</span><div class="bar"><span style="width:77%"></span></div><b>77</b></div>
+<div class="skill key"><span>調整</span><div class="bar"><span style="width:86%"></span></div><b>86</b></div>
+</section>
+<section class="record">
+<div class="block-label"><span>実績抜粋</span><span>2項目</span></div>
+<p><span class="dot">●</span>部門横断案件 2件</p>
+<p><span class="dot">●</span>期限内完了</p>
+</section>
+<section class="impact">
+<div class="block-label"><span>玉突き・引継ぎへの影響</span></div>
+<p>運用課長のポストが空く。</p>
+<p class="caution">日常運用の代行体制を確認。</p>
+</section>
+<button type="button" class="detail-button" aria-label="柚木修の人事情報の詳細へ">人事情報の詳細へ <span>→</span></button>
+</article>
+
+<article class="candidate" aria-labelledby="manabe-name">
+<header class="identity">
+<svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#manabe"/></svg>
+<div class="identity-text">
+<div class="ribbon">比較候補</div>
+<h4 id="manabe-name">真鍋 梓</h4>
+<p class="trait">人物評：検証を欠かさない</p>
+<p class="qualified">✓ 部長資格に適合</p>
+</div>
+</header>
+<div class="current-role" aria-label="現在の役割">
+<div class="role-row"><span class="label">所属</span><span>ネットワーク部</span></div>
+<div class="role-row"><span class="label">コース</span><span>専門職</span><span class="grade">等級<b>S3</b></span></div>
+<div class="role-row"><span class="label">ポスト</span><span>主任専門員</span></div>
+<div class="role-row"><span class="label">権限</span><span>専決権なし</span></div>
+</div>
+<section class="skills" aria-label="関係能力">
+<div class="block-label"><span>関係能力 3項目</span><span>／100</span></div>
+<div class="skill"><span>管理</span><div class="bar"><span style="width:61%"></span></div><b>61</b></div>
+<div class="skill"><span>ネットワーク専門性</span><div class="bar"><span style="width:91%"></span></div><b>91</b></div>
+<div class="skill"><span>調整</span><div class="bar"><span style="width:63%"></span></div><b>63</b></div>
+</section>
+<section class="record">
+<div class="block-label"><span>実績抜粋</span><span>2項目</span></div>
+<p><span class="dot">●</span>障害改善 1件</p>
+<p><span class="dot">●</span>予算内完了</p>
+</section>
+<section class="impact">
+<div class="block-label"><span>玉突き・引継ぎへの影響</span></div>
+<p>専門職から管理職へ転換。</p>
+<p class="caution">障害改善の実務担当を引き継ぐ。</p>
+</section>
+<button type="button" class="detail-button" aria-label="真鍋梓の人事情報の詳細へ">人事情報の詳細へ <span>→</span></button>
+</article>
+</div>
+
+<section class="comparison-foot" aria-label="任命先の共通条件と比較の扱い">
+<div class="target-role">
+<strong>新部長の発令先</strong>
+<span class="field">コース<b>管理職</b></span>
+<span class="field">等級<b>M4</b></span>
+<span class="field">ポスト<b>ネットワーク部長</b></span>
+<span class="field authority">権限<b>部長職の専決権</b></span>
+</div>
+<div class="comparison-notes">
+<p>権限は承認後の<strong>発令時</strong>に付与。人物をクリックしても任命されません。<br>空くポストの補充はこの2人の束に含まず、新版で影響を確認します。</p>
+<p>全能力・全実績は個人詳細へ。<br><strong>戻ると候補3人・選択理由・比較状態を保持。</strong></p>
+</div>
+</section>
+</section>
+
+<aside class="decision paper" aria-labelledby="reason-title">
+<p class="eyebrow">社長から起案者へ</p>
+<div class="section-title"><span class="seal" aria-hidden="true">戻</span><h3 id="reason-title">差し戻し理由</h3></div>
+<p class="lead">人を指名せず、重視する観点を伝えます。</p>
+<div class="reason-list" aria-label="差し戻し理由">
+<button type="button" class="reason" aria-pressed="false"><span class="radio" aria-hidden="true"></span>管理の経験を重視</button>
+<button type="button" class="reason selected" aria-pressed="true"><span class="radio" aria-hidden="true"></span>現場の調整を重視</button>
+<button type="button" class="reason" aria-pressed="false"><span class="radio" aria-hidden="true"></span>ネットワーク専門性を重視</button>
+</div>
+
+<section class="preview" aria-labelledby="preview-title">
+<div class="preview-label" id="preview-title">この理由で戻した場合の再推薦予告</div>
+<div class="preview-person"><b>柚木 修</b><span>任命ではありません</span></div>
+<p>部門横断案件の実績と調整力に着目。<br>現場間の引継ぎを重視した案へ。</p>
+<small>再推薦は左の固定候補3人から。<br>瀬尾の転換と組み合わせ、束全体を再提出。</small>
+</section>
+
+<section class="difference" aria-labelledby="difference-title">
+<h4 id="difference-title">第2版からの差分・確認事項</h4>
+<dl>
+<div><dt>人選</dt><dd>大西 恵 → <b>柚木 修</b>を予告</dd></div>
+<div><dt>費用</dt><dd>今の給与差分 <b>±0</b><br>発令後の人件費差分は新版で再試算</dd></div>
+<div><dt>権限</dt><dd>部長職の権限範囲は同じ。<br>発令時に新部長へ。瀬尾は専決権なし。</dd></div>
+<div><dt>要確認</dt><dd>工事課の引継ぎ → 運用課の代行へ</dd></div>
+</dl>
+</section>
+<p class="return-note">差し戻すと当期 <b>2／3回</b>になります。<br><b>当期中に新版が戻ります。</b>承認・内示・発令は別の手続きです。</p>
+</aside>
+</main>
+
+<div class="caption">
+<span>人事台帳と推薦書 ／ 表示中の能力は関係3項目、実績は2項目まで。資格適合は判定済み。</span>
+<span>H13 ／ 候補比較・静的完成見本</span>
+</div>
+
+<footer class="commandbar">
+<div class="command-info"><strong>選択中：現場の調整を重視</strong><br>再推薦予告 <b>柚木 修</b> ／ この操作では任命しません</div>
+<div class="footer-rule">採用案件では、この別候補差替えは使いません。<br>採用の差し戻しは、同じ人物の配属先・初任役職の変更のみ。</div>
+<div class="actions">
+<button type="button" class="cancel">比較を閉じる</button>
+<button type="button" class="primary"><span>戻</span>この理由で差し戻す　→</button>
+</div>
+</footer>
+</div>
+</body>
+</html>

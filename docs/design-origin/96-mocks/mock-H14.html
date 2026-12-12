@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H14 初回中期経営計画</title>
+<style>
+:root{--ink:#344f48;--muted:#857a65;--paper:#fff9e9;--teal:#3e6659;--red:#ae5946;--line:#dacbad;--gold:#edc58a}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:16px/1.5 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.game{position:relative;width:1600px;height:900px;margin:0 auto;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 89px,#9c81500a 90px,#fff6dc25 92px),linear-gradient(105deg,#e5d6ba,#eee3cd 53%,#ddcbaa)}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:25px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px;flex:none}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:3px}
+.nav button{min-width:96px;border:0;background:none;color:#c3d0ba;font-size:12px;padding:0 15px}
+.nav button.active{background:#415f51;border-bottom:3px solid var(--gold);color:#fff0ce}
+.nav button span{margin-right:8px;opacity:.7}
+.topright{margin-left:auto;display:flex;align-items:center;gap:17px;font-size:11px;color:#c1cfb8;white-space:nowrap}
+.period{color:#f8ebce;font-size:13px}
+.topright button{background:none;border:1px solid #7f927c;border-radius:3px;padding:5px 11px;color:#e6e7cf;font-size:11px}
+.overview{height:74px;display:flex;align-items:center;padding:0 28px;background:#f8f0dc;border-bottom:1px solid var(--line)}
+.company{width:308px;flex:none}
+.company h1{font:26px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:2px}
+.company p{font-size:12px;color:var(--muted);margin-top:4px}
+.metric{border-left:1px solid var(--line);padding:0 28px;min-width:227px}
+.metric small{display:block;font-size:12px;color:var(--muted)}
+.metric strong{font:29px Georgia,serif}
+.metric em{font-size:13px;font-style:normal;margin-left:5px}
+.metric.period-metric{min-width:300px}
+.metric.period-metric strong{font:17px "Yu Gothic","Meiryo",sans-serif;font-weight:600}
+.state{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}
+.state b{display:inline-block;border:1px solid #b9c3a8;background:#e9eddd;color:var(--teal);padding:2px 10px;margin-bottom:3px;font-weight:500}
+.breadcrumb{height:29px;display:flex;align-items:center;gap:12px;padding:0 28px;background:#e9dfc7;border-bottom:1px solid #cabc9c;font-size:12px;color:#7d725c}
+.breadcrumb strong{font-weight:600;color:var(--ink)}
+.breadcrumb .right{margin-left:auto}
+.page-head{height:81px;display:flex;align-items:center;justify-content:space-between;padding:10px 28px}
+.title-wrap{display:flex;align-items:center;gap:15px}
+.document-icon{width:43px;height:49px;flex:none}
+.heading-line{display:flex;align-items:center;gap:15px}
+.heading-line h2{font:27px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:3px}
+.tag{font-size:12px;border:1px solid #b9bea3;background:#e9ecd9;padding:3px 9px}
+.page-head p{font-size:14px;color:#756e58;margin-top:5px}
+.process{display:flex;align-items:center;gap:14px;font-size:12px;color:#7e7b65}
+.step{display:flex;align-items:center;gap:8px}
+.step i{width:27px;height:27px;border:1px solid #a7ad93;border-radius:50%;display:grid;place-items:center;font:16px Georgia,serif;font-style:normal}
+.step.current{color:var(--red);font-weight:600}
+.step.current i{background:var(--red);border-color:var(--red);color:var(--paper)}
+.arrow{color:#9e9176}
+.workspace{position:absolute;top:246px;left:26px;right:26px;height:558px;display:grid;grid-template-columns:1198px 332px;gap:18px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{position:relative;height:558px;padding:0 17px;background:linear-gradient(110deg,#fffbed,var(--paper) 65%,#f8efd9);border:1px solid #c4b18e;box-shadow:2px 5px 0 #b99c6e40,0 7px 13px #715b3810;border-radius:2px}
+.plan:before{content:"";position:absolute;top:-5px;left:20px;width:8px;height:23px;border:2px solid #929781;border-radius:7px;transform:rotate(-8deg)}
+.plan:after{content:"";position:absolute;bottom:0;right:0;border-top:13px solid #e1d1ae;border-right:13px solid #d9c7a5}
+.plan.selected{border:2px solid var(--teal);padding:0 16px;box-shadow:2px 5px 0 #7f967047,0 7px 13px #715b3810}
+.plan-head{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-top:6px}
+.doc-number{font-size:12px;color:var(--muted);letter-spacing:1px;margin-left:18px}
+.plan h3{font:27px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:4px;margin-top:1px}
+.plan h3 small{font:12px "Yu Gothic","Meiryo",sans-serif;letter-spacing:0;color:var(--muted);margin-left:10px}
+.select{height:32px;min-width:92px;border:1px solid #b7bba0;background:#f2f0df;border-radius:3px;font-size:14px}
+.selected .select{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+.kpi{height:107px;border-bottom:1px solid var(--line);padding:9px 0}
+.kpi-title{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600}
+.pillar-index{font:12px Georgia,serif;color:#8c8068;margin-right:7px}
+.kpi-title small{font-size:12px;font-weight:400;color:var(--muted)}
+.values{display:flex;align-items:baseline;gap:10px;height:39px}
+.values .base{font-size:14px;color:var(--muted)}
+.values .to{font-size:16px;color:#b1a183}
+.values strong{font:32px/1.2 Georgia,serif;letter-spacing:-.5px}
+.values strong span{font-size:18px;margin-left:2px}
+.values .delta{margin-left:auto;font-size:12px;color:#657b5d}
+.definition{font-size:12px;line-height:1.5;color:#81755e}
+.resources{height:132px;padding:9px 0 7px;border-bottom:1px solid var(--line)}
+.section-label{font-size:12px;color:#8a7b61;letter-spacing:1px;margin-bottom:4px}
+.resource-row{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;min-height:29px}
+.resource-row dt{color:#796f5b}
+.resource-row dd{margin:0;text-align:right}
+.resource-row strong{font:27px Georgia,serif;color:var(--ink)}
+.resource-row strong small{font:13px "Yu Gothic","Meiryo",sans-serif;margin-left:4px}
+.resources dl{margin:0}
+.resource-row.burden{border-top:1px dotted #d7c9ad;margin-top:4px;padding-top:6px}
+.resource-row.burden dd{color:#8b614b}
+.premise{height:72px;padding:8px 0;border-bottom:1px solid var(--line)}
+.premise p{font-size:14px;line-height:1.55}
+.floor{height:62px;display:flex;align-items:center;gap:10px}
+.floor-icon{width:27px;height:29px;flex:none;color:#6c8064}
+.floor p{font-size:14px}
+.floor small{display:block;font-size:12px;color:var(--muted)}
+.plan-foot{height:1px}
+.sidebar{display:flex;flex-direction:column;gap:12px}
+.note{border:1px solid #c5b38e;background:#f9f1dc;box-shadow:1px 3px 0 #b59e7738;padding:13px 16px;position:relative}
+.note h3{font:18px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.5px;margin-bottom:8px}
+.note .eyebrow{font-size:12px;color:#897a61;margin-bottom:5px}
+.safety{height:176px;background:#edf0de;border-color:#b5bea1}
+.safety h3{display:flex;align-items:center;justify-content:space-between}
+.prototype{font:12px "Yu Gothic","Meiryo",sans-serif;padding:1px 6px;border:1px solid #b8c1a5;color:#718061}
+.safety ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.8}
+.safety li:before{content:"✓";margin-right:7px;color:var(--teal)}
+.note small{display:block;font-size:12px;color:#82775f;line-height:1.6}
+.safety small{border-top:1px solid #ccd2b6;margin-top:8px;padding-top:7px}
+.revision{height:182px}
+.revision h3{color:#8d5543}
+.revision p{font-size:14px;line-height:1.7}
+.revision .external{font-size:12px;border-top:1px solid var(--line);margin-top:9px;padding-top:8px;color:#81735d}
+.approval{height:176px}
+.approval p{font-size:14px;line-height:1.65}
+.approval strong{font-weight:600}
+.approval small{border-top:1px solid var(--line);margin-top:9px;padding-top:8px}
+.caption{position:absolute;top:811px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#817157}
+.caption b{font-weight:500;color:#58715b}
+.commandbar{position:absolute;bottom:0;left:0;right:0;height:67px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;gap:20px;padding:0 27px;color:#edf0d8}
+.back{background:transparent;border:1px solid #87957b;border-radius:3px;padding:8px 15px;color:#e6e7cf;font-size:14px}
+.selection{font-size:12px;color:#bdccb2;line-height:1.7}
+.selection strong{font-size:18px;font-weight:500;color:#fff0cf;margin-left:8px}
+.selection small{font-size:12px}
+.term{border-left:1px solid #6a816b;padding-left:20px;font-size:12px;line-height:1.7;color:#bfccb3}
+.term b{font-weight:500;color:#f1dfb9}
+.advance-group{margin-left:auto;display:flex;align-items:center;gap:18px}
+.lock{text-align:right;font-size:14px;color:#efd1a1}
+.lock small{display:block;font-size:12px;color:#bbcab0}
+.advance{height:43px;border:1px solid #fae2ad;border-radius:3px;background:var(--gold);color:#3b4b38;padding:0 24px;box-shadow:0 3px 0 #8e7446;font-size:16px;font-weight:600}
+.advance span{margin-left:16px}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="topbar">
+<div class="brand"><div class="brand-mark">Ⅳ</div><div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div></div>
+<nav class="nav" aria-label="主要画面">
+<button type="button"><span>▦</span>本社</button>
+<button type="button" class="active" aria-current="page"><span>◉</span>経営会議</button>
+<button type="button"><span>⌖</span>全国地図</button>
+<button type="button"><span>▤</span>資料</button>
+<button type="button"><span>≡</span>記録</button>
+</nav>
+<div class="topright"><span class="period">1年度 第4四半期 決算後</span><span>Ⅱ　時間停止中</span><button type="button">保存・読込</button><button type="button">メニュー</button></div>
+</header>
+
+<section class="overview" aria-label="会社と計画の基準">
+<div class="company"><h1>あけぼの通信</h1><p>未上場 ／ 初回中期経営計画</p></div>
+<div class="metric"><small>顧客基盤 ／ 現在の契約シェア</small><strong>20.0</strong><em>%</em></div>
+<div class="metric"><small>通信品質 ／ 現在の全社品質</small><strong>60</strong><em>/ 100</em></div>
+<div class="metric period-metric"><small>計画期間 ／ 12期</small><strong>2年度 第1四半期 → 4年度 第4四半期</strong></div>
+<div class="state"><b>4期実績を基に作成</b><br>基準：1年度 第4四半期末</div>
+</section>
+
+<div class="breadcrumb"><span>本社</span><span>›</span><span>年次取締役会（H8）</span><span>›</span><strong>初回中期経営計画</strong><span class="right">比較 → 案の選択 → 取締役会へ付議</span></div>
+
+<section class="page-head">
+<div class="title-wrap">
+<svg class="document-icon" viewBox="0 0 43 49" aria-hidden="true">
+<path d="M7 5h24l8 8v33H7z" fill="#ccb790" opacity=".5"/>
+<path d="M3 1h25l10 10v33H3z" fill="#fff9e9" stroke="#b7a37f"/>
+<path d="M28 1v10h10M10 17h20M10 23h20M10 29h14" fill="none" stroke="#8e9b80" stroke-width="1.5"/>
+<path d="M10 36h19" stroke="#ae5946" stroke-width="2"/>
+</svg>
+<div><div class="heading-line"><h2>中期経営計画</h2><span class="tag">初回 ／ 3案比較</span></div><p>難易度ではなく、会社の資源と、12期先への約束を選びます。</p></div>
+</div>
+<div class="process" aria-label="承認までの流れ">
+<div class="step current"><i>1</i><span>計画案を選ぶ</span></div><span class="arrow">→</span>
+<div class="step"><i>2</i><span>取締役会で承認</span></div><span class="arrow">→</span>
+<div class="step"><i>3</i><span>個別施策を別途決裁</span></div>
+</div>
+</section>
+
+<main class="workspace">
+<section class="plans" aria-label="同じ二つの柱で比較する三つの計画書">
+<article class="plan" aria-labelledby="conservative">
+<header class="plan-head">
+<div><div class="doc-number">中期計画書 ／ 01</div><h3 id="conservative">堅実<small>選択可能</small></h3></div>
+<button class="select" type="button" aria-pressed="false" aria-label="堅実案を選ぶ">この案を選ぶ</button>
+</header>
+<section class="kpi">
+<div class="kpi-title"><span><span class="pillar-index">柱 01</span>顧客基盤</span><small>最終期の契約シェア</small></div>
+<div class="values"><span class="base">20.0%</span><span class="to">→</span><strong>21.4<span>%</span></strong><span class="delta">＋1.4pt</span></div>
+<p class="definition">定義：自社契約数 ÷ 市場総契約数（全国）<br>範囲：0–100% ／ 測定元：四半期契約集計</p>
+</section>
+<section class="kpi">
+<div class="kpi-title"><span><span class="pillar-index">柱 02</span>通信品質</span><small>最終期の全社品質</small></div>
+<div class="values"><span class="base">60</span><span class="to">→</span><strong>67</strong><span class="delta">＋7</span></div>
+<p class="definition">定義：全社の通信品質を表す総合指標<br>範囲：0–100 ／ 測定元：四半期品質レポート</p>
+</section>
+<section class="resources">
+<h4 class="section-label">必要資源と負担 ／ 12期合計</h4>
+<dl>
+<div class="resource-row"><dt>追加投資の見込み</dt><dd><strong>420<small>CU</small></strong></dd></div>
+<div class="resource-row"><dt>人材・体制</dt><dd>現有体制中心</dd></div>
+<div class="resource-row burden"><dt>主な負担</dt><dd>伸びしろが小さい</dd></div>
+</dl>
+</section>
+<section class="premise"><h4 class="section-label">実行の前提</h4><p>現有体制で段階的に改善。<br>既存業務と両立できる範囲で進める。</p></section>
+<div class="floor">
+<svg class="floor-icon" viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2 25 6v9c0 6-7 11-11 13C10 26 3 21 3 15V6z" fill="#e9edda" stroke="#849476"/><path d="m8 14 4 4 8-9" fill="none" stroke="#3e6659" stroke-width="2"/></svg>
+<p>資金下限：安全資金 <b>800 CU以上</b><small>全12期で維持 ／ 撮影用の仮条件</small></p>
+</div>
+</article>
+
+<article class="plan selected" aria-labelledby="standard">
+<header class="plan-head">
+<div><div class="doc-number">中期計画書 ／ 02</div><h3 id="standard">標準<small>選択可能</small></h3></div>
+<button class="select" type="button" aria-pressed="true" aria-label="標準案を選択中">✓ 選択中</button>
+</header>
+<section class="kpi">
+<div class="kpi-title"><span><span class="pillar-index">柱 01</span>顧客基盤</span><small>最終期の契約シェア</small></div>
+<div class="values"><span class="base">20.0%</span><span class="to">→</span><strong>22.0<span>%</span></strong><span class="delta">＋2.0pt</span></div>
+<p class="definition">定義：自社契約数 ÷ 市場総契約数（全国）<br>範囲：0–100% ／ 測定元：四半期契約集計</p>
+</section>
+<section class="kpi">
+<div class="kpi-title"><span><span class="pillar-index">柱 02</span>通信品質</span><small>最終期の全社品質</small></div>
+<div class="values"><span class="base">60</span><span class="to">→</span><strong>70</strong><span class="delta">＋10</span></div>
+<p class="definition">定義：全社の通信品質を表す総合指標<br>範囲：0–100 ／ 測定元：四半期品質レポート</p>
+</section>
+<section class="resources">
+<h4 class="section-label">必要資源と負担 ／ 12期合計</h4>
+<dl>
+<div class="resource-row"><dt>追加投資の見込み</dt><dd><strong>600<small>CU</small></strong></dd></div>
+<div class="resource-row"><dt>人材・体制</dt><dd>研修と配置の補強</dd></div>
+<div class="resource-row burden"><dt>主な負担</dt><dd>余力と投資の両立</dd></div>
+</dl>
+</section>
+<section class="premise"><h4 class="section-label">実行の前提</h4><p>研修時間と配置余力を確保。<br>投資を分散し、資金余力を残す。</p></section>
+<div class="floor">
+<svg class="floor-icon" viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2 25 6v9c0 6-7 11-11 13C10 26 3 21 3 15V6z" fill="#e9edda" stroke="#849476"/><path d="m8 14 4 4 8-9" fill="none" stroke="#3e6659" stroke-width="2"/></svg>
+<p>資金下限：安全資金 <b>800 CU以上</b><small>全12期で維持 ／ 撮影用の仮条件</small></p>
+</div>
+</article>
+
+<article class="plan" aria-labelledby="ambitious">
+<header class="plan-head">
+<div><div class="doc-number">中期計画書 ／ 03</div><h3 id="ambitious">挑戦<small>選択可能</small></h3></div>
+<button class="select" type="button" aria-pressed="false" aria-label="挑戦案を選ぶ">この案を選ぶ</button>
+</header>
+<section class="kpi">
+<div class="kpi-title"><span><span class="pillar-index">柱 01</span>顧客基盤</span><small>最終期の契約シェア</small></div>
+<div class="values"><span class="base">20.0%</span><span class="to">→</span><strong>22.6<span>%</span></strong><span class="delta">＋2.6pt</span></div>
+<p class="definition">定義：自社契約数 ÷ 市場総契約数（全国）<br>範囲：0–100% ／ 測定元：四半期契約集計</p>
+</section>
+<section class="kpi">
+<div class="kpi-title"><span><span class="pillar-index">柱 02</span>通信品質</span><small>最終期の全社品質</small></div>
+<div class="values"><span class="base">60</span><span class="to">→</span><strong>73</strong><span class="delta">＋13</span></div>
+<p class="definition">定義：全社の通信品質を表す総合指標<br>範囲：0–100 ／ 測定元：四半期品質レポート</p>
+</section>
+<section class="resources">
+<h4 class="section-label">必要資源と負担 ／ 12期合計</h4>
+<dl>
+<div class="resource-row"><dt>追加投資の見込み</dt><dd><strong>780<small>CU</small></strong></dd></div>
+<div class="resource-row"><dt>人材・体制</dt><dd>追加採用・研修が必要</dd></div>
+<div class="resource-row burden"><dt>主な負担</dt><dd>調達・実行負荷が大きい</dd></div>
+</dl>
+</section>
+<section class="premise"><h4 class="section-label">実行の前提</h4><p>追加人員の確保と育成が必要。<br>投資資金と実行体制を並行して整える。</p></section>
+<div class="floor">
+<svg class="floor-icon" viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2 25 6v9c0 6-7 11-11 13C10 26 3 21 3 15V6z" fill="#e9edda" stroke="#849476"/><path d="m8 14 4 4 8-9" fill="none" stroke="#3e6659" stroke-width="2"/></svg>
+<p>資金下限：安全資金 <b>800 CU以上</b><small>全12期で維持 ／ 撮影用の仮条件</small></p>
+</div>
+</article>
+</section>
+
+<aside class="sidebar" aria-label="三案共通の条件と注意">
+<section class="note safety">
+<h3>共通安全条件<span class="prototype">撮影用</span></h3>
+<ul><li>安全資金800CU以上を維持</li><li>法令上の必須対応を遅らせない</li></ul>
+<small>数値・条件は仮置きで、正式閾値は未確定。<br>実際の3案は計算側の適格性判定を受けます。無効案も消さず、理由付きで選択不可表示。</small>
+</section>
+<section class="note revision">
+<p class="eyebrow">将来、約束を見直す場合</p>
+<h3>見直しには不利益があります</h3>
+<p>下方修正・取り下げは信用、士気、忠誠、次の挑戦案に不利益</p>
+<p class="external">登録済みの重大外因は影響を軽減し得ます。<br>自由記述だけで免除されるものではありません。現在は初回選択で、見直し減点は未発生。</p>
+</section>
+<section class="note approval">
+<h3>承認の範囲を確かめる</h3>
+<p><strong>この計画の承認は、個別の投資・採用の包括承認ではありません</strong>。</p>
+<small>個別施策は別決裁。中計で印倍率は増えません。<br>未上場のため株価への現在効果はありません。市場・格付連携の未実装効果も約束しません。</small>
+</section>
+</aside>
+</main>
+
+<div class="caption"><span><b>3案とも選択可能</b>　／　目標は4年度第4四半期末に測定。投資額は必要資源の見込みで、支出の確定額ではありません。</span><span>H14 ／ 静的完成見本・数値は撮影用</span></div>
+
+<footer class="commandbar">
+<button type="button" class="back">← 年次取締役会へ戻る（H8）</button>
+<div class="selection">選択中の案<strong>標準</strong><br><small>シェア22.0% ／ 品質70 ／ 追加投資600CU</small></div>
+<div class="term">期限：<b>4年度 第4四半期末</b><br>翌年の年次は継続確認。期限は自動延長しません。</div>
+<div class="advance-group">
+<div class="lock">未承認 ／ 選択だけでは発効しません<small>この案を、取締役会の審議に付します</small></div>
+<button type="button" class="advance">この案を取締役会へ<span>→</span></button>
+</div>
+</footer>
+</div>
+</body>
+</html>

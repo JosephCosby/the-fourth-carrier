@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — 第25四半期・人事／稟議台帳面</title>
+<style>
+:root{--ink:#344f48;--muted:#857a65;--line:#dacbad;--up:#ae5946;--down:#47677c;--serif:"Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:11px/1.4 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p{margin:0}
+.game{position:relative;width:1600px;height:900px;margin:auto;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 3px,#88683d05 3px 4px),linear-gradient(110deg,#ddc8a6,#e9dcc2 55%,#d2b38e)}
+.topbar{height:49px;padding:0 29px;display:flex;align-items:center;background:#304b45;border-bottom:3px solid #243e37;color:#f5ecd5}
+.brand{font:21px Georgia,serif;display:flex;align-items:center;gap:11px}
+.brand-mark{width:27px;height:29px;border:1px solid #9eaf95;text-align:center;font:22px/27px Georgia,serif}
+.top-sub{margin-left:24px;padding-left:24px;border-left:1px solid #718576;font-size:10px;letter-spacing:2px;color:#c0cbb3}
+.top-state{margin-left:auto;display:flex;align-items:center;gap:16px;color:#c6d0b9}
+.top-state b{color:#f5ecd5;font-weight:500}
+.seal-dot{width:6px;height:6px;border-radius:50%;background:#b9cbaa;display:inline-block;margin-right:6px}
+.paper{position:absolute;left:28px;right:28px;top:69px;height:745px;padding:17px 25px 12px;border:1px solid #bdaa85;background:radial-gradient(ellipse at 15% 10%,#fffdf433,transparent 60%),repeating-linear-gradient(0deg,#94723e04 0 1px,transparent 1px 4px),linear-gradient(105deg,#fff9e9,#f7edd6);box-shadow:0 5px 0 #d3c09e,0 6px 0 #af9875,0 12px 22px #58462c19}
+.masthead{height:51px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between}
+.edition{width:310px;line-height:1.5}
+.edition small{font:10px Georgia,serif;letter-spacing:1.8px;color:var(--muted)}
+.masthead-title{font:700 29px/1 var(--serif);letter-spacing:8px;padding-left:8px}
+.issue{text-align:right;width:310px;font-size:10px;color:var(--muted)}
+.issue strong{color:var(--ink);font-weight:500}
+.strap{height:39px;display:flex;align-items:center;gap:18px;border-bottom:3px double #9f9b80}
+.strap h1{font:700 19px var(--serif);letter-spacing:2px}
+.strap .sub{font-size:10px;color:var(--muted);border-left:1px solid #c4b698;padding-left:17px}
+.legend{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:10px}
+.legend b{font-weight:500}
+.u{color:var(--up)}
+.d{color:var(--down)}
+.z{color:var(--muted)}
+.content{height:580px;margin-top:9px;display:grid;grid-template-columns:minmax(0,1fr) 540px;gap:20px}
+.left-column{display:grid;grid-template-rows:334px 234px;gap:12px;min-width:0}
+.lower{display:grid;grid-template-columns:570px minmax(0,1fr);gap:18px;height:234px}
+.panel{min-width:0;overflow:hidden}
+.staff-panel{height:334px}
+.delegated,.notes{height:234px}
+.ledger{height:580px;border-left:1px solid #bfb599;padding-left:20px}
+.notes{border-left:1px solid #bfb599;padding-left:18px}
+.section-head{height:25px;border-top:2px solid #758572;border-bottom:1px solid #b4b097;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.section-head h2{font:700 16px/1.2 var(--serif);letter-spacing:1px;white-space:nowrap}
+.section-head small{font-size:10px;color:var(--muted);white-space:nowrap}
+.no{font:12px Georgia,serif;color:#9b825d;margin-right:7px;letter-spacing:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;white-space:nowrap;overflow:hidden;padding:0 5px}
+th{font-size:10px;font-weight:400;color:#80755e;border-bottom:1px solid #a9a58b}
+td{border-bottom:1px solid var(--line)}
+td+td,th+th{border-left:1px solid #c8bb9c38}
+tbody tr:nth-child(even){background:#9a8b5f06}
+th:first-child,td:first-child{text-align:left}
+.total td{background:#d9dfc341;border-top:1px solid #8e9c84;border-bottom:2px solid #8e9c84;font-weight:600}
+.staff th{height:27px;line-height:12px}
+.staff tbody td{height:20px;line-height:16px}
+.staff tfoot td{height:22px}
+.staff th:nth-child(2),.staff td:nth-child(2),.staff th:last-child,.staff td:last-child{text-align:left}
+.staff td:nth-child(2){font-family:var(--serif);font-weight:600}
+.role{color:#81755d;font-size:10px}
+.tag{display:inline-block;border:1px solid #b7baa0;background:#e6e9d448;padding:0 5px;font-size:10px;line-height:14px;margin-right:3px;font-weight:400}
+.tag.warm{border-color:#c6ab88;color:#8b6c48;background:#eed9b42b}
+.delta{font-size:10px;margin-left:5px;font-weight:400}
+.table-note{height:20px;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted)}
+.delegated th{height:22px}
+.delegated tbody td{height:17px;line-height:14px}
+.delegated tfoot td{height:17px;line-height:14px}
+.delegated th:nth-child(2),.delegated td:nth-child(2){text-align:left}
+.delegated .table-note{height:17px}
+.serial{display:inline-block;width:24px;color:#99896e;font:10px Georgia,serif}
+.ledger th{height:26px}
+.ledger tbody td{height:23px}
+.ledger tfoot td{height:24px;font-size:10px}
+.ledger th:nth-child(2),.ledger td:nth-child(2){text-align:left}
+.ledger th:nth-child(3),.ledger td:nth-child(3),.ledger th:last-child,.ledger td:last-child{text-align:center}
+.decision{font-size:10px}
+.hold{color:#977647}
+.rejected{color:var(--down)}
+.state{font-size:10px;color:#80755e}
+.state.done{color:#4f6855}
+.ledger-summary{height:43px;padding-top:6px;color:var(--muted);font-size:10px;line-height:16px}
+.ledger-summary strong{color:var(--ink);font-weight:500}
+.notes .section-head h2{font-size:15px}
+.brief{padding-top:7px}
+.brief h3{font:700 13px/1.4 var(--serif)}
+.brief p{font-size:10px;line-height:1.7;color:#7d725d;margin-top:4px}
+.brief+.brief{border-top:1px solid #bfb599;margin-top:8px;padding-top:7px}
+.byline{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:var(--muted)}
+.byline strong{font-weight:600;color:var(--ink)}
+.voices{list-style:none;padding:0;margin:4px 0 0;font-size:10px}
+.voices li{padding:4px 0;border-bottom:1px dotted #c5b99b;display:flex;justify-content:space-between;gap:5px}
+.voices .age{color:var(--up);white-space:nowrap}
+.colophon{height:24px;margin-top:9px;border-top:1px solid #a9a58b;display:flex;align-items:center;justify-content:space-between;color:#897b62;font-size:10px}
+.colophon .page{font:11px Georgia,serif;color:#5b6c54;letter-spacing:1px}
+.underpaper{position:absolute;top:824px;left:31px;right:31px;display:flex;justify-content:space-between;font-size:10px;color:#8b775b}
+.footer{position:absolute;bottom:0;left:0;right:0;height:59px;padding:0 29px;background:#304d43;border-top:3px solid #243d34;color:#f1e9cf;display:flex;align-items:center;gap:15px}
+.check{width:29px;height:29px;border:1px solid #8da083;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;color:#d3dfbd}
+.footer-message{font-size:12px}
+.footer-message small{font-size:10px;color:#b8c7af;margin-left:17px}
+.footer-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.page-note{font-size:10px;color:#b8c7af;margin-right:9px}
+button{font:600 12px "Yu Gothic","Meiryo",sans-serif;cursor:pointer;border-radius:3px;padding:9px 19px;display:flex;justify-content:space-between;gap:24px}
+button:focus-visible{outline:3px solid #e9c18a;outline-offset:4px}
+.previous{background:transparent;color:#e9e3c9;border:1px solid #8da083;min-width:137px}
+.return{min-width:174px;background:#eee0bd;border:1px solid #f5e7ca;box-shadow:0 3px 0 #172f27;color:var(--ink)}
+.previous:hover{background:#426052}
+.return:hover{background:#fff0cb}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="topbar">
+ <div class="brand"><span class="brand-mark">Ⅳ</span>The Fourth Carrier</div>
+ <div class="top-sub">四半期リザルト</div>
+ <div class="top-state"><span><i class="seal-dot"></i>第25四半期・確定済み</span><b>Carrier Inc.</b></div>
+</header>
+
+<main class="paper" aria-label="第25四半期の人事・稟議台帳">
+ <header class="masthead">
+  <div class="edition">第25四半期 確定号<br><small>THE QUARTERLY CARRIER</small></div>
+  <h2 class="masthead-title">通信市場 四半期報</h2>
+  <div class="issue"><strong>社長室配布版 ／ 人事・稟議台帳面</strong><br>社内資料・取扱注意　｜　第四面・終面</div>
+ </header>
+
+ <div class="strap">
+  <h1>人事・稟議台帳</h1>
+  <span class="sub">第25期末締め ／ 役職者12名・起案20件・専決10件 ／ 閲覧のみ</span>
+  <div class="legend"><b class="u">▲ 前期より上昇</b><b class="d">▼ 前期より低下</b><span>成果：見込み＝100%　／　費用：億 CU</span></div>
+ </div>
+
+ <div class="content">
+  <div class="left-column">
+   <section class="panel staff-panel" aria-labelledby="staff-title">
+    <div class="section-head">
+     <h2 id="staff-title"><span class="no">01</span>役職者成績欄</h2>
+     <small>件数：件 ／ 成果：見込み比 % ／ 士気：100点満点・小字は前期差</small>
+    </div>
+    <table class="staff" aria-label="部長、本部長、執行役員12名の成績">
+     <colgroup>
+      <col style="width:13%"><col style="width:12%"><col style="width:5%"><col style="width:5%"><col style="width:5%">
+      <col style="width:9%"><col style="width:5%"><col style="width:9%"><col style="width:8%"><col style="width:10%"><col style="width:19%">
+     </colgroup>
+     <thead><tr><th>役職・担当</th><th>氏名</th><th>起案</th><th>承認</th><th>却下</th><th>承認案<br>成果 %</th><th>専決</th><th>専決<br>成果 %</th><th>拾った声</th><th>部下の士気</th><th>性格の札</th></tr></thead>
+     <tbody>
+      <tr><td class="role">執行役員・設備</td><td>レナ・ヴェル</td><td>3</td><td>2</td><td>0</td><td>118</td><td>1</td><td>112</td><td>9</td><td>81<span class="delta u">▲8</span></td><td><span class="tag">現場主義</span><span class="tag warm">大胆</span></td></tr>
+      <tr><td class="role">執行役員・財務</td><td>カイ・ノル</td><td>2</td><td>1</td><td>1</td><td>104</td><td>1</td><td>101</td><td>4</td><td>86<span class="delta u">▲5</span></td><td><span class="tag">慎重</span><span class="tag">数字重視</span></td></tr>
+      <tr><td class="role">営業本部長</td><td>ミラ・セイン</td><td>2</td><td>2</td><td>0</td><td>109</td><td>1</td><td>106</td><td>7</td><td>74<span class="delta u">▲6</span></td><td><span class="tag warm">野心家</span><span class="tag">社交的</span></td></tr>
+      <tr><td class="role">技術本部長</td><td>トア・リゼル</td><td>2</td><td>1</td><td>0</td><td class="d">82</td><td>1</td><td>94</td><td>6</td><td class="d">34<span class="delta d">▼4</span></td><td><span class="tag">職人気質</span><span class="tag warm">完璧主義</span></td></tr>
+      <tr><td class="role">法人本部長</td><td>エル・ダイン</td><td>2</td><td>1</td><td>1</td><td>96</td><td>1</td><td>103</td><td>3</td><td>69<span class="delta d">▼2</span></td><td><span class="tag">交渉上手</span><span class="tag warm">強気</span></td></tr>
+      <tr><td class="role">設備企画部長</td><td>ニナ・フェル</td><td>2</td><td>1</td><td>0</td><td>115</td><td>1</td><td>108</td><td>8</td><td>81<span class="delta u">▲8</span></td><td><span class="tag">調整型</span><span class="tag">粘り強い</span></td></tr>
+      <tr><td class="role">販売支援部長</td><td>ロイ・カルネ</td><td>2</td><td>1</td><td>1</td><td>107</td><td>1</td><td>99</td><td>5</td><td>79<span class="delta u">▲5</span></td><td><span class="tag">実務派</span><span class="tag warm">せっかち</span></td></tr>
+      <tr><td class="role">保守運用部長</td><td>セラ・モント</td><td>1</td><td>1</td><td>0</td><td>92</td><td>1</td><td>110</td><td>4</td><td>42<span class="delta d">▼3</span></td><td><span class="tag">責任感</span><span class="tag">寡黙</span></td></tr>
+      <tr><td class="role">調達部長</td><td>ユノ・ベイル</td><td>1</td><td>0</td><td>1</td><td>98</td><td>0</td><td class="z">―</td><td>2</td><td>72<span class="delta u">▲2</span></td><td><span class="tag">倹約家</span><span class="tag">慎重</span></td></tr>
+      <tr><td class="role">人事・管理部長</td><td>リオ・サネル</td><td>1</td><td>1</td><td>0</td><td>106</td><td>1</td><td>105</td><td>6</td><td>87<span class="delta u">▲4</span></td><td><span class="tag">聞き上手</span><span class="tag">温厚</span></td></tr>
+      <tr><td class="role">経営企画部長</td><td>ノア・テリス</td><td>1</td><td>0</td><td>0</td><td class="d">88</td><td>0</td><td class="z">―</td><td>1</td><td>63<span class="delta d">▼1</span></td><td><span class="tag">理論派</span><span class="tag warm">独立志向</span></td></tr>
+      <tr><td class="role">顧客対応部長</td><td>フィア・ルネ</td><td>1</td><td>1</td><td>0</td><td>111</td><td>1</td><td>109</td><td>5</td><td>76<span class="delta u">▲7</span></td><td><span class="tag">共感型</span><span class="tag">堅実</span></td></tr>
+     </tbody>
+     <tfoot><tr class="total"><td colspan="2">計・加重平均</td><td>20</td><td>12</td><td>4</td><td>103</td><td>10</td><td>105</td><td>60</td><td>66<span class="delta u">▲3</span></td><td class="z">保留 4件 ／ 未判断 0件</td></tr></tfoot>
+    </table>
+    <p class="table-note"><span>成果は過年度起案を含む今期測定分。成果＝実績÷見込み、金額加重。士気は部下人数加重。</span><span>―：測定対象なし ／ 声は重複除外</span></p>
+   </section>
+
+   <div class="lower">
+    <section class="panel delegated" aria-labelledby="delegated-title">
+     <div class="section-head"><h2 id="delegated-title"><span class="no">03</span>専決台帳</h2><small>役職者権限内 ／ 今期10件・全件完了</small></div>
+     <table aria-label="今期の専決10件">
+      <colgroup><col style="width:46%"><col style="width:22%"><col style="width:13%"><col style="width:19%"></colgroup>
+      <thead><tr><th>件名</th><th>専決者</th><th>費用</th><th>成果・見込み比</th></tr></thead>
+      <tbody>
+       <tr><td><span class="serial">D01</span>屋内測定機の追加配備</td><td>レナ・ヴェル</td><td>0.08</td><td>112 %</td></tr>
+       <tr><td><span class="serial">D02</span>請求照合の自動化</td><td>カイ・ノル</td><td>0.06</td><td>101 %</td></tr>
+       <tr><td><span class="serial">D03</span>店頭説明資料の改訂</td><td>ミラ・セイン</td><td>0.05</td><td>106 %</td></tr>
+       <tr><td><span class="serial">D04</span>夜間監視シフトの補充</td><td>トア・リゼル</td><td>0.04</td><td class="d">94 %</td></tr>
+       <tr><td><span class="serial">D05</span>法人窓口の受付延長</td><td>エル・ダイン</td><td>0.03</td><td>103 %</td></tr>
+       <tr><td><span class="serial">D06</span>ヴァルネ州の現地測量</td><td>ニナ・フェル</td><td>0.06</td><td>108 %</td></tr>
+       <tr><td><span class="serial">D07</span>代理店向け臨時研修</td><td>ロイ・カルネ</td><td>0.02</td><td>99 %</td></tr>
+       <tr><td><span class="serial">D08</span>予備電源の緊急交換</td><td>セラ・モント</td><td>0.03</td><td>110 %</td></tr>
+       <tr><td><span class="serial">D09</span>管理職の面談研修</td><td>リオ・サネル</td><td>0.04</td><td>105 %</td></tr>
+       <tr><td><span class="serial">D10</span>苦情分類票の改訂</td><td>フィア・ルネ</td><td>0.02</td><td>109 %</td></tr>
+      </tbody>
+      <tfoot><tr class="total"><td>専決 10件・費用計</td><td>完了 10 ／ 継続 0</td><td>0.43</td><td>105 %</td></tr></tfoot>
+     </table>
+     <p class="table-note">費用は実行額。成果は完了時測定、合計欄は見込み金額による加重平均。</p>
+    </section>
+
+    <aside class="panel notes" aria-label="人事欄外記事">
+     <div class="section-head"><h2><span class="no">欄外</span>組織の行間</h2><small>人事部・短報</small></div>
+     <article class="brief">
+      <h3>今期の目立った起案者</h3>
+      <div class="byline"><strong>レナ・ヴェル</strong><span>起案 3 ／ 拾った声 9</span></div>
+      <p>起案数・拾った声ともに最多。ポルト・セナの屋内対策など2件が承認された。今期測定の承認案成果は見込み比118%。</p>
+     </article>
+     <article class="brief">
+      <h3>放置されている声</h3>
+      <ul class="voices">
+       <li><span>夜間保守の二人体制化</span><span class="age">技術 ／ 3期</span></li>
+       <li><span>代理店の返品手順の統一</span><span class="age">販売 ／ 2期</span></li>
+       <li><span>離島拠点の休憩所整備</span><span class="age">管理 ／ 2期</span></li>
+      </ul>
+      <p>未対応14件のうち長期滞留3件を抜粋。<br>「拾った声」は記録件数であり、解決件数ではない。</p>
+     </article>
+    </aside>
+   </div>
+  </div>
+
+  <section class="panel ledger" aria-labelledby="ledger-title">
+   <div class="section-head"><h2 id="ledger-title"><span class="no">02</span>今期の稟議台帳</h2><small>全20件 ／ 費用：申請額</small></div>
+   <table aria-label="第25四半期の稟議20件と社長判断">
+    <colgroup><col style="width:44%"><col style="width:20%"><col style="width:12%"><col style="width:10%"><col style="width:14%"></colgroup>
+    <thead><tr><th>番号・件名</th><th>起案者</th><th>社長判断</th><th>費用</th><th>状態</th></tr></thead>
+    <tbody>
+     <tr><td><span class="serial">01</span>ポルト・セナ屋内対策</td><td>レナ・ヴェル</td><td class="decision">承認</td><td>1.80</td><td class="state">施工中</td></tr>
+     <tr><td><span class="serial">02</span>低周波数帯の増局</td><td>レナ・ヴェル</td><td class="decision">承認</td><td>0.90</td><td class="state">発注済</td></tr>
+     <tr><td><span class="serial">03</span>ヴァルネ州の販売網拡張</td><td>ミラ・セイン</td><td class="decision">承認</td><td>1.20</td><td class="state">展開中</td></tr>
+     <tr><td><span class="serial">04</span>乗換案内の店頭刷新</td><td>ミラ・セイン</td><td class="decision">承認</td><td>0.65</td><td class="state done">完了</td></tr>
+     <tr><td><span class="serial">05</span>借入条件の組み替え</td><td>カイ・ノル</td><td class="decision">承認</td><td>0.40</td><td class="state done">完了</td></tr>
+     <tr><td><span class="serial">06</span>ピーク時の負荷分散</td><td>トア・リゼル</td><td class="decision">承認</td><td>0.30</td><td class="state">検証中</td></tr>
+     <tr><td><span class="serial">07</span>法人専用回線の試験導入</td><td>エル・ダイン</td><td class="decision">承認</td><td>0.80</td><td class="state">試行中</td></tr>
+     <tr><td><span class="serial">08</span>ネルヴィア州の用地調査</td><td>ニナ・フェル</td><td class="decision">承認</td><td>0.25</td><td class="state done">完了</td></tr>
+     <tr><td><span class="serial">09</span>販売端末の一括更新</td><td>ロイ・カルネ</td><td class="decision">承認</td><td>0.20</td><td class="state done">完了</td></tr>
+     <tr><td><span class="serial">10</span>保守車両の更新</td><td>セラ・モント</td><td class="decision">承認</td><td>0.15</td><td class="state">納車待</td></tr>
+     <tr><td><span class="serial">11</span>新人技術職の育成枠</td><td>リオ・サネル</td><td class="decision">承認</td><td>0.18</td><td class="state">実施中</td></tr>
+     <tr><td><span class="serial">12</span>苦情受付の導線整理</td><td>フィア・ルネ</td><td class="decision">承認</td><td>0.12</td><td class="state done">完了</td></tr>
+     <tr><td><span class="serial">13</span>余剰資金の長期運用</td><td>カイ・ノル</td><td class="decision rejected">却下</td><td>2.00</td><td class="state">取下済</td></tr>
+     <tr><td><span class="serial">14</span>法人契約の一律値引き</td><td>エル・ダイン</td><td class="decision rejected">却下</td><td>0.60</td><td class="state">取下済</td></tr>
+     <tr><td><span class="serial">15</span>代理店報奨金の上積み</td><td>ロイ・カルネ</td><td class="decision rejected">却下</td><td>0.45</td><td class="state">取下済</td></tr>
+     <tr><td><span class="serial">16</span>予備機材の一括前倒し調達</td><td>ユノ・ベイル</td><td class="decision rejected">却下</td><td>0.70</td><td class="state">取下済</td></tr>
+     <tr><td><span class="serial">17</span>セレナ諸島の海底回線調査</td><td>レナ・ヴェル</td><td class="decision hold">保留</td><td>0.35</td><td class="state">資料待</td></tr>
+     <tr><td><span class="serial">18</span>監視センターの二重化</td><td>トア・リゼル</td><td class="decision hold">保留</td><td>1.40</td><td class="state">再見積</td></tr>
+     <tr><td><span class="serial">19</span>地下区間の共同設備化</td><td>ニナ・フェル</td><td class="decision hold">保留</td><td>0.55</td><td class="state">協議中</td></tr>
+     <tr><td><span class="serial">20</span>新ブランドの市場調査</td><td>ノア・テリス</td><td class="decision hold">保留</td><td>0.10</td><td class="state">資料待</td></tr>
+    </tbody>
+    <tfoot><tr class="total"><td colspan="3">承認 12件 ／ 却下 4件 ／ 保留 4件</td><td>6.95</td><td>承認額計</td></tr></tfoot>
+   </table>
+   <div class="ledger-summary">
+    <p><strong>承認案件：完了5件・進行7件。</strong>保留は期末時点の社長判断として記録。</p>
+    <p>費用は申請時の総額（却下・保留を含む）。合計は承認案件のみ、専決分を除く。</p>
+   </div>
+  </section>
+ </div>
+
+ <footer class="colophon">
+  <span>資料：人事評価簿・稟議原簿・専決報告・社員の声受付簿 ／ 第25期末確定</span>
+  <span>承認は社長決裁、専決は役職者決裁。性格の札は期末時点の人物特性。</span>
+  <span class="page">QUARTER 25　·　04</span>
+ </footer>
+</main>
+
+<div class="underpaper"><span>数字に残る決裁と、台帳に残らない声。</span><span>H3-4 ／ 静的完成見本・人名、地名、数値は架空</span></div>
+
+<footer class="footer">
+ <span class="check" aria-hidden="true">✓</span>
+ <div class="footer-message">第25四半期の詳細実績です。<small>閲覧のみ。この頁での判断・入力はありません。</small></div>
+ <nav class="footer-right" aria-label="四半期リザルトの頁移動">
+  <span class="page-note">四半期報 ／ 4 / 4 頁・終面</span>
+  <button type="button" class="previous"><span aria-hidden="true">←</span>前の頁</button>
+  <button type="button" class="return">本社へ戻る<span aria-hidden="true">→</span></button>
+ </nav>
+</footer>
+</div>
+</body>
+</html>

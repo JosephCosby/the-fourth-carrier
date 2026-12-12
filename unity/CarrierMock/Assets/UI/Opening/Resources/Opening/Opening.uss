@@ -1,0 +1,738 @@
+.opening {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    background-color: var(--surface-night);
+    color: var(--text-indigo);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.opening__art,
+.opening__label {
+    position: absolute;
+}
+
+.opening__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+}
+
+.opening__scene {
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 388px;
+    overflow: hidden;
+}
+
+.opening__diagonal-band {
+    left: -84px;
+    top: 42px;
+    width: 1128px;
+    height: 270px;
+    rotate: -7deg;
+    background-color: var(--action-primary-active);
+}
+
+.opening__picture-frame {
+    left: 24px;
+    top: 20px;
+    width: 912px;
+    height: 368px;
+    overflow: hidden;
+    background-color: var(--surface-desk);
+    border-width: 3px;
+    border-color: var(--line-paper);
+}
+
+.opening__advance {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: var(--radius-none);
+}
+
+.opening__caption {
+    left: 40px;
+    top: 404px;
+    width: 896px;
+    height: 76px;
+    background-color: var(--surface-paper);
+    border-width: 1px;
+    border-color: var(--line);
+    border-radius: var(--radius-panel);
+}
+
+.opening__caption-line {
+    left: 20px;
+    width: 720px;
+    height: 26px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.opening__caption-line--first {
+    top: 10px;
+}
+
+.opening__caption-line--second {
+    top: 38px;
+}
+
+/* 何枚目か（右上・本文の 720px の右の空き） */
+.opening__page {
+    position: absolute;
+    right: var(--space-16);
+    top: var(--space-8);
+    font-size: var(--font-size-caption);
+    color: var(--text-muted);
+    -unity-text-align: middle-right;
+}
+
+/* 飛ばしたい人が指で押せる高さと読める字（20261202-5c23c528 の B13・高さ 40px・字 13px 以上なので本文の大きさ） */
+.opening__skip {
+    position: absolute;
+    left: 616px;
+    top: 488px;
+    width: 176px;
+    height: 40px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+    font-size: var(--font-size-body);
+    color: var(--text-strong);
+    background-color: var(--surface-paper);
+    border-width: 2px;
+    border-color: var(--line-ink);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+}
+
+.opening__next {
+    position: absolute;
+    left: 808px;
+    top: 488px;
+    width: 128px;
+    height: 40px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: var(--text-on-primary);
+    background-color: var(--action-primary);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 5px;
+    border-left-width: 2px;
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    border-radius: var(--radius-control);
+}
+
+.opening__city {
+    left: 0;
+    top: 0;
+    width: 906px;
+    height: 362px;
+    background-image: url("project://database/Assets/Art/Textures/h3-city.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.opening__city-shade {
+    left: 0;
+    top: 0;
+    width: 906px;
+    height: 362px;
+    background-color: var(--overlay-dark-45);
+}
+
+/* 地図の帯と左右の街の絵の境が縦の直線で継ぎ目に見えた（画面の掃き出し N6）。帯に紙の縁を付け、両側へ影の帯を広げて、街の上に置いた地図の紙に見せる（絵の継ぎ目を隠す絵は足さない） */
+.opening__market-map-shadow {
+    left: 154px;
+    top: 0;
+    width: 598px;
+    height: 362px;
+    background-color: var(--overlay-dark-35);
+}
+
+.opening__market-map {
+    left: 162px;
+    top: 0;
+    width: 582px;
+    height: 362px;
+    border-left-width: var(--border-state);
+    border-right-width: var(--border-state);
+    border-left-color: var(--line-stone);
+    border-right-color: var(--line-stone);
+    background-image: url("project://database/Assets/Art/Textures/h2-map3-base.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.opening__company-marker {
+    width: 18px;
+    height: 18px;
+    border-width: 2px;
+    border-color: var(--line-paper);
+    border-radius: var(--radius-circle);
+}
+
+.opening__company-marker--first {
+    left: 440px;
+    top: 91px;
+    background-color: var(--surface-band);
+}
+
+.opening__company-marker--second {
+    left: 593px;
+    top: 143px;
+    background-color: var(--data-neutral);
+}
+
+.opening__company-marker--third {
+    left: 483px;
+    top: 242px;
+    background-color: var(--surface-stone);
+}
+
+.opening__company-name {
+    height: 24px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: var(--text-indigo);
+    background-color: var(--overlay-light-90);
+    border-width: 1px;
+    border-color: var(--line-paper);
+    border-radius: var(--radius-tag);
+}
+
+.opening__rival-mark {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+}
+
+.opening__company-name-text {
+    left: 22px;
+    top: 0;
+    height: 24px;
+}
+
+.opening__company-name--first {
+    left: 464px;
+    top: 88px;
+    width: 151px;
+}
+
+.opening__company-name--second {
+    left: 617px;
+    top: 140px;
+    width: 135px;
+}
+
+.opening__company-name--third {
+    left: 507px;
+    top: 239px;
+    width: 167px;
+}
+
+.opening__atlas {
+    left: 0;
+    top: 0;
+    width: 864px;
+    height: 312px;
+    background-image: url("project://database/Assets/Art/Textures/h5-atlas.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.opening__atlas-shade {
+    left: 0;
+    top: 0;
+    width: 864px;
+    height: 312px;
+    background-color: var(--overlay-light-10);
+}
+
+.opening__rate-heading {
+    left: 536px;
+    top: 32px;
+    width: 286px;
+    height: 26px;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: var(--text-indigo);
+}
+
+.opening__rate-note {
+    left: 536px;
+    top: 58px;
+    width: 286px;
+    height: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.opening__rate-card {
+    left: 554px;
+    width: 248px;
+    height: 32px;
+    background-color: var(--overlay-light-90);
+    border-width: 1px;
+    border-color: var(--action-primary-edge);
+    border-radius: var(--radius-panel);
+}
+
+.opening__rate-card--first {
+    top: 92px;
+}
+
+.opening__rate-card--second {
+    top: 136px;
+}
+
+.opening__rate-card--third {
+    top: 180px;
+}
+
+.opening__rate-value {
+    left: 554px;
+    width: 248px;
+    height: 32px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: var(--text-muted);
+}
+
+.opening__rate-value--first {
+    top: 92px;
+}
+
+.opening__rate-value--second {
+    top: 136px;
+}
+
+.opening__rate-value--third {
+    top: 180px;
+}
+
+.opening__out-icon {
+    width: 44px;
+    height: 44px;
+    background-image: url("project://database/Assets/Art/Textures/h5-ico-out.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.opening__out-icon--mountain {
+    left: 166px;
+    top: 98px;
+}
+
+.opening__out-icon--island {
+    left: 410px;
+    top: 226px;
+}
+
+.opening__out-label {
+    width: 72px;
+    height: 20px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: var(--text-indigo);
+}
+
+.opening__out-label--mountain {
+    left: 152px;
+    top: 140px;
+}
+
+.opening__out-label--island {
+    left: 396px;
+    top: 266px;
+}
+
+.opening__paper {
+    left: 12px;
+    top: 12px;
+    width: 888px;
+    height: 344px;
+    background-image: url("project://database/Assets/Art/Textures/h3-paper.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.opening__masthead-title {
+    left: 36px;
+    top: 12px;
+    width: 840px;
+    height: 37px;
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: var(--text-strong);
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-color: var(--line-ink-dark);
+}
+
+.opening__paper-date {
+    left: 24px;
+    top: 56px;
+    width: 840px;
+    height: 18px;
+    font-size: 12px;
+    color: var(--text-strong);
+    -unity-text-align: middle-left;
+}
+
+.opening__paper-headline {
+    left: 24px;
+    top: 80px;
+    width: 840px;
+    height: 28px;
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: var(--text-strong);
+}
+
+.opening__paper-deck {
+    left: 24px;
+    top: 116px;
+    width: 840px;
+    height: 40px;
+    font-size: 14px;
+    color: var(--text-strong);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.opening__paper-column {
+    width: 408px;
+    font-size: 14px;
+    color: var(--text-strong);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.opening__paper-column--first {
+    left: 24px;
+    top: 198px;
+    height: 105px;
+}
+
+.opening__paper-column--third {
+    left: 456px;
+    top: 226px;
+    height: 63px;
+}
+
+.opening__auction-tag-label {
+    left: 456px;
+    top: 198px;
+    width: 408px;
+    height: 20px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: var(--text-strong);
+    -unity-text-align: middle-left;
+}
+
+.opening__paper-column-heading {
+    top: 166px;
+    width: 408px;
+    height: 27px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: var(--text-strong);
+    -unity-text-align: middle-left;
+    border-bottom-width: 1px;
+    border-color: var(--line-stone);
+}
+
+.opening__paper-column-heading--left { left: 24px; }
+.opening__paper-column-heading--right { left: 456px; }
+
+.opening__skip:hover { background-color: var(--surface-cool); }
+.opening__next:hover { background-color: var(--action-primary-hover); }
+
+.opening__skip:active,
+.opening__next:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+.opening__skip:active { background-color: var(--surface-cool); }
+.opening__next:active { background-color: var(--action-primary-active); }
+
+.opening__asakura-ground {
+    left: 0;
+    top: 0;
+    width: 864px;
+    height: 312px;
+    background-color: var(--surface-rule);
+}
+
+.opening__asakura-bust {
+    left: 92px;
+    top: 26px;
+    width: 280px;
+    height: 270px;
+    background-image: url("project://database/Assets/Art/Textures/board-bust-asakura.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.opening__tower {
+    width: 112px;
+    height: 148px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.opening__tower--q0 {
+    background-image: url("project://database/Assets/Art/Textures/h2-tower-q0.png");
+}
+
+.opening__asakura-tower {
+    left: 608px;
+    top: 92px;
+    width: 172px;
+    height: 188px;
+}
+
+.opening__asakura-name {
+    left: 390px;
+    top: 86px;
+    width: 180px;
+    height: 34px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: var(--text-indigo);
+}
+
+.opening__asakura-role {
+    left: 390px;
+    top: 122px;
+    width: 190px;
+    height: 24px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.opening__asakura-note {
+    left: 390px;
+    top: 168px;
+    width: 352px;
+    height: 52px;
+    font-size: 16px;
+    color: var(--text-indigo);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.opening__growth-heading {
+    left: 42px;
+    top: 18px;
+    width: 470px;
+    height: 30px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.opening__growth-bust {
+    left: 252px;
+    top: 58px;
+    width: 170px;
+    height: 220px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.opening__growth-bust--mizuno {
+    left: 442px;
+}
+
+.opening__bust--asakura {
+    background-image: url("project://database/Assets/Art/Textures/board-bust-asakura.png");
+}
+
+.opening__bust--enomoto {
+    background-image: url("project://database/Assets/Art/Textures/board-bust-enomoto.png");
+}
+
+.opening__bust--mizuno {
+    background-image: url("project://database/Assets/Art/Textures/board-bust-mizuno.png");
+}
+
+.opening__growth-name {
+    top: 282px;
+    width: 170px;
+    height: 22px;
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.opening__growth-name--enomoto {
+    left: 252px;
+}
+
+.opening__growth-name--mizuno {
+    left: 442px;
+}
+
+.opening__desk {
+    left: 0;
+    top: 0;
+    width: 906px;
+    height: 312px;
+    background-image: url("project://database/Assets/Art/Textures/h13-desk.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* 申請書を中央に縦長で置き、社長を左・取締役 2 人を右に並べる（#2 スレッド 6c18bf1b） */
+.opening__founder {
+    top: 70px;
+    width: 120px;
+    height: 120px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.opening__founder--asakura {
+    left: 110px;
+}
+
+.opening__founder--enomoto {
+    left: 590px;
+}
+
+.opening__founder--mizuno {
+    left: 716px;
+}
+
+.opening__founder-name {
+    top: 192px;
+    width: 120px;
+    height: 20px;
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.opening__founder-name--asakura {
+    left: 110px;
+}
+
+.opening__founder-name--enomoto {
+    left: 590px;
+}
+
+.opening__founder-name--mizuno {
+    left: 716px;
+}
+
+.opening__founding-paper {
+    left: 302px;
+    top: 10px;
+    width: 250px;
+    height: 292px;
+    background-color: var(--surface-paper);
+    border-width: 1px;
+    border-color: var(--action-primary-edge);
+    rotate: -1deg;
+}
+
+.opening__founding-paper-title {
+    left: 0;
+    top: 14px;
+    width: 250px;
+    height: 22px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.opening__founding-paper-row {
+    left: 16px;
+    width: 218px;
+    height: 34px;
+    border-top-width: 1px;
+    border-color: var(--line);
+}
+
+.opening__founding-paper-members-row {
+    height: 62px;
+    border-bottom-width: 1px;
+}
+
+.opening__founding-paper-label {
+    left: 0;
+    top: 8px;
+    width: 98px;
+    height: 18px;
+    font-size: 12px;
+    color: var(--text-muted);
+    -unity-text-align: middle-left;
+}
+
+.opening__founding-paper-value {
+    left: 98px;
+    top: 8px;
+    width: 120px;
+    height: 18px;
+    font-size: 12px;
+    -unity-text-align: middle-left;
+}
+
+.opening__founding-paper-name {
+    top: 4px;
+    height: 26px;
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.opening__founding-paper-members {
+    height: 54px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.opening__president-seal {
+    left: 160px;
+    top: 200px;
+    width: 72px;
+    height: 72px;
+    background-image: url("project://database/Assets/Art/Textures/h1-president-seal.png");
+    -unity-background-scale-mode: scale-to-fit;
+}

@@ -1,0 +1,109 @@
+/* 序章の場面の間（年度の札・会社の年表の札・飛ばす）。見た目（角丸・枠・色）は共通部品（Common/Parts.uss）だけで決め、ここには位置と幅だけを書く。
+   机の紙・判子・秘書の箱は本編の机（HqProposalView）をそのまま使う。 */
+.prologue {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+.prologue__desk {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+.prologue__interlude {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-ink);
+}
+.prologue__top {
+    position: absolute;
+    left: var(--space-12);
+    right: var(--space-16);
+    top: var(--space-8);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+/* 年度の札は帯の左上の字（練習の結果・← 新聞を読み直す）の右に置く。左に置くと字を覆う（PrologueCheck の字の検査） */
+.prologue__year-tag {
+    margin-left: 120px;
+}
+.prologue__card {
+    width: 360px;
+}
+/* 年表の札の値（「3 人」など）は折り返さず字の幅のまま置く。縮むと 2 行に割れて下の行に重なる（PrologueCheck の字の検査） */
+.prologue__card .parts-row__value {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.prologue__year {
+    margin-bottom: var(--space-4);
+    font-size: var(--font-size-heading);
+}
+.prologue__note {
+    margin-top: var(--space-12);
+}
+.prologue__go {
+    margin-top: var(--space-16);
+    align-self: flex-end;
+}
+/* 指で押せる高さと読める字（20261202-5c23c528 の B13）。場面 6 の会議の見出し（top 47px）に重ならない 36px を上端から */
+.prologue__skip {
+    margin-left: auto;
+    margin-top: var(--space-0);
+    min-height: 36px;
+    height: 36px;
+    font-size: var(--font-size-body);
+}
+/* 飛ばす確認の窓の本文（design-v3 の P・440px）と、下の二つの操作（S・外幅 176） */
+.prologue__skip-copy {
+    width: 440px;
+}
+.prologue__skip-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: var(--space-16);
+}
+.prologue__skip-actions .parts-button {
+    min-width: 176px;
+    margin-left: var(--space-8);
+}
+/* 押印の理由の一言（design-v3 の E・240px・14px）。序章だけ本編の箱（220px・13px）より広くし、右端が読む紙の枠（x 946）を越えない位置へ寄せる */
+.prologue .hq__table-stamp-reason {
+    left: 694px;
+    width: 250px;
+    height: 23px;
+}
+.prologue .hq__table-stamp-reason-line {
+    width: 240px;
+    height: 23px;
+    font-size: 14px;
+}
+/* 案内の箱の顔。場面 1〜3 の話し手は固定の朝倉（序章は対局の名簿が決まる前・review5-desk #17）。秘書の箱は本編の顔のまま */
+.prologue .hq__table-secretary-portrait.prologue__speaker--asakura {
+    background-image: url("project://database/Assets/Art/Textures/board-portrait-asakura.png");
+}
+/* 断りの一言（board__band-notice）は、帯の社長の欄（x 0〜480）の右（x 560）へ出す */
+.prologue .board__band-notice {
+    left: 560px;
+}
+/* 関連書類の紙（机の右の欄）の下端を下の帯（画面 y 492）の上で止める。紙の top は 196 で、机は画面 y 80 から組まれるので紙は 276〜490 に入る */
+.prologue .hq__right-reference {
+    height: 214px;
+}
+.prologue .hq__right-reference-scroll {
+    height: 152px;
+}
+/* 序章の帯は本社・全国地図の段（44px）だけ。帯の既定の 80px の残りは中身が無く、クリーム色の空の帯になっていた（BuildPrologue は第二段を組まない） */
+.prologue .ah {
+    height: 44px;
+}

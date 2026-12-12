@@ -1,0 +1,630 @@
+.title {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    background-color: var(--surface-ground);
+    color: var(--text-body);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.title__abs {
+    position: absolute;
+}
+
+/* 根拠: 発注書（左 0〜320 に暗い板・藍 #29485A 系・不透明） */
+.title__board {
+    left: 0;
+    top: 0;
+    width: 320px;
+    height: 540px;
+    background-color: var(--surface-band-indigo);
+}
+
+/* 根拠: 発注書（右 320〜960 が場面の窓・overflow: hidden）。暗転はこの窓の中だけに掛ける */
+.title__window {
+    left: 320px;
+    top: 0;
+    width: 640px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-night);
+}
+
+/* 根拠: 発注書（場面は窓いっぱい・はみ出しは窓で隠す） */
+.title__scene {
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 540px;
+    overflow: hidden;
+}
+
+/* 根拠: 虎の巻 title-screen.md 問3（背景がゆっくり動く）・title-screen-frames.md Project Highrise（街のビル群が全面）。窓より 54px 高く置く（動きの幅の分） */
+.title__city {
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 594px;
+    background-image: url("project://database/Assets/Art/Textures/h3-city.png");
+    background-size: cover;
+    background-position: center;
+}
+
+/* 根拠: 発注書（本社ビルを屋上と 1〜6 階で積む・高さ 24＋6×104＝648px） */
+.title__stack {
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 648px;
+}
+
+/* 根拠: 社内の画面の屋上（Office.uss の .office__roof・24px・100% 100%）と同じ絵の大きさ。絵の一部が透けるので後ろの街が見える */
+.title__roof {
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 24px;
+    background-image: url("project://database/Assets/Art/Textures/office-roof.png");
+    background-size: 100% 100%;
+}
+
+/* 根拠: 社内の画面の階（Office.uss の .office__people・1080×104 の絵）と同じ大きさ。窓の 640px に合わせて左から切る */
+.title__floor {
+    left: 0;
+    width: 640px;
+    height: 104px;
+    background-size: 1080px 104px;
+    background-position-x: 0px;
+    background-repeat: no-repeat;
+}
+
+/* 根拠: 発注書（6 階が一番上・1 階が一番下）。屋上の下に 1 階ずつ 104px */
+.title__floor--1 { top: 544px; background-image: url("project://database/Assets/Art/Textures/office-floor-1-people.png"); }
+.title__floor--2 { top: 440px; background-image: url("project://database/Assets/Art/Textures/office-floor-2-people.png"); }
+.title__floor--3 { top: 336px; background-image: url("project://database/Assets/Art/Textures/office-floor-3-people.png"); }
+.title__floor--4 { top: 232px; background-image: url("project://database/Assets/Art/Textures/office-floor-4-people.png"); }
+.title__floor--5 { top: 128px; background-image: url("project://database/Assets/Art/Textures/office-floor-5-people.png"); }
+.title__floor--6 { top: 24px; background-image: url("project://database/Assets/Art/Textures/office-floor-6-people.png"); }
+
+/* 根拠: docs/showcase/ui-policy.md 原則 5（場所に入るのは寄る・同じ絵が大きくなる動き）。寄る動きの親（C# で動かす） */
+.title__map {
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 540px;
+}
+
+/* 根拠: 社内の地図の絵（Map.uss の .map__art・cover で合わせる） */
+.title__map-layer {
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 540px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 根拠: 発注書（全国地図は base の上に deco） */
+.title__map-base { background-image: url("project://database/Assets/Art/Textures/h2-map3-base.png"); }
+.title__map-deco { background-image: url("project://database/Assets/Art/Textures/h2-map3-deco.png"); }
+
+/* 会議の部屋の止め絵が描けるまでの絵（Meeting.uss の .meeting-room-3d・16:9）。置き方は .title__room-still */
+.title__meeting {
+    background-image: url("project://database/Assets/Art/Textures/meeting-room-3d.png");
+    background-size: cover;
+    background-position: center;
+}
+
+/* 本社の 3D の部屋を実行中に描いた止め絵（16:9）を窓に cover で合わせる。絵は C# が入れる */
+.title__room-still {
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 540px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 外の場面（携帯ショップ・鉄塔）の止め絵の置き方は .title__room-still と同じ。20261126-be165178 */
+.title__outdoor {
+    overflow: hidden;
+}
+
+/* 鉄塔の電波の輪（楕円の枠）。大きさ・位置・薄さは C# が動かす。色は根拠: なし（muse の参考の絵の水色） */
+.title__ring {
+    border-width: var(--border-state);
+    border-color: var(--p-indigo-4);
+    border-top-left-radius: var(--radius-circle);
+    border-top-right-radius: var(--radius-circle);
+    border-bottom-left-radius: var(--radius-circle);
+    border-bottom-right-radius: var(--radius-circle);
+}
+
+/* ショップの看板の社名。置き場は C# が帯の中央に置き、字の中心を合わせる */
+/* 夜の社長室（同じ答え）。部屋の絵を藍で暗くする */
+.title__room-night {
+    -unity-background-image-tint-color: var(--p-indigo-3);
+}
+
+/* 根拠: docs/showcase/ui-policy.md 原則 5（別の系統へは暗転で移る）。不透明度は C# で動かす */
+.title__scrim {
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 540px;
+    background-color: var(--surface-night);
+}
+
+.title__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    white-space: nowrap;
+}
+
+/* 根拠: design-short-end.md §1（16 期）・短縮モードの題「上場準備の4年」（発注書）。題字の下に小さく 1 行。色は実装の判断 */
+.title__mode-name {
+    left: 28px;
+    top: 188px;
+    width: 264px;
+    height: 20px;
+    font-size: 13px;
+    -unity-text-align: upper-left;
+    color: var(--text-inverse);
+}
+
+/* 根拠: 実装の判断（左の板の縦の並び）。続きから・ロードが無い版でも空きを作らないよう、上から詰める */
+.title__menu {
+    position: absolute;
+    left: 28px;
+    top: 232px;
+    width: 264px;
+    flex-direction: column;
+}
+
+/* 根拠: 発注書（製品版だけ・保存の行は続きからの下）。字の大きさと色は実装の判断 */
+/* 根拠: 今の副ボタンの見た目（角丸 8px・下縁 5px）のまま。幅 264px は板の内側（左右 28px の余白） */
+.title__btn {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+    width: 264px;
+    border-width: var(--border-state);
+    border-bottom-width: 5px;
+    border-radius: var(--radius-control);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+/* 根拠: 実装の判断（縦の並びの 1 段）。絶対配置を外し、段の間は 8px。.title__abs と .title__btn より後に書いて上書きする */
+.title__menu-item {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+/* 根拠: 発注書（主ボタン「新しく始める」は金・今の主ボタンの見た目） */
+.title__btn--main {
+    height: 52px;
+    padding-bottom: 0;
+    font-size: 20px;
+    color: var(--text-on-primary);
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+}
+
+/* 根拠: 発注書（副の文字ボタン）。続きから・ロードは副の見た目（藍の縁） */
+.title__btn--sub {
+    height: 40px;
+    font-size: 16px;
+    color: var(--text-strong);
+    background-color: var(--surface-paper);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+}
+
+.title__btn--main:hover { background-color: var(--action-primary-hover); }
+.title__btn--main:active { background-color: var(--action-primary-active); }
+
+/* 根拠: 発注書（作品情報・設定は今の副ボタンの見た目のまま、左の板の中に縦に並べる） */
+.title__settings-open {
+    height: 40px;
+    font-size: 16px;
+    color: var(--text-strong);
+    background-color: var(--surface-paper);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+}
+
+.title__btn--sub:hover,
+.title__settings-open:hover,
+.title__info-open:hover {
+    background-color: var(--surface-cool);
+}
+
+.title__btn--main:active,
+.title__btn--sub:active,
+.title__settings-open:active,
+.title__info-open:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+.title__btn--sub:active,
+.title__settings-open:active,
+.title__info-open:active {
+    background-color: var(--surface-cool);
+}
+
+.title__settings-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: var(--overlay-dark-60);
+}
+
+.title__settings-paper {
+    position: absolute;
+    left: 220px;
+    top: 125px;
+    width: 520px;
+    height: 290px;
+    background-color: var(--surface-paper);
+    border-width: var(--border-state);
+    border-color: var(--line-green);
+    border-radius: var(--radius-panel);
+}
+
+.title__settings-heading {
+    left: 32px;
+    top: 20px;
+    width: 456px;
+    height: 32px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: var(--text-body);
+}
+
+.title__settings-label {
+    left: 32px;
+    top: 64px;
+    width: 456px;
+    height: 20px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: var(--text-body);
+}
+
+.title__settings-choice {
+    position: absolute;
+    left: 32px;
+    width: 456px;
+    height: 72px;
+    background-color: var(--surface-desk);
+    border-width: var(--border-state);
+    border-bottom-width: 5px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+}
+
+.title__settings-radio {
+    left: 16px;
+    top: 10px;
+    width: 400px;
+    height: 24px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: var(--text-body);
+}
+
+/* 丸と字の縦の中心を揃え、間を空ける（丸が字より上にくっついて見えると言われた） */
+.title__settings-radio .unity-base-field__input {
+    align-items: center;
+}
+
+/* 中心を揃えても字の形が下に寄るぶん、字を上げる（ビルド 311 で丸が約 4px 上。丸を下げると 24px の枠で下が切れた・313） */
+.title__settings-radio .unity-base-field__input > Label {
+    margin-left: 6px;
+    translate: 0 -4px;
+}
+
+.title__settings-sample {
+    left: 48px;
+    top: 40px;
+    width: 240px;
+    height: 18px;
+    font-size: 14px;
+    color: var(--text-body);
+}
+
+/* 根拠: なし（開発用）。左の板の縦の並びの中（設定の次）。幅 120px は見本の一覧の字の長さに合わせた実装の判断 */
+.title__gallery {
+    width: 120px;
+    height: 24px;
+    font-size: 13px;
+    -unity-font-style: normal;
+    color: var(--text-body);
+    background-color: var(--surface-desk);
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+}
+
+/* 根拠: fullgame-flow.md 表 86 行（タイトルの「ロード」「作品情報」）。紙の幕は共通の Scrim、× は共通の PaperClose（ui-policy.md 原則 3・8）。押せる物は藍の縁（play-intent.md） */
+/* 根拠: fullgame-flow.md 表 86 行（作品情報）。文字の大きさは副ボタンと同じ 16px（実装の判断） */
+.title__info-open {
+    height: 40px;
+    font-size: 16px;
+    color: var(--text-strong);
+    background-color: var(--surface-paper);
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+}
+
+.title__paper-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+}
+
+.title__paper {
+    position: absolute;
+    background-color: var(--surface-paper);
+    border-width: var(--border-state);
+    border-color: var(--line-green);
+    border-radius: var(--radius-paper);
+}
+
+.title__paper-heading {
+    left: 28px;
+    top: 22px;
+    width: 300px;
+    height: 32px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: var(--text-body);
+}
+
+.title__paper-rule {
+    left: 24px;
+    right: 24px;
+    top: 66px;
+    height: 1px;
+    background-color: var(--data-neutral);
+}
+
+/* 作品情報は共通の窓（Parts.MakeWindow）。高さを決めて中をスクロールし、素材はライセンスの札ごとに作品名・作者と使い道・出典を並べる */
+.title__info-window { height: 500px; }
+.title__info-scroll { flex-grow: 1; }
+.title__info-name {
+    font-size: 28px;
+    -unity-font-style: bold;
+    color: var(--color-ink);
+    margin-bottom: var(--space-8);
+}
+.title__info-section {
+    margin-top: var(--space-16);
+    margin-bottom: var(--space-4);
+    font-size: var(--font-size-section);
+    -unity-font-style: bold;
+    color: var(--color-ink);
+}
+.title__info-role { margin-top: var(--space-16); padding-bottom: var(--space-4); border-bottom-width: 1px; border-color: var(--color-line); font-size: var(--font-size-body); -unity-font-style: bold; color: var(--color-green); }
+.title__info-credit { margin-top: var(--space-8); margin-left: var(--space-8); }
+
+/* 根拠: なし（開発用の切り替え・出荷の既定はオフ）。紙の高さを変えると背後の「ロード」が紙の下端から覗くので、見出しの右（× の左）に控えめな字で置く */
+.title__settings-debug {
+    left: 300px;
+    top: 18px;
+    width: 170px;
+    height: 22px;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 12px;
+    -unity-font-style: normal;
+    -unity-text-align: middle-left;
+    color: var(--text-muted);
+    background-color: var(--surface-desk);
+    border-width: var(--border-state);
+    border-bottom-width: 5px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+}
+
+.title__settings-choice:hover,
+.title__gallery:hover {
+    background-color: var(--surface-sheet);
+}
+
+.title__settings-choice:active,
+.title__gallery:active {
+    background-color: var(--surface-binder);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+/* 根拠: なし（開発用の札・Common/ScreenTag.cs）。右下に薄く置く。押せない（pickingMode は C# で Ignore） */
+.screen-tag {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    height: 20px;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    color: var(--text-inverse);
+    background-color: var(--overlay-dark-80);
+    border-radius: 3px;
+    white-space: nowrap;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* ゲームの中の設定（帯の社章から）。言葉の選択の下に「困ったとき」の 2 つのボタンを置くぶん紙を伸ばす（k45・k47） */
+.title__settings-paper--game {
+    top: 70px;
+    height: 400px;
+}
+
+.title__settings-label--rescue {
+    top: 286px;
+}
+
+/* 立て直し（左端）と、続きが消えるタイトルへ（右端）は離す（20261202-5c23c528 の B32・間 56px）。タイトルへは 2 回押しの確かめ */
+.title__settings-rescue {
+    position: absolute;
+    top: 314px;
+    width: 200px;
+    height: 44px;
+}
+
+.title__settings-rescue--rebuild {
+    left: 32px;
+}
+
+.title__settings-rescue--title {
+    left: 288px;
+}
+
+.title__settings-rescue-note {
+    left: 32px;
+    top: 366px;
+    width: 456px;
+    height: 20px;
+    font-size: 14px;
+    color: var(--text-body);
+}
+
+/* 題字のロゴ（F3 深緑が既定・F1 マゼンタは .theme--f1 の下）。絵は ArtSource/logo-sheet.html を export-sheet.py logo で書き出した 528×296 を半分で敷く（タスク 20261118-e9a855f9） */
+.title__logo {
+    position: absolute;
+    left: 28px;
+    top: 36px;
+    width: 264px;
+    height: 148px;
+    background-image: url("project://database/Assets/Art/Textures/title-logo-f3.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+.theme--f1 .title__logo { background-image: url("project://database/Assets/Art/Textures/title-logo-f1.png"); }
+/* 日本語以外は英語の題字（同じ形・同じ 2 色・20261201-775b866f） */
+.lang--other .title__logo { background-image: url("project://database/Assets/Art/Textures/title-logo-f3-en.png"); }
+.theme--f1.lang--other .title__logo { background-image: url("project://database/Assets/Art/Textures/title-logo-f1-en.png"); }
+.lang--zh-tw .title__logo { background-image: url("project://database/Assets/Art/Textures/title-logo-f3-zh.png"); }
+.theme--f1.lang--zh-tw .title__logo { background-image: url("project://database/Assets/Art/Textures/title-logo-f1-zh.png"); }
+
+/* 設定の紙の「ロゴと配色」（言葉の選択の下・2 つを横に並べる）。紙を 76px 伸ばし、ゲームの中の紙は「困ったとき」を同じだけ下げる */
+.title__settings-label--theme { top: 240px; }
+.title__settings-choice--theme { top: 264px; width: 220px; height: 44px; }
+/* 札の中（枠を除いて 37px）の縦の中央に丸と字を置く。言葉の 2 択と同じ top だと下に寄った */
+.title__settings-choice--theme .title__settings-radio { top: 5px; }
+.title__settings-choice--magenta { left: 32px; }
+.title__settings-choice--green { left: 268px; }
+/* 配色の色票（F1 は炭とマゼンタ・F3 は深緑と金。タイトルの板と主ボタンの色） */
+.title__settings-swatch { position: absolute; right: var(--space-12); top: var(--space-12); flex-direction: row; border-width: var(--border-thin); border-color: var(--line-ink); }
+.title__settings-swatch-chip { width: var(--space-16); height: var(--space-12); }
+.title__settings-swatch-chip--f1-base { background-color: var(--surface-night); }
+.title__settings-swatch-chip--f1-accent { background-color: var(--p-magenta-3); }
+.title__settings-swatch-chip--f3-base { background-color: var(--p-green-1); }
+.title__settings-swatch-chip--f3-accent { background-color: var(--p-ochre-1); }
+/* 音の行を足した分、言葉の 2 択を 72→62px に詰め、紙を伸ばす。ゲームの中の紙は上下の余白を 20px 取る（9px では窓が画面いっぱいに見えた） */
+.title__settings-paper { top: 78px; height: 384px; }
+.title__settings-paper--game { top: 20px; height: 500px; }
+.title__settings-label--rescue { top: 384px; }
+.title__settings-rescue { top: 412px; }
+.title__settings-rescue-note { top: 464px; }
+.title__settings-choice--friendly { top: 92px; height: 62px; }
+.title__settings-choice--formal { top: 162px; height: 62px; }
+.title__settings-choice--friendly .title__settings-radio,
+.title__settings-choice--formal .title__settings-radio { top: 8px; }
+.title__settings-choice--friendly .title__settings-sample,
+.title__settings-choice--formal .title__settings-sample { top: 32px; }
+
+/* 音の 1 行（音・音量の −／数／＋・音あり／消音・BGM の入／切）。押せる物は --touch-min の 44px */
+.title__settings-sound-label { left: 32px; top: 324px; width: 24px; height: 44px; font-size: 16px; -unity-font-style: bold; -unity-text-align: middle-left; color: var(--text-body); }
+.title__settings-sound-step { position: absolute; top: 324px; width: 44px; height: 44px; padding: 0; }
+.title__settings-sound-step--down { left: 60px; }
+.title__settings-sound-value { left: 104px; top: 324px; width: 44px; height: 44px; font-size: 16px; -unity-font-style: bold; -unity-text-align: middle-center; color: var(--text-body); }
+.title__settings-sound-step--up { left: 148px; }
+.title__settings-sound-pick { position: absolute; top: 324px; height: 44px; padding: 0; }
+.title__settings-sound-se { left: 208px; top: 324px; width: 32px; height: 44px; font-size: var(--font-size-section); -unity-font-style: bold; -unity-text-align: middle-left; color: var(--text-body); }
+.title__settings-sound-pick--mute-a { left: 240px; width: 44px; }
+.title__settings-sound-pick--mute-b { left: 288px; width: 44px; }
+.title__settings-sound-music { left: 348px; top: 324px; width: 40px; height: 44px; font-size: 16px; -unity-font-style: bold; -unity-text-align: middle-left; color: var(--text-body); }
+.title__settings-sound-pick--music-a { left: 392px; width: 44px; }
+.title__settings-sound-pick--music-b { left: 440px; width: 44px; }
+
+/* F1（炭とマゼンタ）のタイトル: 板は炭、主ボタンはマゼンタに白字、副ボタンの縁と字は炭（ユーザーに見せた配色の案 https://claude.ai/artifact/2ouy8rUrLJ9aeDDcqtZtie の値） */
+.theme--f1 .title__board { background-color: var(--surface-night); }
+.theme--f1 .title__btn--main { color: var(--text-on-primary); background-color: var(--action-primary); border-color: var(--action-primary-edge); border-bottom-color: var(--action-primary-border); }
+.theme--f1 .title__btn--main:hover { background-color: var(--action-primary-hover); }
+.theme--f1 .title__btn--main:active { background-color: var(--action-primary-active); }
+.theme--f1 .title__btn--sub,
+.theme--f1 .title__settings-open,
+.theme--f1 .title__info-open { color: var(--text-strong); border-color: var(--line-green); border-bottom-color: var(--line-ink-dark); }
+
+/* 言語の一覧（20261201-d623f9db）。紙は設定の紙と同じ見た目。23 言語を 4 列で並べる */
+.title__lang-paper {
+    position: absolute;
+    left: 120px;
+    top: 60px;
+    width: 720px;
+    height: 420px;
+    background-color: var(--surface-paper);
+    border-width: var(--border-state);
+    border-color: var(--line-green);
+    border-radius: var(--radius-panel);
+}
+
+.title__lang-heading {
+    left: 32px;
+    top: 24px;
+    width: 600px;
+    height: 32px;
+    font-size: var(--font-size-display);
+    -unity-font-style: bold;
+}
+
+.title__lang-grid {
+    position: absolute;
+    left: 28px;
+    top: 76px;
+    width: 664px;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.title__lang-pick {
+    width: 158px;
+    height: 40px;
+    margin: var(--space-4);
+    font-size: var(--font-size-section);
+}
+
+/* unityroom 版の「困ったとき」に目安箱を足して 3 つ並べる（20261201-68b336e4）。紙の中の幅 456px を 146px ×3 と間 9px で割る */
+.title__settings-paper--feedback .title__settings-rescue { width: 146px; }
+.title__settings-paper--feedback .title__settings-rescue--title { left: 187px; }
+.title__settings-paper--feedback .title__settings-rescue--feedback { left: 342px; }
+/* 日本語以外（通常版）は 3 つに収まらない（独語などで 110px 超）ので、目安箱を「困ったとき」の見出しの右に置き、立て直し・タイトルへの段を 16px 下げる */
+.title__settings-paper--feedback-wide .title__settings-rescue { top: 428px; }
+.title__settings-paper--feedback-wide .title__settings-rescue--feedback { left: 288px; top: 376px; }
+.title__settings-paper--feedback-wide .title__settings-rescue-note { top: 480px; }

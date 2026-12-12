@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Noto Sans JP', sans-serif"><title>中央証券取引所 — screen.svg</title><defs></defs><rect width="960" height="540" fill="#d4c9ac"/>
+<path d="M0 0H960V62H0Z" fill="#b7aa90"/>
+<path d="M0 19H960M0 51H960" stroke="#8c8272" stroke-width="2"/>
+<path d="M0 57H960V65H0Z" fill="#eee5cd"/>
+<path d="M0 91H960V353H0Z" fill="#e6ddc2"/>
+<g fill="#f5efd5" stroke="#9b9580" stroke-width="2"><path d="M24 99H184V338H24Z"/><path d="M778 99H935V338H778Z"/></g>
+<g stroke="#b6ad95" stroke-width="5"><path d="M104 100V336M856 100V336M24 209H184M778 209H935"/></g>
+<path d="M0 358H960V373H0Z" fill="#b3a489"/>
+<path d="M0 374H960V448H0Z" fill="#c6b99e"/>
+<path d="M0 448H960V540H0Z" fill="#888982"/>
+<path d="M0 506 303 448M960 512 676 448M480 448V540" stroke="#707971" stroke-width="1"/>
+<path d="M20 338 179 338 389 540 202 540Z" fill="#f8efd2" opacity=".18"/>
+<path d="M782 338 934 338 900 540 690 540Z" fill="#f8efd2" opacity=".15"/><path d="M368 420H595L615 519H346Z" fill="#777a73" opacity=".25"/>
+<path d="M399 393H559V491H399Z" fill="#b2a99a" stroke="#746c63" stroke-width="1.4"/>
+<path d="M399 393H416V491H399Z" fill="#cac2ae"/>
+<path d="M371 491H587L612 508H347Z" fill="#c6beab" stroke="#746c63"/>
+<path d="M347 508H612V515H347Z" fill="#8e8578"/>
+<path d="M91 48 873 49 874 424 89 423Z" fill="#615a52" opacity=".22"/>
+<path d="M81 39 879 40 880 416 80 415Z" fill="#454744" stroke="#5e594f" stroke-width="2"/>
+<path d="M86 44H874" stroke="#898376" stroke-width="2"/>
+<g transform="translate(103 62) scale(.47)"><rect width="1600" height="900" fill="#b9534f"/>
+<path d="M0 0H1600V175C1250 112 1170 670 740 791S220 860 0 900Z" fill="#c46a5e"/>
+<path d="M0 785C630 930 1295 660 1600 180V900H0Z" fill="#ce8470"/>
+<path d="M1600 0H1360C1210 250 1190 477 970 631C1280 565 1470 300 1600 228Z" fill="#a94647" opacity=".65"/>
+<g transform="translate(55 40) scale(0.3)" color="#f4efdc"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"><path d="M200 62 A138 138 0 0 1 338 200 M200 338 A138 138 0 0 1 62 200"/><path d="M200 106 294 200 200 294 106 200Z"/><circle cx="200" cy="200" r="29"/></g></g>
+<text x="1510" y="119" font-size="38" fill="#f4efdc" text-anchor="end" >中央証券取引所</text>
+<path d="M465 201H1180L1125 304H410Z" fill="#f4efdc"/>
+<text x="795" y="273" font-size="58" fill="#b9534f" text-anchor="middle" >祝 上 場</text>
+<g id="company-name"><text x="800" y="494" font-size="92" fill="#f4efdc" text-anchor="middle" font-weight="500">あけぼの通信</text></g>
+<path d="M550 557H1050" stroke="#e0a68d" stroke-width="2"/>
+<g id="ceremony-period"><text x="800" y="655" font-size="42" fill="#f4efdc" text-anchor="middle" >10年度 第4四半期</text></g><g stroke="#553c39" stroke-width="3" opacity=".65"><path d="M400 0V900"/><path d="M800 0V900"/><path d="M1200 0V900"/><path d="M0 225H1600"/><path d="M0 450H1600"/><path d="M0 675H1600"/></g></g>
+<path d="M102 61H856V485" fill="none" stroke="#242e2c" opacity=".35" transform="translate(0 0) scale(1 .826)"/>
+<path d="M87 410H873" stroke="#323a37" stroke-width="2"/></svg>

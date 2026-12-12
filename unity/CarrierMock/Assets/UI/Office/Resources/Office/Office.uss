@@ -1,0 +1,692 @@
+:root {
+    --office-ink: var(--text-strong);
+    --office-muted: var(--text-muted);
+    --office-paper: var(--surface-paper);
+    --office-line: var(--line-stone);
+    --office-gold: var(--action-primary);
+    --office-gold-strong: var(--action-primary-active);
+}
+
+.office__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.office {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    background-color: var(--surface-ground);
+    color: var(--office-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.office__serif {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.office__main {
+    width: 960px;
+    height: 412px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.office__btn {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-width: 1px;
+    border-color: var(--line-control);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-warn-soft);
+    color: var(--office-ink);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.office__flat {
+    border-width: 0;
+    border-radius: var(--radius-none);
+    background-color: transparent;
+}
+
+.office__press {
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    border-radius: var(--radius-control);
+}
+
+/* 拠点帯 */
+.office__bar-prev,
+.office__bar-next,
+.office__main-detail {
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    border-radius: var(--radius-control);
+}
+
+.office__bar-prev { left: 20px; top: 4px; width: 120px; height: 32px; }
+.office__bar-next { left: 416px; top: 4px; width: 80px; height: 32px; }
+.office__all-floors-host { position: absolute; left: 508px; top: 4px; width: 104px; height: 32px; }
+.office__all-floors { position: relative; width: 104px; height: 32px; }
+.office__all-floors-state { position: relative; width: 104px; height: 32px; color: var(--office-muted); font-size: 12px; -unity-text-align: middle-center; }
+.office__main-detail { left: 868px; top: 4px; width: 80px; height: 32px; }
+
+.office__plate {
+    position: absolute;
+    background-color: var(--overlay-dark-20);
+}
+
+.office__location-name {
+    position: absolute;
+    left: 148px;
+    top: 4px;
+    width: 260px;
+    height: 32px;
+    border-width: 0;
+    background-color: transparent;
+    color: var(--office-ink);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.office__head-count { position: absolute; left: 622px; top: 4px; width: 64px; height: 32px; font-size: 12px; }
+
+/* 断面図 */
+.office__section {
+    position: absolute;
+    left: 166px;
+    top: 44px;
+    width: 628px;
+    height: 364px;
+    overflow: hidden;
+    background-color: var(--surface-rule);
+}
+
+.office__roof {
+    position: absolute;
+    left: 0;
+    width: 628px;
+    height: 24px;
+    background-image: url("project://database/Assets/Art/Textures/office-roof.png");
+    background-size: 100% 100%;
+}
+
+.office__row { position: absolute; left: 0; width: 628px; height: 52px; }
+.office__row-wall { position: absolute; left: 0; top: 0; width: 628px; height: 52px; background-color: var(--surface-rule); }
+.office__bay {
+    left: 0;
+    top: 0;
+    width: 56px;
+    height: 52px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: var(--surface-binder);
+    color: var(--text-muted);
+    font-size: 14px;
+    -unity-text-align: upper-center;
+    padding-top: 1px;
+}
+.office__pillar { position: absolute; top: 0; width: 8px; height: 48px; background-color: var(--surface-stone); }
+.office__pillar--left { left: 56px; }
+.office__pillar--right { left: 620px; }
+.office__slab { position: absolute; left: 0; top: 48px; width: 628px; height: 4px; background-color: var(--surface-wood); }
+.office__room { left: 72px; top: 0; width: 540px; height: 52px; background-size: 100% 100%; }
+.office__room-card { background-color: transparent; }
+.office__floor-select { position: absolute; left: 70px; top: 0; width: 544px; height: 52px; }
+
+.office__room-empty--1 { background-image: url("project://database/Assets/Art/Textures/office-floor-1-empty.png"); }
+.office__room-empty--2 { background-image: url("project://database/Assets/Art/Textures/office-floor-2-empty.png"); }
+.office__room-empty--3 { background-image: url("project://database/Assets/Art/Textures/office-floor-3-empty.png"); }
+.office__room-empty--4 { background-image: url("project://database/Assets/Art/Textures/office-floor-4-empty.png"); }
+.office__room-empty--5 { background-image: url("project://database/Assets/Art/Textures/office-floor-5-empty.png"); }
+.office__room-empty--6 { background-image: url("project://database/Assets/Art/Textures/office-floor-6-empty.png"); }
+
+.office__floor-art--six { background-image: url("project://database/Assets/Art/Textures/office-floor-6.png"); }
+.office__floor-art--five { background-image: url("project://database/Assets/Art/Textures/office-floor-5.png"); }
+.office__floor-art--four { background-image: url("project://database/Assets/Art/Textures/office-floor-4.png"); }
+.office__floor-art--three { background-image: url("project://database/Assets/Art/Textures/office-floor-3.png"); }
+.office__floor-art--two { background-image: url("project://database/Assets/Art/Textures/office-floor-2.png"); }
+.office__floor-art--one { background-image: url("project://database/Assets/Art/Textures/office-floor-1.png"); }
+.office__floor-art--branch-high { background-image: url("project://database/Assets/Art/Textures/office-branch-high.png"); }
+.office__floor-art--branch-mid { background-image: url("project://database/Assets/Art/Textures/office-branch-mid.png"); }
+.office__floor-art--branch-low { background-image: url("project://database/Assets/Art/Textures/office-branch-low.png"); }
+
+.office__department {
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 56px;
+    height: 14px;
+    color: var(--text-muted);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+/* 印（Kenney・見本の emote_*）。床の上では印だけで、字は付けない */
+.office__emote {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+.office__emote-dots {
+    background-image: url("project://database/Assets/Art/Textures/emote_dots3.png");
+    -unity-background-image-tint-color: var(--surface-paper);
+}
+.office__emote-exclamation {
+    background-image: url("project://database/Assets/Art/Textures/emote_exclamation.png");
+}
+.office__emote-notepad {
+    background-image: url("project://database/Assets/Art/Textures/notepad.png");
+}
+
+.office__bay--crisis { -unity-text-align: upper-center; }
+
+.office__corner { position: absolute; width: 10px; height: 10px; border-color: var(--office-gold-strong); }
+.office__corner--tl { left: 0; top: 0; border-top-width: 2px; border-left-width: 2px; }
+.office__corner--tr { right: 0; top: 0; border-top-width: 2px; border-right-width: 2px; }
+.office__corner--bl { left: 0; bottom: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.office__corner--br { right: 0; bottom: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* 下の帯 */
+.office__footer {
+    height: 48px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: var(--surface-band);
+}
+.office__sample-note { position: absolute; right: 16px; top: 16px; }
+/* 詳細（見開き） */
+.office__detail { position: absolute; left: 20px; top: 44px; width: 920px; height: 364px; }
+.office__mini { position: absolute; left: 0; top: 0; width: 300px; height: 364px; background-color: var(--surface-rule); }
+.office__mini-floor { left: 12px; width: 276px; height: 27px; border-width: 0; border-radius: var(--radius-none); background-color: var(--surface-binder); background-size: 100% 100%; }
+.office__paper { position: absolute; left: 312px; top: 0; width: 608px; height: 364px; background-color: var(--office-paper); }
+/* 縁・角丸は .parts-window-frame。地は社内の紙のまま */
+.office__paper.parts-window-frame { background-color: var(--office-paper); }
+.office__tab { top: 12px; width: 76px; height: 32px; }
+.office__tab--0 { left: 324px; }
+.office__tab--1 { left: 404px; }
+.office__tab--2 { left: 484px; }
+.office__tab--sel { background-color: var(--action-primary-soft); border-color: var(--office-gold-strong); -unity-font-style: bold; }
+.office__body { position: absolute; left: 324px; top: 56px; width: 584px; height: 256px; overflow: hidden; }
+.office__ops { position: absolute; left: 324px; top: 312px; width: 584px; height: 40px; }
+
+.office__line { width: 584px; height: 18px; font-size: 12px; }
+.office__line--bold { -unity-font-style: bold; }
+.office__line--muted { color: var(--office-muted); }
+.office__spacer-6 { width: 584px; height: 6px; }
+
+.office__dept-top { position: relative; width: 584px; height: 18px; }
+.office__dept-drafting { position: absolute; left: 384px; top: 0; width: 200px; -unity-text-align: middle-right; }
+.office__dept-head { position: relative; width: 584px; height: 22px; }
+.office__dept-scroll { width: 584px; height: 218px; }
+.office__dept-cell { position: absolute; top: 0; height: 36px; font-size: 12px; -unity-text-align: middle-left; white-space: normal; }
+.office__dept-cell--head { height: 22px; font-size: 12px; -unity-font-style: bold; color: var(--office-muted); border-bottom-width: 1px; border-bottom-color: var(--line); }
+.office__dept-row { position: relative; align-self: stretch; height: 36px; border-left-width: 3px; border-left-color: transparent; border-bottom-width: 1px; border-bottom-color: var(--line-soft); }
+.office__dept-row--sel { background-color: var(--action-primary-soft); border-left-color: var(--office-gold); }
+.office__dept-more { align-self: stretch; height: 64px; padding-left: 52px; padding-top: 6px; background-color: var(--surface-paper); border-left-width: 3px; border-left-color: var(--office-gold); }
+.office__dept-more-line { height: 22px; font-size: 12px; }
+
+.office__voice-block {
+    position: relative;
+    width: 584px;
+    height: 78px;
+    padding-top: 2px;
+    border-color: var(--line);
+    background-color: var(--surface-paper);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    -unity-text-align: upper-left;
+}
+.office__voice-block--sel { background-color: var(--surface-sheet); border-left-width: 3px; border-left-color: var(--office-gold); }
+.office__voice-block-line { height: 18px; margin-left: 8px; font-size: 12px; }
+
+.office__person-row { position: relative; width: 584px; height: 26px; padding-left: 8px; -unity-text-align: middle-left; }
+.office__person-face { position: absolute; left: 0; top: 0; width: 80px; height: 80px; }
+.office__person-name { position: absolute; left: 96px; top: 0; width: 400px; height: 28px; font-size: 16px; }
+.office__person-line { position: absolute; left: 96px; width: 480px; height: 18px; font-size: 12px; }
+.office__person-line--role { top: 30px; color: var(--office-muted); }
+.office__person-line--quote { top: 52px; }
+.office__person-line--a { top: 72px; color: var(--office-muted); }
+.office__person-line--b { top: 90px; color: var(--office-muted); }
+
+.office__page-prev { left: 0; top: 6px; width: 64px; height: 28px; }
+.office__page-label { position: absolute; left: 64px; top: 6px; width: 96px; height: 28px; font-size: 12px; color: var(--office-muted); -unity-text-align: middle-center; }
+.office__page-next { left: 160px; top: 6px; width: 64px; height: 28px; }
+.office__ops-list { left: 0; top: 6px; width: 120px; height: 28px; }
+/* 支社の階の紙（床の絵が無い拠点で、階の名前だけを出す） */
+.office__popover {
+    position: absolute;
+    width: 280px;
+    padding-top: 14px;
+    padding-right: 12px;
+    padding-bottom: 14px;
+    padding-left: 12px;
+    border-width: 1px;
+    border-color: var(--line-control);
+    background-color: var(--office-paper);
+}
+.office__popover-stem { position: absolute; left: -17px; width: 16px; height: 1px; background-color: var(--surface-stone); }
+.office__popover-heading { position: absolute; left: 12px; top: 12px; width: 216px; height: 20px; font-size: 14px; -unity-font-style: bold; }
+
+.office__floor-popover { width: 312px; }
+.office__floor-popover-heading { width: 100px; }
+.office__floor-popover-department { position: absolute; left: 112px; top: 13px; width: 152px; height: 18px; font-size: 12px; color: var(--office-muted); -unity-text-align: middle-left; }
+
+/* 床（見本の #floor・#fz・#zoom・#nA/#nB・#lay） */
+.office__floor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 412px;
+}
+.office__strip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 640px;
+    height: 412px;
+    overflow: hidden;
+}
+.office__closer {
+    position: absolute;
+    left: 0;
+    top: 44px;
+    width: 640px;
+    height: 368px;
+}
+.office__band {
+    position: absolute;
+    left: 0;
+    width: 1080px;
+    height: 104px;
+    background-repeat: no-repeat;
+    background-size: 1080px 104px;
+    background-position-x: 0px;
+    background-position-y: 0px;
+}
+.office__band--above {
+    top: 50px;
+    opacity: 0.2;
+}
+.office__band--below {
+    top: 258px;
+    opacity: 0.2;
+}
+.office__zoom {
+    position: absolute;
+    left: 0px;
+    top: 154px;
+    width: 640px;
+    height: 104px;
+    overflow: hidden;
+    background-repeat: no-repeat;
+    background-size: 1080px 104px;
+    background-position-x: 0px;
+    background-position-y: 0px;
+}
+.office__lay {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 1080px;
+    height: 104px;
+}
+.office__people--1 { background-image: url("project://database/Assets/Art/Textures/office-floor-1-people.png"); }
+.office__people--2 { background-image: url("project://database/Assets/Art/Textures/office-floor-2-people.png"); }
+.office__people--3 { background-image: url("project://database/Assets/Art/Textures/office-floor-3-people.png"); }
+.office__people--4 { background-image: url("project://database/Assets/Art/Textures/office-floor-4-people.png"); }
+.office__people--5 { background-image: url("project://database/Assets/Art/Textures/office-floor-5-people.png"); }
+.office__people--6 { background-image: url("project://database/Assets/Art/Textures/office-floor-6-people.png"); }
+.office__floor-tag {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    width: 52px;
+    height: 22px;
+    border-width: 1px;
+    border-color: var(--line-control);
+    background-color: var(--surface-paper);
+    color: var(--office-ink);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-tag);
+}
+
+/* 光（見本の放射グラデーションの代わりに、透明度の違う丸を重ねる） */
+.office__glow {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 96px;
+    height: 96px;
+}
+.office__glow-disc {
+    position: absolute;
+}
+.office__glow-disc--outer {
+    left: 0px;
+    top: 0px;
+    width: 96px;
+    height: 96px;
+    border-radius: var(--radius-circle);
+    background-color: var(--overlay-light-10);
+}
+.office__glow-disc--middle {
+    left: 12px;
+    top: 12px;
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-circle);
+    background-color: var(--overlay-light-20);
+}
+.office__glow-disc--core {
+    left: 26px;
+    top: 26px;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-circle);
+    background-color: var(--overlay-light-35);
+}
+
+.office__floor-veil {
+    position: absolute;
+    left: 640px;
+    top: 44px;
+    width: 320px;
+    height: 368px;
+    background-color: var(--overlay-dark-45);
+}
+
+/* 部署の板（見本の #board） */
+.office__board {
+    position: absolute;
+    left: 656px;
+    top: 48px;
+    width: 288px;
+    height: 352px;
+    border-width: 2px;
+    border-color: var(--line-green);
+    border-radius: var(--radius-panel);
+    background-color: var(--surface-paper);
+}
+.office__board-head { position: absolute; left: 12px; top: 8px; width: 264px; height: 20px; font-size: 14px; }
+.office__board-formal { position: absolute; left: 12px; top: 28px; width: 264px; height: 16px; font-size: 12px; color: var(--office-muted); }
+.office__board-face {
+    position: absolute;
+    left: 12px;
+    top: 50px;
+    width: 76px;
+    height: 76px;
+    border-width: 1px;
+    border-color: var(--line-control);
+    background-color: var(--surface-paper);
+    background-size: 76px 76px;
+    background-repeat: no-repeat;
+}
+.office__boss-face--takase { background-image: url("project://database/Assets/Art/Textures/h1-face-takase.png"); }
+.office__boss-face--kobayashi { background-image: url("project://database/Assets/Art/Textures/h1-face-kobayashi.png"); }
+.office__boss-face--nishimura { background-image: url("project://database/Assets/Art/Textures/h1-face-nishimura.png"); }
+.office__board-name { position: absolute; left: 100px; top: 56px; width: 176px; height: 20px; font-size: 14px; }
+.office__board-role { position: absolute; left: 100px; top: 80px; width: 176px; height: 16px; font-size: 12px; color: var(--office-muted); }
+.office__board-count { position: absolute; left: 12px; top: 64px; width: 264px; height: 20px; font-size: 14px; }
+.office__board-warn { left: 12px; top: 135px; width: 16px; height: 19px; }
+.office__board-label { position: absolute; height: 16px; font-size: 12px; color: var(--office-muted); }
+.office__board-label--morale { left: 34px; top: 136px; width: 40px; }
+.office__board-label--overtime { left: 12px; top: 160px; width: 40px; }
+/* 棒の地と残業の空きの目盛りは灰（ボタンの色を使うと配色を替えたとき棒と区別できない・20261124-44bbad7d） */
+.office__board-track { position: absolute; left: 80px; top: 140px; width: 150px; height: 12px; background-color: var(--data-track); }
+.office__board-fill { position: absolute; left: 0px; top: 0px; height: 12px; background-color: var(--data-cool); }
+.office__board-line { position: absolute; left: 140px; top: 136px; width: 2px; height: 20px; background-color: var(--data-bad); }
+.office__board-value { position: absolute; width: 40px; height: 20px; font-size: 14px; }
+.office__board-value--morale { left: 238px; top: 136px; }
+.office__board-value--overtime { left: 218px; top: 160px; }
+.office__board-seg { position: absolute; top: 164px; width: 46px; height: 12px; background-color: var(--data-track); }
+.office__board-seg--on { background-color: var(--data-gold); }
+.office__board-rule { position: absolute; left: 12px; top: 188px; width: 264px; height: 1px; background-color: var(--surface-binder); }
+.office__board-section { position: absolute; left: 12px; top: 196px; width: 264px; height: 16px; font-size: 12px; color: var(--office-muted); }
+.office__board-hint { position: absolute; left: 12px; top: 212px; width: 264px; height: 16px; font-size: 12px; color: var(--office-muted); }
+.office__board-none {
+    position: absolute;
+    left: 12px;
+    top: 234px;
+    width: 264px;
+    height: 34px;
+    font-size: 12px;
+    color: var(--office-muted);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+.office__board-card {
+    position: absolute;
+    left: 12px;
+    width: 264px;
+    height: 26px;
+    background-color: var(--surface-paper);
+    font-size: 14px;
+    -unity-text-align: middle-left;
+    padding-left: 8px;
+}
+.office__board-veil {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    background-color: var(--overlay-dark-35);
+    border-radius: var(--radius-panel);
+}
+
+.office__floor-back {
+    left: 12px;
+    top: 8px;
+    width: 112px;
+    height: 28px;
+    background-color: transparent;
+    color: var(--text-strong);
+    font-size: 12px;
+}
+
+/* 話の吹き出し（見本の #pop） */
+.office__speech {
+    position: absolute;
+    width: 300px;
+    border-width: 1px;
+    border-color: var(--line-control);
+    background-color: var(--surface-paper);
+    border-radius: var(--radius-panel);
+}
+.office__speech-face {
+    border-radius: 8px;
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 52px;
+    height: 52px;
+    border-width: 1px;
+    border-color: var(--line-control);
+}
+.office__speech-text {
+    margin-top: 10px;
+    margin-left: 70px;
+    min-height: 52px;
+}
+.office__speech-name {
+    height: 20px;
+    padding-right: 26px;
+    font-size: 14px;
+}
+.office__speech-quote {
+    width: 212px;
+    margin-top: 4px;
+    font-size: 12px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+.office__speech-state {
+    width: 278px;
+    margin-left: 10px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--office-muted);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+.office__speech-close {
+    position: absolute;
+    right: 4px;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+    border-width: 0px;
+    border-radius: var(--radius-none);
+    background-color: transparent;
+    color: var(--office-muted);
+    font-size: 16px;
+}
+.office__speech-row {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 10px;
+    margin-top: 8px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+.office__speech-action {
+    position: relative;
+    width: 120px;
+    height: 28px;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+.office__speech-added {
+    width: 150px;
+    font-size: 12px;
+    color: var(--office-ink);
+    white-space: normal;
+    -unity-text-align: middle-left;
+}
+.office__speech-tail {
+    position: absolute;
+    bottom: -7px;
+    width: 12px;
+    height: 12px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-right-color: var(--line-control);
+    border-bottom-color: var(--line-control);
+    background-color: var(--surface-paper);
+    rotate: 45deg;
+}
+
+.office__face-press {
+    border-radius: var(--radius-control);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+}
+.office__btn.office__control {
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--text-strong);
+}
+.office__btn.office__control:hover { background-color: var(--surface-sheet); }
+.office__btn.office__control:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-binder);
+}
+.office__btn.office__control.office__main-detail,
+.office__btn.office__control.office__speech-action {
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    background-color: var(--surface-paper);
+}
+.office__btn.office__control.office__main-detail:hover,
+.office__btn.office__control.office__speech-action:hover { background-color: var(--surface-cool); }
+.office__btn.office__control.office__main-detail:active,
+.office__btn.office__control.office__speech-action:active { background-color: var(--surface-cool); }
+.office__btn.office__control.office__bar-prev,
+.office__btn.office__control.office__bar-next,
+.office__btn.office__control.office__all-floors,
+.office__btn.office__control.office__main-detail,
+.office__btn.office__control.office__tab { border-radius: var(--radius-control); padding-left: 8px; padding-right: 8px; }
+.office__btn.office__control.office__mini-floor { border-radius: var(--radius-control); }
+.office__btn.office__control.office__person-row { border-radius: var(--radius-control); }
+.office__btn.office__control.office__dept-row { min-height: 36px; max-height: 36px; flex-shrink: 0; }
+.office__dept-row > .office__dept-cell { height: 29px; }
+.office__btn.office__control.office__floor-back,
+.office__btn.office__control.office__speech-action,
+.office__btn.office__control.office__page-prev,
+.office__btn.office__control.office__page-next,
+.office__btn.office__control.office__ops-list { border-radius: var(--radius-control); padding-left: 8px; padding-right: 8px; }
+.office__btn.office__control.office__tab--sel,
+.office__btn.office__control.office__dept-row--sel,
+.office__btn.office__control.office__voice-block--sel { background-color: var(--action-primary-soft); }
+.office__btn.office__control.office__tab--sel:hover,
+.office__btn.office__control.office__dept-row--sel:hover,
+.office__btn.office__control.office__voice-block--sel:hover { background-color: var(--surface-sheet); }
+.office__btn.office__control.office__tab--sel:active,
+.office__btn.office__control.office__dept-row--sel:active,
+.office__btn.office__control.office__voice-block--sel:active { background-color: var(--surface-binder); }
+.office__btn.office__control.office__bay,
+.office__btn.office__control.office__room,
+.office__btn.office__control.office__dept-row,
+.office__btn.office__control.office__voice-block {
+    border-radius: var(--radius-control);
+}
+
+.office__voice-block-line { height: 17px; }
+
+/* 3D の建物を敷いたとき（OfficeView.BuildSection）: 屋上・壁・柱・床の厚みは建物の絵が描くので隠す（部屋の札は OfficeView が当たりだけにする） */
+.office__section--3d { background-size: 100% 100%; }
+.office__section--3d .office__roof,
+.office__section--3d .office__row-wall,
+.office__section--3d .office__pillar,
+.office__section--3d .office__slab { display: none; }

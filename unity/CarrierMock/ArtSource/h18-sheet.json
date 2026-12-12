@@ -1,0 +1,8 @@
+{
+  "width": 840,
+  "height": 400,
+  "parts": [
+    { "name": "h18-closed-document", "x": 0, "y": 0, "w": 368, "h": 108 },
+    { "name": "h18-open-document", "x": 380, "y": 0, "w": 456, "h": 384, "border": [8, 8, 8, 8] }
+  ]
+}

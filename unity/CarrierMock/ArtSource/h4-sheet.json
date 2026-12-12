@@ -1,0 +1,16 @@
+{
+  "width": 1400,
+  "height": 1420,
+  "parts": [
+    {"name":"office-floor-6","x":20,"y":20,"w":1080,"h":104,"border":[0,0,0,0]},
+    {"name":"office-floor-5","x":20,"y":140,"w":1080,"h":104,"border":[0,0,0,0]},
+    {"name":"office-floor-4","x":20,"y":260,"w":1080,"h":104,"border":[0,0,0,0]},
+    {"name":"office-floor-3","x":20,"y":380,"w":1080,"h":104,"border":[0,0,0,0]},
+    {"name":"office-floor-2","x":20,"y":500,"w":1080,"h":104,"border":[0,0,0,0]},
+    {"name":"office-floor-1","x":20,"y":620,"w":1080,"h":104,"border":[0,0,0,0]},
+    {"name":"office-branch-high","x":20,"y":740,"w":1080,"h":104,"border":[0,0,0,0]},
+    {"name":"office-branch-mid","x":20,"y":860,"w":1080,"h":104,"border":[0,0,0,0]},
+    {"name":"office-branch-low","x":20,"y":980,"w":1080,"h":104,"border":[0,0,0,0]},
+    {"name":"office-roof","x":20,"y":1120,"w":1256,"h":48,"border":[0,0,0,0]}
+  ]
+}

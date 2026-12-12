@@ -1,0 +1,3 @@
+@import url("unity-theme://default");
+/* 色の役と原色（Tokens.uss の :root）をパネルの根に一度だけ置き、どの部品からも var で引けるようにする（20261123-9700ab78） */
+@import url("project://database/Assets/UI/Common/Resources/Common/Tokens.uss");

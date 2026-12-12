@@ -1,0 +1,17 @@
+<Project>
+  <!--
+    docs/core/architecture.md §3.6「シェルのマイナーバージョンと .NET SDK のバージョンを固定する」に対応。
+    TargetFramework は net8.0。Int128 は net7.0 以降で利用可能。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 決定論のため浮動小数点最適化に依存しない。Core では double/float を型として禁止する（C9） -->
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

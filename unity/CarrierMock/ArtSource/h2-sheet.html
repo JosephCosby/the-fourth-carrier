@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>H2 export sheet</title>
+<style>
+* { box-sizing:border-box; }
+html, body { margin:0; background:transparent; }
+.sheet { position:relative; width:2640px; height:940px; overflow:hidden; background:transparent; }
+.part { position:absolute; display:block; }
+.base { left:0; top:0; width:1304px; height:808px; }
+.deco { left:1324px; top:0; width:1304px; height:808px; }
+.tower { top:828px; width:80px; height:92px; }
+.icon { top:828px; width:36px; height:36px; }
+.secretary { left:620px; top:828px; width:60px; height:64px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <svg class="part base" viewBox="0 0 652 404" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <pattern id="h2-ocean" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 18h36M18 0v36" stroke="#7D947A" stroke-opacity=".08"/><circle cx="18" cy="18" r=".8" fill="#82967C" opacity=".25"/></pattern>
+      <pattern id="h2-fields" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><path d="M0 0v14" stroke="#F5F0C9" stroke-width="4" opacity=".18"/></pattern>
+      <pattern id="h2-congestion" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v7" stroke="#B6744F" stroke-width="2" opacity=".6"/></pattern>
+      <radialGradient id="h2-coverage"><stop stop-color="#F1F7C5" stop-opacity=".78"/><stop offset=".5" stop-color="#C9DFAA" stop-opacity=".48"/><stop offset="1" stop-color="#BBD79D" stop-opacity="0"/></radialGradient>
+      <path id="h2-land-kitaho" d="M652 75 687 61 727 72 752 60 789 76 808 96 837 106 820 161 755 181 690 171 653 149Z"/>
+      <path id="h2-land-kirimo" d="M837 106 870 94 887 118 905 130 895 154 913 177 902 207 916 237 897 261 863 253 847 228 818 217 788 211 755 181 820 161Z"/>
+      <path id="h2-land-seio" d="M762 323 798 307 830 299 852 315 868 305 891 324 903 352 894 377 910 398 890 424 855 431 829 450 797 436 761 438 741 410 730 361Z"/>
+      <path id="h2-land-towa" d="M650 310 699 314 730 300 762 323 730 361 741 410 761 438 727 451 704 438 675 450 653 426 623 417 618 389 591 371 601 338Z"/>
+      <path id="h2-land-howa" d="M575 181 617 177 653 149 690 171 704 216 691 244 718 275 730 300 699 314 650 310 601 338 584 317 564 325 545 298 553 268 539 239 553 210Z"/>
+      <path id="h2-land-sumie" d="M575 181 558 161 572 137 562 112 591 100 612 80 640 90 652 75 653 149 617 177Z"/>
+      <path id="h2-land-minato" d="M307 384 332 371 359 383 382 372 414 387 427 414 406 436 417 459 386 470 354 457 331 470 305 451 285 445 279 414Z"/>
+      <path id="h2-land-sango" d="M414 387 445 374 470 385 490 374 511 393 534 398 545 424 529 450 503 447 482 470 451 460 417 459 406 436 427 414Z"/>
+      <g id="h2-minor-islands"><path d="m534 355 11-9 12 7-3 13-14 2Zm-21-14 8-5 6 8-7 7Z"/><path d="m937 169 11-7 9 8-4 11-12 1Zm-4 35 8-6 7 6-4 10-10-2Z"/></g>
+      <g id="h2-islands"><use href="#h2-land-kitaho"/><use href="#h2-land-kirimo"/><use href="#h2-land-seio"/><use href="#h2-land-towa"/><use href="#h2-land-howa"/><use href="#h2-land-sumie"/><use href="#h2-land-minato"/><use href="#h2-land-sango"/><use href="#h2-minor-islands"/></g>
+      <clipPath id="h2-landclip"><use href="#h2-islands"/></clipPath>
+      <g id="h2-pine"><path d="M0 2v12" stroke="#7B7953" stroke-width="2"/><path d="M0-16-9 0h4l-8 10h26L5 0h4Z" fill="#66815F" stroke="#536F54" stroke-width=".7"/><path d="M0-16V10h13L5 0h4Z" fill="#839771"/></g>
+      <g id="h2-mountain"><path d="M-26 15-2-30 28 15Z" fill="#AAA986" stroke="#858B69"/><path d="M-2-30 28 15H3Z" fill="#8C9475"/><path d="M-2-30-12-10-3-13 3-5 9-13Z" fill="#EEE9CF"/></g>
+      <g id="h2-house"><path d="M-9 0 0-5 10 0 0 5Z" fill="#E5D2A1"/><path d="M-9 0v12l9 5V5Z" fill="#EEE1B9"/><path d="M0 5v12l10-5V0Z" fill="#B3B48E"/><path d="M-12 0-2-12 12 0 0 6Z" fill="#B77E59"/><path d="M-2-12 12 0 0 6Z" fill="#956749"/><path d="M-6 6v4m10-2v4" stroke="#6B806B" stroke-width="2"/></g>
+      <g id="h2-block"><path d="m-13-35 14-7 15 7-15 8Z" fill="#F3E7C7" stroke="#A3A486" stroke-width=".6"/><path d="M-13-35V3L1 11v-38Z" fill="#C8CBB0"/><path d="M1-27V11L16 3v-38Z" fill="#899E88"/><path d="m-9-26 6 3m-6 6 6 3m-6 6 6 3M5-21l7-4m-7 13 7-4m-7 13 7-4" stroke="#F8EBBD" stroke-width="2.7"/></g>
+      <g id="h2-tower"><ellipse cy="5" rx="14" ry="6" fill="#607B5633"/><path d="M-8 6 0-34 8 6M-5-6H5M-3-17H3M-5 0l9-11M-3-13l5-9" fill="none" stroke="#466B53" stroke-width="2"/><circle cy="-35" r="3" fill="#F6E2A0" stroke="#587755"/><path d="M-8-42q-9 8 0 16m16-16q9 8 0 16M-13-48q-14 14 0 28m26-28q14 14 0 28" fill="none" stroke="#638D63" stroke-width="1.3"/></g>
+      <g id="h2-branch"><path d="M-9 0 0-5 10 0v15L0 20-9 15Z" fill="#F3E9C9" stroke="#6F8064"/><path d="M0 5v15l10-5V0Z" fill="#97AB8D"/><path d="M-6 5v4m3-3v4m7-3v4m3-6v4" stroke="#4A7058" stroke-width="1.7"/><path d="M0-4v-17h17v10H0" fill="#456D55" stroke="#45634E"/></g>
+      <g id="h2-center"><path d="m-15-6 16-8 17 8-17 8Z" fill="#E7DFBC" stroke="#647D62"/><path d="M-15-6v19L1 21V2Z" fill="#D3D5B4" stroke="#647D62"/><path d="M1 2v19l17-8V-6Z" fill="#8EA98B" stroke="#647D62"/><path d="M-10 2v7m5-5v8M6 4v7m6-10v7" stroke="#48725A" stroke-width="2"/></g>
+      <g id="h2-works"><path d="M0 6v-31h24v17H0" fill="#C5A267" stroke="#8C754C" stroke-width="1.5"/><path d="m4-28 7 11m1-11 7 11m1-11 3 5" stroke="#F5E7B9" stroke-width="3"/></g>
+    </defs>
+    <rect width="652" height="404" fill="#D8E0C9"/>
+    <rect width="652" height="404" fill="url(#h2-ocean)"/>
+    <g transform="translate(-168.20 -24.00) scale(0.8)"><g fill="none" stroke="#91A487" stroke-width="1.4" opacity=".28">
+      <path d="M559 85Q616 29 693 40T806 57Q900 51 935 118T938 254Q922 292 874 282L821 249Q770 224 742 242T748 285Q766 301 814 278T913 292Q954 331 942 408T839 478Q793 476 760 485T672 479Q584 461 574 402"/>
+      <path d="M546 75Q611 17 695 28T812 44Q913 41 949 115T951 258Q934 309 875 296M957 316Q978 373 959 418T848 492Q797 489 761 500T668 492Q592 480 569 435"/>
+      <path d="M546 167Q510 208 522 255T521 319M532 161Q497 214 507 260T507 318"/>
+      <path d="M274 383Q316 346 364 354T446 350Q510 345 551 386T556 459Q526 498 474 492T390 493Q319 499 278 469T262 409Z"/>
+      <path d="M264 373Q310 333 367 340T449 336Q522 333 563 378M560 472Q529 512 473 505"/>
+    </g></g>
+    <g transform="translate(2 3)"><g transform="translate(-168.20 -24.00) scale(0.8)"><use href="#h2-islands" fill="#33402F" stroke="#33402F" stroke-width="2" opacity=".18"/></g></g>
+    <g transform="translate(-168.20 -24.00) scale(0.8)">
+      <use href="#h2-islands" transform="translate(0 9)" fill="#8D9C79" stroke="#8D9C79" stroke-width="4" stroke-linejoin="round"/>
+      <use href="#h2-islands" transform="translate(0 4)" fill="#B6BA90" stroke="#A2AB80" stroke-width="3" stroke-linejoin="round"/>
+      <use href="#h2-islands" fill="#C4CCA1" stroke="#C4CCA1" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(618 366)" stroke="#809477" fill="none"><circle r="20" opacity=".5"/><path d="M0-28v56M-28 0h56" opacity=".5"/><path d="M0-20 5 8 0 4-5 8Z" fill="#779170"/><path d="M0-20V4l-5 4Z" fill="#F0EDD0"/></g>
+  </svg>
+
+  <svg class="part deco" viewBox="0 0 652 404" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g transform="translate(-168.20 -24.00) scale(0.8)">
+      <g clip-path="url(#h2-landclip)"><rect x="260" y="40" width="720" height="450" fill="url(#h2-fields)"/><g fill="none" stroke="#F3EBC4" stroke-width="2.4" opacity=".95"><path d="M610 139 685 146 752 130 820 161 866 210"/><path d="M610 139 598 205 652 268 636 326 677 386 753 391 830 367"/><path d="M348 419 393 432 477 424 529 426"/><path d="M752 130 681 196 652 268"/></g></g>
+      <use href="#h2-islands" fill="none" stroke="#7F956E" stroke-width="1.25" stroke-linejoin="round"/>
+      
+      <use href="#h2-mountain" transform="translate(681 111) scale(0.615)"/>
+<use href="#h2-mountain" transform="translate(704 95) scale(0.562)"/>
+<use href="#h2-mountain" transform="translate(871 148) scale(0.540)"/>
+<use href="#h2-mountain" transform="translate(638 202) scale(0.712)"/>
+<use href="#h2-mountain" transform="translate(663 219) scale(0.600)"/>
+<use href="#h2-mountain" transform="translate(603 306) scale(0.480)"/>
+<use href="#h2-mountain" transform="translate(690 344) scale(0.525)"/>
+<use href="#h2-mountain" transform="translate(443 400) scale(0.510)"/>
+<use href="#h2-pine" transform="translate(624 106) scale(0.540)"/>
+<use href="#h2-pine" transform="translate(639 118) scale(0.510)"/>
+<use href="#h2-pine" transform="translate(778 95) scale(0.585)"/>
+<use href="#h2-pine" transform="translate(794 112) scale(0.600)"/>
+<use href="#h2-pine" transform="translate(694 151) scale(0.525)"/>
+<use href="#h2-pine" transform="translate(837 141) scale(0.562)"/>
+<use href="#h2-pine" transform="translate(577 237) scale(0.660)"/>
+<use href="#h2-pine" transform="translate(623 239) scale(0.562)"/>
+<use href="#h2-pine" transform="translate(684 281) scale(0.600)"/>
+<use href="#h2-pine" transform="translate(618 350) scale(0.600)"/>
+<use href="#h2-pine" transform="translate(706 419) scale(0.540)"/>
+<use href="#h2-pine" transform="translate(883 403) scale(0.488)"/>
+<use href="#h2-pine" transform="translate(317 396) scale(0.510)"/>
+<use href="#h2-pine" transform="translate(398 393) scale(0.525)"/>
+<use href="#h2-pine" transform="translate(501 400) scale(0.525)"/>
+<use href="#h2-house" transform="translate(588 153) scale(0.525)"/>
+<use href="#h2-house" transform="translate(624 161) scale(0.465)"/>
+<use href="#h2-house" transform="translate(773 154) scale(0.562)"/>
+<use href="#h2-house" transform="translate(839 193) scale(0.510)"/>
+<use href="#h2-house" transform="translate(613 277) scale(0.540)"/>
+<use href="#h2-house" transform="translate(675 249) scale(0.488)"/>
+<use href="#h2-house" transform="translate(683 402) scale(0.488)"/>
+<use href="#h2-house" transform="translate(803 408) scale(0.510)"/>
+<use href="#h2-house" transform="translate(318 440) scale(0.465)"/>
+<use href="#h2-house" transform="translate(495 413) scale(0.488)"/>
+<use href="#h2-block" transform="translate(601 140) scale(0.450)"/>
+<use href="#h2-block" transform="translate(732 133) scale(0.525)"/>
+<use href="#h2-block" transform="translate(854 215) scale(0.465)"/>
+<use href="#h2-block" transform="translate(638 271) scale(0.540)"/>
+<use href="#h2-block" transform="translate(665 383) scale(0.578)"/>
+<use href="#h2-block" transform="translate(804 365) scale(0.660)"/>
+<use href="#h2-block" transform="translate(824 346) scale(0.825)"/>
+<use href="#h2-block" transform="translate(848 357) scale(0.712)"/>
+<use href="#h2-block" transform="translate(330 418) scale(0.540)"/>
+<use href="#h2-block" transform="translate(469 425) scale(0.465)"/>
+<use href="#h2-branch" transform="translate(809 134) scale(0.600)"/>
+<use href="#h2-branch" transform="translate(643 376) scale(0.600)"/>
+<use href="#h2-branch" transform="translate(326 441) scale(0.600)"/>
+<use href="#h2-center" transform="translate(863 387) scale(0.637)"/>
+    </g>
+  </svg>
+
+  <div id="towers"></div>
+  <svg class="part icon" style="left:520px" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#E3A33A" stroke="#9C6414" stroke-width="1"/><path d="M4.5 12.5 11.5 4.5M7.5 14.5 14 7M3.5 9 9 3.5" stroke="#FFF3D2" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <svg class="part icon" style="left:570px" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 1.5h9l3 3v12H3Z" fill="#FFF7E4" stroke="#8C754C" stroke-width="1"/><path d="M12 1.5v3h3" fill="#E7D8AE" stroke="#8C754C" stroke-width="1"/><path d="M5.5 8h7M5.5 10.5h7M5.5 13h4.5" stroke="#6F8F73" stroke-width="1.2"/></svg>
+  <svg class="part secretary" viewBox="0 0 64 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#68513D"/><path d="M1 70V59q9-14 31-14t31 14v11" fill="#8D9370"/><path d="m22 46 11 20 11-20" fill="#FFF3DB"/><path d="M27 36v13q6 5 12 0V36" fill="#C5956E"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#E6B88E"/><path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#68513D"/><path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/><path d="M27 36q6 4 11-1" fill="none" stroke="#A46C51" stroke-width="1.4"/></svg>
+</div>
+<script>
+const host = document.getElementById("towers");
+for (let level = 0; level < 5; level++) {
+  let arcs = "";
+  for (let k = 1; k <= level + 1; k++) {
+    const r = 6 + 3.5 * k, dx = r * Math.cos(0.7), dy = r * Math.sin(0.7);
+    arcs += `<path d="M${28 + dx} ${22 - dy}A${r} ${r} 0 0 1 ${28 + dx} ${22 + dy}M${28 - dx} ${22 - dy}A${r} ${r} 0 0 0 ${28 - dx} ${22 + dy}" fill="none" stroke="#2F6B55" stroke-width="1.6" stroke-linecap="round"/>`;
+  }
+  host.insertAdjacentHTML("beforeend", `<svg class="part tower" style="left:${level * 100}px" viewBox="0 0 56 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="28" cy="58" rx="11" ry="4" fill="#41584933"/><path d="M21 59 28 25 35 59M24 48H32M25.5 38H30.5M22.5 56 33 42M33.5 56 23 42" fill="none" stroke="#3E6350" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="22" r="3.4" fill="#F6E2A0" stroke="#4E6F4C"/>${arcs}</svg>`);
+}
+</script>
+</body>
+</html>

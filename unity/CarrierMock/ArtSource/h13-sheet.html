@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>H13 Human Resources comparison sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 2400px; height: 2600px; overflow: hidden; }
+  body { background: transparent; }
+  .sheet { position: relative; width: 2400px; height: 2600px; overflow: hidden; }
+  .paper {
+    position: absolute;
+    overflow: hidden;
+    border: 4px solid #b7a477;
+    background-color: #fff9e8;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(142, 111, 68, .10) 0 2px, transparent 3px),
+      radial-gradient(circle at 74% 64%, rgba(142, 111, 68, .08) 0 1px, transparent 2px);
+    background-size: 46px 42px, 37px 33px;
+  }
+  .paper::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 2px solid rgba(121, 99, 62, .18);
+  }
+  .desk { position: absolute; left: 0; top: 0; width: 1920px; height: 758px; }
+  .summary { left: 1940px; top: 0; width: 304px; height: 758px; }
+  .candidate { left: 0; top: 780px; width: 360px; height: 632px; }
+  .decision { left: 380px; top: 780px; width: 424px; height: 758px; }
+  .condition { left: 830px; top: 780px; width: 1112px; height: 110px; }
+  .detail { left: 830px; top: 910px; width: 1112px; height: 758px; }
+  .recommendation { left: 0; top: 1432px; width: 384px; height: 238px; }
+  .clip { position: absolute; left: 400px; top: 1432px; width: 24px; height: 54px; }
+  .evaluation-tag { position: absolute; left: 450px; top: 1432px; width: 164px; height: 36px; }
+  .stamp { position: absolute; left: 640px; top: 1432px; width: 76px; height: 76px; }
+  .portrait { position: absolute; width: 128px; height: 140px; }
+  .onishi { left: 0; top: 1690px; }
+  .yuzuki { left: 150px; top: 1690px; }
+  .manabe { left: 300px; top: 1690px; }
+  .hara { left: 450px; top: 1690px; }
+  .dashframe { position: absolute; left: 0; top: 1920px; width: 560px; height: 644px; }
+  .stamp-sui { position: absolute; left: 600px; top: 1920px; width: 96px; height: 96px; }
+  .stamp-yo { position: absolute; left: 720px; top: 1920px; width: 96px; height: 96px; }
+  .stamp-close { position: absolute; left: 840px; top: 1920px; width: 56px; height: 56px; }
+  .stamp-ii { position: absolute; left: 920px; top: 1920px; width: 48px; height: 48px; }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <svg class="desk" viewBox="0 0 1920 758" xmlns="http://www.w3.org/2000/svg" aria-label="comparison desk">
+    <rect width="1920" height="758" fill="#d6bd88"/>
+    <rect y="0" width="1920" height="12" fill="#8d7144"/>
+    <rect y="726" width="1920" height="32" fill="#8d7144"/>
+    <g stroke="#b08e59" stroke-width="3" opacity=".75">
+      <path d="M0 118H1920M0 264H1920M0 408H1920M0 552H1920M0 678H1920"/>
+      <path d="M234 12V726M576 12V726M918 12V726M1260 12V726M1602 12V726"/>
+    </g>
+    <g stroke="#ebd8aa" stroke-width="5" opacity=".45">
+      <path d="M14 68C248 48 430 88 650 60S1080 84 1310 57s424 21 590 2"/>
+      <path d="M24 330c226-22 422 28 640 0s431-4 656-25 372 17 578-4"/>
+      <path d="M0 628c192 21 438-28 665-1s438 16 637-12 406 13 618-2"/>
+    </g>
+  </svg>
+
+  <div class="paper summary"></div>
+  <div class="paper candidate"></div>
+  <div class="paper decision"></div>
+  <div class="paper condition"></div>
+  <div class="paper detail"></div>
+  <div class="paper recommendation"></div>
+
+  <svg class="clip" viewBox="0 0 24 54" xmlns="http://www.w3.org/2000/svg" aria-label="paper clip">
+    <path d="M15 3C23 3 23 12 21 20L15 46c-2 8-13 6-11-2L10 17c1-4 7-3 6 1L10 39c-1 3 3 4 4 0l6-25c2-7-5-10-8-5L6 31" fill="none" stroke="#7c8c77" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+
+  <svg class="evaluation-tag" viewBox="0 0 164 36" xmlns="http://www.w3.org/2000/svg" aria-label="evaluation tag">
+    <rect x="2" y="2" width="160" height="32" rx="2" fill="#f7edd5" stroke="#b34f3c" stroke-width="3"/>
+    <path d="M12 18H152" stroke="#b34f3c" stroke-width="2" opacity=".65"/>
+    <circle cx="18" cy="18" r="6" fill="#b34f3c"/>
+    <circle cx="146" cy="18" r="6" fill="#b34f3c"/>
+  </svg>
+
+  <svg class="stamp" viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg" aria-label="return stamp">
+    <circle cx="38" cy="38" r="33" fill="#fbf1db" stroke="#b34f3c" stroke-width="4"/>
+    <circle cx="38" cy="38" r="25" fill="none" stroke="#b34f3c" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="38" y="47" text-anchor="middle" font-family="serif" font-size="28" fill="#b34f3c">戻</text>
+  </svg>
+
+  <svg class="portrait onishi" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-label="大西 恵">
+    <rect x="1" y="1" width="62" height="68" rx="8" fill="#d8ceb3"/>
+    <path d="M12 46Q5 5 30 2q28-3 24 44" fill="#51483a"/>
+    <path d="M2 70V58q8-15 29-14 21 0 31 16v10" fill="#a9714f"/>
+    <path d="m21 46 12 23 12-23" fill="#fff2d5"/>
+    <path d="M26 36v13q7 7 13 0V36" fill="#c58d68"/>
+    <ellipse cx="32" cy="26" rx="17" ry="21" fill="#e5b38a"/>
+    <path d="M15 29Q6 5 30 1q27-1 21 29l-9-16q-12 8-23 2l1 14" fill="#51483a"/>
+    <path d="M22 27h4m11 0h4" stroke="#554637" stroke-width="2"/>
+    <path d="M27 36q5 4 11-1" stroke="#a1664b" fill="none" stroke-width="1.4"/>
+  </svg>
+
+  <svg class="portrait yuzuki" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-label="柚木 修">
+    <rect x="1" y="1" width="62" height="68" rx="8" fill="#d8ceb3"/>
+    <path d="M1 70V59q10-16 31-15 21-1 31 15v11" fill="#466d62"/>
+    <path d="m22 46 10 24 11-24" fill="#fff2d4"/>
+    <path d="m31 51-4 7 5 12 5-12-4-7" fill="#ad7251"/>
+    <path d="M26 36v12q6 6 13 0V36" fill="#c18b65"/>
+    <ellipse cx="32" cy="26" rx="18" ry="21" fill="#dba97f"/>
+    <path d="M14 28Q4 6 23 3L45 0q15 8 7 30l-5-15-14 3-14-3-1 14" fill="#443f35"/>
+    <path d="m21 26 6-2m10 0 6 2" stroke="#554333" stroke-width="2"/>
+    <path d="M25 35q8 6 15-1" fill="none" stroke="#965f45" stroke-width="1.5"/>
+  </svg>
+
+  <svg class="portrait manabe" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-label="真鍋 梓">
+    <rect x="1" y="1" width="62" height="68" rx="8" fill="#d8ceb3"/>
+    <path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#68513d"/>
+    <path d="M1 70V59q9-14 31-14t31 14v11" fill="#8d9370"/>
+    <path d="m22 46 11 20 11-20" fill="#fff3db"/>
+    <path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/>
+    <ellipse cx="32" cy="26" rx="17" ry="21" fill="#e6b88e"/>
+    <path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#68513d"/>
+    <path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/>
+    <path d="M27 36q6 4 11-1" fill="none" stroke="#a46c51" stroke-width="1.4"/>
+  </svg>
+
+  <svg class="portrait hara" viewBox="0 0 64 70" xmlns="http://www.w3.org/2000/svg" aria-label="原 直子">
+    <rect x="1" y="1" width="62" height="68" rx="8" fill="#d8ceb3"/>
+    <path d="M14 46Q4 8 27 3L26 30L24 50Q22 61 13 60Q9 58 10 53Z" fill="#5A4535"/>
+    <path d="M50 46Q60 8 37 3L38 30L40 50Q42 61 51 60Q55 58 54 53Z" fill="#5A4535"/>
+    <path d="M1 70V59q8-15 31-15t31 15v11" fill="#A3807A"/>
+    <path d="m21 46 11 22 12-22" fill="#E2D5CB"/>
+    <path d="M21 46Q32 51 43 46" fill="none" stroke="#7E5F59" stroke-width="2"/>
+    <path d="M26 36v13h13V36" fill="#D9AA84"/>
+    <ellipse cx="32" cy="27" rx="18" ry="21" fill="#EBC6A2"/>
+    <path d="M14 28Q6 5 31 2q26-1 21 29L42 13Q24 24 19 18l-1 13" fill="#5A4535"/>
+    <ellipse cx="24" cy="27" rx="6.2" ry="4.4" fill="none" stroke="#7F7A6C" stroke-width="1.4"/>
+    <ellipse cx="40" cy="27" rx="6.2" ry="4.4" fill="none" stroke="#7F7A6C" stroke-width="1.4"/>
+    <path d="M30.2 27h3.6" stroke="#7F7A6C" stroke-width="1.4"/>
+    <path d="M21 27q3-3 6 0m10 0q3-3 6 0" fill="none" stroke="#5f513c" stroke-width="1.8"/>
+    <path d="M26 36q7 5 13 0" fill="none" stroke="#a07151" stroke-width="1.5"/>
+    <circle cx="22" cy="50" r="1.3" fill="#FFFBF2"/>
+    <circle cx="24.5" cy="51.75" r="1.3" fill="#FFFBF2"/>
+    <circle cx="27" cy="53" r="1.3" fill="#FFFBF2"/>
+    <circle cx="29.5" cy="53.75" r="1.3" fill="#FFFBF2"/>
+    <circle cx="32" cy="54" r="1.3" fill="#FFFBF2"/>
+    <circle cx="34.5" cy="53.75" r="1.3" fill="#FFFBF2"/>
+    <circle cx="37" cy="53" r="1.3" fill="#FFFBF2"/>
+    <circle cx="39.5" cy="51.75" r="1.3" fill="#FFFBF2"/>
+    <circle cx="42" cy="50" r="1.3" fill="#FFFBF2"/>
+    <circle cx="15" cy="37" r="1.4" fill="#FFFBF2"/>
+    <circle cx="49" cy="37" r="1.4" fill="#FFFBF2"/>
+  </svg>
+
+  <svg class="dashframe" viewBox="0 0 560 644" xmlns="http://www.w3.org/2000/svg" aria-label="forecast dashed frame">
+    <rect x="4" y="4" width="552" height="636" rx="6" fill="none" stroke="#3f6c5c" stroke-width="5" stroke-dasharray="14 10"/>
+  </svg>
+
+  <svg class="stamp-sui" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="current recommendation stamp">
+    <rect x="3" y="3" width="42" height="42" rx="3" fill="#b5483a" transform="rotate(-6 24 24)"/>
+    <rect x="7" y="7" width="34" height="34" rx="1" fill="none" stroke="#fbf1db" stroke-width="1.5" transform="rotate(-6 24 24)"/>
+    <text x="24" y="33" text-anchor="middle" font-family="serif" font-weight="bold" font-size="26" fill="#fbf1db" transform="rotate(-6 24 24)">推</text>
+  </svg>
+
+  <svg class="stamp-yo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="forecast stamp">
+    <g transform="rotate(5 24 24)">
+      <rect x="3" y="3" width="42" height="42" rx="3" fill="#fbf1db" stroke="#b5483a" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <text x="24" y="33" text-anchor="middle" font-family="serif" font-weight="bold" font-size="26" fill="#b5483a">予</text>
+    </g>
+  </svg>
+
+  <svg class="stamp-close" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" aria-label="close stamp">
+    <circle cx="14" cy="14" r="12.5" fill="#fbf1db" stroke="#b5483a" stroke-width="2"/>
+    <path d="M9 9l10 10M19 9L9 19" stroke="#b5483a" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+
+  <svg class="stamp-ii" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="second version stamp">
+    <rect x="1.5" y="1.5" width="21" height="21" rx="2" fill="#fbf1db" stroke="#b5483a" stroke-width="1.6"/>
+    <path d="M9 7v10M15 7v10" stroke="#b5483a" stroke-width="2.4"/>
+  </svg>
+</main>
+</body>
+</html>

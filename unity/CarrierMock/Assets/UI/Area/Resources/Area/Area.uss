@@ -1,0 +1,822 @@
+:root {
+    --area-paper: var(--surface-sheet);
+    --area-green: var(--surface-band);
+    --area-navy: var(--surface-band-indigo);
+}
+
+.area__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-text-align: middle-left;
+}
+
+.area {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    background-color: var(--surface-ground);
+    color: var(--text-strong);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.area__serif {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.area__layer-tab,
+.area__detail-toggle,
+.area__pin,
+.area__marker,
+.area__panel-tab,
+.area__panel-step {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.area__state-name {
+    width: 72px;
+    height: 31px;
+    position: absolute;
+    left: 16px;
+    top: 90px;
+    color: var(--text-body);
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.area__layer-heading {
+    width: 66px;
+    height: 18px;
+    position: absolute;
+    left: 122px;
+    top: 96px;
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.area__layers {
+    width: 532px;
+    height: 34px;
+    position: absolute;
+    left: 196px;
+    top: 88px;
+}
+
+.area__layer-tab {
+    width: 100px;
+    height: 34px;
+    position: absolute;
+    top: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-width: 2px;
+    border-color: var(--line-taupe);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.area__layer-tab--0 { left: 0; }
+.area__layer-tab--1 { left: 108px; }
+.area__layer-tab--2 { left: 216px; }
+.area__layer-tab--3 { left: 324px; }
+
+.area__layer-tab:hover { background-color: var(--surface-sheet); }
+.area__layer-tab:active { background-color: var(--surface-binder); border-top-width: 5px; border-bottom-width: 2px; }
+
+/* 選んだ札も同じ形のまま（縁を消すと見出しに見えた・Astra 149 b10）。薄い藍の地と太字で示す */
+.area__layer-tab--active {
+    background-color: var(--surface-cool-indigo);
+    color: var(--text-body-indigo);
+    -unity-font-style: bold;
+}
+
+/* 選んだ札は乗っていても選んだ色のまま（押した直後に乗った色が残り、層ごとに選んだ色が違って見えた・検収 20261204） */
+.area__layer-tab--active:hover { background-color: var(--surface-cool-indigo); }
+
+.area__detail-toggle {
+    width: 80px;
+    height: 32px;
+    position: absolute;
+    left: 864px;
+    top: 89px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-width: 2px;
+    border-color: var(--line-ink);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-strong);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.area__detail-toggle:hover { background-color: var(--surface-cool); }
+.area__detail-toggle:active { background-color: var(--surface-cool); border-top-width: 5px; border-bottom-width: 2px; }
+
+.area__atlas {
+    width: 928px;
+    height: 344px;
+    position: absolute;
+    left: 16px;
+    top: 130px;
+    overflow: hidden;
+    background-color: var(--surface-cool-pressed);
+}
+
+.area__holder,
+.area__atlas-art,
+.area__layer-art {
+    width: 928px;
+    height: 344px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.area__atlas-art,
+.area__layer-art {
+    background-size: 100% 100%;
+}
+
+.area__atlas-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+}
+
+.area__atlas-art {
+    background-image: url("project://database/Assets/Art/Textures/h5-atlas.png");
+}
+
+.area__layer-art--indoor {
+    background-image: url("project://database/Assets/Art/Textures/h5-layer-indoor.png");
+}
+
+.area__layer-art--underground {
+    background-image: url("project://database/Assets/Art/Textures/h5-layer-underground.png");
+}
+
+.area__layer-art--congestion {
+    background-image: url("project://database/Assets/Art/Textures/h5-layer-congestion.png");
+}
+
+.area__layer-art--comparison {
+    background-image: url("project://database/Assets/Art/Textures/h5-layer-comparison.png");
+}
+
+.area__pin,
+.area__marker {
+    width: 32px;
+    height: 32px;
+    position: absolute;
+    border-width: 0;
+    border-radius: var(--radius-circle);
+    background-color: transparent;
+}
+
+.area__marker--out { background-image: url("project://database/Assets/Art/Textures/h5-ico-out.png"); }
+.area__marker--weak { background-image: url("project://database/Assets/Art/Textures/h5-ico-weak.png"); }
+.area__marker--busy { background-image: url("project://database/Assets/Art/Textures/h5-ico-busy.png"); }
+
+.area__marker {
+    background-size: 100% 100%;
+}
+
+.area__pin {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-circle);
+}
+
+.area__pin-ring {
+    width: 32px;
+    height: 32px;
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    display: none;
+    border-width: 2px;
+    border-color: var(--area-navy);
+    border-radius: var(--radius-circle);
+}
+
+.area__pin--selected .area__pin-ring {
+    display: flex;
+}
+
+.area__pin-shadow {
+    width: 28px;
+    height: 28px;
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    border-radius: var(--radius-circle);
+    background-color: var(--overlay-dark-20);
+}
+
+.area__pin-disc {
+    width: 28px;
+    height: 28px;
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    border-width: 2px;
+    border-color: var(--line-taupe);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-circle);
+    background-color: var(--surface-desk);
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.area__pin--selected .area__pin-disc {
+    background-color: var(--surface-cool);
+    color: var(--area-navy);
+}
+
+.area__pin:hover .area__pin-disc { background-color: var(--surface-sheet); }
+.area__pin:active .area__pin-disc { background-color: var(--surface-binder); border-top-width: 5px; border-bottom-width: 2px; }
+
+.area__condition-tag {
+    height: 18px;
+    position: absolute;
+    color: var(--text-body);
+    background-color: var(--overlay-light-90);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.area__condition-tag--dim {
+    opacity: 0.45;
+}
+
+.area__legend {
+    width: 348px;
+    height: 30px;
+    position: absolute;
+    left: 12px;
+    top: 298px;
+    background-color: var(--surface-sheet);
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    border-radius: var(--radius-panel);
+}
+
+.area__voice-legend-num {
+    width: 52px;
+    height: 18px;
+    position: absolute;
+    left: 6px;
+    top: 5px;
+    color: var(--text-inverse);
+    background-color: var(--data-bad);
+    border-radius: 9px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.area__voice-legend-num--none {
+    color: var(--text-muted);
+    background-color: var(--surface-sheet);
+}
+
+.area__voice-legend-word {
+    width: 66px;
+    height: 18px;
+    position: absolute;
+    left: 64px;
+    top: 5px;
+    color: var(--text-muted);
+    font-size: 12px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.area__leader {
+    position: absolute;
+    height: 2px;
+    transform-origin: left center;
+    background-color: var(--data-neutral);
+}
+
+.area__key {
+    width: 385px;
+    height: 56px;
+    position: absolute;
+    left: 531px;
+    top: 272px;
+    background-color: var(--surface-sheet);
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    border-radius: var(--radius-tag);
+}
+
+.area__key-word {
+    width: 88px;
+    height: 18px;
+    position: absolute;
+    color: var(--text-muted);
+    font-size: 12px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.area__sw-dash--red {
+    top: 0px;
+    width: 4px;
+    height: 3px;
+    background-color: var(--data-bad);
+}
+
+.area__sw-dash.area__sw-dash--red {
+    top: 0px;
+    width: 6px;
+    height: 4px;
+    background-color: var(--data-bad);
+}
+
+.area__sw-dash {
+    position: absolute;
+    top: 0px;
+    width: 3px;
+    height: 2px;
+    background-color: var(--surface-sheet);
+}
+
+.area__note {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    width: 56px;
+    height: 18px;
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    background-color: var(--overlay-light-90);
+    color: var(--text-muted);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-panel);
+}
+
+.area__sw {
+    width: 18px;
+    height: 10px;
+    position: absolute;
+    border-width: 1px;
+    border-color: var(--line-cool);
+}
+
+.area__sw-node {
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    left: 13px;
+    top: -3px;
+    border-width: 1px;
+    border-color: var(--line-warn);
+    border-radius: var(--radius-circle);
+    background-color: var(--surface-sheet);
+}
+
+/* 地図の電波の色（AreaColors.Signal の弱い端と強い端）と同じ色（凡例の色の札が地図より青く、地面の色に近く見えた・検収 20261204） */
+.area__sw--strong { background-color: var(--area-signal-strong); }
+.area__sw--weak { background-color: var(--area-signal-weak); }
+.area__sw--rail { width: 28px; height: 10px; background-color: var(--surface-muted); border-top-width: 1px; border-bottom-width: 1px; border-left-width: 0; border-right-width: 0; border-color: var(--line-paper); }
+.area__sw-rail-tie { width: 1px; height: 8px; position: absolute; top: 0; background-color: var(--surface-muted); }
+.area__sw-rail-tie--0 { left: 3px; }
+.area__sw-rail-tie--1 { left: 9px; }
+.area__sw-rail-tie--2 { left: 15px; }
+.area__sw-rail-tie--3 { left: 21px; }
+.area__sw--dash { width: 36px; height: 6px; margin-top: 2px; background-color: var(--surface-warn-soft); border-color: var(--line-soft); }
+.area__legend-item {
+    width: 64px;
+    height: 26px;
+    position: absolute;
+    top: 1px;
+}
+
+.area__legend-icon {
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    background-size: 100% 100%;
+}
+
+.area__legend-icon--out {
+    border-radius: var(--radius-circle);
+    background-color: transparent;
+}
+
+.area__legend-out-art {
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    background-size: 100% 100%;
+}
+
+.area__legend-word {
+    width: 38px;
+    height: 18px;
+    position: absolute;
+    left: 26px;
+    top: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.area__panel-wrap {
+    width: 347px;
+    height: 354px;
+    position: absolute;
+    left: 600px;
+    top: 130px;
+    display: none;
+}
+
+.area__panel-shadow {
+    width: 344px;
+    height: 350px;
+    position: absolute;
+    left: 3px;
+    top: 4px;
+    background-color: var(--overlay-dark-20);
+}
+
+.area__panel {
+    width: 344px;
+    height: 350px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    background-color: var(--area-paper);
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    border-top-width: 3px;
+    border-top-color: var(--line-wood);
+}
+
+.area__panel-paper {
+    width: 344px;
+    height: 350px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-image: url("project://database/Assets/Art/Textures/h5-ledger-paper.png");
+    background-size: 100% 100%;
+}
+
+.area__paperclip {
+    width: 15px;
+    height: 27px;
+    position: absolute;
+    left: 308px;
+    top: -4px;
+    background-image: url("project://database/Assets/Art/Textures/h5-paperclip.png");
+    background-size: 100% 100%;
+}
+
+.area__panel-heading {
+    width: 232px;
+    height: 24px;
+    position: absolute;
+    left: 12px;
+    top: 16px;
+    color: var(--text-body);
+    font-size: 14px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.area__panel-tab {
+    width: 102px;
+    height: 30px;
+    position: absolute;
+    top: 52px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-width: 2px;
+    border-color: var(--line-taupe);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.area__panel-tab--0 { left: 12px; }
+.area__panel-tab--1 { left: 121px; }
+.area__panel-tab--2 { left: 230px; }
+
+.area__panel-tab--active {
+    background-color: var(--surface-cool-indigo);
+    color: var(--text-body-indigo);
+    -unity-font-style: bold;
+}
+
+.area__panel-tab:hover { background-color: var(--surface-sheet); }
+.area__panel-tab:active { background-color: var(--surface-binder); border-top-width: 5px; border-bottom-width: 2px; }
+
+.area__panel-body {
+    width: 320px;
+    height: 222px;
+    position: absolute;
+    left: 12px;
+    top: 90px;
+    overflow: hidden;
+}
+
+.area__panel-nav {
+    width: 320px;
+    height: 28px;
+    position: absolute;
+    left: 12px;
+    top: 312px;
+}
+
+.area__panel-step {
+    width: 100px;
+    height: 28px;
+    position: absolute;
+    top: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-width: 2px;
+    border-color: var(--line-taupe);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.area__panel-step--prev { left: 0; }
+.area__panel-step--next { left: 220px; }
+.area__panel-step:hover { background-color: var(--surface-sheet); }
+.area__panel-step:active { background-color: var(--surface-binder); border-top-width: 5px; border-bottom-width: 2px; }
+
+.area__panel-count {
+    width: 100px;
+    height: 28px;
+    position: absolute;
+    left: 110px;
+    top: 0;
+    color: var(--text-wood-muted);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.area__p-meta,
+.area__p-place,
+.area__p-quote,
+.area__p-big,
+.area__p-metric,
+.area__p-state {
+    position: absolute;
+    left: 0;
+    width: 320px;
+    white-space: nowrap;
+}
+
+.area__p-meta { color: var(--text-wood-muted); font-size: 12px; }
+.area__p-place { color: var(--text-wood-muted); font-size: 14px; -unity-font-style: bold; }
+.area__p-quote { color: var(--text-wood); font-size: 16px; -unity-font-style: bold; }
+.area__p-big { color: var(--text-body); font-size: 26px; -unity-font-style: bold; }
+.area__p-metric { color: var(--text-warn); font-size: 12px; -unity-font-style: bold; }
+.area__p-state { color: var(--text-body); font-size: 14px; -unity-font-style: bold; border-bottom-width: 1px; border-bottom-color: var(--line-soft); }
+
+.area__p-bar {
+    width: 320px;
+    height: 4px;
+    position: absolute;
+    left: 0;
+    background-color: var(--surface-binder);
+}
+
+.area__p-bar-fill {
+    width: 319px;
+    height: 4px;
+    background-color: var(--data-good);
+}
+
+.area__cmp-row {
+    width: 308px;
+    height: 24px;
+    position: absolute;
+    left: 0;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--line-soft);
+}
+
+.area__cmp-cell {
+    height: 23px;
+    position: absolute;
+    top: 0;
+    font-size: 12px;
+    -unity-text-align: middle-right;
+    white-space: nowrap;
+}
+
+.area__cmp-metric { width: 132px; left: 0; color: var(--text-wood-muted); -unity-text-align: middle-left; }
+.area__cmp-own { width: 88px; left: 132px; color: var(--text-warn); -unity-font-style: bold; }
+.area__cmp-rival { width: 88px; left: 220px; color: var(--text-wood-muted); }
+.area__cmp-head { color: var(--text-wood-muted); -unity-font-style: normal; }
+
+.area__footer {
+    width: 960px;
+    height: 48px;
+    position: absolute;
+    left: 0;
+    top: 492px;
+    background-color: var(--area-green);
+}
+
+.area__footer-line {
+    width: 960px;
+    height: 2px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-color: var(--surface-night);
+}
+
+/* 声の紙の中の入口（根拠を見る・関連の提案を見る）。押せる見た目は地図の層の札と同じ縁・影・沈む */
+.area__p-link {
+    position: absolute;
+    left: 0;
+    width: 320px;
+    height: 26px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+    border-width: 2px;
+    border-color: var(--line-taupe);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.area__p-link--basis { top: 128px; }
+.area__p-link--related { top: 162px; }
+
+.area__p-link:hover { background-color: var(--surface-sheet); }
+.area__p-link:active { background-color: var(--surface-binder); border-top-width: 5px; border-bottom-width: 2px; }
+
+/* 面の戻る「‹ 声に戻る」（左上の角） */
+.area__p-back {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 96px;
+    height: 24px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+    border-width: 2px;
+    border-color: var(--line-taupe);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.area__p-back:hover { background-color: var(--surface-sheet); }
+.area__p-back:active { background-color: var(--surface-binder); border-top-width: 5px; border-bottom-width: 2px; }
+
+/* 根拠の面の行（層の名・出所の文） */
+.area__p-layer {
+    position: absolute;
+    left: 0;
+    width: 52px;
+    height: 20px;
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.area__p-source {
+    position: absolute;
+    left: 60px;
+    width: 260px;
+    height: 20px;
+    color: var(--text-wood);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.area__legend-scroll { width: 320px; height: 204px; position: absolute; left: 0; top: 0; }
+.area__legend-row { width: 300px; height: 44px; border-bottom-width: 1px; border-bottom-color: var(--line-soft); flex-direction: row; }
+.area__legend-symbol { width: 80px; height: 44px; position: relative; }
+.area__legend-symbol--tower, .area__legend-symbol--road, .area__legend-symbol--congestion, .area__legend-symbol--indoor { background-size: 742px 275px; border-width: 1px; border-color: var(--line-taupe); }
+.area__legend-symbol--tower { background-image: url("project://database/Assets/Art/Textures/h5-atlas.png"); background-position: -288px -98px; }
+.area__legend-symbol--road { background-image: url("project://database/Assets/Art/Textures/h5-atlas.png"); background-position: -596px -127px; }
+.area__legend-symbol--congestion { background-image: url("project://database/Assets/Art/Textures/h5-layer-congestion.png"); background-position: -424px -122px; }
+.area__legend-symbol--indoor { background-image: url("project://database/Assets/Art/Textures/h5-layer-indoor.png"); background-position: -448px -98px; }
+.area__legend-arrow { position: absolute; left: 34px; top: 14px; width: 14px; height: 16px; color: var(--text-wood); font-size: 12px; -unity-text-align: middle-center; }
+.area__legend-meaning { width: 218px; height: 44px; margin-left: 2px; color: var(--text-wood); font-size: 12px; white-space: normal; -unity-text-align: middle-left; }
+.area__legend-note { position: relative; width: 300px; margin-top: 6px; white-space: normal; }
+
+/* 見出しの州のプルダウン（全国・6 州）。「地図の表示」の見出しの左に収める（幅は一番長い「マッコル州 ▼」14px 太字 87px＋左右の余白 4px）。押すと下に選び札の列が開く */
+.area__state-picker { position: absolute; left: 12px; top: 90px; width: 104px; height: 28px; margin: 0; padding: 0 4px; font-size: 14px; -unity-font-style: bold; color: var(--text-body); background-color: var(--surface-paper); border-width: 1px; border-color: var(--line-taupe); border-radius: var(--radius-panel); -unity-text-align: middle-center; }
+.area__state-list { position: absolute; left: 12px; top: 120px; width: 112px; padding: 4px; background-color: var(--surface-paper); border-width: 1px; border-color: var(--line-taupe); border-radius: var(--radius-panel); flex-direction: column; }
+.area__state-item { margin: 0 0 2px 0; height: 24px; font-size: 13px; color: var(--text-body); background-color: transparent; border-width: 0; -unity-text-align: middle-left; }
+.area__state-item:hover { background-color: var(--surface-desk); }
+
+/* 全国の絵（AreaView.BuildNational）。絵の枠いっぱいに重ね、州の絵と声を隠す */
+.area__national {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 928px;
+    height: 344px;
+}
+
+.area__national-legend {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    flex-direction: row;
+    align-items: center;
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+    height: 26px;
+    background-color: var(--surface-sheet);
+}
+
+.area__national-word {
+    margin-left: var(--space-4);
+    color: var(--text-muted);
+    font-size: var(--font-size-caption);
+    -unity-font-style: bold;
+}

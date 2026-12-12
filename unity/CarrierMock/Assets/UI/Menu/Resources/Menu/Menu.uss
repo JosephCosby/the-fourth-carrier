@@ -1,0 +1,411 @@
+:root {
+    --color-ink: var(--text-body);
+    --color-paper: var(--surface-paper);
+    --color-desk: var(--surface-desk);
+    --color-gold: var(--color-gold-soft);
+    --color-indigo: var(--surface-band-indigo);
+    --color-indigo-edge: var(--line-ink-dark);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-paper-edge: var(--line-strong);
+    --color-text-muted: var(--text-muted);
+    --color-vermilion: var(--line-warn);
+    --color-disabled-bg: var(--surface-desk);
+    --color-selected: var(--surface-cool);
+    --color-room: var(--text-strong);
+    --color-shadow: var(--overlay-dark-20);
+}
+
+.menu__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    color: var(--color-ink);
+    font-size: 12px;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+}
+
+.menu {
+    position: absolute;
+    left: 0;
+    top: 80px;
+    right: 0;
+    bottom: 0;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* 観戦の帯（高さ 104）の上に出す。帯は暗くせず押せるまま（ui-policy.md 層 0） */
+.menu--above-spectate-band {
+    bottom: 104px;
+}
+
+/* ここに実時間の 3D の部屋が入る（背面の暗い単色の仮）。根拠: ui-policy.md「本当に仕事をしている感覚にする」 */
+.menu__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-room);
+}
+
+.menu__scrim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* 紙の影。根拠: tokens.md「浮いた面の影」（下へ8） */
+.menu__plate {
+    position: absolute;
+    left: 188px;
+    top: 14px;
+    width: 600px;
+    height: 344px;
+    background-color: var(--color-shadow);
+}
+
+.menu__window {
+    position: absolute;
+    left: 180px;
+    top: 6px;
+    width: 600px;
+    height: 344px;
+    flex-direction: column;
+    border-width: 2px;
+    border-color: var(--color-paper-edge);
+    background-color: var(--color-paper);
+    border-radius: var(--radius-panel);
+}
+
+.menu__head {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    height: 36px;
+    padding-left: 16px;
+    padding-right: 56px;
+}
+
+.menu__heading {
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.menu__status {
+    flex-direction: column;
+    flex-shrink: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.menu__status-line {
+    height: 16px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.menu__divider {
+    flex-shrink: 0;
+    height: 1px;
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-bottom: 6px;
+    background-color: var(--color-line);
+}
+
+.menu__body {
+    flex-direction: row;
+    flex-grow: 1;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 12px;
+}
+
+.menu__nav-col {
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 160px;
+}
+
+.menu__nav {
+    width: 160px;
+    height: 44px;
+    margin-bottom: 4px;
+    margin-right: 0;
+    padding-left: 12px;
+    -unity-text-align: middle-left;
+}
+
+.menu__button.menu__nav--sel {
+    background-color: var(--color-selected);
+    border-color: var(--color-indigo);
+    border-bottom-color: var(--line-ink-dark);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.menu__pane {
+    flex-grow: 1;
+    margin-left: 16px;
+    flex-direction: column;
+}
+
+.menu__section-title {
+    height: 20px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.menu__list {
+    flex-direction: column;
+}
+
+.menu__slot {
+    flex-direction: column;
+    justify-content: center;
+    height: 44px;
+    margin-bottom: 4px;
+    margin-right: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+    -unity-text-align: middle-left;
+}
+
+.menu__slot-line {
+    flex-direction: row;
+    align-items: center;
+}
+
+.menu__slot-name {
+    color: var(--color-ink);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.menu__slot-date {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.menu__slot-info {
+    margin-top: 2px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.menu__spacer {
+    flex-grow: 1;
+}
+
+.menu__detail {
+    flex-direction: column;
+}
+
+.menu__confirm {
+    flex-direction: column;
+}
+
+.menu__info-row {
+    flex-direction: row;
+    align-items: center;
+    height: 20px;
+    margin-bottom: 2px;
+}
+
+.menu__info-label {
+    width: 96px;
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.menu__info-value {
+    flex-grow: 1;
+    color: var(--color-ink);
+    font-size: 14px;
+    white-space: normal;
+}
+
+.menu__actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.menu__column {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 12px;
+}
+
+.menu__reason {
+    margin-left: 8px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.menu__warning {
+    margin-top: 6px;
+    color: var(--color-vermilion);
+    font-size: 12px;
+}
+
+.menu__button {
+    flex-shrink: 0;
+    height: 44px;
+    margin-top: 0;
+    margin-right: 8px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 12px;
+    padding-bottom: 0;
+    padding-left: 12px;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-body-indigo);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.menu__button:hover { background-color: var(--surface-cool); }
+.menu__button:active { border-top-width: 5px; border-bottom-width: 2px; background-color: var(--surface-cool); }
+
+.menu__button--primary {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    color: var(--text-on-primary);
+}
+
+.menu__button--primary:hover { background-color: var(--action-primary-hover); }
+.menu__button--primary:active { background-color: var(--action-primary-active); }
+
+.menu__button--danger {
+    background-color: var(--surface-desk);
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    color: var(--text-body-indigo);
+}
+
+.menu__button--danger:hover { background-color: var(--surface-sheet); }
+.menu__button--danger:active { background-color: var(--surface-binder); }
+
+.menu__button--disabled {
+    background-color: var(--color-disabled-bg);
+    border-top-color: var(--color-line-strong);
+    border-right-color: var(--color-line-strong);
+    border-bottom-color: var(--color-line-strong);
+    border-left-color: var(--color-line-strong);
+    color: var(--color-text-muted);
+}
+
+.menu__button--stack {
+    width: 240px;
+    margin-right: 0;
+    margin-bottom: 8px;
+}
+
+.menu__choice {
+    min-width: 88px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.menu__choice--sel {
+    background-color: var(--color-selected);
+    border-color: var(--color-indigo);
+    border-bottom-color: var(--line-ink-dark);
+}
+
+.menu__step {
+    width: 44px;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 16px;
+}
+
+.menu__value {
+    width: 56px;
+    color: var(--color-ink);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.menu__compare {
+    flex-direction: row;
+    margin-top: 8px;
+}
+
+.menu__compare-panel {
+    flex-direction: column;
+    width: 184px;
+    margin-right: 8px;
+    padding-top: 8px;
+    padding-right: 8px;
+    padding-bottom: 8px;
+    padding-left: 8px;
+    border-width: 1px;
+    border-color: var(--color-line);
+    background-color: var(--color-desk);
+    border-radius: var(--radius-panel);
+}
+
+.menu__compare-title {
+    margin-bottom: 4px;
+    color: var(--color-ink);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.menu__compare-line {
+    color: var(--color-ink);
+    font-size: 14px;
+}
+
+.menu__settings {
+    flex-direction: column;
+}
+
+.menu__row {
+    flex-direction: row;
+    align-items: center;
+    height: 44px;
+    margin-bottom: 2px;
+}
+
+.menu__row-label {
+    width: 96px;
+    flex-shrink: 0;
+    color: var(--color-ink);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.menu__controls {
+    flex-direction: row;
+    align-items: center;
+}
+
+.menu__note {
+    margin-top: 2px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.menu__title-page {
+    flex-direction: column;
+}

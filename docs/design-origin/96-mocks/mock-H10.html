@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — 社長室を去る</title>
+<style>
+:root{--ink:#344f48;--paper:#fff9e9;--green:#3e6659;--red:#ae5946;--gold:#edc58a;--line:#c8b695;--muted:#7d735f}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:16px/1.6 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.game{position:relative;width:1600px;height:900px;margin:0 auto;overflow:hidden;background:#e8d9bc}
+.topbar{position:relative;z-index:3;height:58px;padding:0 26px;display:flex;align-items:center;gap:25px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px;flex:none}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:3px}
+.nav span{min-width:96px;padding:18px 15px 0;color:#bcc9b4;font-size:12px;text-align:center}
+.nav .active{background:#415f51;border-bottom:3px solid #edc58a;color:#fff0ce}
+.topright{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:11px;color:#c1cfb8;white-space:nowrap}
+.topright button{background:none;border:1px solid #7f927c;border-radius:3px;padding:5px 11px;color:#e6e7cf;font-size:11px}
+.period{color:#f8ebce;font-size:13px}
+.period b{font:22px Georgia,serif;margin:0 4px}
+.notice{position:relative;z-index:2;height:105px;background:#f8f0dc;border-bottom:1px solid #c5b291;display:flex;align-items:center;padding:0 40px;gap:29px;box-shadow:0 3px 0 #a18b6420}
+.company{width:260px;flex:none;border-right:1px solid #d3c3a5}
+.company h2{font:25px/1.5 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:1px}
+.company p{font-size:12px;color:var(--muted);margin-top:3px}
+.resolution{flex:1}
+.resolution-line{display:flex;align-items:center;gap:12px;font-size:19px}
+.stamp{display:inline-block;padding:2px 9px;border:1px solid #ae5946;color:#a35340;font-size:12px;letter-spacing:1px;background:#f5e6d4}
+.resolution p{font-size:13px;color:#7c725f;margin-top:7px}
+.qualification{border-left:1px solid #d3c3a5;padding-left:27px;min-width:322px}
+.qualification small{font-size:11px;color:#827760;letter-spacing:1px}
+.qualification strong{display:block;font-size:19px;font-weight:600}
+.qualification .old{font-size:13px;font-weight:400;color:#957a67;text-decoration:line-through;margin-right:12px}
+.qualification p{font-size:11px;color:#617763;margin-top:4px}
+.scene{position:absolute;inset:163px 0 0;width:1600px;height:737px}
+.story{position:absolute;z-index:1;left:65px;top:202px;width:650px}
+.chapter{font-size:12px;letter-spacing:3px;color:#857354;display:flex;align-items:center;gap:13px}
+.chapter:before{content:"";width:29px;height:1px;background:#ad7757}
+.story h1{font:42px/1.5 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:6px;margin:10px 0 18px}
+.story .prose{font:20px/1.95 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.6px}
+.facts{margin-top:24px;width:616px;background:#fff9e9d9;border-top:2px solid #8f9b7e;border-bottom:1px solid #b9ab8d;padding:12px 18px 13px}
+.facts-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:1px;margin-bottom:9px}
+.facts-title span{font-size:11px;color:#7b7e67;letter-spacing:0}
+.fact-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:9px}
+.fact{display:flex;justify-content:space-between;align-items:center;font-size:13px;border-top:1px solid #d9cdb3;padding-top:8px;gap:9px}
+.fact b{font-size:15px;white-space:nowrap;font-weight:600}
+.fact .lost{color:var(--red)}
+.fact .pending{color:#887454}
+.next{font-size:12px;line-height:1.8;color:#766c58;margin-top:11px}
+.scene-label{position:absolute;right:45px;top:184px;font-size:11px;letter-spacing:1px;color:#f8ecd4;background:#4f605451;padding:3px 10px}
+.choices-area{position:absolute;left:40px;right:40px;top:611px;z-index:2}
+.choices-heading{display:flex;align-items:center;justify-content:space-between;margin:0 3px 12px}
+.choices-heading h2{font-size:15px;font-weight:600;letter-spacing:2px}
+.choices-heading p{font-size:13px;color:#635d4c;background:#f5ecd6e8;padding:3px 11px;border:1px solid #cbb997}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.choice{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;height:204px;padding:19px 23px 15px;border:1px solid #b5a27f;border-top:4px solid #8c8f73;border-radius:3px;background:#fff9e9;box-shadow:0 5px 0 #806c4d55,0 8px 16px #4d40351a}
+.choice:nth-child(1){border-top-color:#ae7960}
+.choice:nth-child(2){border-top-color:#a99568}
+.choice:nth-child(3){border-top-color:#3e6659}
+.choice:hover{background:#fffdf4;border-color:#7b8c72}
+.choice-head{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+.number{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid #b9b79a;border-radius:50%;font:19px Georgia,serif;color:#80785f}
+.choice-title{font-size:25px;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:600;letter-spacing:1px}
+.choice-desc{display:block;font-size:16px;line-height:1.75;letter-spacing:0}
+.choice-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;border-top:1px solid #ded2b7;padding-top:9px;font-size:12px;color:#7a755d}
+.choice-foot .arrow{font-size:23px;line-height:1;color:#5d7560}
+.afterword{position:absolute;top:866px;left:43px;right:43px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#e1dfc9;z-index:2}
+.afterword p{display:flex;gap:16px;align-items:center}
+.unselected{font-size:11px;border:1px solid #83937a;padding:1px 8px;color:#f1e5c8}
+.record{padding:1px 0;background:none;border:0;border-bottom:1px solid #97a28a;font-size:12px;color:#f1e5c8}
+</style>
+</head>
+<body>
+<main class="game" aria-label="代表取締役解職後の進路選択。現在は未選択">
+<header class="topbar">
+<div class="brand">
+<div class="brand-mark">Ⅳ</div>
+<div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div>
+</div>
+<nav class="nav" aria-label="主要画面">
+<span>▦　本社</span><span class="active" aria-current="page">◉　取締役会</span><span>⌖　全国地図</span><span>▤　資料</span><span>≡　記録</span>
+</nav>
+<div class="topright">
+<span class="period"><b>4</b> 年度　第 <b>4</b> 四半期</span>
+<span>Ⅱ　時間停止中</span>
+<button type="button">保存・読込</button>
+<button type="button">メニュー</button>
+</div>
+</header>
+
+<section class="notice" aria-label="確定した決議と現在の資格">
+<div class="company"><h2>あけぼの通信</h2><p>4年度 第4四半期取締役会</p></div>
+<div class="resolution">
+<div class="resolution-line"><span class="stamp">決議確定</span><strong>朝倉 透の代表取締役解職が可決されました。</strong></div>
+<p>後任代表の選定と、本人の担当については、別議案として審議が続きます。</p>
+</div>
+<div class="qualification">
+<small>朝倉 透 ／ 現在の資格</small>
+<strong><span class="old">代表取締役</span>→　取締役・株主</strong>
+<p>権限更新済み ／ 代表権・全社決裁権なし</p>
+</div>
+</section>
+
+<svg class="scene" viewBox="0 0 1600 737" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="room-title room-desc">
+<title id="room-title">夕暮れの社長室</title>
+<desc id="room-desc">くすんだ橙の街を望む窓。木の机には書類、鍵、外された代表取締役の名札が残っている。朝倉透は机に背を向け、開いた扉の先の廊下へ歩き出す。</desc>
+<!-- 紙色の壁と、木の腰板 -->
+<path fill="#e8d9bc" d="M0 0h1600v737H0z"/>
+<path fill="#e1ceb0" d="M711 0h889v416H711z"/>
+<path fill="#dac3a0" d="M1176 0h424v433h-424z"/>
+<path d="M0 21h1600M0 28h1600" stroke="#bda780" stroke-width="2" opacity=".55"/>
+<path d="M35 0v421M707 30v368M1176 30v350" stroke="#c8b696" fill="none"/>
+<path fill="#aa8964" d="M0 407h1600v143H0z"/>
+<path fill="#c0a17a" d="M0 409h1600v13H0z"/>
+<path d="M0 428h1600M0 534h1600" stroke="#8d7457" stroke-width="3"/>
+<g stroke="#947b5b" fill="none" opacity=".6">
+<path d="M30 439h194v79H30zM251 439h194v79H251zM472 439h194v79H472zM693 439h194v79H693zM914 439h194v79H914zM1135 439h194v79h-194zM1356 439h214v79h-214z"/>
+</g>
+<!-- 床と夕陽 -->
+<path fill="#b69875" d="M0 547h1600v190H0z"/>
+<path d="m1151 418 298 6 151 229v84H588Z" fill="#e8bb7d" opacity=".53"/>
+<g fill="none" stroke="#947956" stroke-width="2" opacity=".44">
+<path d="M0 585h1600M0 638h1600M0 708h1600M755 547 592 737M1000 547 944 737M1252 547l84 190M1480 547l120 111M530 547 276 737"/>
+</g>
+<!-- 窓 -->
+<path fill="#937755" d="M752 55h407v285H752z"/>
+<path fill="#f5e5c1" d="M762 63h387v267H762z"/>
+<path fill="#d69e7c" d="M772 73h367v245H772z"/>
+<path fill="#e4b18b" d="M772 135h367v183H772z"/>
+<path fill="#edc598" d="M772 197h367v121H772z"/>
+<circle cx="1074" cy="184" r="34" fill="#f4d6a1"/>
+<g fill="#b99c82">
+<path d="M772 248h22v-23h32v24h20v-51h42v49h17v-35h24v39h20v-65h39v69h19v-37h39v20h30v-18h40v35h25v-46h28v58H772z"/>
+<path d="M962 193v-30h3v30M978 193v-17h3v17"/>
+</g>
+<g fill="#8f9280">
+<path d="M772 273h34v-24h39v29h25v-42h46v39h27v-21h39v26h35v-35h47v33h24v-16h51v56H772z"/>
+<path d="M897 236v-50h3v50m-13-31h23v3h-23m6-12h11v3h-11"/>
+</g>
+<g fill="#e6c399">
+<path d="M816 259h7v10h-7zm13 0h7v10h-7zm49-12h8v9h-8zm15 0h8v9h-8zm69 19h8v9h-8zm66-9h8v9h-8zm15 0h8v9h-8z"/>
+</g>
+<path d="M949 68v257M768 227h374" stroke="#f4e2bd" stroke-width="10"/>
+<path d="M954 68v257M768 232h374" stroke="#9a805e" stroke-width="2"/>
+<path fill="#b0936b" d="M742 331h428v13H742z"/>
+<path fill="#f0d3a3" d="M742 331h428v5H742z"/>
+<!-- 左右の静かなカーテン -->
+<path fill="#88947b" d="M733 49h56l-9 149-25 124h-30l15-126z"/>
+<path d="m749 57 8 135-16 117m30-252-6 141" fill="none" stroke="#6f816e" stroke-width="4"/>
+<path fill="#899079" d="M1121 49h49l-3 272h-27l-16-124z"/>
+<path d="m1151 58-10 140 15 114" fill="none" stroke="#6f7d68" stroke-width="4"/>
+<path d="M727 49h448" stroke="#756e52" stroke-width="7" stroke-linecap="round"/>
+<!-- 開いた扉と奥の廊下 -->
+<path fill="#786d52" d="M1236 61h300v440h-300z"/>
+<path fill="#efd8ad" d="M1248 73h274v423h-274z"/>
+<path fill="#c5b391" d="m1248 73 81 64v265l-81 94z"/>
+<path fill="#e4cb9e" d="M1329 137h193v267h-193z"/>
+<path fill="#bea480" d="m1329 404 193-2v94h-274z"/>
+<path fill="#a68e6b" d="M1329 340h193v64h-193z"/>
+<path d="M1329 338h193M1329 350h193" stroke="#897b5f" stroke-width="3"/>
+<path fill="#82917b" d="M1429 163h64v136h-64z"/>
+<path fill="#f0d8aa" d="M1435 169h52v124h-52z"/>
+<path fill="#b6b298" d="M1440 174h42v114h-42z"/>
+<path fill="#e6c28e" d="M1348 147h31v8h-31z"/>
+<path fill="#695e47" d="M1226 52h18v452h-18zM1240 52h297v14h-297zM1522 54h16v450h-16z"/>
+<path fill="#bf9c70" d="m1248 74 80 58v350l-80 15z"/>
+<path fill="#a2825e" d="m1257 95 59 43v324l-59 11z"/>
+<path d="m1266 116 39 29v135l-39-13zm0 170 39 9v150l-39 8z" fill="none" stroke="#8a704f" stroke-width="3"/>
+<path d="m1301 318 14 2" stroke="#edd29b" stroke-width="6" stroke-linecap="round"/>
+<!-- 名札を外した跡 -->
+<path fill="#cdb28a" d="M1185 148h28v76h-28z"/>
+<circle cx="1199" cy="158" r="2" fill="#8c795b"/>
+<circle cx="1199" cy="214" r="2" fill="#8c795b"/>
+<!-- 空いた椅子 -->
+<path d="M963 418v74m-47 7 47-15 50 16" fill="none" stroke="#655c48" stroke-width="10" stroke-linecap="round"/>
+<path d="M914 294q0-20 22-20h52q21 0 21 22v112h-95z" fill="#596e5e" stroke="#465c50" stroke-width="4"/>
+<path d="M925 298q0-13 14-13h40q18 0 18 13v87h-72z" fill="#6c8069"/>
+<path d="M918 408h90v16h-90z" fill="#425c50"/>
+<path d="M897 369v41m123-41v41" stroke="#645b43" stroke-width="7"/>
+<path d="M890 365h33m84 0h22" stroke="#b09870" stroke-width="9" stroke-linecap="round"/>
+<!-- 木の机、紙、鍵、外された名札 -->
+<path fill="#887150" opacity=".3" d="m787 459 393-5 71 97-416 19z"/>
+<path fill="#967551" d="M814 414h29v137h-29zM1134 415h26v126h-26z"/>
+<path fill="#ab875e" d="M835 423h303v100H835z"/>
+<path d="M855 440h263v59H855z" fill="#b99468" stroke="#94744e" stroke-width="2"/>
+<path d="M971 453h32" stroke="#6f684e" stroke-width="4" stroke-linecap="round"/>
+<path fill="#96724e" d="m771 384 316-37 137 63v19l-445 36z"/>
+<path fill="#c4a172" d="m771 384 316-37 137 63-445 36z"/>
+<path fill="#ddbc8c" d="m779 440 445-36v6l-445 36z"/>
+<path d="m800 392 286-33m-246 63 328-30m-351 11 228-27" stroke="#aa885e" fill="none" opacity=".5"/>
+<g transform="translate(884 377) rotate(-6)">
+<path fill="#927b57" opacity=".25" d="M-8 9h128l24 40H7z"/>
+<path fill="#d5c5a0" d="M0 2h113l20 40H15z"/>
+<path fill="#f8edd2" stroke="#b7a47e" d="M4-3h109l16 40H20z"/>
+<path fill="#fff9e9" stroke="#c3b18b" d="M-2-7h110l15 37H15z"/>
+<path d="M16 2h64m-58 7h79m-74 7h75m-70 6h42" stroke="#a8aa92" stroke-width="2"/>
+<path d="m93 13 11 1 4 10H97z" stroke="#ae5946" fill="none" opacity=".7"/>
+</g>
+<g transform="translate(1044 386) rotate(-7)">
+<path fill="#765f42" d="M0 0h119l11 25H10z"/>
+<path fill="#e5c994" stroke="#917650" d="M0 0h119v20H0z"/>
+<text x="59" y="8" text-anchor="middle" fill="#6b6248" font-family="Yu Gothic, Meiryo, sans-serif" font-size="6">代表取締役</text>
+<text x="59" y="17" text-anchor="middle" fill="#4f5a46" font-family="Yu Mincho, serif" font-size="9" letter-spacing="2">朝倉 透</text>
+</g>
+<g transform="translate(851 414) rotate(-12)">
+<ellipse cx="0" cy="2" rx="12" ry="7" fill="none" stroke="#8d7752" stroke-width="4"/>
+<ellipse cx="0" cy="0" rx="12" ry="7" fill="none" stroke="#e9d098" stroke-width="3"/>
+<path d="M10 0h32v7h-6V3h-8v4h-5V0" fill="none" stroke="#e9d098" stroke-width="4"/>
+<path d="m-9 5-13 9" stroke="#77694c" stroke-width="2"/>
+<path d="m-31 12 12-3 10 10-13 5z" fill="#607764"/>
+</g>
+<!-- 廊下へ向かう朝倉。背中を中心に、顔は出口側へ -->
+<path d="m1341 474 71-8 67 43-117 11-53-18z" fill="#6f705947"/>
+<g>
+<path d="m1350 385-5 71-10 31 21 3 20-42 9-55z" fill="#384e47"/>
+<path d="m1380 386 13 65 13 31 21-3-8-39-8-68z" fill="#465b51"/>
+<path d="m1336 481-14 14q-3 7 10 7h24l3-17z" fill="#45483b"/>
+<path d="m1405 475 0 15 35 1q8-3 1-8l-15-10z" fill="#45483b"/>
+<path d="M1351 267q-15 2-24 25l-10 76 14 5 20-56z" fill="#4b6458"/>
+<path d="m1318 364-3 15 5 13q8 4 12-4l1-18z" fill="#c89d77"/>
+<path d="M1353 262q28-11 52 4l16 111-12 29-68-5 2-51z" fill="#526e60"/>
+<path d="m1353 269-2 91-10 41 31 2 8-124z" fill="#627b68"/>
+<path d="M1404 270q12 10 17 34l17 46-11 7-26-36-10-37z" fill="#466254"/>
+<path d="m1427 348 9-3 8 16-4 12-8-3-1-12z" fill="#d1a27c"/>
+<path d="m1361 248-2 20 20 15 17-20-9-22z" fill="#ba8d68"/>
+<path d="m1359 263 19 12 17-13-9 22-16-1z" fill="#e9dfc3"/>
+<path d="M1352 224q0-28 24-29 28 2 29 27l-1 11 6 9-8 4-4 12-24 4-16-16z" fill="#dbad84"/>
+<path d="M1351 232q-11-37 18-42 25-5 37 15l-1 17-13-8-9 6-9 20-14 8z" fill="#4c4b3e"/>
+<path d="M1358 226q-7-3-6 6 1 8 8 8" fill="#c5926b"/>
+<path d="m1398 229 4 1" stroke="#66513d" stroke-width="2"/>
+<path d="m1398 250 5-1" stroke="#a77958" stroke-width="1.5"/>
+<path d="m1380 292 1 76-4 25" fill="none" stroke="#3f5b4f" stroke-width="2"/>
+</g>
+<!-- 右端の鉢植え -->
+<path d="M1563 372v100m0-68-24-20m24 40 26-30" stroke="#667559" stroke-width="5" fill="none"/>
+<g fill="#6e8065">
+<path d="M1563 395q-47-7-33-37 29 0 33 37zM1563 407q1-40 31-42 11 25-31 42zM1565 382q-23-24-4-42 25 15 4 42z"/>
+</g>
+<path d="M1537 447h54l-9 49h-36z" fill="#aa7658"/>
+<path d="M1533 443h63v10h-63z" fill="#c29269"/>
+<!-- 下辺の木と深緑の帯 -->
+<path fill="#304d43" d="M0 694h1600v43H0z"/>
+<path fill="#243d34" d="M0 694h1600v3H0z"/>
+</svg>
+
+<div class="scene-label">本社・社長室 ／ 夕刻</div>
+
+<section class="story" aria-labelledby="page-title">
+<p class="chapter">在任の節目　／　朝倉 透</p>
+<h1 id="page-title">社長室を去る</h1>
+<p class="prose">社長室の鍵を、机に置いた。<br>
+代表としての仕事は、ここで終わる。<br>
+それでも、この会社で果たせる役割は残っている。</p>
+
+<section class="facts" aria-label="解職後の確定事項">
+<div class="facts-title"><strong>いま、変わったこと</strong><span>決議後の資格・権限</span></div>
+<div class="fact-grid">
+<div class="fact"><span>代表権・全社決裁権</span><b class="lost">失う</b></div>
+<div class="fact"><span>取締役の地位・保有株式</span><b>維持</b></div>
+<div class="fact"><span>担当・委任権限</span><b class="pending">未決定</b></div>
+<div class="fact"><span>解職決議</span><b class="lost">確定済み</b></div>
+</div>
+</section>
+<p class="next">代表への返り咲きには、実績と取締役会の選定が必要です。</p>
+</section>
+
+<section class="choices-area" aria-labelledby="choices-title">
+<div class="choices-heading">
+<h2 id="choices-title">この先を、どう歩むか。</h2>
+<p>どの選択でも、解職は取り消されません。代表取締役としての継続ではありません。</p>
+</div>
+<div class="choices">
+<button class="choice" type="button">
+<span class="choice-head"><span class="number">1</span><span class="choice-title">敗北として終える</span></span>
+<span class="choice-desc">この在任を終え、最終業績録へ。</span>
+<span class="choice-foot"><span>在任の歩みを記録する</span><span class="arrow" aria-hidden="true">→</span></span>
+</button>
+<button class="choice" type="button">
+<span class="choice-head"><span class="number">2</span><span class="choice-title">観戦する</span></span>
+<span class="choice-desc">会社の行く末を見届ける。在任資格が残る間は、<br>次期起案前の役員復帰を予約できる。</span>
+<span class="choice-foot"><span>会社を見守る ／ 代表への復帰予約ではありません</span><span class="arrow" aria-hidden="true">→</span></span>
+</button>
+<button class="choice" type="button">
+<span class="choice-head"><span class="number">3</span><span class="choice-title">役員として継続する</span></span>
+<span class="choice-desc">担当が決まった後、企画を起案し、<br>任された範囲で働く。取締役会での一票は残る。</span>
+<span class="choice-foot"><span>担当の決定を待ち、取締役として働く</span><span class="arrow" aria-hidden="true">→</span></span>
+</button>
+</div>
+</section>
+
+<footer class="afterword">
+<p><span class="unselected">進路：未選択</span><span>選ぶまで時間は進みません。未選択で保存・再開した場合も、この画面に戻ります。</span></p>
+<button type="button" class="record">決議記録を見る　↗</button>
+</footer>
+</main>
+</body>
+</html>

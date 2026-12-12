@@ -1,0 +1,830 @@
+:root {
+    --map-ink: var(--text-strong);
+    --map-paper: var(--surface-sheet);
+    --map-green: var(--surface-band);
+    --map-gold: var(--action-primary);
+    --map-self: var(--surface-band-indigo);
+    /* 自社の電波が届く所の塗り。地形（緑・茶）や海（青）にない色にする（藍では山や家の影に見えた・Sol の検収 sol-map5）。実在の各社のエリアマップも鮮やかな色で塗る */
+    --map-coverage: var(--p-magenta-3);
+    --map-meridian: var(--rival-meridian);
+    --map-kestrel: var(--rival-kestrel);
+    --map-northwind: var(--rival-northwind);
+    --map-halcyon: var(--rival-halcyon);
+    --map-petrel: var(--rival-petrel);
+    --map-heron: var(--rival-heron);
+}
+
+.map__label {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.map__flow {
+    position: relative;
+}
+
+.map__btn {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-width: 0;
+    border-radius: var(--radius-none);
+}
+
+.map {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    background-color: var(--surface-ground);
+}
+
+/* 地図の色と字。サービスエリアの全国の絵（MapView.CoverageAtlas・.map-atlas）も同じ地形図の色を読む */
+.map,
+.map-atlas,
+.map-atlas-host {
+    color: var(--map-ink);
+    --map-q0: var(--data-seq-0); --map-q1: var(--data-seq-1); --map-q2: var(--data-seq-2); --map-q3: var(--data-seq-3); --map-q4: var(--data-seq-4);
+    --map-pen: var(--p-indigo-1); --map-silhouette-line: var(--p-green-3); --map-hover: var(--p-kinari-5);
+    /* 平らな地形図（MapView の LandLayer と MapTerrain）: 海・陸・海岸・州境・陰影・高所・市街地・町・道 */
+    --map-sea: var(--p-indigo-4); --map-land: var(--p-kinari-5); --map-coast: var(--p-indigo-3); --map-border: var(--p-sumi-2);
+    --map-relief-shade: var(--p-wood-0); --map-relief-light: var(--p-kinari-5); --map-high: var(--p-wood-5);
+    --map-urban: var(--p-sumi-3); --map-town: var(--p-sumi-1);
+    --map-road-minor: var(--p-kinari-2);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* サービスエリアの全国の絵を置く枠（AreaView）の地は海の色 */
+.map-atlas-host { background-color: var(--map-sea); }
+
+/* サービスエリアの全国の絵の大きさは地図面と同じ（置く側が縮める） */
+.map-atlas {
+    position: absolute;
+    width: 652px;
+    height: 404px;
+    transform-origin: left top;
+}
+
+.map__serif {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.map__stage {
+    position: absolute;
+    left: 12px;
+    top: 88px;
+    width: 652px;
+    /* 下端は画面 482。下の帯の社長の顔が帯の上へ 10px はみ出して画面 482 から始まるので、地図の枠をそこで止める（顔が地図の下枠を隠した・Sol の検収 sol-5）。地図面 394〜404 は海だけ */
+    height: 394px;
+    overflow: hidden;
+    background-color: var(--map-sea);
+}
+
+.map__stage--wide {
+    top: 88px;
+    width: 480px;
+    height: 298px;
+}
+
+.map__frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-width: var(--border-thin);
+    border-color: var(--line-taupe);
+}
+
+.map__world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 652px;
+    height: 404px;
+    transform-origin: left top;
+}
+
+.map__world--wide {
+    scale: 0.736 0.736;
+}
+
+.map__art {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 652px;
+    height: 404px;
+    background-size: cover;
+}
+
+
+.map__hit {
+    left: 0;
+    top: 0;
+    width: 652px;
+    height: 404px;
+    background-color: transparent;
+}
+
+.map__tower {
+    position: absolute;
+    width: 40px;
+    height: 46px;
+    background-size: cover;
+}
+
+.map__tower--q0 { background-image: url("project://database/Assets/Art/Textures/h2-tower-q0.png"); }
+.map__tower--q1 { background-image: url("project://database/Assets/Art/Textures/h2-tower-q1.png"); }
+.map__tower--q2 { background-image: url("project://database/Assets/Art/Textures/h2-tower-q2.png"); }
+.map__tower--q3 { background-image: url("project://database/Assets/Art/Textures/h2-tower-q3.png"); }
+.map__tower--q4 { background-image: url("project://database/Assets/Art/Textures/h2-tower-q4.png"); }
+
+/* 都市の記号は押せないので縁を細く一段淡くし、押せる州名の札より前に出さない（判定のある物を強調し背景は控える・桜井さんレビュー 5f8b3e8a k8） */
+.map__city {
+    position: absolute;
+    border-width: var(--border-thin);
+    border-color: var(--map-border);
+    border-radius: var(--radius-circle);
+    background-color: var(--map-land);
+}
+
+/* 州の都市の記号の径（市場の大きさ・MapView.AddMarkers と同じ値） */
+.map__city--m0 { width: 12px; height: 12px; }
+.map__city--m1 { width: 11px; height: 11px; }
+.map__city--m2 { width: 10px; height: 10px; }
+.map__city--m3 { width: 9px; height: 9px; }
+.map__city--m4 { width: 8px; height: 8px; }
+.map__city--m5 { width: 7px; height: 7px; }
+
+.map__icon {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background-size: cover;
+}
+
+.map__icon--busy { background-image: url("project://database/Assets/Art/Textures/h2-icon-congestion.png"); }
+.map__icon--plan { background-image: url("project://database/Assets/Art/Textures/h2-icon-plan.png"); }
+
+.map__share {
+    flex-shrink: 1;
+}
+
+.map__share-frame {
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    right: -1px;
+    bottom: -1px;
+    border-width: var(--border-thin);
+    border-color: var(--map-ink);
+}
+
+.map__share--self { background-color: var(--map-self); }
+.map__share--meridian { background-color: var(--map-meridian); }
+.map__share--kestrel { background-color: var(--map-kestrel); }
+.map__share--northwind { background-color: var(--map-northwind); }
+.map__share--halcyon { background-color: var(--map-halcyon); }
+.map__share--petrel { background-color: var(--map-petrel); }
+.map__share--heron { background-color: var(--map-heron); }
+
+.map__selfmark {
+    position: absolute;
+    left: 0;
+    top: -1px;
+    bottom: -1px;
+    border-width: var(--border-thin);
+    border-color: var(--line-paper);
+}
+
+.map__legend {
+    position: absolute;
+    /* 2 行で下端が地図面 392（画面 480）。下の帯の社長の顔は帯の上へ 10px はみ出して画面 482 から始まる */
+    left: 8px;
+    top: 350px;
+    width: 636px;
+    height: 42px;
+    border-width: var(--border-thin);
+    border-color: var(--line-taupe);
+    background-color: var(--overlay-light-90);
+    border-radius: var(--radius-panel);
+}
+
+.map__legend-row {
+    height: 20px;
+    padding-left: 4px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.map__legend-label {
+    width: 20px;
+    height: 20px;
+    margin-left: 4px;
+    color: var(--text-muted);
+    -unity-text-align: middle-center;
+}
+
+.map__legend-text {
+    margin-left: 4px;
+    color: var(--text-muted);
+}
+
+.map__legend .map__icon {
+    position: relative;
+}
+
+/* 凡例の 2 行目の記号（地図の州の都市の丸・町の点・道の線と同じ色）。行が詰まっても縮めない（丸が横に潰れて楕円に見えた・Sol の検収 sol-state2） */
+.map__legend .map__city.map__legend-city {
+    position: relative;
+    background-color: var(--map-q2);
+    flex-shrink: 0;
+}
+
+.map__legend-step {
+    width: 12px;
+    flex-shrink: 0;
+}
+
+/* 「低」「高」と色帯の間を空ける（接して見え、続く町・道の凡例まで一続きに見えた・Sol の検収 sol-review） */
+.map__legend-end {
+    margin-right: var(--space-4);
+}
+
+.map__legend-town {
+    width: 5px;
+    height: 5px;
+    border-radius: var(--radius-circle);
+    background-color: var(--map-town);
+}
+
+/* 凡例の州境は地図と同じ破線（3 つの短い線を両端に寄せて並べる） */
+.map__legend-border {
+    width: 16px;
+    height: 1px;
+    flex-shrink: 0;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.map__legend-dash {
+    width: 4px;
+    height: 1px;
+    background-color: var(--map-border);
+}
+
+.map__legend-road {
+    width: 16px;
+    height: 1px;
+    background-color: var(--map-road-minor);
+}
+
+.map__name {
+    position: absolute;
+    height: 22px;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    /* 押せる札なので細い縁を付ける（太い枠と下の影は盤の駒に見えた・sol-2） */
+    border-width: var(--border-thin);
+    border-color: var(--line-taupe);
+    /* 地図の地名の下に敷く薄い紙の札（C13: 地図の意味を示す文字には紙の札を敷く） */
+    background-color: var(--overlay-light-90);
+    border-radius: var(--radius-tag);
+    color: var(--map-ink);
+    font-size: var(--font-size-body);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.map__stage--wide .map__name,
+.map__stage--wide .map__key,
+.map__stage--wide .map__legend {
+    display: none;
+}
+
+.map__text.map__legend-text {
+    font-size: var(--font-size-table);
+    height: 20px;
+}
+
+.map__text.map__legend-label {
+    font-size: var(--font-size-table);
+    height: 20px;
+}
+
+.map__self-flag {
+    position: absolute;
+    top: -7px;
+    width: 0;
+    height: 0;
+    margin-left: -4px;
+    border-top-width: 0;
+    border-right-width: 4px;
+    border-bottom-width: 7px;
+    border-left-width: 4px;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: var(--map-self);
+    border-left-color: transparent;
+}
+
+/* 右下（凡例の上の海）に置く。右上では北東の端の州（ソム州）を選んだ枠に掛かった（Sol の検収 sol-state） */
+.map__text.map__note {
+    left: 586px;
+    top: 330px;
+    width: 56px;
+    height: 16px;
+    border-width: var(--border-thin);
+    border-color: var(--line-taupe);
+    background-color: var(--overlay-light-90);
+    color: var(--text-muted);
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-panel);
+}
+
+.map__stage--wide .map__note {
+    display: none;
+}
+
+.map__text.map__name {
+    color: var(--map-ink);
+}
+
+/* 州名の札と同じ角の丸み（角だけ四角いと州名の札に継ぎ足したように見えた） */
+.map__agenda-tag {
+    position: absolute;
+    width: 84px;
+    height: 18px;
+    display: none;
+    border-radius: var(--radius-tag);
+    background-color: var(--overlay-light-90);
+    color: var(--text-body-indigo);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.map__agenda-tag--visible { display: flex; }
+.map__agenda-tag--isle { left: 184px; top: 7px; }
+
+/* 凡例の項目の間（1 行目の右端の「州境」が枠に詰まった・Sol の検収 sol-review3） */
+.map__legend-gap {
+    margin-left: var(--space-8);
+}
+
+.map__swatch--q0 { background-color: var(--data-seq-0); }
+.map__swatch--coverage { background-color: var(--map-coverage); opacity: 0.55; }
+.map__swatch--q1 { background-color: var(--data-seq-1); }
+.map__swatch--q2 { background-color: var(--data-seq-2); }
+.map__swatch--q3 { background-color: var(--data-seq-3); }
+.map__swatch--q4 { background-color: var(--data-seq-4); }
+.map__swatch {
+    width: 20px;
+    height: 10px;
+}
+
+.map__isle {
+    left: 8px;
+    top: 8px;
+    width: 180px;
+    height: 32px;
+    padding-left: 42px;
+    padding-right: 8px;
+    border-width: 2px;
+    border-color: var(--line-ink);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-ink-dark);
+    -unity-font-style: bold;
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-strong);
+    font-size: 12px;
+    -unity-text-align: middle-left;
+}
+
+.map__isle--selected {
+    background-color: var(--selected);
+    color: var(--text-inverse);
+}
+
+/* ボタンの内側の高さは 32 − 上枠 2 − 下枠 5 ＝ 25px。絵が 27px まで伸びて下の濃い枠に掛かった（Sol の検収 sol-5） */
+.map__isle-figure {
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 32px;
+    height: 21px;
+}
+
+.map__panel {
+    position: absolute;
+    left: 676px;
+    top: 88px;
+    width: 272px;
+    height: 404px;
+    overflow: hidden;
+    background-color: var(--map-paper);
+}
+
+.map__panel--wide {
+    left: 504px;
+    width: 444px;
+}
+
+.map__panel-shadow {
+    position: absolute;
+    left: 679px;
+    top: 92px;
+    width: 272px;
+    height: 404px;
+    background-color: var(--overlay-dark-20);
+}
+
+.map__panel-shadow--wide {
+    left: 507px;
+    width: 444px;
+}
+
+/* 縁・角丸は .parts-window-frame。地は地図の紙のまま */
+.map__panel.parts-window-frame {
+    background-color: var(--map-paper);
+}
+
+.map__when-wide {
+    display: none;
+}
+
+.map__panel--wide .map__when-compact {
+    display: none;
+}
+
+.map__panel--wide .map__when-wide {
+    display: flex;
+}
+
+.map__p-name {
+    left: 12px;
+    top: 12px;
+    width: 160px;
+    height: 34px;
+    color: var(--text-body);
+    font-size: 20px;
+}
+
+.map__panel--wide .map__p-branch--off {
+    display: none;
+}
+
+.map__p-branch {
+    left: 280px;
+    top: 62px;
+    width: 152px;
+    height: 18px;
+    color: var(--text-wood-muted);
+    font-size: 12px;
+    -unity-text-align: middle-right;
+}
+
+.map__tab {
+    top: 56px;
+    width: 120px;
+    height: 30px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-width: 2px;
+    border-color: var(--line-taupe);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--text-body);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.map__tab--overview { left: 12px; }
+.map__tab--report { left: 140px; }
+
+.map__tab--active {
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    background-color: var(--selected);
+    color: var(--text-inverse);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.map__group {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 404px;
+}
+
+.map__group--compact { width: 272px; }
+.map__group--wide { width: 444px; }
+
+.map__fig {
+    position: absolute;
+    left: 12px;
+    top: 56px;
+    width: 248px;
+    height: 186px;
+    border-width: var(--border-thin);
+    border-color: var(--line);
+    background-color: var(--surface-sheet);
+}
+
+/* 狭い紙の全国の面は州の面のボタンが無いので、中身（行の間 26・7 行と塊の間）に合わせて縦に広げる */
+.map__compact-national {
+    height: 260px;
+}
+
+.map__compact-national .map__page {
+    left: var(--space-8);
+    top: var(--space-8);
+}
+
+.map__fig-sil {
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 120px;
+    height: 48px;
+}
+
+.map__fig-list {
+    position: absolute;
+    left: 6px;
+    top: 96px;
+    width: 236px;
+    height: 86px;
+}
+
+.map__fig-cell {
+    position: absolute;
+    left: 0;
+    width: 236px;
+    height: 18px;
+}
+
+.map__key {
+    position: absolute;
+    left: 8px;
+    top: 58px;
+    width: 192px;
+    height: 132px;
+    border-width: var(--border-thin);
+    border-color: var(--line-taupe);
+    background-color: var(--overlay-light-90);
+}
+
+.map__key-swatch {
+    position: absolute;
+    left: 6px;
+    width: 10px;
+    height: 10px;
+}
+
+.map__key .map__share--self {
+    border-width: var(--border-thin);
+    border-color: var(--line-ink-dark);
+}
+
+/* 自社の三角旗（帯の上 7px）が見出しの字に掛からないよう、帯を見出しの下 6px に置く。左右の端は下の会社の一覧（記号の左 10・割合の右 236）と揃える */
+.map__fig-band-host {
+    position: absolute;
+    left: 10px;
+    top: 80px;
+    width: 226px;
+    height: 12px;
+}
+
+.map__fig-band {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 226px;
+    height: 12px;
+    flex-direction: row;
+    background-color: var(--map-paper);
+}
+
+.map__detail-btn {
+    left: 180px;
+    top: 12px;
+    width: 80px;
+    height: 32px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-width: 2px;
+    border-color: var(--line-ink);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-strong);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+/* 指で押す入口は高さ 44（頻繁に押す操作は 44×44 以上・docs/ui/README.md「全画面共通の要件」） */
+.map__entry {
+    left: 12px;
+    width: 248px;
+    height: 44px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-width: 2px;
+    border-color: var(--line-ink);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-strong);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.map__fig-head { -unity-text-align: middle-center; }
+
+.map__entry--meeting {
+    top: 254px;
+    -unity-font-style: bold;
+}
+
+/* 報告は副の入口: 主の「議題にする」と大きさはそろえ、縁と字の重さを下げる（主は 1 画面に 1 つ・副は中程度の強調・虎の巻 b1-buttons-grouping-terms-sources.md の Meta Horizon Buttons） */
+/* 議題に入れた状態（選ばれたタブ .map__tab--active と同じ地と字） */
+.map__entry--added {
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    background-color: var(--selected);
+    color: var(--text-inverse);
+}
+
+
+
+.map__entry--report {
+    top: 306px;
+    border-color: var(--line-taupe);
+    -unity-font-style: normal;
+}
+
+/* 体は全国の枠（見出しの下 56）から始め、州の面（概況・報告）は 44 下げて従来の 100 に置く */
+.map__body {
+    position: absolute;
+    left: 12px;
+    top: 56px;
+    width: 420px;
+    height: 260px;
+    overflow: hidden;
+}
+
+.map__page {
+    position: absolute;
+    left: 0;
+    top: 44px;
+    width: 420px;
+    height: 216px;
+}
+
+/* 広い紙の全国の面の枠。狭い紙の .map__fig と同じ縁・地・高さ、中の集計は 8px 内側 */
+.map__national-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 420px;
+    height: 186px;
+    border-width: var(--border-thin);
+    border-color: var(--line);
+    background-color: var(--surface-sheet);
+}
+
+.map__national-frame .map__page {
+    left: var(--space-8);
+    top: var(--space-8);
+}
+
+.map__page-bar {
+    position: absolute;
+    width: 420px;
+    height: 6px;
+    flex-direction: row;
+    background-color: var(--map-paper);
+}
+
+
+
+.map__name:hover,
+.map__tab:hover { background-color: var(--surface-sheet); }
+
+.map__isle:hover,
+.map__detail-btn:hover,
+.map__entry:hover { background-color: var(--surface-cool); }
+
+.map__name:active,
+.map__tab:active,
+.map__isle:active,
+.map__detail-btn:active,
+.map__entry:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+.map__name:active,
+.map__tab:active { background-color: var(--surface-binder); }
+.map__name:active { border-top-width: 3px; }
+
+.map__isle:active,
+.map__detail-btn:active,
+.map__entry:active { background-color: var(--surface-cool); }
+
+.map__isle--selected:hover,
+.map__tab--active:hover { background-color: var(--selected-green); }
+
+.map__isle--selected:active,
+.map__tab--active:active { background-color: var(--surface-band-indigo); }
+
+.map__text {
+    height: 18px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.map__text--bold { -unity-font-style: bold; }
+.map__text--dim { color: var(--text-wood-muted); }
+.map__text--value { color: var(--text-body); }
+.map__text--head { color: var(--text-body); }
+.map__text--warn { color: var(--text-warn); }
+.map__text--right { -unity-text-align: middle-right; }
+.map__h24 { height: 24px; }
+
+.map__mark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+}
+
+.map__rival-mark {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+}
+
+.map__key-rival-mark {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+}
+
+.map__quality {
+    position: absolute;
+    width: 44px;
+    height: 18px;
+}
+
+.map__quality-text {
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 18px;
+    color: var(--text-body);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.map__quality-text--light { color: var(--text-inverse); }
+
+.map__footer {
+    position: absolute;
+    left: 0;
+    top: 492px;
+    width: 960px;
+    height: 48px;
+    background-color: var(--map-green);
+}
+
+/* F1 では線を炭に（塗り分けの段は図表の色なので変えない） */
+.theme--f1 .map { --map-pen: var(--p-sumi-1); --map-silhouette-line: var(--p-sumi-3); }
+
+/* 議題に入れた状態は hover・押下中も藍のまま（.map__entry:hover・:active の灰より詳しい規則にする） */
+.map__entry.map__entry--added:hover,
+.map__entry.map__entry--added:active { background-color: var(--selected); }

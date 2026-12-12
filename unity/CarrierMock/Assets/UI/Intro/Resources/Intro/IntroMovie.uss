@@ -1,0 +1,38 @@
+/* 始まりの演出（IntroMovie）の字幕と Loading。字幕は試作の動画と同じ 20px（ナレーションは名札なし） */
+.intro__band {
+    padding-left: var(--space-24);
+    padding-top: var(--space-12);
+}
+
+.intro__speaker {
+    font-size: var(--font-size-section);
+    -unity-font-style: bold;
+    color: var(--color-ink);
+}
+
+.intro__speech {
+    font-size: var(--font-size-heading);
+    color: var(--color-ink);
+}
+
+.intro__loading {
+    font-size: var(--font-size-section);
+    -unity-font-style: bold;
+    color: var(--color-text-inverse);
+}
+
+/* 社名の窓: 欄の上の札と、ほかの画面の入力欄と同じ高さ 40px */
+.intro__name-label {
+    font-size: var(--font-size-body);
+    -unity-font-style: bold;
+    color: var(--color-ink);
+}
+
+.intro__name-input { height: 40px; }
+
+/* 最初の台詞の ▶ の横の添え書き */
+.intro__hint {
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+    -unity-text-align: middle-right;
+}

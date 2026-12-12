@@ -1,0 +1,175 @@
+:root {
+    --progress-ink: var(--text-body);
+    --progress-muted: var(--text-muted);
+    --progress-paper: var(--surface-paper);
+    --progress-indigo: var(--surface-band-indigo);
+    --progress-line: var(--line);
+    --progress-gold: var(--action-primary-hover);
+}
+
+.progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-night);
+    color: var(--progress-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* ここに実時間の 3D の部屋が入る（room-slot--president-office）。今は暗い単色の仮。 */
+.progress__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: var(--surface-night);
+}
+
+.progress__sheet {
+    position: absolute;
+    background-color: var(--progress-paper);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: var(--progress-line);
+    border-right-color: var(--progress-line);
+    border-bottom-color: var(--progress-line);
+    border-left-color: var(--progress-line);
+}
+
+.progress__case {
+    position: absolute;
+    background-color: var(--surface-sheet);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: var(--progress-line);
+    border-right-color: var(--progress-line);
+    border-bottom-color: var(--progress-line);
+    border-left-color: var(--progress-line);
+    border-radius: var(--radius-panel);
+}
+
+.progress__text {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    color: var(--progress-ink);
+    -unity-text-align: middle-left;
+}
+
+.progress__masthead {
+    color: var(--text-on-dark-gold);
+}
+
+.progress__title {
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+
+.progress__title--small {
+    font-size: 20px;
+}
+
+.progress__copy {
+    font-size: 14px;
+}
+
+.progress__step {
+    font-size: 14px;
+}
+
+.progress__state {
+    font-size: 14px;
+    color: var(--progress-muted);
+    background-color: var(--surface-desk);
+    -unity-text-align: middle-center;
+}
+
+.progress__state--now {
+    color: var(--progress-ink);
+    background-color: var(--progress-gold);
+    -unity-font-style: bold;
+}
+
+.progress__state--wait {
+    background-color: var(--surface-warn-soft);
+}
+
+.progress__case-no {
+    font-size: 12px;
+    color: var(--progress-muted);
+}
+
+.progress__case-title {
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.progress__case-meta {
+    font-size: 14px;
+    color: var(--progress-muted);
+}
+
+.progress__footer {
+    position: absolute;
+    left: 0;
+    top: 492px;
+    width: 960px;
+    height: 48px;
+    background-color: var(--surface-band);
+}
+
+.progress__btn {
+    position: absolute;
+    margin: 0;
+    padding: 0 8px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 5px;
+    border-left-width: 2px;
+    border-radius: var(--radius-control);
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    background-color: var(--surface-paper);
+    color: var(--text-strong);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.progress__btn:hover {
+    background-color: var(--surface-cool);
+}
+
+.progress__btn:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-cool);
+}
+
+/* 主の操作は金の塗り（1 画面に 1 つ）。hover は基本の hover より後に書く */
+.progress__btn--main {
+    background-color: var(--action-primary);
+    border-top-color: var(--action-primary-edge);
+    border-right-color: var(--action-primary-edge);
+    border-left-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+}
+
+.progress__btn--main:hover {
+    background-color: var(--action-primary-hover);
+}
+
+.progress__btn--main:active {
+    background-color: var(--action-primary-active);
+}

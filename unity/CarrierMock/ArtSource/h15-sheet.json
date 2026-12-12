@@ -1,0 +1,188 @@
+{
+  "width": 3300,
+  "height": 2420,
+  "parts": [
+    {
+      "name": "circulation-paper",
+      "x": 1908,
+      "y": 16,
+      "w": 1320,
+      "h": 608,
+      "border": [
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "name": "circulation-clip",
+      "x": 526,
+      "y": 650,
+      "w": 64,
+      "h": 72,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-confirm-stamp",
+      "x": 620,
+      "y": 650,
+      "w": 88,
+      "h": 88,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-icon-gear",
+      "x": 16,
+      "y": 2080,
+      "w": 96,
+      "h": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-icon-wrench",
+      "x": 126,
+      "y": 2080,
+      "w": 96,
+      "h": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-icon-train",
+      "x": 236,
+      "y": 2080,
+      "w": 96,
+      "h": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-icon-shop",
+      "x": 346,
+      "y": 2080,
+      "w": 96,
+      "h": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-icon-battery",
+      "x": 456,
+      "y": 2080,
+      "w": 96,
+      "h": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-icon-device",
+      "x": 566,
+      "y": 2080,
+      "w": 96,
+      "h": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-icon-hourglass",
+      "x": 700,
+      "y": 2080,
+      "w": 96,
+      "h": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-face-a",
+      "x": 830,
+      "y": 2080,
+      "w": 96,
+      "h": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-face-b",
+      "x": 940,
+      "y": 2080,
+      "w": 96,
+      "h": 96,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-arrow",
+      "x": 1160,
+      "y": 2080,
+      "w": 160,
+      "h": 48,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "circulation-tag-wood",
+      "x": 1710,
+      "y": 2080,
+      "w": 208,
+      "h": 112,
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

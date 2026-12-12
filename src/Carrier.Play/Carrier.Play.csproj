@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>carrier-play</AssemblyName>
+    <RootNamespace>Carrier.Play</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Carrier.Core\Carrier.Core.csproj" />
+    <ProjectReference Include="..\Carrier.Persistence\Carrier.Persistence.csproj" />
+  </ItemGroup>
+</Project>

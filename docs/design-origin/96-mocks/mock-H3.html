@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — 第25四半期 確定号</title>
+<style>
+:root{--ink:#344f48;--paper:#fff9e9;--muted:#857a65;--green:#3e6659;--red:#ae5946;--line:#dacbad;--serif:"Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:13px/1.6 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p,figure{margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #e9c18a;outline-offset:4px}
+.game{position:relative;width:1600px;height:900px;overflow:hidden;margin:auto;background:repeating-linear-gradient(0deg,transparent 0 3px,#88683d05 3px 4px),linear-gradient(110deg,#ddc8a6,#e9dcc2 55%,#d2b38e)}
+.topbar{height:49px;padding:0 29px;display:flex;align-items:center;background:#304b45;border-bottom:3px solid #243e37;color:#f5ecd5}
+.brand{font:21px Georgia,serif;display:flex;align-items:center;gap:11px}
+.brand-mark{width:27px;height:29px;border:1px solid #9eaf95;text-align:center;font:22px/27px Georgia,serif}
+.top-sub{margin-left:24px;padding-left:24px;border-left:1px solid #718576;font-size:10px;letter-spacing:2px;color:#c0cbb3}
+.top-state{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:11px;color:#c6d0b9}
+.top-state b{color:#f5ecd5;font-weight:500}
+.seal-dot{width:6px;height:6px;border-radius:50%;background:#b9cbaa;display:inline-block;margin-right:6px}
+.paper{position:absolute;left:28px;right:28px;top:69px;height:745px;padding:17px 25px 12px;border:1px solid #bdaa85;background:radial-gradient(ellipse at 15% 10%,#fffdf433,transparent 60%),repeating-linear-gradient(0deg,#94723e04 0 1px,transparent 1px 4px),linear-gradient(105deg,#fff9e9,#f7edd6);box-shadow:0 5px 0 #d3c09e,0 6px 0 #af9875,0 12px 22px #58462c19}
+.masthead{height:51px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between}
+.edition{font-size:11px;line-height:1.6;width:310px}
+.edition small{font:9px Georgia,serif;letter-spacing:1.8px;color:var(--muted)}
+.masthead-title{font:700 29px/1 var(--serif);letter-spacing:8px;padding-left:8px}
+.issue{text-align:right;width:310px;font-size:10px;color:var(--muted)}
+.issue strong{color:var(--ink);font-weight:500}
+.hero{height:160px;display:grid;grid-template-columns:1fr 354px;gap:25px;padding:13px 0 12px;border-bottom:3px double #9f9b80}
+.kicker{font-size:10px;color:#986d4c;letter-spacing:2px;font-weight:600;display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:22px;height:2px;background:#a37851}
+.hero h1{font:700 35px/1.37 var(--serif);letter-spacing:.4px;margin:4px 0 5px}
+.hero h1 span{color:#476b58}
+.hero .summary{font-size:11px;color:#766f5d;line-height:1.7}
+.hero-art{position:relative;height:130px;border:1px solid #b6b394;overflow:hidden;background:#e1e4ca}
+.hero-art svg{display:block;width:100%;height:107px}
+.hero-art figcaption{height:22px;padding:3px 8px;font-size:9px;color:#68745d;background:#eee9d2;border-top:1px solid #b8bb9a;display:flex;justify-content:space-between}
+.metrics{height:87px;display:grid;grid-template-columns:160px repeat(4,1fr);align-items:center;border-bottom:1px solid #a9a58b}
+.metrics-label{font:700 16px var(--serif)}
+.metrics-label small{display:block;font:10px/1.7 "Yu Gothic","Meiryo",sans-serif;color:var(--muted);margin-top:6px}
+.metric{border-left:1px solid var(--line);padding-left:24px}
+.metric-label{font-size:10px;color:#7d7561;letter-spacing:1px}
+.metric-value{font:29px/1.15 Georgia,serif;margin:3px 0}
+.metric-value em{font:11px "Yu Gothic","Meiryo",sans-serif;font-style:normal;margin-left:7px}
+.metric-change{font-size:10px;color:#4e755e}
+.metric-change .previous{color:#8c806a;margin-left:8px}
+.columns{height:389px;padding-top:15px;display:grid;grid-template-columns:1.14fr 1fr 1fr;gap:22px}
+.column{min-width:0}
+.column+.column{border-left:1px solid var(--line);padding-left:22px}
+.section-head{height:31px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-bottom:2px solid #758572;margin-bottom:9px}
+.section-head h2{font:700 18px/1.2 var(--serif);letter-spacing:1px}
+.section-head small{font-size:9px;color:var(--muted);padding-top:3px;white-space:nowrap}
+.section-no{font:12px Georgia,serif;color:#9b825d;margin-right:8px}
+.result{padding:0 0 8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.result h3{font:700 15px/1.5 var(--serif)}
+.tag{display:inline-block;padding:1px 7px;border:1px solid #a5b59a;background:#e8ecd8;color:#4d7056;font-size:9px;white-space:nowrap}
+.tag.bad{background:#f2dfca;border-color:#c59b7d;color:#a45d46}
+.result p{font-size:11px;line-height:1.7;margin-top:3px}
+.result .byline{font-size:10px;color:#837761;margin-top:3px}
+.byline b{font-weight:500;color:#566650}
+.good-text{color:#426d55;font-weight:600}
+.bad-text{color:#a15743;font-weight:600}
+.rumor{background:#e9dfc749;border-left:3px solid #b19a73;padding:7px 10px}
+.rumor-label{font-size:9px;color:#8e7b5d;letter-spacing:1px}
+.rumor h3{font:700 13px/1.6 var(--serif);margin-top:2px}
+.rumor p{font-size:10px;line-height:1.7;color:#7e735e;margin-top:2px}
+.delegated-summary{display:flex;align-items:baseline;gap:11px;font-size:11px;margin-top:-1px}
+.delegated-summary strong{font:26px Georgia,serif;color:#4b6955}
+.delegated-summary .faint{color:var(--muted)}
+.delegated{margin-top:6px;border-left:3px solid #68836a;padding-left:11px}
+.delegated h3{font:700 15px/1.5 var(--serif)}
+.delegated p{font-size:11px;line-height:1.65;margin-top:3px}
+.delegated .source{font-size:10px;color:var(--muted);margin-top:4px}
+.mood-section{margin-top:17px}
+.mood-section .section-head{margin-bottom:7px}
+.mood-summary{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.mood-summary .label{font-size:10px;color:var(--muted)}
+.mood-summary strong{font:23px Georgia,serif}
+.mood-summary .up{font-size:11px;color:#55745b}
+.mood-track{width:91px;height:5px;background:#ded4b9;margin-left:auto}
+.mood-track span{display:block;width:66%;height:100%;background:#708c6a}
+.voice{padding:6px 0;border-top:1px solid var(--line)}
+.voice-top{display:flex;justify-content:space-between;font-size:9px;color:#6c7e60}
+.voice-top .dept{color:#8a7b63}
+.voice blockquote{margin:2px 0;font:700 13px/1.5 var(--serif)}
+.voice p{font-size:10px;color:#81745f;line-height:1.6}
+.voice.unheard .voice-top,.voice.unheard blockquote{color:#a25b45}
+.market-intro{font-size:10px;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+th{text-align:right;font-weight:400;font-size:9px;color:#8b7c62;border-bottom:1px solid #acaa8d;padding:0 0 6px}
+th:first-child{text-align:left}
+td{padding:10px 0;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+td:first-child{text-align:left;font:13px Georgia,serif}
+td small{display:block;font:9px/1.6 "Yu Gothic","Meiryo",sans-serif;color:var(--muted)}
+td.up{color:#476e56}
+td.down{color:#a15d46}
+.share-change{font-size:9px;display:block}
+.market-note{font-size:10px;line-height:1.75;color:#7b715e;margin-top:9px}
+.market-note b{font-weight:600;color:#52694f}
+.share-box{margin-top:12px;padding-top:9px;border-top:3px double #aeaa90}
+.share-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11px}
+.share-head strong{font:23px Georgia,serif}
+.share-head small{font-size:10px;color:#527059}
+.share-bar{height:9px;display:flex;gap:2px;margin:9px 0 7px}
+.share-bar span:nth-child(1){width:11.8%;background:#3e6659}
+.share-bar span:nth-child(2){width:29.2%;background:#8d9b7a}
+.share-bar span:nth-child(3){width:25.1%;background:#b0b699}
+.share-bar span:nth-child(4){width:19.5%;background:#c2b38f}
+.share-bar span:nth-child(5){width:14.4%;background:#d5c6a9}
+.share-caption{font-size:9px;color:#8c7d63}
+.colophon{height:24px;border-top:1px solid #a9a58b;display:flex;align-items:flex-end;justify-content:space-between;color:#897b62;font-size:9px;letter-spacing:.3px}
+.colophon .page{font:11px Georgia,serif;color:#5b6c54}
+.underpaper{position:absolute;top:824px;left:31px;right:31px;display:flex;justify-content:space-between;font-size:9px;color:#8b775b}
+.footer{position:absolute;bottom:0;left:0;right:0;height:59px;padding:0 29px;background:#304d43;border-top:3px solid #243d34;color:#f1e9cf;display:flex;align-items:center;gap:15px}
+.check{width:29px;height:29px;border:1px solid #8da083;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;color:#d3dfbd}
+.footer-message{font-size:12px}
+.footer-message small{font-size:10px;color:#b8c7af;margin-left:17px}
+.footer-right{margin-left:auto;display:flex;align-items:center;gap:23px}
+.footer-right .page-note{font-size:10px;color:#b8c7af}
+.return{min-width:174px;background:#eee0bd;border:1px solid #f5e7ca;border-radius:3px;box-shadow:0 3px 0 #172f27;color:#344f48;font-weight:600;font-size:12px;padding:9px 19px;display:flex;justify-content:space-between;gap:24px}
+.return:hover{background:#fff0cb}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="topbar">
+ <div class="brand"><span class="brand-mark">Ⅳ</span>The Fourth Carrier</div>
+ <div class="top-sub">四半期リザルト</div>
+ <div class="top-state"><span><i class="seal-dot"></i>第25四半期・確定済み</span><b>Carrier Inc.</b></div>
+</header>
+
+<main class="paper" aria-label="第25四半期の結果をまとめた新聞">
+ <header class="masthead">
+  <div class="edition">第25四半期 確定号<br><small>THE QUARTERLY CARRIER</small></div>
+  <h2 class="masthead-title">通信市場 四半期報</h2>
+  <div class="issue"><strong>社長室配布版 ／ 一面</strong><br>市場の動きと、決裁のその後を伝える</div>
+ </header>
+
+ <section class="hero" aria-labelledby="lead-title">
+  <div>
+   <div class="kicker">今期の大きな出来事 ／ 中核都市の増設が実を結ぶ</div>
+   <h1 id="lead-title">Carrier Inc.、中核都市で加入者8万増<br><span>営業利益率は13.6%へ改善</span></h1>
+   <p class="summary">承認された基地局増設で、混雑時間帯の通信品質が向上。全国の加入者は24.0万人増の708.0万人に。<br>獲得効率の改善が利益を押し上げる一方、技術部門では夜間保守の負担が残った。</p>
+  </div>
+  <figure class="hero-art">
+   <svg viewBox="0 0 354 107" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中核都市の街並みと、増設された基地局の新聞挿絵">
+    <defs>
+     <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#526e58" opacity=".15"/></pattern>
+     <pattern id="win" width="13" height="13" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="4" height="6" fill="#ece8c9"/></pattern>
+    </defs>
+    <rect width="354" height="107" fill="#dbe0c4"/>
+    <circle cx="279" cy="27" r="31" fill="#f1e9c8"/>
+    <path d="M0 89V47h26V60h14V32h30v34h22V44h32v46h18V30h27v47h25V49h34v25h25V39h28v44h35V59h38v48H0" fill="#afbb9c"/>
+    <path d="M8 107V72h42v35m10 0V54h47v53m18 0V69h30v38m24 0V39h57v68m19 0V77h41v30m17 0V49h36v58" fill="#7e9478"/>
+    <path d="M60 54h47v53H60zm119-15h57v68h-57zm124 10h36v58h-36Z" fill="url(#win)"/>
+    <path d="M111 107V83h69v24" fill="#4f6f5b"/>
+    <path d="M106 82h80v5h-80M142 83V13m-20 69 20-58 21 58m-35-17h28m-21-21h15" fill="none" stroke="#3c5f50" stroke-width="3"/>
+    <rect x="127" y="18" width="6" height="23" rx="2" fill="#f6ebcc" stroke="#54715a"/>
+    <rect x="153" y="18" width="6" height="23" rx="2" fill="#f6ebcc" stroke="#54715a"/>
+    <path d="M169 18q12 10 0 23m7-30q21 17 0 37M117 18q-12 10 0 23m-7-30q-21 17 0 37" stroke="#769575" stroke-width="1.5" fill="none"/>
+    <path d="M0 103h354" stroke="#466650" stroke-width="3"/>
+    <rect width="354" height="107" fill="url(#dots)"/>
+    <rect x="236" y="12" width="102" height="22" fill="#f8eed2" stroke="#a7b093"/>
+    <text x="246" y="27" font-family="Yu Gothic,Meiryo,sans-serif" font-size="10" fill="#4c6b55">中核都市 ／ 18局増設</text>
+   </svg>
+   <figcaption><span>増設を終えた中核都市エリア</span><span>編集部・イメージ図</span></figcaption>
+  </figure>
+ </section>
+
+ <section class="metrics" aria-label="主要数値と前期比">
+  <div class="metrics-label">四半期末の帳簿<small>第24期 → 第25期<br>すべて確定値</small></div>
+  <div class="metric">
+   <div class="metric-label">現金</div><div class="metric-value">136.2<em>億 CU</em></div>
+   <div class="metric-change">＋7.6 億 CU<span class="previous">前期 128.6</span></div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">加入者</div><div class="metric-value">708.0<em>万人</em></div>
+   <div class="metric-change">＋24.0 万人<span class="previous">前期 684.0</span></div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">営業キャッシュフロー</div><div class="metric-value">＋21.7<em>億 CU / 期</em></div>
+   <div class="metric-change">＋3.3 億 CU<span class="previous">前期 ＋18.4</span></div>
+  </div>
+  <div class="metric">
+   <div class="metric-label">信用格付</div><div class="metric-value">BBB+<em>安定的</em></div>
+   <div class="metric-change">据え置き<span class="previous">前期 BBB+ ／ 安定的</span></div>
+  </div>
+ </section>
+
+ <div class="columns">
+  <section class="column" aria-labelledby="approval-title">
+   <div class="section-head"><h2 id="approval-title"><span class="section-no">01</span>社長決裁、その後</h2><small>承認した3件の着地</small></div>
+   <article class="result">
+    <div class="result-top"><h3>中核都市・基地局増設</h3><span class="tag">見込みを上回る</span></div>
+    <p>対象地域の純増 <span class="good-text">8.0万人</span> ／ 見込み 5.0万人。<br>混雑時の接続不良が減り、他社からの乗り換えが加速。</p>
+    <p class="byline"><b>起案：設備企画部長・佐伯</b>「夕方でも、つながる街になりました」</p>
+   </article>
+   <article class="result">
+    <div class="result-top"><h3>法人向け専任チームの新設</h3><span class="tag">見込みを上回る</span></div>
+    <p>新規契約 <span class="good-text">126社</span> ／ 見込み 100社。紹介経由の受注が好調。</p>
+    <p class="byline"><b>起案：営業部長・宮本</b>「担当が変わらない安心感が効きました」</p>
+   </article>
+   <article class="result">
+    <div class="result-top"><h3>ショップのセルフ受付導入</h3><span class="tag bad">見込みを下回る</span></div>
+    <p>待ち時間 <span class="bad-text">8%短縮</span> ／ 見込み 20%短縮。操作案内が増えた。</p>
+    <p class="byline"><b>起案：販売支援課長・大野</b>「不慣れなお客様への説明が残りました」</p>
+   </article>
+   <aside class="rumor" aria-label="却下した案にまつわる噂">
+    <div class="rumor-label">業界の耳打ち ／ 却下案のその後</div>
+    <h3>見送った「0円キャンペーン」、競合が実施</h3>
+    <p>Kestrelは獲得数を伸ばしたが、販促部門は赤字との噂。<br>同社の部門損益は非公表で、真偽は確認できていない。</p>
+   </aside>
+  </section>
+
+  <div class="column">
+   <section aria-labelledby="delegated-title">
+    <div class="section-head"><h2 id="delegated-title"><span class="section-no">02</span>現場に任せた結果</h2><small>役職者の専決</small></div>
+    <div class="delegated-summary"><span>今期の専決 <strong>7</strong> 件</span><span class="faint">改善 4 ／ 横ばい 2 ／ 悪化 1</span></div>
+    <article class="delegated">
+     <h3>保守部品の共同調達、0.6億CUを節減</h3>
+     <p>財務部長・原が仕入先を集約。納期を維持したまま、<br>調達費は想定の0.3億CUを上回る削減となった。</p>
+     <p class="source">ほか6件：店舗配置・勤務調整などの日常運営</p>
+    </article>
+   </section>
+
+   <section class="mood-section" aria-labelledby="mood-title">
+    <div class="section-head"><h2 id="mood-title"><span class="section-no">03</span>社内の空気</h2><small>改善の陰に、残る疲労</small></div>
+    <div class="mood-summary"><span class="label">全社士気</span><strong>63 → 66</strong><span class="up">＋3 pt</span><div class="mood-track" aria-hidden="true"><span></span></div></div>
+    <article class="voice">
+     <div class="voice-top"><span>拾われた声 ／ 営業本部が研修を実施</span><span class="dept">販売現場</span></div>
+     <blockquote>「新端末の説明、やっと自信が持てる」</blockquote>
+     <p>研修後の説明ミスが減少。営業本部の士気は68 → 74。</p>
+    </article>
+    <article class="voice unheard">
+     <div class="voice-top"><span>拾われない声 ／ 放置3期 → 4期</span><span class="dept">技術本部</span></div>
+     <blockquote>「夜間保守、今期も同じ顔ぶれでした」</blockquote>
+     <p>交代要員の補充は進まず、技術本部の士気は38 → 34。</p>
+    </article>
+   </section>
+  </div>
+
+  <section class="column" aria-labelledby="market-title">
+   <div class="section-head"><h2 id="market-title"><span class="section-no">04</span>市場の動き</h2><small>全国 ／ 競合4社</small></div>
+   <p class="market-intro">加入者数は万人。増減・シェア差は前期比。</p>
+   <table aria-label="競合4社の加入者数とシェアの増減">
+    <thead><tr><th scope="col">通信会社</th><th scope="col">加入者</th><th scope="col">増減</th><th scope="col">シェア / 差</th></tr></thead>
+    <tbody>
+     <tr><td>Kestrel Mobile<small>無料販促で流入</small></td><td>1,752.0</td><td class="up">＋18.0</td><td>29.2%<span class="share-change up good-text">＋0.3 pt</span></td></tr>
+     <tr><td>Meridian Telecom<small>法人契約が堅調</small></td><td>1,506.0</td><td class="up">＋12.0</td><td>25.1%<span class="share-change good-text">＋0.2 pt</span></td></tr>
+     <tr><td>Northwind Comms<small>都市部で流出</small></td><td>1,170.0</td><td class="down">−12.0</td><td>19.5%<span class="share-change bad-text">−0.2 pt</span></td></tr>
+     <tr><td>Halcyon Networks<small>廉価帯の乗り換え増</small></td><td>864.0</td><td class="down">−42.0</td><td>14.4%<span class="share-change bad-text">−0.7 pt</span></td></tr>
+    </tbody>
+   </table>
+   <p class="market-note"><b>価格だけでは決まらない四半期。</b>無料販促が目を引く一方、<br>Carrierの中核都市では通信品質が獲得を支えた。</p>
+   <div class="share-box">
+    <div class="share-head"><span>自社の全国シェア</span><div><strong>11.8%</strong> <small>前期比 ＋0.4 pt</small></div></div>
+    <div class="share-bar" role="img" aria-label="市場シェア：自社11.8%、Kestrel29.2%、Meridian25.1%、Northwind19.5%、Halcyon14.4%"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="share-caption">左から：自社 ／ Kestrel ／ Meridian ／ Northwind ／ Halcyon</p>
+   </div>
+  </section>
+ </div>
+
+ <footer class="colophon">
+  <span>営業利益率 12.8% → 13.6%（＋0.8 pt）　／　士気は100点満点</span>
+  <span>確定実績・社内報告から編集。「業界の耳打ち」は未確認情報。</span>
+  <span class="page">QUARTER 25　·　01</span>
+ </footer>
+</main>
+
+<div class="underpaper"><span>この四半期に起きたことを、社長室へ。</span><span>H3 ／ 静的完成見本・数値および人物は架空</span></div>
+
+<footer class="footer">
+ <span class="check" aria-hidden="true">✓</span>
+ <div class="footer-message">第25四半期の結果が確定しました。<small>この頁での判断・入力はありません。</small></div>
+ <div class="footer-right"><span class="page-note">四半期報 ／ 一面</span><button type="button" class="return">本社へ戻る <span aria-hidden="true">→</span></button></div>
+</footer>
+</div>
+</body>
+</html>

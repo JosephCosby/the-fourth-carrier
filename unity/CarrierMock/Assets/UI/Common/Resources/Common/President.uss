@@ -1,0 +1,158 @@
+.pres, .pres__face, .pres__box, .pres__name, .pres__line, .slip-veil, .slip__mat, .slip, .slip__stamp, .slip__title, .slip__line, .slip__next, .help {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.pres {
+    width: 470px;
+    height: 48px;
+    overflow: visible;
+}
+
+.pres__face {
+    left: 6px;
+    top: -10px;
+    width: 54px;
+    height: 54px;
+    border-width: 2px;
+    border-color: var(--line-gold);
+    border-radius: 6px;
+    background-color: var(--surface-desk);
+    background-image: url("project://database/Assets/Art/Textures/board-bust-asakura.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+/* 名前と一言を入れる押せない紙の箱（tokens.md: 紙・罫線・押せない箱の角丸 4）。右端は .pres の右端 */
+.pres__box {
+    left: 64px;
+    top: 4px;
+    right: 0;
+    height: 40px;
+    border-width: 1px;
+    border-color: var(--line);
+    border-radius: 4px;
+    background-color: var(--surface-paper);
+}
+
+.pres__name {
+    left: 74px;
+    top: 5px;
+    width: 392px;
+    height: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    -unity-text-align: middle-left;
+}
+
+.pres__line {
+    left: 74px;
+    top: 20px;
+    width: 392px;
+    height: 22px;
+    font-size: 14px;
+    color: var(--text-body);
+    white-space: normal;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+}
+
+.slip-veil {
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: var(--overlay-dark-45);
+}
+
+.slip__mat {
+    background-color: var(--surface-binder);
+    border-radius: 14px;
+}
+
+.slip {
+    background-color: var(--surface-paper);
+    border-width: 2px;
+    border-color: var(--line-green);
+    border-radius: 4px;
+}
+
+.slip__stamp {
+    left: 22px;
+    top: 46px;
+    width: 120px;
+    height: 120px;
+    border-width: 7px;
+    border-color: var(--text-seal);
+    border-radius: 60px;
+    color: var(--text-seal);
+    font-size: 34px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.slip__title {
+    left: 164px;
+    top: 22px;
+    width: 400px;
+    height: 30px;
+    font-size: 18px;
+    color: var(--text-body);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+}
+
+.slip__line {
+    left: 164px;
+    width: 400px;
+    height: 22px;
+    font-size: 14px;
+    color: var(--text-body);
+    -unity-text-align: middle-left;
+}
+
+.slip__next {
+    left: 14px;
+    width: 524px;
+    height: 28px;
+    padding-left: 8px;
+    background-color: var(--action-primary-soft);
+    border-left-width: 4px;
+    border-left-color: var(--line-green);
+    font-size: 14px;
+    color: var(--text-body);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+}
+
+.slip--footer-safe .slip__next {
+    height: 26px;
+}
+
+.help {
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: 12px;
+    background-color: var(--surface-desk);
+    color: var(--text-strong);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+}
+
+.help:hover { background-color: var(--surface-sheet); }
+.help:active {
+    background-color: var(--surface-binder);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}

@@ -1,0 +1,17 @@
+{
+  "width": 3600,
+  "height": 2700,
+  "parts": [
+    {"name":"h1-president-seal","x":2640,"y":1080,"w":96,"h":96,"border":[0,0,0,0]},
+    {"name":"h1-face-takase","x":0,"y":2180,"w":88,"h":88,"border":[0,0,0,0]},
+    {"name":"h1-face-mori","x":108,"y":2180,"w":88,"h":88,"border":[0,0,0,0]},
+    {"name":"h1-face-kuroda","x":216,"y":2180,"w":88,"h":88,"border":[0,0,0,0]},
+    {"name":"h1-face-aoki","x":324,"y":2180,"w":88,"h":88,"border":[0,0,0,0]},
+    {"name":"h1-face-sato","x":432,"y":2180,"w":88,"h":88,"border":[0,0,0,0]},
+    {"name":"h1-face-hara","x":540,"y":2180,"w":88,"h":88,"border":[0,0,0,0]},
+    {"name":"h1-face-ishii","x":648,"y":2180,"w":88,"h":88,"border":[0,0,0,0]},
+    {"name":"h1-face-endo","x":756,"y":2180,"w":88,"h":88,"border":[0,0,0,0]},
+    {"name":"h1-face-nishimura","x":864,"y":2180,"w":88,"h":88,"border":[0,0,0,0]},
+    {"name":"h1-face-kobayashi","x":972,"y":2180,"w":88,"h":88,"border":[0,0,0,0]}
+  ]
+}

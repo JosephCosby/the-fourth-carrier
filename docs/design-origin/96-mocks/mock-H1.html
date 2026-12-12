@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H1 本社・社長の執務室</title>
+<style>
+:root{--ink:#314e4b;--muted:#7b796a;--paper:#fff9e9;--line:#d3c7ac;--teal:#3d6b61;--rust:#a76348;--gold:#eac384}
+*{box-sizing:border-box}
+body{margin:0;background:#292f2e;color:var(--ink);font:14px/1.5 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bc7740;outline-offset:3px}
+button{color:inherit}svg{display:block}
+.game{position:relative;width:1600px;height:900px;margin:0 auto;overflow:hidden;background:#e9dfc9}
+.topbar{height:70px;display:flex;align-items:center;padding:0 30px;gap:24px;background:#304b49;color:#f7ecd6;border-bottom:4px solid #233c3b}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand-mark{display:grid;place-items:center;width:35px;height:35px;border:1px solid #b6c1a8;font:25px Georgia,serif}
+.brand-title{font:23px Georgia,serif;letter-spacing:.5px}
+.brand-sub{font-size:9px;letter-spacing:2.6px;color:#b8c8b7;margin-top:2px}
+.nav{height:100%;display:flex;gap:5px;margin-left:28px}
+.nav button{position:relative;min-width:108px;padding:0 17px;background:none;border:0;color:#c6d2c1;font-size:13px}
+.nav button.active{color:#fff1ce;background:#405d55}
+.nav button.active:after{content:"";height:3px;background:#edc782;position:absolute;bottom:0;left:17px;right:17px}
+.nav .tiny{font-size:11px;margin-right:7px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:11px;color:#c6d2c1}
+.top-right button{background:none;border:1px solid #70887b;color:#e8e8cf;padding:6px 13px;border-radius:3px}
+.period{color:#f7e7c7;font-size:13px}.period b{font-size:19px;font-weight:500;margin:0 3px}
+.overview{height:96px;padding:17px 30px;display:flex;align-items:center;background:#f8f1df;border-bottom:1px solid #cbbb9d;box-shadow:0 3px 9px #493c2510}
+.company{width:252px;flex:none}
+.company h1{font:27px Georgia,serif;letter-spacing:.3px}
+.company p{font-size:10px;color:#857d69;margin-top:4px}
+.metric{height:53px;min-width:183px;padding:0 25px;border-left:1px solid #d8ceb8}
+.metric small{display:block;font-size:11px;color:#807b68;margin-bottom:3px}
+.metric strong{font:27px Georgia,serif;font-variant-numeric:tabular-nums}
+.metric em{font-style:normal;font-size:10px;margin-left:5px;color:#777764}
+.metric .delta{font-size:10px;margin-left:8px;color:#4e7961}
+.health{margin-left:auto;padding-left:22px;border-left:1px solid #d8ceb8;font-size:11px;line-height:1.85}
+.health b{font-size:17px;font-family:Georgia,serif;margin-left:8px}
+.good-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#6e8e69;margin-right:6px}
+.workspace{position:absolute;top:182px;left:28px;right:28px;height:596px;display:grid;grid-template-columns:954px 562px;gap:28px}
+.office{position:relative;overflow:hidden;border:1px solid #bca88a;background:#dfc9a6;border-radius:6px;box-shadow:0 4px 9px #74573816}
+.floor-title{position:absolute;top:0;left:0;right:0;height:46px;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#f1e5cbd9;border-bottom:1px solid #c6b391}
+.floor-title h2{font-size:15px;letter-spacing:2px}
+.floor-title h2 small{font-size:9px;font-weight:normal;letter-spacing:1px;margin-left:10px;color:#8a7d66}
+.flow{font-size:10px;color:#7c735e}
+.flow b{font-weight:500;color:#395e56}
+.office-art{position:absolute;left:0;top:45px;width:952px;height:357px}
+.market-board{position:absolute;top:61px;left:19px;width:220px;padding:11px 14px 10px;background:#f8efd8;box-shadow:2px 3px 0 #9b825431;border:1px solid #bca37c;z-index:2;transform:rotate(-1deg)}
+.market-board:before,.market-board:after{content:"";position:absolute;top:6px;width:4px;height:4px;background:#9e7950;border-radius:50%}
+.market-board:before{left:6px}.market-board:after{right:6px}
+.market-board h3{font-size:11px;border-bottom:1px solid #d2bf98;padding-bottom:5px;margin-bottom:5px}
+.market-board h3 span{float:right;font-size:9px;font-weight:normal;color:#897b63}
+.market-board .scope{font-size:9px;color:#837b66;margin-bottom:4px}
+.market-row{display:flex;justify-content:space-between;font-size:10px;line-height:1.75;color:#5f6557}
+.market-row b{font-weight:600}
+.market-row.highlight{color:#9b573c;background:#eeddbd;margin:1px -5px;padding:0 5px}
+.market-row.self{color:#365f53}
+.dept{position:absolute;z-index:3;border:1px solid #b7ab8b;border-radius:4px;background:#fff9e9ed;box-shadow:0 3px 0 #5e54321a;height:31px;padding:0 9px;display:flex;align-items:center;gap:7px;font-size:11px}
+.dept .count{display:grid;place-items:center;width:18px;height:18px;background:#ad684b;color:#fff8e5;border-radius:50%;font-size:10px}
+.dept .sub{color:#807b68;font-size:9px}
+.sales{left:279px;top:157px}.hr{left:473px;top:105px}.tech{left:698px;top:139px}
+.finance{left:55px;top:281px}.public{left:736px;top:276px}
+.chair-label{position:absolute;left:429px;top:349px;background:#344f49;color:#f8e9c9;padding:4px 18px;box-shadow:0 3px 0 #99734d;border:1px solid #8e9b7c;font-size:10px;letter-spacing:2px;z-index:3;transform:rotate(-3deg)}
+.staff-note{position:absolute;left:306px;top:58px;z-index:2;background:#fff8e9;border:1px solid #c0b08c;border-radius:8px;padding:9px 14px;font-size:11px;box-shadow:0 3px 0 #6a583414}
+.staff-note:after{content:"";position:absolute;left:35px;bottom:-7px;width:12px;height:12px;background:#fff8e9;border-right:1px solid #c0b08c;border-bottom:1px solid #c0b08c;transform:rotate(45deg)}
+.staff-note strong{color:#a25e42}
+.paper-tray{position:absolute;left:0;right:0;bottom:0;height:196px;background:#846548;border-top:5px solid #b69568;padding:10px 16px 12px;box-shadow:0 -6px 16px #65492c17;z-index:4}
+.tray-heading{display:flex;align-items:center;color:#fff1d5;height:24px;margin-bottom:8px;gap:11px}
+.tray-heading h3{font-size:14px;font-weight:500;letter-spacing:1px}
+.tray-heading .total{background:#f0ce90;color:#62462f;border-radius:3px;padding:0 7px;font-size:12px;font-weight:bold}
+.tray-heading p{font-size:10px;color:#e0cdb0;margin-left:auto}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.case{position:relative;display:block;text-align:left;background:#f2e7cd;border:1px solid #d7c5a3;border-left:4px solid #ae8260;border-radius:2px;padding:7px 10px;height:64px;box-shadow:0 3px 0 #604b38;color:#4c574b}
+.case.selected{background:#fff9e9;border:2px solid #deb477;border-left:5px solid #a66247;padding:6px 9px}
+.case:after{content:"";position:absolute;bottom:2px;right:2px;border-top:9px solid transparent;border-right:9px solid #cbbb9b}
+.case-top{display:flex;align-items:center;gap:6px;font-size:9px;color:#8e7458;line-height:1.1}
+.case-top .op{margin-left:auto;font-size:8px;letter-spacing:.6px;color:#9d8e75}
+.case h3{font-size:12px;line-height:1.6;margin-top:3px;font-weight:600}
+.case p{font-size:9px;color:#8c826d}
+.case .current{color:#a06143;font-size:9px;font-weight:bold}
+.case.selected h3{color:#8b5039}
+.proposal{position:relative;height:596px;border-radius:5px;background:#a7694f;padding:10px 10px 9px;box-shadow:3px 5px 0 #c7b69b,0 8px 16px #674f2c1c}
+.folder-tab{position:absolute;top:-13px;left:19px;height:22px;min-width:158px;border-radius:5px 5px 0 0;background:#a7694f;color:#ffefd2;font-size:10px;letter-spacing:1px;padding:3px 16px}
+.paper{position:relative;height:100%;padding:20px 24px 15px;background:#fff9e9;border:1px solid #e0ceaa;box-shadow:0 2px 4px #71462b3b}
+.paper:after{content:"";position:absolute;right:25px;top:-14px;width:12px;height:33px;border:3px solid #8d9b8a;border-radius:8px;transform:rotate(8deg)}
+.proposal-heading{display:flex;gap:15px;align-items:center;padding-bottom:13px;border-bottom:1px solid #d9cfb5}
+.portrait{width:64px;height:70px;background:#e6d7b8;border:1px solid #d2c09e;border-radius:32px 32px 4px 4px;overflow:hidden;flex:none}
+.proposal-heading .eyebrow{font-size:10px;letter-spacing:1px;color:#a16b4b;margin-bottom:3px}
+.proposal-heading h2{font-size:23px;font-weight:600;letter-spacing:.5px;line-height:1.35}
+.proposal-heading .sender{font-size:10px;color:#8b826b;margin-top:5px}
+.draft-status{margin-left:auto;align-self:flex-start;background:#eee4cc;color:#887a60;border:1px solid #d9c8a6;border-radius:2px;font-size:9px;white-space:nowrap;padding:3px 7px}
+.quote{margin-top:12px;font-size:15px;line-height:1.75;color:#526052}
+.quote strong{color:#9b5b41;font-weight:600}
+.explain{font-size:10px;line-height:1.7;color:#8b806c;margin-top:5px}
+.comparison{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:0;background:#f0e8d2;border:1px solid #dbccb0;padding:10px 0;margin:12px 0}
+.comparison>div{padding:0 16px;border-right:1px solid #d4c7a8}
+.comparison>div:last-child{border:0}
+.comparison small{display:block;color:#80765f;font-size:9px}
+.comparison strong{font:27px Georgia,serif;font-variant-numeric:tabular-nums}
+.comparison em{font-size:9px;font-style:normal;color:#8c8069;margin-left:4px}
+.comparison .rival strong{color:#a26044}
+.comparison .difference strong{font-size:23px;color:#8c6d47}
+.form-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;margin-bottom:7px}
+.form-head span{font-size:9px;color:#8d7f65}
+.fields{display:grid;grid-template-columns:1fr 1fr 118px;gap:10px}
+.fields label{font-size:10px;color:#7d755f}
+.fields input,.fields select{display:block;width:100%;height:39px;padding:7px 9px;border:1px solid #b6b193;border-radius:3px;background:#fffdf5;color:#36594f;margin-top:5px}
+.fields input{font-size:17px;font-weight:600}
+.form-limit{font-size:9px;color:#8d826d;margin-top:6px}
+.primary{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:11px 16px;border:1px solid #2e574d;border-radius:3px;background:#416e60;color:#fff6dc;box-shadow:0 3px 0 #274e43;font-size:13px;font-weight:bold}
+.primary span{font-size:18px;font-weight:normal}
+.dispatch-note{font-size:10px;color:#827963;line-height:1.7;margin-top:11px}
+.paper-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dcd0b4;margin-top:10px;padding-top:8px}
+.paper-bottom button{background:none;border:0;padding:0;font-size:10px;color:#496c5e}
+.paper-bottom span{color:#998b70;font-size:9px}
+.commandbar{position:absolute;top:796px;left:0;right:0;height:66px;display:flex;align-items:center;gap:20px;padding:0 29px;background:#314d49;color:#eef0d8;border-top:4px solid #263e3b}
+.queue-button{display:flex;align-items:center;gap:13px;border:1px solid #778e79;border-radius:3px;background:#425f54;color:#f5eed4;padding:8px 14px;font-size:12px}
+.queue-button b{font-size:19px;font-family:Georgia,serif;color:#f1cb86;font-weight:500}
+.queue-info{font-size:10px;color:#bdccb7;line-height:1.8}
+.queue-info strong{color:#e8e9d0;font-weight:500}
+.notification{padding:7px 13px;border:1px solid #6f8776;color:#dfe6cd;background:none;border-radius:3px;font-size:11px}
+.advance-group{margin-left:auto;display:flex;align-items:center;gap:12px}
+.pause{font-size:10px;color:#c4d0bb}.pause b{color:#f1d6a2;margin-right:5px}
+.resume{font-size:11px;padding:8px 12px;background:none;border:1px solid #7b9280;border-radius:3px;color:#e3e9cf}
+.advance{padding:11px 20px;background:#efcb87;color:#364c40;border:1px solid #f9dfaa;border-radius:3px;box-shadow:0 3px 0 #957343;font-size:13px;font-weight:bold}
+.build-note{position:absolute;bottom:0;left:0;right:0;height:38px;padding:5px 29px;background:#e8dec9;color:#8a7d64;display:flex;align-items:center;gap:26px;font-size:9px;line-height:1.6}
+.sample{flex:none;font-weight:bold;letter-spacing:.7px;color:#726650;border-right:1px solid #c4b697;padding-right:19px}
+.build-note b{font-weight:500;color:#6f6d59}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">Ⅳ</div>
+    <div><div class="brand-title">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div>
+  </div>
+  <nav class="nav" aria-label="主要画面">
+    <button class="active" type="button" aria-current="page"><span class="tiny">▦</span>本社</button>
+    <button type="button"><span class="tiny">⌖</span>全国地図</button>
+    <button type="button"><span class="tiny">▤</span>資料</button>
+    <button type="button"><span class="tiny">≡</span>記録</button>
+  </nav>
+  <div class="top-right">
+    <div class="period">第 <b>24</b> 四半期 <span>確定済み</span></div>
+    <button type="button">保存・読込</button>
+    <button type="button">メニュー</button>
+  </div>
+</header>
+
+<section class="overview" aria-label="会社全体の状態・第24四半期確定値">
+  <div class="company"><h1>Carrier Inc.</h1><p>本社 ／ National・全国 ／ 上場済み</p></div>
+  <div class="metric"><small>現金</small><strong>128.6</strong><em>百万 CU</em></div>
+  <div class="metric"><small>営業キャッシュフロー</small><strong>＋18.4</strong><em>百万 CU</em></div>
+  <div class="metric" style="min-width:259px"><small>加入者</small><strong>684.0</strong><em>万人</em><span class="delta">前期比 ＋24.0</span></div>
+  <div class="metric"><small>負債</small><strong>210.0</strong><em>百万 CU</em></div>
+  <div class="health">信用格付 <b>BBB+</b><br><span class="good-dot"></span>コベナンツ接近警告なし</div>
+  <div class="health"><span class="good-dot"></span>会計・完全性検証：正常<br>セッション停止要因なし</div>
+</section>
+
+<main class="workspace">
+<section class="office" aria-label="AI社員が各部署から社長へ操作を持ち寄る本社フロア">
+  <div class="floor-title">
+    <h2>社長、お時間いいですか。<small>HEAD OFFICE</small></h2>
+    <div class="flow">AI社員の相談 <span aria-hidden="true"> → </span><b>社長の入力</b><span aria-hidden="true"> → </span>待機列</div>
+  </div>
+
+  <svg class="office-art" viewBox="0 0 952 357" role="img" aria-label="夕方の本社。営業、技術、財務、渉外、人事の社員が机で働き、手前の社長席に書類を運んでいる">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#e8b17e"/><stop offset="1" stop-color="#f6e2b5"/>
+      </linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#ede2c5"/><stop offset="1" stop-color="#d4c4a0"/>
+      </linearGradient>
+      <pattern id="floor" width="66" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+        <rect width="66" height="24" fill="#c5a174"/>
+        <path d="M0 0H66V24" fill="none" stroke="#b78f61"/>
+        <path d="M8 14H42" stroke="#d6b788" opacity=".6"/>
+      </pattern>
+      <g id="window">
+        <rect width="174" height="113" fill="url(#sky)" stroke="#929b85" stroke-width="5"/>
+        <circle cx="128" cy="29" r="19" fill="#ffe9ae"/>
+        <path d="M3 108V62H25V48H42V68H57V38H80V60H94V52H111V72H124V41H143V61H171V110Z" fill="#a9aa91"/>
+        <path d="M3 109V83H28V73H49V94H65V71H87V85H115V67H133V82H153V75H171V110Z" fill="#7f9585"/>
+        <path d="M70 79v7m10-7v7m40-12v7m9-7v7M33 81v7" stroke="#e9d7a6" stroke-width="3"/>
+        <path d="M58 0V113M117 0V113M0 60H174" fill="none" stroke="#f4e7c7" stroke-width="5"/>
+        <path d="M-5 114H180" stroke="#a89570" stroke-width="8"/>
+      </g>
+      <g id="plant">
+        <ellipse cy="7" rx="18" ry="7" fill="#756246" opacity=".17"/>
+        <path d="M-13-10L-9 14Q0 20 10 14L13-10Z" fill="#b47b56" stroke="#926a49"/>
+        <ellipse cy="-10" rx="13" ry="4" fill="#746042"/>
+        <path d="M0-8V-64" stroke="#4b6651" stroke-width="3"/>
+        <path d="M0-17Q-28-19-24-41Q-4-42 0-17M0-33Q28-36 24-57Q3-54 0-33M0-48Q-20-54-13-76Q6-66 0-48M0-19Q23-14 28-37Q6-45 0-19" fill="#688567" stroke="#47684f" stroke-width="1.5"/>
+      </g>
+      <g id="chair">
+        <ellipse cy="22" rx="22" ry="7" fill="#6f604734"/>
+        <path d="M0 3V22M-15 27L0 21L17 26" fill="none" stroke="#55615a" stroke-width="3"/>
+        <path d="M-16-29Q0-37 17-28V-3Q1 7-16-2Z" fill="#4a7063" stroke="#36584e" stroke-width="2"/>
+        <path d="M-17-1L0 9L22 0L8-10Z" fill="#7d9b7e" stroke="#39594e" stroke-width="2"/>
+      </g>
+      <g id="employee">
+        <ellipse cy="10" rx="19" ry="7" fill="#67533b25"/>
+        <path d="M-7-11L-10 8L-18 11M7-10L11 10L19 13" fill="none" stroke="#415350" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M-17-51Q0-61 17-51L21-15L6-6L-17-12Z" fill="currentColor" stroke="#4b5b4c" stroke-width="1"/>
+        <path d="M-5-53L1-36L8-53" fill="#f9edcf"/>
+        <path d="M-17-46L-22-24L-9-20M16-44L26-26L35-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+        <path d="M-10-20l5 1m39-35l5-2" fill="none" stroke="#e5b18a" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-5-61v11h12v-11" fill="#c99775"/>
+        <ellipse cy="-70" rx="16" ry="20" fill="#e4b58f"/>
+        <path d="M-16-69Q-23-91-4-94Q16-99 19-77L15-66L11-78L10-83Q-5-76-13-83L-12-66Z" fill="#51473d"/>
+        <path d="M-8-70h3m9 0h3" stroke="#5f4e3b" stroke-width="1.5"/>
+        <path d="M-3-61q4 3 8-1" stroke="#a46f55" fill="none" stroke-width="1"/>
+      </g>
+      <g id="woman">
+        <ellipse cy="10" rx="19" ry="7" fill="#67533b25"/>
+        <path d="M-16-56Q-23-93-4-96Q21-98 21-55Z" fill="#4e4238"/>
+        <path d="M-7-10L-10 8L-18 11M7-10L11 10L19 13" fill="none" stroke="#44564f" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M-17-52Q0-61 17-52L23-11Q0 0-20-10Z" fill="currentColor" stroke="#5b6350"/>
+        <path d="M-6-54L2-36L9-53" fill="#faf0d7"/>
+        <path d="M-15-47L-22-25L-8-19M16-46L25-26L37-31" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+        <path d="M-9-20l5 1m40-33l5-1" stroke="#e0ad86" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-4-61v11h11v-11" fill="#c99370"/>
+        <ellipse cy="-72" rx="16" ry="20" fill="#e6b48c"/>
+        <path d="M-17-70Q-21-96 1-96Q19-95 17-71L11-84Q-3-76-13-82L-13-66Z" fill="#4e4238"/>
+        <path d="M-8-71h3m9 0h3" stroke="#5d4937" stroke-width="1.5"/>
+        <path d="M-3-61q4 3 8-1" stroke="#a46f55" fill="none"/>
+      </g>
+      <g id="desk">
+        <path d="M-65 2V38M37 30V65M83-3V31" stroke="#716548" stroke-width="6"/>
+        <path d="M-77-4L-27-32L93 1L43 35Z" fill="#97714d" stroke="#896642"/>
+        <path d="M-77-10L-27-38L93-5L43 29Z" fill="#e9c992" stroke="#b99665" stroke-width="1.5"/>
+        <path d="M-77-10V-4L43 35V29Z" fill="#c6a071"/>
+        <path d="M10-19v-36l39 11v35Z" fill="#3e5750" stroke="#30463f" stroke-width="2"/>
+        <path d="M15-47l28 8v21l-28-8Z" fill="#91afa0"/>
+        <path d="M20-29l6-7 7 5 7-3" fill="none" stroke="#e4e8c8" stroke-width="2"/>
+        <path d="M29-12v10m-9 2l20 5" stroke="#425a4e" stroke-width="3"/>
+        <path d="M-39-12L-13-23L7-17L-16-5Z" fill="#fffae2" stroke="#cabb98"/>
+        <path d="M-31-12l15-6m-8 9l15-6" stroke="#97a18d"/>
+        <path d="M-44-24v-12l9 3v12Z" fill="#648476"/>
+        <path d="M-34-31q8 0 2 6" fill="none" stroke="#648476" stroke-width="2"/>
+      </g>
+      <g id="document">
+        <path d="M0 0L19-8L35-3L16 7Z" fill="#f6ead0" stroke="#b4a180"/>
+        <path d="M0-3L19-11L35-6L16 4Z" fill="#fff9e2" stroke="#b4a180"/>
+        <path d="M8-4l13-5m-7 8l13-5" stroke="#91a18d"/>
+      </g>
+    </defs>
+    <!-- 建築の外形と窓 -->
+    <rect width="952" height="357" fill="#dfcaaa"/>
+    <path d="M15 163L559 103L938 177L525 355L15 300Z" fill="#9e7c56"/>
+    <path d="M15 157L559 97L938 170L525 348L15 292Z" fill="url(#floor)" stroke="#a7845a" stroke-width="2"/>
+    <path d="M15 157V4L559-43V97Z" fill="url(#wall)"/>
+    <path d="M559-43L938 33V170L559 97Z" fill="#bbbda0"/>
+    <path d="M15 155L559 95L938 169" fill="none" stroke="#a4936f" stroke-width="6"/>
+    <g transform="translate(267 4) skewY(-6) scale(.72 .78)"><use href="#window"/></g>
+    <g transform="translate(413 -10) skewY(-6) scale(.72 .78)"><use href="#window"/></g>
+    <g transform="translate(577 -12) skewY(12) scale(.70 .64)"><use href="#window"/></g>
+    <!-- 社内掲示と棚 -->
+    <g transform="translate(750 37) skewY(11)">
+      <rect width="141" height="62" fill="#4d6757" stroke="#8b7754" stroke-width="5"/>
+      <text x="12" y="20" fill="#efe6c5" font-size="10" font-family="Georgia,serif" letter-spacing="1">CARRIER INC.</text>
+      <path d="M13 29H128" stroke="#869a7d"/>
+      <text x="12" y="46" fill="#d2dcbf" font-size="8" font-family="Meiryo,sans-serif">NETWORK OPERATIONS</text>
+    </g>
+    <g transform="translate(895 155)">
+      <path d="M-20-59L3-68L28-60V12L5 21L-20 13Z" fill="#52645a" stroke="#405247" stroke-width="2"/>
+      <path d="M5-60v81l23-9v-72Z" fill="#354e44"/>
+      <path d="M-14-44l13 4m-13 9l13 4m-13 9l13 4m-13 9l13 4" stroke="#a1ad8e" stroke-width="3"/>
+      <g fill="#c6d3a1"><circle cx="-5" cy="-46" r="1.7"/><circle cx="-5" cy="-33" r="1.7"/><circle cx="-5" cy="-20" r="1.7"/></g>
+    </g>
+    <use href="#plant" transform="translate(553 134) scale(.67)"/>
+    <use href="#plant" transform="translate(919 239) scale(.9)"/>
+    <!-- 人事 -->
+    <use href="#chair" transform="translate(549 138) scale(.76)"/>
+    <use href="#woman" transform="translate(545 140) scale(.76)" style="color:#859170"/>
+    <use href="#desk" transform="translate(519 160) scale(.75)"/>
+    <!-- 営業 -->
+    <use href="#chair" transform="translate(343 193) scale(.89)"/>
+    <use href="#woman" transform="translate(341 190) scale(.84)" style="color:#b87552"/>
+    <use href="#desk" transform="translate(314 213) scale(.88)"/>
+    <!-- 技術 -->
+    <use href="#chair" transform="translate(755 172) scale(.84)"/>
+    <use href="#employee" transform="translate(753 170) scale(.82)" style="color:#638477"/>
+    <use href="#desk" transform="translate(726 195) scale(.86)"/>
+    <g transform="translate(787 199)">
+      <path d="M0 0l19-8 28 7-17 10Z" fill="#a3b5a0" stroke="#6c8370"/>
+      <path d="M4-3l8 2m2-5l9 3m-9 2l9 3" stroke="#43695a" stroke-width="2"/>
+    </g>
+    <!-- 財務 -->
+    <use href="#chair" transform="translate(164 270) scale(.90)"/>
+    <use href="#employee" transform="translate(163 266) scale(.9)" style="color:#6a7a83"/>
+    <use href="#desk" transform="translate(135 288) scale(.98)"/>
+    <use href="#document" transform="translate(157 288)"/>
+    <use href="#plant" transform="translate(34 246) scale(.84)"/>
+    <!-- 渉外 -->
+    <use href="#chair" transform="translate(816 274) scale(.87)"/>
+    <use href="#woman" transform="translate(815 271) scale(.9)" style="color:#9d8a70"/>
+    <use href="#desk" transform="translate(783 294) scale(.94)"/>
+    <!-- 部署から社長席へ書類を運ぶ営業社員 -->
+    <use href="#employee" transform="translate(655 270) scale(.96)" style="color:#b77b54"/>
+    <path d="M673 226L691 219L704 242L685 250Z" fill="#fcf3d8" stroke="#bcab88" stroke-width="1.5"/>
+    <path d="M680 230l10-4m-7 10l10-4m-7 10l10-4" stroke="#8a9a83"/>
+    <!-- 社長席のラグ -->
+    <path d="M308 275L471 225L655 296L491 351Z" fill="#6a8977" stroke="#b4b394" stroke-width="3"/>
+    <path d="M321 276L472 233L642 297L490 341Z" fill="none" stroke="#a5b093"/>
+    <!-- 社長 -->
+    <use href="#chair" transform="translate(457 272) scale(1.2)"/>
+    <use href="#employee" transform="translate(456 272) scale(1.0)" style="color:#3d5e58"/>
+    <!-- 大きな社長の机 -->
+    <path d="M339 289V332M539 324V356M603 293V327" stroke="#71563e" stroke-width="10"/>
+    <path d="M321 278L400 242L625 298L544 338Z" fill="#846044" stroke="#74563d" stroke-width="2"/>
+    <path d="M321 269L400 233L625 289L544 329Z" fill="#deb984" stroke="#a68053" stroke-width="2"/>
+    <path d="M321 269V278L544 338V329Z" fill="#b38a5d"/>
+    <!-- 積まれた各部の指示書 -->
+    <g transform="translate(373 265)">
+      <path d="M0 8L27-5L67 5L39 19Z" fill="#a66448" stroke="#8b543b"/>
+      <path d="M0 3L27-10L67 0L39 14Z" fill="#f3e5c5" stroke="#baaa89"/>
+      <path d="M0-2L27-15L67-5L39 9Z" fill="#fff8df" stroke="#baaa89"/>
+      <path d="M8-6l23-9 22 6-22 10Z" fill="#ac7655"/>
+      <path d="M15-5l21-9m-12 11l20-8" stroke="#f0dab3"/>
+    </g>
+    <use href="#document" transform="translate(461 272) scale(1.13)"/>
+    <use href="#document" transform="translate(529 289) scale(1.2)"/>
+    <use href="#document" transform="translate(527 284) scale(1.2)"/>
+    <path d="M493 282l20 5" stroke="#445f52" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(569 284)">
+      <path d="M0-14v15q7 5 13 0v-15" fill="#f9edcf" stroke="#a18c66"/>
+      <ellipse cx="6.5" cy="-14" rx="6.5" ry="3" fill="#72593c" stroke="#ead4a8"/>
+      <path d="M13-11q12 0 4 9h-4" fill="none" stroke="#f5e5c3" stroke-width="3"/>
+    </g>
+    <use href="#plant" transform="translate(698 326) scale(.72)"/>
+    <!-- 暖色の吊り照明 -->
+    <path d="M609 0v25" stroke="#7b8065" stroke-width="2"/>
+    <path d="M591 30Q609 9 628 30Z" fill="#cfaa74" stroke="#9b855d"/>
+    <ellipse cx="609" cy="30" rx="18" ry="4" fill="#fff0bd"/>
+  </svg>
+
+  <section class="market-board" aria-label="首都圏の市場要約・公表料金">
+    <h3>市場の定点観測 <span>Q24</span></h3>
+    <p class="scope">首都圏 ／ S 標準 ／ 公表料金・CU</p>
+    <div class="market-row self"><span>Carrier Inc.</span><b>32.0</b></div>
+    <div class="market-row"><span>Meridian Telecom</span><b>33.0</b></div>
+    <div class="market-row highlight"><span>Kestrel Mobile</span><b>29.0</b></div>
+    <div class="market-row"><span>Northwind Comms</span><b>30.0</b></div>
+    <div class="market-row"><span>Halcyon Networks</span><b>34.0</b></div>
+  </section>
+
+  <div class="staff-note">「各部から <strong>6件</strong>、机にお持ちしました。」</div>
+  <button class="dept sales" type="button"><b>営業</b><span class="sub">料金・広告</span><span class="count">2</span></button>
+  <button class="dept hr" type="button"><b>人事</b><span class="sub">労務</span><span class="count">1</span></button>
+  <button class="dept tech" type="button"><b>技術</b><span class="sub">設備・世代資料</span><span class="count">1</span></button>
+  <button class="dept finance" type="button"><b>財務</b><span class="sub">調達・配当</span><span class="count">1</span></button>
+  <button class="dept public" type="button"><b>渉外</b><span class="sub">免許資料・入札・規制</span><span class="count">1</span></button>
+  <div class="chair-label">社 長 席</div>
+
+  <section class="paper-tray" aria-label="社長の机に届いた6件の操作候補。すべて未送信">
+    <div class="tray-heading"><h3>机の上の判断待ち</h3><span class="total">06</span><p>すべて未送信 ／ 操作候補です。変更せず進めることもできます。</p></div>
+    <div class="cases">
+      <button class="case selected" type="button" aria-pressed="true">
+        <div class="case-top"><span>01 ／ 営業</span><span class="current">開いています →</span><span class="op">O03</span></div>
+        <h3>首都圏の料金をどうしますか。</h3><p>S 標準 ／ 現在 32.0 CU</p>
+      </button>
+      <button class="case" type="button">
+        <div class="case-top"><span>02 ／ 営業</span><span class="op">O04</span></div>
+        <h3>広告予算を設定しますか。</h3><p>売上比 ／ 現在 300 bp</p>
+      </button>
+      <button class="case" type="button">
+        <div class="case-top"><span>03 ／ 技術</span><span class="op">O01</span></div>
+        <h3>設備の発注額をどうしますか。</h3><p>首都圏 ／ 世代5 ／ 設備投資</p>
+      </button>
+      <button class="case" type="button">
+        <div class="case-top"><span>04 ／ 財務</span><span class="op">O08</span></div>
+        <h3>借入・返済を行いますか。</h3><p>負債 210.0 百万 CU ／ 資金調達</p>
+      </button>
+      <button class="case" type="button">
+        <div class="case-top"><span>05 ／ 渉外</span><span class="op">O15</span></div>
+        <h3>入札上限を設定しますか。</h3><p>自己上限額の設定 ／ 入札とは別操作</p>
+      </button>
+      <button class="case" type="button">
+        <div class="case-top"><span>06 ／ 人事</span><span class="op">O05</span></div>
+        <h3>賃金指数をどうしますか。</h3><p>現在 10,000 bp ／ 労務資料へ</p>
+      </button>
+    </div>
+  </section>
+</section>
+
+<aside class="proposal" aria-label="営業社員から社長への料金設定相談">
+  <div class="folder-tab">営業部 ／ 料金設定　01</div>
+  <article class="paper">
+    <header class="proposal-heading">
+      <svg class="portrait" viewBox="0 0 64 70" role="img" aria-label="営業担当のAI社員">
+        <path d="M13 45Q5 9 27 3Q51-2 54 44Z" fill="#514339"/>
+        <path d="M3 70V57Q11 44 30 45Q52 43 62 59V70" fill="#ac7253"/>
+        <path d="M22 46L33 67L44 47" fill="#fff2d6"/>
+        <path d="M27 36v13q6 6 12 0V36" fill="#cd9873"/>
+        <ellipse cx="32" cy="26" rx="17" ry="21" fill="#e7b58e"/>
+        <path d="M15 28Q9 3 31 2Q54 1 49 29L43 14Q30 22 18 15L20 30Z" fill="#514339"/>
+        <path d="M23 27h3m12 0h3" stroke="#584637" stroke-width="1.7"/>
+        <path d="M27 36q6 5 12-1" fill="none" stroke="#a0644d" stroke-width="1.5"/>
+        <path d="M46 55l13-4 5 19H50Z" fill="#f7ebca" stroke="#d3bd95"/>
+      </svg>
+      <div>
+        <p class="eyebrow">AI社員から、社長へ</p>
+        <h2>首都圏の料金について。</h2>
+        <p class="sender">営業担当 ／ 第24四半期の公表値より</p>
+      </div>
+      <span class="draft-status">未送信</span>
+    </header>
+
+    <p class="quote">「S 標準は、Kestrel Mobile より <strong>3.0 CU 高い</strong><br>設定です。次の料金を、どうしましょうか。」</p>
+    <p class="explain">料金は次回の加入者選択・売上に作用します。<br>値下げしても加入者の増加は保証されません。</p>
+
+    <section class="comparison" aria-label="首都圏 S標準の公表料金比較">
+      <div><small>Carrier Inc. ／ 現在</small><strong>32.0</strong><em>CU</em></div>
+      <div class="rival"><small>Kestrel Mobile</small><strong>29.0</strong><em>CU</em></div>
+      <div class="difference"><small>自社 − Kestrel Mobile</small><strong>＋3.0</strong><em>CU</em></div>
+    </section>
+
+    <form aria-label="料金設定の指示書">
+      <div class="form-head"><b>社長の指示書</b><span>O03 料金設定 ／ O29 フォーム送信</span></div>
+      <div class="fields">
+        <label>市場
+          <select aria-label="市場">
+            <option selected>首都圏</option><option>郊外</option><option>中核都市</option><option>地方都市</option><option>過疎地</option><option>離島・山間</option>
+          </select>
+        </label>
+        <label>料金帯
+          <select aria-label="料金帯"><option>P プレミアム</option><option selected>S 標準</option><option>V 廉価</option></select>
+        </label>
+        <label>新料金 / CU
+          <input type="number" value="30.0" min="0" step="0.1" aria-label="新料金 CU">
+        </label>
+      </div>
+      <p class="form-limit">入力中の値：30.0 CU ／ 0以上・価格上限規制の範囲内</p>
+      <button class="primary" type="button">この料金指示を待機列へ<span aria-hidden="true">→</span></button>
+    </form>
+
+    <p class="dispatch-note">送信時は入力形式を確認し、待機列へ追加します。<br>経済・制度上の可否は四半期確定時に判定。確定前は取消可能です。</p>
+    <div class="paper-bottom"><button type="button">料金・規制の資料を開く ↗</button><span>入力案であり、社員による自動実行はありません</span></div>
+  </article>
+</aside>
+</main>
+
+<footer class="commandbar">
+  <button class="queue-button" type="button">次回への指示 <b>0</b> 件 <span aria-hidden="true">⌃</span></button>
+  <div class="queue-info"><strong>判断待ち 6 件 ≠ 待機コマンド数</strong><br>入力を送信するとここへ追加 ／ 確定前は取消可</div>
+  <button class="notification" type="button">通知 3 ／ 重要 0</button>
+  <div class="advance-group">
+    <span class="pause"><b>Ⅱ</b>手動一時停止中</span>
+    <button class="resume" type="button">自動進行を再開</button>
+    <button class="advance" type="button">第25四半期を確定　→</button>
+  </div>
+</footer>
+
+<aside class="build-note" aria-label="静的見本の注記・実装想定">
+  <div class="sample">H1 ／ 本社完成見本<br>1600 × 900・値はすべて見本用</div>
+  <div><b>判断待ちの想定：</b>通常4〜8件程度、本例6件。O03・O04を中心に、O01・O05・O06・O08・O15などから操作候補を表示。<br>発生時はO16・O18・O23等。件数はUI上の想定で、毎期の変更義務・新たな自動判断ルールではありません。</div>
+  <div><b>実装素材：</b>本社背景（窓・街並み・床）、5部署の机・椅子、社長席、社員5職種＋社長・肖像、書類束・フォルダ、端末・サーバー・植栽、ナビアイコン。<br>人物は操作窓口の演出のみ。未結線・未実装操作は相談対象外。地図・資料・記録は別画面への入口です。静的HTMLのため操作は動作しません。</div>
+</aside>
+</div>
+</body>
+</html>

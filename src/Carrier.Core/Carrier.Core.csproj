@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.1</TargetFrameworks>
+    <TargetFramework />
+    <AssemblyName>Carrier.Core</AssemblyName>
+    <RootNamespace>Carrier.Core</RootNamespace>
+    <!--
+      R-1（docs/core/architecture.md §4.1）: Carrier.Core は Godot／Avalonia／System.Windows／System.Drawing／
+      ファイル I/O／ネットワークを参照しない。ProjectReference・PackageReference をいっさい持たない
+      ことが R-1 の最も強い担保である（アーキテクチャテスト C10 が実測で再確認する）。
+    -->
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
+    <LangVersion>9.0</LangVersion>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H2b 全国地図・環灯国</title>
+<style>
+:root{--ink:#344f48;--paper:#fff9e9;--muted:#857a65;--teal:#3e6659;--line:#dacbad;--self:#467763;--meridian:#788f9d;--kestrel:#b56e55;--northwind:#b29a60;--halcyon:#9a8b9d}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:13px/1.45 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p,dl{margin:0}svg{display:block}a{font:inherit}
+a:focus-visible{outline:3px solid #ad6d3f;outline-offset:3px}
+.game{position:relative;width:1600px;height:900px;overflow:hidden;margin:auto;background:repeating-linear-gradient(0deg,transparent 0 3px,#88683d04 3px 4px),linear-gradient(110deg,#ddc8a6,#e9dcc2 55%,#d2b38e)}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:25px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px;flex:none}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:4px}
+.nav .tab{display:flex;align-items:center;color:#c3d0ba;font-size:12px;padding:0 18px;white-space:nowrap}
+.nav .active{background:#415f51;border-bottom:3px solid #edc58a;color:#fff0ce}
+.nav .tab i{font-style:normal;margin-right:8px;opacity:.7}
+.topright{margin-left:auto;display:flex;align-items:center;gap:17px;font-size:10px;color:#c1cfb8;white-space:nowrap}
+.period{color:#f8ebce;font-size:12px}.period b{font:22px Georgia,serif;margin:0 4px}
+.save-state{padding-left:17px;border-left:1px solid #687f6b;color:#aaba9f}
+.overview{display:flex;align-items:center;height:78px;padding:0 28px;background:#f8f0dc;border-bottom:1px solid #d9c9a8}
+.company{width:308px;flex:none}.company h1{font:28px Georgia,serif}.company p{font-size:10px;color:var(--muted);margin-top:3px}
+.metric{padding:0 30px;border-left:1px solid #d9ccb2;min-width:222px}.metric small{display:block;font-size:10px;color:#7f7863}.metric strong{font:28px Georgia,serif}.metric em{font-style:normal;font-size:11px;margin-left:7px}
+.metric .change{font-size:10px;color:#648266;margin-left:12px}.metric.credit{min-width:171px}
+.state{margin-left:auto;font-size:10px;color:#7c7c65;line-height:1.8;text-align:right}.state b{font-weight:500;color:#526d53}
+.market{height:28px;background:#e9dfc7;display:flex;align-items:center;padding:0 28px;gap:20px;font-size:10px;color:#77715d;border-bottom:1px solid #cabc9c}
+.market b{color:#516657}.market .rival{color:#96573f}.market .separator{color:#b5a789}.market-note{margin-left:auto;color:#8c6c4d}
+.page-heading{position:absolute;left:28px;right:28px;top:181px;height:43px;display:flex;align-items:center;gap:20px}
+.heading-over{font:10px Georgia,serif;letter-spacing:2px;color:#927c59}
+.page-heading h2{font-size:23px;font-weight:600;letter-spacing:3px}
+.heading-sub{border-left:1px solid #bba787;padding-left:19px;font-size:11px;color:#817158;line-height:1.8}
+.view-note{margin-left:auto;font-size:10px;color:#7f725b}
+.view-note b{display:inline-block;margin-right:10px;padding:4px 10px;border:1px solid #b6a783;border-radius:2px;font-weight:500;color:#576b54;background:#f2e8d0}
+.atlas{position:absolute;left:26px;top:238px;width:1160px;height:574px;border:1px solid #b6b398;border-radius:4px;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,#e4e8d4 0%,#d7dfca 58%,#c9d4bf 100%);box-shadow:0 3px 0 #b09c7855}
+.atlas::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#6d774a04 3px 4px);box-shadow:inset 0 0 45px #a4ac8455}
+.map-art{position:absolute;inset:0;width:1160px;height:574px}
+.atlas-intro{position:absolute;left:28px;top:22px}
+.atlas-intro .eyebrow{font:10px Georgia,serif;letter-spacing:2.2px;color:#758671}
+.atlas-intro h3{font-size:24px;font-weight:500;letter-spacing:2px;margin-top:6px}
+.atlas-intro p{font-size:10px;color:#77816c;margin-top:5px}
+.national-stats{display:flex;gap:17px;margin-top:18px}
+.national-stats>div{border-left:2px solid #92a184;padding-left:9px}
+.national-stats small{font-size:9px;color:#74816b;display:block}
+.national-stats strong{font:25px Georgia,serif;color:#426453}.national-stats em{font-size:10px;font-style:normal;margin-left:4px;color:#6c7a62}
+.region{position:absolute;width:184px;padding:8px 10px 7px;background:linear-gradient(115deg,#fff9e9f5,#f2edd9f5);border:1px solid #aab198;border-radius:3px;box-shadow:2px 3px 0 #8c9d7f28;z-index:2}
+.region-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3px}
+.region-head strong{font-size:14px;letter-spacing:1px;font-weight:600}
+.region-head span{font-size:9px;color:#87795f}
+.region-info{font-size:10px;display:flex;justify-content:space-between;color:#697962}
+.region-info b{font-weight:600;color:#365e4c}.region-info .hot,.region-head .hot{color:#a65d44}
+.sharebar{height:6px;display:flex;overflow:hidden;border-radius:1px;background:#d6cfba;margin:6px 0 3px}
+.sharebar i{height:100%;display:block}
+.s{background:var(--self)}.m{background:var(--meridian)}.k{background:var(--kestrel)}.n{background:var(--northwind)}.h{background:var(--halcyon)}
+.share-numbers{font:9px/1.4 "Yu Gothic","Meiryo",sans-serif;color:#7c7562;word-spacing:2px;white-space:nowrap}
+.share-numbers b{color:#3e6659;font-weight:600}
+.region.selected{border:2px solid #9f7843;background:#fff4d9;padding:7px 9px 6px;box-shadow:2px 3px 0 #8f79483b}
+.region.selected .region-head span{color:#a07240;font-weight:600}
+.kitaho{left:945px;top:34px}.kirimo{left:945px;top:221px}.seio{left:840px;top:447px}
+.howa{left:377px;top:83px}.towa{left:605px;top:470px}.sumie{left:305px;top:266px}
+.sango{left:393px;top:492px}.minato{left:66px;top:366px}
+.suzuna{left:128px;top:493px;width:235px;padding:6px 9px;background:#f4efdbd9}
+.suzuna .region-head{margin-bottom:1px}.suzuna .region-head strong{font-size:12px}.suzuna .sharebar{margin-top:4px;height:5px}
+.plan-flag{position:absolute;left:43px;top:169px;width:433px;min-height:64px;background:#f9f1d9;border:1px solid #a99e75;border-left:5px solid #9d8052;border-radius:2px;padding:9px 12px;box-shadow:2px 3px 0 #86967433;z-index:3}
+.flag-top{display:flex;align-items:center;gap:9px;font-size:9px;letter-spacing:.5px;color:#837658}
+.flag-top b{background:#e6ead5;border:1px solid #b4bea0;color:#5c7456;padding:1px 6px;font-weight:500}
+.plan-flag p{font-size:13px;color:#53634d;margin:4px 0 3px;font-weight:600}
+.plan-flag .progress{float:right;color:#937246;font-size:10px;font-weight:500}
+.flag-foot{font-size:9px;color:#8c7d61}
+.rival-note{position:absolute;left:49px;top:287px;width:225px;padding:9px 12px;border:1px solid #be9e7d;border-left:4px solid #ac654c;background:#f5e6cf;box-shadow:2px 3px 0 #9b8e7030;z-index:2}
+.rival-note small{font-size:9px;color:#a16a4c;letter-spacing:1px}.rival-note p{font-size:11px;font-weight:600;color:#8d5842;margin-top:3px}.rival-note span{font-size:9px;color:#907860}
+.branch-text{font:10px "Yu Gothic","Meiryo",sans-serif;fill:#375a49;paint-order:stroke;stroke:#e3e6d0;stroke-width:4px;stroke-linejoin:round}
+.map-art .sea-label{font:13px "Yu Mincho","Meiryo",serif;letter-spacing:5px;fill:#899d89;opacity:.8}
+.map-art .connector{fill:none;stroke:#87977d;stroke-width:1;stroke-dasharray:3 3}
+.ledger{position:absolute;top:238px;right:26px;width:366px;height:574px;padding:0 18px;background:linear-gradient(105deg,#fff9e8,#f5ead2);border:1px solid #bdab86;border-top:4px solid #9e6e50;border-radius:3px;box-shadow:3px 4px 0 #b39b7866}
+.ledger:before{content:"";position:absolute;width:12px;height:27px;right:19px;top:-11px;border:3px solid #8c9683;border-radius:8px;transform:rotate(9deg)}
+.ledger-head{height:66px;padding-top:10px;border-bottom:1px solid #cbb996}
+.ledger-head .eyebrow{font-size:9px;letter-spacing:1.4px;color:#a07751}
+.ledger-head h2{font-size:23px;font-weight:500;letter-spacing:3px;display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.ledger-head h2 span{font-size:10px;letter-spacing:0;color:#877a60}
+.region-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;padding:11px 0 10px;border-bottom:1px solid #d9c9a8}
+.region-stats dt{font-size:9px;color:#8a7c63;margin-bottom:1px}.region-stats dd{margin:0;font:23px Georgia,serif;color:#3e6659}.region-stats dd small{font:10px "Meiryo",sans-serif;margin-left:5px;color:#7b765f}
+.region-stats .alert,.region-stats .alert small{color:#a25b43}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:600;margin:10px 0 6px}
+.section-head span{font-size:9px;font-weight:400;color:#928064}
+.competition{padding-bottom:9px;border-bottom:1px solid #d9c9a8}
+.competition .sharebar{height:9px;margin:5px 0 7px}
+.company-row{height:21px;display:flex;align-items:center;font-size:10px;gap:7px}
+.company-row .swatch{width:7px;height:7px;border-radius:1px;flex:none}
+.company-row .name{flex:1}.company-row .value{font:15px Georgia,serif;min-width:35px;text-align:right}
+.company-row .movement{width:67px;text-align:right;color:#8c8066;font-size:9px}
+.company-row.own{font-weight:600;color:#3e6659}.company-row.rival,.company-row.rival .movement{color:#a45f46}
+.approved{padding:1px 0 10px;border-bottom:1px solid #d9c9a8}
+.approved h3{font-size:11px;font-weight:600;margin:9px 0 5px}
+.approved h3 span{font-size:9px;font-weight:400;color:#69805b;margin-left:10px}
+.approved p{font-size:11px;line-height:1.7;color:#5f6b52}.approved .detail{font-size:9px;color:#918066}
+.phase{display:flex;gap:4px;margin:7px 0 4px;align-items:center}.phase i{width:39px;height:5px;background:#d9cfb5}.phase i.done{background:#66816b}.phase i.now{background:#af8f53}.phase span{font-size:9px;color:#8e7958;margin-left:7px}
+.voices{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #d9c9a8}
+.voice-count{font:27px Georgia,serif;color:#9b6848;white-space:nowrap}.voice-count small{font:10px "Meiryo",sans-serif;color:#8c785a;margin-left:3px}
+.voices h3{font-size:11px;font-weight:600}.voices p{font-size:9px;color:#8e7b60;margin-top:3px}
+.region-links{padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.region-links a{font-size:10px;color:#536f58;text-decoration:none;display:flex;justify-content:space-between}
+.region-links a span:first-child{border-bottom:1px solid #b6bd9b;padding-bottom:1px}
+.region-links a:hover{color:#9a6745}.region-links .count{font-size:9px;color:#948266}
+.legend{position:absolute;left:29px;top:819px;width:1154px;display:flex;align-items:center;gap:13px;color:#756f58;font-size:9px;white-space:nowrap}
+.legend .key{display:inline-block;width:8px;height:8px;margin-right:4px;vertical-align:-1px;border-radius:1px}
+.legend .divide{height:12px;width:1px;background:#bba98a;margin:0 2px}
+.legend .radio{width:13px;height:7px;border-radius:50%;border:1px solid #638f6b;display:inline-block;vertical-align:0;margin-right:4px}
+.legend .hatch{display:inline-block;width:9px;height:9px;background:repeating-linear-gradient(135deg,#b66d50 0 1px,transparent 1px 3px);margin-right:4px}
+.caption{position:absolute;right:28px;top:820px;font-size:9px;color:#8b785c}
+.commandbar{position:absolute;bottom:0;left:0;right:0;height:63px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;padding:0 27px;gap:16px;color:#edf0d8}
+.secretary{width:37px;height:39px;border:1px solid #8a9e80;background:#aaba94;border-radius:18px 18px 3px 3px;overflow:hidden;flex:none}
+.command-info{font-size:11px;line-height:1.8;color:#c3ceb4}.command-info strong{color:#f6e9c8;font-weight:500}
+.commandbar .note{border-left:1px solid #6a816b;padding-left:19px;margin-left:9px;color:#b6c5ac;font-size:10px}
+.flow{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:11px}.flow .current{border:1px solid #a1b292;padding:5px 11px;color:#e4e8ca}.flow .arrow{color:#93a58e}.flow .last{color:#efd09c}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">Ⅳ</div><div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div></div>
+ <div class="nav" aria-label="画面構成の表示">
+  <span class="tab"><i>▦</i>本社（稟議）</span><span class="tab"><i>▥</i>社内</span><span class="tab active" aria-current="page"><i>⌖</i>全国地図</span><span class="tab"><i>▤</i>資料</span><span class="tab"><i>≡</i>記録</span>
+ </div>
+ <div class="topright"><span class="period">第 <b>25</b> 四半期</span><span>Ⅱ　決裁待ち・時間停止中</span><span class="save-state">第24期末・記録済み</span></div>
+</header>
+<section class="overview" aria-label="会社の状態">
+ <div class="company"><h1>Carrier Inc.</h1><p>本社 ／ 全国の通信網　・　第24四半期末の確定値</p></div>
+ <div class="metric"><small>現金</small><strong>128.6</strong><em>億 CU</em></div>
+ <div class="metric"><small>加入者</small><strong>684.0</strong><em>万人</em><span class="change">＋24.0</span></div>
+ <div class="metric"><small>営業キャッシュフロー</small><strong>＋18.4</strong><em>億 CU / 期</em></div>
+ <div class="metric credit"><small>信用格付</small><strong>BBB+</strong><span class="change">安定的</span></div>
+ <div class="state"><b>● 資金繰りに余裕</b><br>営業利益率 12.8%　／　社員 1,248 人</div>
+</section>
+<div class="market"><b>市場の定点観測</b><span>全国・前期比</span><span class="rival">Kestrel Mobile：廉価帯を値下げ</span><span class="separator">／</span><span>Meridian Telecom：法人契約が好調</span><span class="separator">／</span><span>Northwind Comms：地方増設</span><span class="separator">／</span><span>Halcyon Networks：料金据え置き</span><span class="market-note">価格競争、やや強まる</span></div>
+
+<main>
+ <div class="page-heading">
+  <div><div class="heading-over">NATIONAL NETWORK / Q24</div><h2>全国の通信網</h2></div>
+  <p class="heading-sub">届いている電波。混み合う街。動き出した計画。<br>各地の実績と、承認後の進捗を見渡す。</p>
+  <div class="view-note"><b>観察専用</b>総合表示：電波・シェア・混雑・計画　／　選択地域：湊灯州</div>
+ </div>
+
+ <section class="atlas" aria-label="架空の島国、環灯国の通信網。9地域の自社人口カバー率、混雑、5社の加入者シェアと進行中の計画">
+ <svg class="map-art" viewBox="0 0 1160 574" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title map-desc">
+ <title id="map-title">環灯国 — ふたつの大島と砂鈴諸島の通信網</title>
+ <desc id="map-desc">灯凪湾を抱く幅広い環灯本島に6地域、その西にある双穂島に2地域、離島群に1地域。星央州の星冠都が首都で、混雑は全国最高の94%。北帆州に北支社、灯環州に西支社、選択中の湊灯州に南支社、星央州にネットワークセンターがある。承認済みの24局増強計画は工事2期目。Kestrel Mobileは湊灯州で廉価帯を値下げ。国名・地名・地形はすべて架空。</desc>
+ <defs>
+  <pattern id="ocean" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 18h36M18 0v36" stroke="#7d947a" stroke-opacity=".065"/><circle cx="18" cy="18" r=".8" fill="#82967c" opacity=".23"/></pattern>
+  <pattern id="fields" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><path d="M0 0v14" stroke="#f5f0c9" stroke-width="4" opacity=".15"/></pattern>
+  <pattern id="congestion" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v7" stroke="#b6744f" stroke-width="2" opacity=".6"/></pattern>
+  <radialGradient id="coverage"><stop stop-color="#f1f7c5" stop-opacity=".75"/><stop offset=".5" stop-color="#c9dfaa" stop-opacity=".48"/><stop offset="1" stop-color="#bbd79d" stop-opacity="0"/></radialGradient>
+
+  <!-- 環灯本島：湾を囲む六つの州。共有境界を揃えた独自の地形。 -->
+  <path id="land-kitaho" d="M652 75 687 61 727 72 752 60 789 76 808 96 837 106 820 161 755 181 690 171 653 149Z"/>
+  <path id="land-kirimo" d="M837 106 870 94 887 118 905 130 895 154 913 177 902 207 916 237 897 261 863 253 847 228 818 217 788 211 755 181 820 161Z"/>
+  <path id="land-seio" d="M762 323 798 307 830 299 852 315 868 305 891 324 903 352 894 377 910 398 890 424 855 431 829 450 797 436 761 438 741 410 730 361Z"/>
+  <path id="land-towa" d="M650 310 699 314 730 300 762 323 730 361 741 410 761 438 727 451 704 438 675 450 653 426 623 417 618 389 591 371 601 338Z"/>
+  <path id="land-howa" d="M575 181 617 177 653 149 690 171 704 216 691 244 718 275 730 300 699 314 650 310 601 338 584 317 564 325 545 298 553 268 539 239 553 210Z"/>
+  <path id="land-sumie" d="M575 181 558 161 572 137 562 112 591 100 612 80 640 90 652 75 653 149 617 177Z"/>
+
+  <!-- 双穂島：横に広い一つの島を二州に分割。 -->
+  <path id="land-minato" d="M307 384 332 371 359 383 382 372 414 387 427 414 406 436 417 459 386 470 354 457 331 470 305 451 285 445 279 414Z"/>
+  <path id="land-sango" d="M414 387 445 374 470 385 490 374 511 393 534 398 545 424 529 450 503 447 482 470 451 460 417 459 406 436 427 414Z"/>
+  <g id="minor-islands">
+   <path d="m534 355 11-9 12 7-3 13-14 2Zm-21-14 8-5 6 8-7 7Z"/>
+   <path d="m937 169 11-7 9 8-4 11-12 1Zm-4 35 8-6 7 6-4 10-10-2Z"/>
+  </g>
+  <g id="islands"><use href="#land-kitaho"/><use href="#land-kirimo"/><use href="#land-seio"/><use href="#land-towa"/><use href="#land-howa"/><use href="#land-sumie"/><use href="#land-minato"/><use href="#land-sango"/><use href="#minor-islands"/></g>
+  <clipPath id="landclip"><use href="#islands"/></clipPath>
+
+  <g id="pine"><path d="M0 2v12" stroke="#7b7953" stroke-width="2"/><path d="M0-16-9 0h4l-8 10h26L5 0h4Z" fill="#66815f" stroke="#536f54" stroke-width=".7"/><path d="M0-16V10h13L5 0h4Z" fill="#839771"/></g>
+  <g id="mountain"><path d="M-26 15-2-30 28 15Z" fill="#aaa986" stroke="#858b69"/><path d="M-2-30 28 15H3Z" fill="#8c9475"/><path d="M-2-30-12-10-3-13 3-5 9-13Z" fill="#eee9cf"/></g>
+  <g id="house"><path d="M-9 0 0-5 10 0 0 5Z" fill="#e5d2a1"/><path d="M-9 0v12l9 5V5Z" fill="#eee1b9"/><path d="M0 5v12l10-5V0Z" fill="#b3b48e"/><path d="M-12 0-2-12 12 0 0 6Z" fill="#b77e59"/><path d="M-2-12 12 0 0 6Z" fill="#956749"/><path d="M-6 6v4m10-2v4" stroke="#6b806b" stroke-width="2"/></g>
+  <g id="block"><path d="m-13-35 14-7 15 7-15 8Z" fill="#f3e7c7" stroke="#a3a486" stroke-width=".6"/><path d="M-13-35V3L1 11v-38Z" fill="#c8cbb0"/><path d="M1-27V11L16 3v-38Z" fill="#899e88"/><path d="m-9-26 6 3m-6 6 6 3m-6 6 6 3M5-21l7-4m-7 13 7-4m-7 13 7-4" stroke="#f8ebbd" stroke-width="2.7"/></g>
+  <g id="tower"><ellipse cy="5" rx="14" ry="6" fill="#607b5633"/><path d="M-8 6 0-34 8 6M-5-6H5M-3-17H3M-5 0l9-11M-3-13l5-9" fill="none" stroke="#466b53" stroke-width="2"/><circle cy="-35" r="3" fill="#f6e2a0" stroke="#587755"/><path d="M-8-42q-9 8 0 16m16-16q9 8 0 16M-13-48q-14 14 0 28m26-28q14 14 0 28" fill="none" stroke="#638d63" stroke-width="1.3"/></g>
+  <g id="branch"><path d="M-9 0 0-5 10 0v15L0 20-9 15Z" fill="#f3e9c9" stroke="#6f8064"/><path d="M0 5v15l10-5V0Z" fill="#97ab8d"/><path d="M-6 5v4m3-3v4m7-3v4m3-6v4" stroke="#4a7058" stroke-width="1.7"/><path d="M0-4v-17h17v10H0" fill="#456d55" stroke="#45634e"/><path d="M6-18v5m4-5v5" stroke="#f4e7bc"/></g>
+  <g id="center"><path d="m-15-6 16-8 17 8-17 8Z" fill="#e7dfbc" stroke="#647d62"/><path d="M-15-6v19L1 21V2Z" fill="#d3d5b4" stroke="#647d62"/><path d="M1 2v19l17-8V-6Z" fill="#8ea98b" stroke="#647d62"/><path d="M-10 2v7m5-5v8M6 4v7m6-10v7" stroke="#48725a" stroke-width="2"/><path d="M1-13v-15m-8 6q7-7 14 0" fill="none" stroke="#456b56" stroke-width="2"/></g>
+  <g id="works"><path d="M0 6v-31h24v17H0" fill="#c5a267" stroke="#8c754c" stroke-width="1.5"/><path d="m4-28 7 11m1-11 7 11m1-11 3 5" stroke="#f5e7b9" stroke-width="3"/><path d="M-5 7H5" stroke="#8c754c" stroke-width="2"/></g>
+  <g id="worker"><circle cy="-7" r="3" fill="#c09365"/><path d="M-4-8q0-7 8 0Z" fill="#d9b96d"/><path d="M-3-3h6v8h-6Z" fill="#b59052"/><path d="m-2 5-1 5m5-5 2 5" stroke="#53674f" stroke-width="2"/></g>
+ </defs>
+
+ <rect width="1160" height="574" fill="url(#ocean)"/>
+
+ <!-- 海図。東に開いた湾と、幅広い二島を取り巻く等深線。 -->
+ <g fill="none" stroke="#91a487" stroke-width="1" opacity=".26">
+  <path d="M559 85Q616 29 693 40T806 57Q900 51 935 118T938 254Q922 292 874 282L821 249Q770 224 742 242T748 285Q766 301 814 278T913 292Q954 331 942 408T839 478Q793 476 760 485T672 479Q584 461 574 402"/>
+  <path d="M546 75Q611 17 695 28T812 44Q913 41 949 115T951 258Q934 309 875 296M957 316Q978 373 959 418T848 492Q797 489 761 500T668 492Q592 480 569 435"/>
+  <path d="M546 167Q510 208 522 255T521 319"/>
+  <path d="M532 161Q497 214 507 260T507 318"/>
+  <path d="M274 383Q316 346 364 354T446 350Q510 345 551 386T556 459Q526 498 474 492T390 493Q319 499 278 469T262 409Z"/>
+  <path d="M264 373Q310 333 367 340T449 336Q522 333 563 378M560 472Q529 512 473 505"/>
+  <path d="M421 40q30-8 60 0m-44 10q30-8 60 0M1013 417q35-9 70 0m-48 11q35-9 70 0"/>
+ </g>
+ <text x="381" y="58" class="sea-label">帆白海</text>
+ <text x="971" y="155" class="sea-label">澄環海</text>
+
+ <!-- 地形の厚み -->
+ <use href="#islands" transform="translate(0 9)" fill="#8d9c79" stroke="#8d9c79" stroke-width="4" stroke-linejoin="round"/>
+ <use href="#islands" transform="translate(0 4)" fill="#b6ba90" stroke="#a2ab80" stroke-width="3" stroke-linejoin="round"/>
+ <g stroke="#7f956e" stroke-width="1.6" stroke-linejoin="round">
+  <use href="#land-kitaho" fill="#bdcaa0"/>
+  <use href="#land-kirimo" fill="#b7c59a"/>
+  <use href="#land-seio" fill="#aabd91"/>
+  <use href="#land-towa" fill="#b5c394"/>
+  <use href="#land-howa" fill="#b6c69a"/>
+  <use href="#land-sumie" fill="#c1cba0"/>
+  <use href="#land-sango" fill="#c4cca1"/>
+  <use href="#land-minato" fill="#c7cea0" stroke="#fff0b1" stroke-width="7"/>
+  <use href="#land-minato" fill="none" stroke="#a28247" stroke-width="2"/>
+  <use href="#minor-islands" fill="#bdc89c"/>
+ </g>
+
+ <g clip-path="url(#landclip)">
+  <rect x="260" y="40" width="720" height="450" fill="url(#fields)"/>
+  <g fill="none" stroke="#8ca384" stroke-width="3" opacity=".9">
+   <path d="M708 85q-23 31 8 53t-9 44M641 201q-38 12-21 45t-33 52M865 130q-28 19-5 51t20 54M692 353q-29 24-16 59M454 390q24 23-8 47"/>
+  </g>
+  <g fill="url(#coverage)">
+   <ellipse cx="752" cy="130" rx="84" ry="54"/>
+   <ellipse cx="866" cy="210" rx="66" ry="57"/>
+   <ellipse cx="830" cy="367" rx="97" ry="70"/>
+   <ellipse cx="652" cy="268" rx="78" ry="63"/>
+   <ellipse cx="677" cy="386" rx="81" ry="61"/>
+   <ellipse cx="610" cy="139" rx="64" ry="45"/>
+   <ellipse cx="477" cy="424" rx="74" ry="48"/>
+   <ellipse cx="348" cy="419" rx="80" ry="56"/>
+  </g>
+  <g fill="none" stroke="#5e8c60" stroke-width="1.2" opacity=".6">
+   <ellipse cx="752" cy="130" rx="59" ry="30"/><ellipse cx="752" cy="130" rx="39" ry="20"/>
+   <ellipse cx="866" cy="210" rx="46" ry="29"/><ellipse cx="866" cy="210" rx="29" ry="18"/>
+   <ellipse cx="830" cy="367" rx="74" ry="43"/><ellipse cx="830" cy="367" rx="51" ry="29"/><ellipse cx="830" cy="367" rx="30" ry="17"/>
+   <ellipse cx="652" cy="268" rx="57" ry="33"/><ellipse cx="652" cy="268" rx="35" ry="20"/>
+   <ellipse cx="677" cy="386" rx="58" ry="34"/><ellipse cx="677" cy="386" rx="37" ry="21"/>
+   <ellipse cx="610" cy="139" rx="43" ry="26"/><ellipse cx="610" cy="139" rx="27" ry="16"/>
+   <ellipse cx="477" cy="424" rx="51" ry="29"/><ellipse cx="477" cy="424" rx="31" ry="18"/>
+   <ellipse cx="348" cy="419" rx="57" ry="34"/><ellipse cx="348" cy="419" rx="35" ry="21"/>
+  </g>
+  <g fill="url(#congestion)" stroke="#b37a53" stroke-width=".7">
+   <ellipse cx="830" cy="368" rx="43" ry="27"/>
+   <ellipse cx="677" cy="386" rx="25" ry="16"/>
+   <ellipse cx="348" cy="419" rx="29" ry="18"/>
+  </g>
+  <g fill="none" stroke="#f3ebc4" stroke-width="3" opacity=".95">
+   <path d="M610 139 685 146 752 130 820 161 866 210"/>
+   <path d="M610 139 598 205 652 268 636 326 677 386 753 391 830 367"/>
+   <path d="M348 419 393 432 477 424 529 426"/>
+   <path d="M752 130 681 196 652 268"/>
+  </g>
+ </g>
+
+ <!-- 幹線と灯凪湾の航路 -->
+ <g fill="none" stroke="#739274" stroke-width="1.3" stroke-dasharray="4 4">
+  <path d="M529 426Q562 430 612 392"/>
+  <path d="M867 244Q905 275 858 310"/>
+ </g>
+ <text x="762" y="264" class="sea-label">灯凪湾</text>
+ <text x="749" y="283" style="font:9px Meiryo,sans-serif;letter-spacing:1.5px;fill:#8a9b80">環灯本島の内湾</text>
+ <g transform="translate(784 298)" opacity=".75">
+  <path d="m-14 0 29 0-7 6h-15Z" fill="#899b7c"/>
+  <path d="M0-20v19M-2-18-11-3h9Zm3 3L11-3H1Z" fill="#f6efcf" stroke="#8c9e7e" stroke-width=".8"/>
+  <path d="M-19 10h40m-30 5h23" stroke="#9cab8e" fill="none"/>
+ </g>
+
+ <!-- 山、森、集落 -->
+ <g>
+  <use href="#mountain" transform="translate(681 111) scale(.82)"/>
+  <use href="#mountain" transform="translate(704 95) scale(.75)"/>
+  <use href="#mountain" transform="translate(721 114) scale(.6)"/>
+  <use href="#mountain" transform="translate(871 148) scale(.72)"/>
+  <use href="#mountain" transform="translate(885 170) scale(.55)"/>
+  <use href="#mountain" transform="translate(638 202) scale(.95)"/>
+  <use href="#mountain" transform="translate(663 219) scale(.8)"/>
+  <use href="#mountain" transform="translate(610 220) scale(.65)"/>
+  <use href="#mountain" transform="translate(603 306) scale(.64)"/>
+  <use href="#mountain" transform="translate(690 344) scale(.7)"/>
+  <use href="#mountain" transform="translate(709 359) scale(.56)"/>
+  <use href="#mountain" transform="translate(765 414) scale(.52)"/>
+  <use href="#mountain" transform="translate(443 400) scale(.68)"/>
+  <use href="#mountain" transform="translate(463 397) scale(.49)"/>
+  <use href="#mountain" transform="translate(392 447) scale(.48)"/>
+ </g>
+ <g>
+  <use href="#pine" transform="translate(624 106) scale(.72)"/><use href="#pine" transform="translate(639 118) scale(.68)"/>
+  <use href="#pine" transform="translate(778 95) scale(.78)"/><use href="#pine" transform="translate(794 112) scale(.8)"/>
+  <use href="#pine" transform="translate(694 151) scale(.7)"/><use href="#pine" transform="translate(837 141) scale(.75)"/>
+  <use href="#pine" transform="translate(883 234) scale(.65)"/><use href="#pine" transform="translate(891 212) scale(.65)"/>
+  <use href="#pine" transform="translate(577 237) scale(.88)"/><use href="#pine" transform="translate(590 251) scale(.7)"/>
+  <use href="#pine" transform="translate(623 239) scale(.75)"/><use href="#pine" transform="translate(684 281) scale(.8)"/>
+  <use href="#pine" transform="translate(672 302) scale(.65)"/><use href="#pine" transform="translate(618 350) scale(.8)"/>
+  <use href="#pine" transform="translate(706 419) scale(.72)"/><use href="#pine" transform="translate(724 407) scale(.75)"/>
+  <use href="#pine" transform="translate(883 403) scale(.65)"/><use href="#pine" transform="translate(862 412) scale(.6)"/>
+  <use href="#pine" transform="translate(317 396) scale(.68)"/><use href="#pine" transform="translate(301 425) scale(.6)"/>
+  <use href="#pine" transform="translate(398 393) scale(.7)"/><use href="#pine" transform="translate(424 411) scale(.62)"/>
+  <use href="#pine" transform="translate(501 400) scale(.7)"/><use href="#pine" transform="translate(507 435) scale(.7)"/>
+  <use href="#pine" transform="translate(460 450) scale(.6)"/>
+ </g>
+ <g>
+  <use href="#house" transform="translate(588 153) scale(.7)"/><use href="#house" transform="translate(624 161) scale(.62)"/>
+  <use href="#house" transform="translate(773 154) scale(.75)"/><use href="#house" transform="translate(792 149) scale(.65)"/>
+  <use href="#house" transform="translate(839 193) scale(.68)"/><use href="#house" transform="translate(878 223) scale(.6)"/>
+  <use href="#house" transform="translate(613 277) scale(.72)"/><use href="#house" transform="translate(592 281) scale(.58)"/>
+  <use href="#house" transform="translate(675 249) scale(.65)"/><use href="#house" transform="translate(683 402) scale(.65)"/>
+  <use href="#house" transform="translate(643 403) scale(.72)"/><use href="#house" transform="translate(727 375) scale(.68)"/>
+  <use href="#house" transform="translate(803 408) scale(.68)"/><use href="#house" transform="translate(879 338) scale(.65)"/>
+  <use href="#house" transform="translate(318 440) scale(.62)"/><use href="#house" transform="translate(367 444) scale(.65)"/>
+  <use href="#house" transform="translate(495 413) scale(.65)"/><use href="#house" transform="translate(444 440) scale(.65)"/>
+ </g>
+ <g>
+  <use href="#block" transform="translate(601 140) scale(.6)"/>
+  <use href="#block" transform="translate(732 133) scale(.7)"/><use href="#block" transform="translate(758 140) scale(.74)"/>
+  <use href="#block" transform="translate(854 215) scale(.62)"/>
+  <use href="#block" transform="translate(638 271) scale(.72)"/><use href="#block" transform="translate(662 278) scale(.75)"/>
+  <use href="#block" transform="translate(665 383) scale(.77)"/><use href="#block" transform="translate(689 391) scale(.85)"/>
+  <use href="#block" transform="translate(804 365) scale(.88)"/><use href="#block" transform="translate(824 346) scale(1.1)"/>
+  <use href="#block" transform="translate(848 357) scale(.95)"/><use href="#block" transform="translate(835 389) scale(.8)"/>
+  <use href="#block" transform="translate(804 391) scale(.65)"/><use href="#block" transform="translate(871 366) scale(.65)"/>
+  <use href="#block" transform="translate(330 418) scale(.72)"/><use href="#block" transform="translate(355 414) scale(.8)"/>
+  <use href="#block" transform="translate(469 425) scale(.62)"/>
+ </g>
+ <g>
+  <use href="#tower" transform="translate(610 139) scale(.65)"/>
+  <use href="#tower" transform="translate(752 130) scale(.85)"/>
+  <use href="#tower" transform="translate(866 210) scale(.8)"/>
+  <use href="#tower" transform="translate(652 268) scale(.85)"/>
+  <use href="#tower" transform="translate(677 386) scale(.85)"/>
+  <use href="#tower" transform="translate(830 367) scale(.93)"/>
+  <use href="#tower" transform="translate(348 419) scale(.85)"/>
+  <use href="#tower" transform="translate(477 424) scale(.7)"/>
+ </g>
+
+ <!-- 3支社と1ネットワークセンター -->
+ <g>
+  <use href="#branch" transform="translate(809 134) scale(.8)"/>
+  <path d="M814 151v22h-36" fill="none" stroke="#668465"/>
+  <text x="739" y="186" class="branch-text">北支社</text>
+
+  <use href="#branch" transform="translate(643 376) scale(.8)"/>
+  <path d="M639 392h-30v20" fill="none" stroke="#668465"/>
+  <text x="571" y="427" class="branch-text">西支社</text>
+
+  <use href="#branch" transform="translate(326 441) scale(.8)"/>
+  <path d="M320 455h-39v19" fill="none" stroke="#668465"/>
+  <text x="254" y="487" class="branch-text">南支社</text>
+
+  <use href="#center" transform="translate(863 387) scale(.85)"/>
+  <path d="M879 391h52v-35h14" fill="none" stroke="#668465"/>
+  <rect x="945" y="331" width="184" height="54" rx="2" fill="#eaf0d8" stroke="#a8b69a"/>
+  <text x="957" y="347" style="font:10px Meiryo,sans-serif;fill:#3c614d">▣ ネットワークセンター</text>
+  <text x="957" y="362" style="font:9px Meiryo,sans-serif;fill:#819075">星央州 ／ 204人</text>
+  <text x="957" y="375" style="font:9px Meiryo,sans-serif;fill:#819075">全国網を監視中</text>
+
+  <text x="790" y="425" class="branch-text" style="fill:#8a6542">★ 首都・星冠都</text>
+ </g>
+
+ <!-- 承認済みの増強工事 -->
+ <g>
+  <path d="M476 205h32l51 166 77 4" fill="none" stroke="#a08953" stroke-width="1.2"/>
+  <circle cx="636" cy="375" r="3" fill="#9e8150"/>
+  <use href="#works" transform="translate(620 370) scale(.75)"/>
+  <use href="#works" transform="translate(377 416) scale(.7)"/>
+  <use href="#works" transform="translate(674 269) scale(.6)"/>
+  <use href="#worker" transform="translate(622 383) scale(.85)"/><use href="#worker" transform="translate(634 391) scale(.85)"/>
+  <use href="#worker" transform="translate(380 431) scale(.8)"/>
+  <path d="m614 392 15 7 11-5-14-7Z" fill="#cfb776" stroke="#a28a54"/>
+  <path d="m616 393 6 3m2-5 6 3" stroke="#f4e1af" stroke-width="2"/>
+ </g>
+
+ <!-- 札への引出線 -->
+ <g class="connector">
+  <path d="M945 79h-49L805 91"/>
+  <path d="M945 260h-18l-36-28"/>
+  <path d="M880 447v-13l-12-17"/>
+  <path d="M561 125h-35v63l52 30"/>
+  <path d="M697 470v-15l-13-24"/>
+  <path d="M489 300h29v-94l70-43"/>
+  <path d="M481 492v-29"/>
+ </g>
+ <path d="M250 408h30l31 7" fill="none" stroke="#a18045" stroke-width="1.5"/>
+ <path d="M274 326h13l35 67" fill="none" stroke="#b1805b" stroke-dasharray="3 3"/>
+
+ <text x="941" y="409" style="font:9px Meiryo,sans-serif;letter-spacing:1.4px;fill:#819076">環灯国 ／ 全9地域</text>
+ <text x="535" y="461" style="font:9px Meiryo,sans-serif;letter-spacing:2px;fill:#819076">双穂島</text>
+
+ <!-- 砂鈴諸島の別図：環状に散らばる小さな島々 -->
+ <rect x="37" y="481" width="76" height="77" fill="#e4e8d2" stroke="#9da98c" stroke-dasharray="3 3"/>
+ <text x="45" y="494" style="font:8px Meiryo,sans-serif;fill:#829073">砂鈴諸島</text>
+ <g fill="#bcca9d" stroke="#869a70" stroke-width="1">
+  <path d="m64 504 11-3 8 6-4 10-13 1-5-7Z"/>
+  <path d="m92 514 9-3 6 7-3 8-10 1-5-6Z"/>
+  <path d="m79 538 10-5 9 6-4 10-12-1Z"/>
+  <path d="m49 529 8-4 7 7-5 8-10-2Z"/>
+  <path d="m49 509 5-3 4 5-3 5-6-1Z"/>
+ </g>
+ <ellipse cx="77" cy="523" rx="25" ry="17" fill="url(#coverage)"/>
+ <ellipse cx="77" cy="523" rx="25" ry="17" fill="none" stroke="#6d956c" opacity=".7"/>
+ <use href="#tower" transform="translate(73 512) scale(.34)"/>
+ <path d="M110 523h18" class="connector"/>
+
+ <!-- Rose des vents -->
+ <g transform="translate(1081 512)" stroke="#809477" fill="none">
+  <circle r="23" opacity=".5"/><path d="M0-31v62M-31 0h62" opacity=".5"/>
+  <path d="M0-23 6 9 0 4-6 9Z" fill="#779170"/><path d="M0-23V4l-6 5Z" fill="#f0edd0"/>
+  <text x="-5" y="-36" stroke="none" fill="#76896d" style="font:12px Georgia,serif">N</text>
+ </g>
+ <text x="806" y="563" style="font:9px Meiryo,sans-serif;fill:#819076">地形・電波円・建物は模式表現 ／ 縮尺不同</text>
+ </svg>
+
+ <div class="atlas-intro">
+  <div class="eyebrow">CARRIER INC. / NETWORK ATLAS</div>
+  <h3>電波が届く、その先へ。</h3>
+  <p>環灯国 — 山あいの集落から、眠らない都市まで。</p>
+  <div class="national-stats">
+   <div><small>全国・人口カバー率</small><strong>94.6</strong><em>%</em></div>
+   <div><small>混雑の高い都市</small><strong>17</strong><em>都市</em></div>
+   <div><small>承認済み・進行中</small><strong>6</strong><em>計画</em></div>
+  </div>
+ </div>
+
+ <div class="plan-flag">
+  <div class="flag-top"><b>承認済み・実行中</b><span>技術本部 ／ 計画 N-024</span></div>
+  <p>中核 6 都市・混雑エリア 24 局増強 <span class="progress">工事 2/4 期目</span></p>
+  <div class="flag-foot">8 局の更新完了　／　灯環・湊灯など、各地の支社が施工を調整中</div>
+ </div>
+ <div class="rival-note">
+  <small>競合の動き ／ 第24期</small>
+  <p>Kestrel Mobile が湊灯州で値下げ</p>
+  <span>廉価帯 24 → 22 CU　／　公表済み</span>
+ </div>
+
+ <article class="region kitaho" aria-label="北帆州の実績">
+  <div class="region-head"><strong>北帆州</strong><span>混雑：低</span></div>
+  <div class="region-info"><span>電波 <b>88.2%</b></span><span>自社 <b>6%</b></span></div>
+  <div class="sharebar" aria-hidden="true"><i class="s" style="width:6%"></i><i class="m" style="width:28%"></i><i class="k" style="width:19%"></i><i class="n" style="width:35%"></i><i class="h" style="width:12%"></i></div>
+  <div class="share-numbers"><b>自6</b> / M28 / K19 / N35 / H12</div>
+ </article>
+ <article class="region kirimo" aria-label="霧杜州の実績">
+  <div class="region-head"><strong>霧杜州</strong><span>混雑：低</span></div>
+  <div class="region-info"><span>電波 <b>90.5%</b></span><span>自社 <b>5%</b></span></div>
+  <div class="sharebar" aria-hidden="true"><i class="s" style="width:5%"></i><i class="m" style="width:30%"></i><i class="k" style="width:22%"></i><i class="n" style="width:31%"></i><i class="h" style="width:12%"></i></div>
+  <div class="share-numbers"><b>自5</b> / M30 / K22 / N31 / H12</div>
+ </article>
+ <article class="region seio" aria-label="首都のある星央州。ピーク時設備使用率94%、混雑は全国最高">
+  <div class="region-head"><strong>星央州</strong><span class="hot">首都 ／ 混雑：最高</span></div>
+  <div class="region-info"><span>電波 <b>98.4%</b></span><span class="hot">ピーク <b style="color:inherit">94%</b></span></div>
+  <div class="sharebar" aria-hidden="true"><i class="s" style="width:8%"></i><i class="m" style="width:36%"></i><i class="k" style="width:24%"></i><i class="n" style="width:17%"></i><i class="h" style="width:15%"></i></div>
+  <div class="share-numbers"><b>自8</b> / M36 / K24 / N17 / H15</div>
+ </article>
+ <article class="region howa" aria-label="穂環州の実績">
+  <div class="region-head"><strong>穂環州</strong><span>混雑：中</span></div>
+  <div class="region-info"><span>電波 <b>95.1%</b></span><span>自社 <b>7%</b></span></div>
+  <div class="sharebar" aria-hidden="true"><i class="s" style="width:7%"></i><i class="m" style="width:32%"></i><i class="k" style="width:23%"></i><i class="n" style="width:25%"></i><i class="h" style="width:13%"></i></div>
+  <div class="share-numbers"><b>自7</b> / M32 / K23 / N25 / H13</div>
+ </article>
+ <article class="region towa" aria-label="灯環州の実績">
+  <div class="region-head"><strong>灯環州</strong><span class="hot">混雑：高</span></div>
+  <div class="region-info"><span>電波 <b>97.8%</b></span><span>自社 <b>9%</b></span></div>
+  <div class="sharebar" aria-hidden="true"><i class="s" style="width:9%"></i><i class="m" style="width:34%"></i><i class="k" style="width:26%"></i><i class="n" style="width:18%"></i><i class="h" style="width:13%"></i></div>
+  <div class="share-numbers"><b>自9</b> / M34 / K26 / N18 / H13</div>
+ </article>
+ <article class="region sumie" aria-label="澄枝州の実績">
+  <div class="region-head"><strong>澄枝州</strong><span>混雑：中</span></div>
+  <div class="region-info"><span>電波 <b>92.8%</b></span><span>自社 <b>6%</b></span></div>
+  <div class="sharebar" aria-hidden="true"><i class="s" style="width:6%"></i><i class="m" style="width:29%"></i><i class="k" style="width:25%"></i><i class="n" style="width:28%"></i><i class="h" style="width:12%"></i></div>
+  <div class="share-numbers"><b>自6</b> / M29 / K25 / N28 / H12</div>
+ </article>
+ <article class="region sango" aria-label="珊丘州の実績">
+  <div class="region-head"><strong>珊丘州</strong><span>混雑：低</span></div>
+  <div class="region-info"><span>電波 <b>89.4%</b></span><span>自社 <b>5%</b></span></div>
+  <div class="sharebar" aria-hidden="true"><i class="s" style="width:5%"></i><i class="m" style="width:28%"></i><i class="k" style="width:24%"></i><i class="n" style="width:32%"></i><i class="h" style="width:11%"></i></div>
+  <div class="share-numbers"><b>自5</b> / M28 / K24 / N32 / H11</div>
+ </article>
+ <article class="region minato selected" aria-label="選択地域、湊灯州の実績">
+  <div class="region-head"><strong>湊灯州</strong><span>選択中</span></div>
+  <div class="region-info"><span>電波 <b>93.6%</b></span><span class="hot">混雑：高</span></div>
+  <div class="sharebar" aria-hidden="true"><i class="s" style="width:8%"></i><i class="m" style="width:27%"></i><i class="k" style="width:33%"></i><i class="n" style="width:21%"></i><i class="h" style="width:11%"></i></div>
+  <div class="share-numbers"><b>自8</b> / M27 / K33 / N21 / H11</div>
+ </article>
+ <article class="region suzuna" aria-label="砂鈴諸島の実績">
+  <div class="region-head"><strong>砂鈴諸島</strong><span>混雑：中</span></div>
+  <div class="region-info"><span>電波 <b>86.7%</b></span><span>自社 <b>4%</b></span></div>
+  <div class="sharebar" aria-hidden="true"><i class="s" style="width:4%"></i><i class="m" style="width:25%"></i><i class="k" style="width:31%"></i><i class="n" style="width:22%"></i><i class="h" style="width:18%"></i></div>
+  <div class="share-numbers"><b>自4</b> / M25 / K31 / N22 / H18</div>
+ </article>
+ </section>
+
+ <aside class="ledger" aria-labelledby="region-detail-title">
+  <header class="ledger-head">
+   <div class="eyebrow">REGIONAL REPORT / 08</div>
+   <h2 id="region-detail-title">湊灯州<span>南支社管轄 ／ 118 人</span></h2>
+  </header>
+  <dl class="region-stats">
+   <div><dt>地域人口</dt><dd>1,280<small>万人</small></dd></div>
+   <div><dt>自社・加入者シェア</dt><dd>8.0<small>%　前期比 ＋0.3pt</small></dd></div>
+   <div><dt>自社・人口カバー率</dt><dd>93.6<small>%</small></dd></div>
+   <div><dt>混雑 ／ ピーク時設備使用率</dt><dd class="alert">87<small>%　高</small></dd></div>
+  </dl>
+  <section class="competition" aria-labelledby="share-heading">
+   <h3 id="share-heading" class="section-head">この地域の競争<span>加入者シェア ／ 前期末</span></h3>
+   <div class="sharebar" aria-hidden="true"><i class="s" style="width:8%"></i><i class="m" style="width:27%"></i><i class="k" style="width:33%"></i><i class="n" style="width:21%"></i><i class="h" style="width:11%"></i></div>
+   <div class="company-row own"><i class="swatch s"></i><span class="name">Carrier Inc.〈自社〉</span><span class="value">8%</span><span class="movement">＋0.3pt</span></div>
+   <div class="company-row"><i class="swatch m"></i><span class="name">Meridian Telecom</span><span class="value">27%</span><span class="movement">法人に強み</span></div>
+   <div class="company-row rival"><i class="swatch k"></i><span class="name">Kestrel Mobile</span><span class="value">33%</span><span class="movement">廉価帯値下げ</span></div>
+   <div class="company-row"><i class="swatch n"></i><span class="name">Northwind Comms</span><span class="value">21%</span><span class="movement">郊外で増設</span></div>
+   <div class="company-row"><i class="swatch h"></i><span class="name">Halcyon Networks</span><span class="value">11%</span><span class="movement">料金据え置き</span></div>
+  </section>
+  <section class="approved">
+   <h3>進行中の計画 <span>承認済み 1 件</span></h3>
+   <p>中核 6 都市・混雑エリア 24 局増強</p>
+   <p class="detail">湊灯州分：湊灯・帆庭 6 局 ／ 2 局更新完了</p>
+   <div class="phase" aria-label="全4期中、工事2期目"><i class="done"></i><i class="now"></i><i></i><i></i><span>工事 2/4 期目</span></div>
+   <p class="detail">担当：技術本部・南支社　／　第26期末完了予定</p>
+  </section>
+  <section class="voices">
+   <div class="voice-count">12<small>件</small></div>
+   <div><h3>この地域から上がっている声</h3><p>要望 5 ・ 不満 7　／　うち 2 件を部署が起案中</p></div>
+  </section>
+  <nav class="region-links" aria-label="湊灯州に関する記録への入口">
+   <a href="head-office.html?region=minato"><span>この地域の稟議を見る（本社へ） ↗</span><span class="count">決裁待ち 2 件</span></a>
+   <a href="internal.html?region=minato"><span>この地域の声を見る（社内へ） ↗</span><span class="count">12 件</span></a>
+  </nav>
+ </aside>
+
+ <div class="legend" aria-label="地図の凡例">
+  <span><i class="radio"></i>電波＝人口カバー率</span>
+  <span><i class="hatch"></i>混雑：高</span>
+  <span>⚑ 承認済み計画</span>
+  <span class="divide"></span>
+  <span>シェア（%）</span>
+  <span><i class="key s"></i>自社</span>
+  <span><i class="key m"></i>M Meridian</span>
+  <span><i class="key k"></i>K Kestrel</span>
+  <span><i class="key n"></i>N Northwind</span>
+  <span><i class="key h"></i>H Halcyon</span>
+  <span class="divide"></span>
+  <span>混雑は自社網の前期ピーク実績</span>
+ </div>
+ <div class="caption">H2b ／ 静的完成見本・国土と数値は架空</div>
+</main>
+
+<footer class="commandbar">
+ <svg class="secretary" viewBox="0 0 64 70" aria-hidden="true"><path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#68513d"/><path d="M1 70V59q9-14 31-14t31 14v11" fill="#8d9370"/><path d="m22 46 11 20 11-20" fill="#fff3db"/><path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e6b88e"/><path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#68513d"/><path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/><path d="M27 36q6 4 11-1" fill="none" stroke="#a46c51" stroke-width="1.4"/></svg>
+ <div class="command-info"><strong>社長、承認された計画が、各地で動いています。</strong><br>ここでは実績と進捗を見るだけ。料金や工事への直接の指示はできません。</div>
+ <div class="note">計画は各部署が稟議として上げます。<br>社長の判断は、本社での承認・却下に限られます。</div>
+ <div class="flow" aria-label="計画が現場で実行されるまで"><span>部署が起案</span><span class="arrow">→</span><span>社長が承認</span><span class="arrow">→</span><span class="current">各地で実行中</span><span class="arrow">→</span><span class="last">実績を観察</span></div>
+</footer>
+</div>
+</body>
+</html>

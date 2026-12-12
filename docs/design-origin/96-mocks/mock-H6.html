@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H6 経営会議</title>
+<style>
+:root{--ink:#344f48;--muted:#857a65;--paper:#fff9e9;--teal:#3e6659;--red:#ae5946;--line:#dacbad;--gold:#edc58a}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:13px/1.45 "Yu Gothic","Meiryo",sans-serif}
+h1,h2,h3,p{margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid #ae5946;outline-offset:3px}
+svg{display:block}
+.game{position:relative;width:1600px;height:900px;margin:0 auto;overflow:hidden;background:#e7dbc3}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:25px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px;flex:none}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:3px}
+.nav button{min-width:96px;border:0;background:none;color:#c3d0ba;font-size:12px;padding:0 15px}
+.nav button.active{background:#415f51;border-bottom:3px solid #edc58a;color:#fff0ce}
+.nav button span{margin-right:8px;opacity:.7}
+.topright{margin-left:auto;display:flex;align-items:center;gap:19px;font-size:11px;color:#c1cfb8;white-space:nowrap}
+.period{color:#f8ebce;font-size:13px}
+.period b{font:22px Georgia,serif;margin:0 5px}
+.topright button{background:none;border:1px solid #7f927c;border-radius:3px;padding:5px 11px;color:#e6e7cf;font-size:11px}
+.overview{position:relative;display:flex;align-items:center;height:78px;padding:0 28px;background:#f8f0dc;border-bottom:1px solid #d9c9a8}
+.company{width:308px;flex:none}
+.company h1{font:28px Georgia,serif}
+.company p{font-size:10px;color:var(--muted);margin-top:3px}
+.metric{padding:0 30px;border-left:1px solid #d9ccb2;min-width:222px}
+.metric small{display:block;font-size:10px;color:#7f7863;margin-bottom:1px}
+.metric strong{font:28px Georgia,serif;font-variant-numeric:tabular-nums}
+.metric em{font-style:normal;font-size:11px;margin-left:7px}
+.metric .change{font-size:10px;color:#648266;margin-left:12px}
+.metric.credit{min-width:171px}
+.state{margin-left:auto;font-size:10px;color:#7c7c65;line-height:1.8;text-align:right}
+.state b{font-weight:500;color:#526d53}
+.market{height:28px;background:#e9dfc7;position:relative;display:flex;align-items:center;padding:0 28px;gap:20px;font-size:10px;color:#77715d;border-bottom:1px solid #cabc9c}
+.market b{font-size:10px;color:#516657}
+.market .rival{color:#96573f}
+.market .separator{color:#b5a789}
+.market .market-note{margin-left:auto;color:#8c6c4d}
+.meeting-head{height:79px;padding:13px 28px 11px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#f4ebd7,#e9ddc3);border-bottom:1px solid #cdbb9a}
+.heading-line{display:flex;align-items:center;gap:14px}
+.heading-line h2{font:25px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:3px}
+.quarter-tag{font-size:11px;padding:4px 10px;border:1px solid #b8bea2;background:#e8ebd7;color:#52694e}
+.meeting-head p{font-size:11px;color:#82745a;margin-top:6px}
+.process{display:flex;align-items:center;gap:14px}
+.process-step{display:flex;align-items:center;gap:9px;color:#7c785f;font-size:11px}
+.process-step b{font-size:13px;color:#52634f;font-weight:600;display:block}
+.process-step .number{width:29px;height:29px;border:1px solid #b3b79b;border-radius:50%;display:grid;place-items:center;font:17px Georgia,serif}
+.process-step.current .number{background:#a65c46;color:#fff4da;border-color:#934e3b}
+.process-step.current b{color:#9b5642}
+.process-arrow{color:#a29475;font-size:21px}
+.workspace{position:absolute;left:26px;right:26px;top:255px;height:569px;display:grid;grid-template-columns:1200px 330px;gap:18px}
+.room{position:relative;height:569px;border:1px solid #c0ac88;border-radius:5px;background:repeating-linear-gradient(0deg,transparent 0 69px,#8d714613 70px,#fff6dc35 72px),linear-gradient(100deg,#d8c6a6,#eadcc0 53%,#d3bd97);box-shadow:inset 0 0 45px #9e7e5420}
+.room:before,.room:after{content:"";position:absolute;left:14px;right:14px;height:1px;background:#b7a17c55}
+.room:before{top:83px}.room:after{bottom:82px}
+.person{position:absolute;width:348px;height:77px;display:flex;align-items:center;gap:11px;z-index:3}
+.person.top{top:3px}
+.person.bottom{top:487px}
+.person.p1,.person.p4{left:47px}
+.person.p2,.person.p5{left:426px}
+.person.p3,.person.p6{left:805px}
+.chair{width:58px;height:66px;padding:4px 2px 0;flex:none;border-radius:18px 18px 9px 9px;background:#6e7b66;border:2px solid #596651;box-shadow:0 3px 0 #8e795a, inset 0 0 0 3px #98a18a}
+.portrait{width:50px;height:57px;overflow:hidden;border-radius:15px 15px 6px 6px;background:#d4c6a4}
+.speech{position:relative;flex:1;padding:7px 10px 6px;background:#fff8e6;border:1px solid #caba98;border-radius:7px;box-shadow:0 2px 0 #b5a07b45}
+.speech:before{content:"";position:absolute;width:9px;height:9px;left:-5px;top:25px;background:#fff8e6;border-left:1px solid #caba98;border-bottom:1px solid #caba98;transform:rotate(45deg)}
+.speech p{font-size:12px;line-height:1.6;white-space:nowrap;color:#4e5e4b}
+.person-meta{display:flex;align-items:center;gap:7px;font-size:10px;color:#84775d;margin-top:3px}
+.person-meta b{font-weight:500;color:#57644f}
+.trait{font-size:9px;color:#8e704b;border:1px solid #ddceb1;background:#f0e7d0;padding:0 4px;border-radius:2px}
+.trait.green{color:#567359;background:#e7ecd9;border-color:#c8d2b7}
+.table{position:absolute;left:18px;top:89px;width:1162px;height:390px;border:7px solid #96744e;border-radius:35px;background:repeating-linear-gradient(0deg,transparent 0 61px,#8d613414 62px,#f5d9aa20 64px),linear-gradient(100deg,#c49e6c,#d7b788 42%,#c6a170);box-shadow:0 6px 0 #77583e,0 12px 15px #70533435,inset 0 0 0 2px #e3c698}
+.table-content{padding:8px 18px 0}
+.table-heading{height:46px;display:flex;align-items:center;gap:10px}
+.table-heading h3{font:17px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:1px;color:#524f36}
+.president{padding:4px 10px;border:1px solid #917251;background:linear-gradient(#f7ead0,#e0c59b);box-shadow:0 3px 0 #8c6948;font-size:11px;color:#655539;transform:rotate(-2deg)}
+.rule{font-size:10px;color:#705e40;line-height:1.6}
+.restore{margin-left:auto;border:1px solid #987b55;border-radius:3px;background:#f0dfbd;color:#615c40;padding:5px 10px;font-size:11px;box-shadow:0 2px 0 #a3845c}
+.tea{width:30px;height:30px;border-radius:50%;background:#ddcfab;border:1px solid #9d865f;display:grid;place-items:center;box-shadow:1px 3px 2px #745b3533;flex:none}
+.tea:before{content:"";width:21px;height:21px;background:radial-gradient(circle at 37% 30%,#a8ad7a,#707f4c);border:3px solid #fff2d4;border-radius:50%;box-shadow:1px 1px 1px #6a6549}
+.token-tray{height:39px;display:flex;align-items:center;gap:8px;margin-left:5px;padding:3px 10px;background:#936149;border:1px solid #79513e;border-radius:5px;box-shadow:inset 0 2px 2px #714d37;color:#fceccc}
+.token-tray .seal{width:29px;height:29px;font-size:10px}
+.token-tray b{font-weight:500;font-size:12px}
+.token-tray strong{font:23px Georgia,serif;color:#ffe5b1}
+.policies{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+.policy{height:156px;position:relative;padding:9px 10px 6px;background:linear-gradient(112deg,#fff9e6,#f4e9cf);border:1px solid #bfa77e;border-radius:2px;box-shadow:1px 3px 0 #b8946433,0 3px 2px #76553330}
+.policy:after{content:"";position:absolute;bottom:0;right:0;border-top:9px solid #e1d0ac;border-right:9px solid #c7a675}
+.policy.chosen{border:1px solid #a87950;background:linear-gradient(110deg,#fffbed,#fff3d5)}
+.policy.chosen:before{content:"";position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:4px;background:#ad5a43}
+.policy h3{font-size:14px;letter-spacing:.1px;height:24px;font-weight:600;white-space:nowrap}
+.policy:last-child h3{font-size:12px;letter-spacing:-.2px}
+.scope{display:flex;align-items:center;justify-content:space-between;width:100%;height:24px;border:1px solid #d1c09e;background:#efe7d2;padding:2px 7px;font-size:10px;text-align:left;border-radius:2px}
+.scope.regional{color:#8c593f;background:#f2e2c7;border-color:#c9ac80}
+.scope span{color:#948467;font-size:8px}
+.seal-row{height:48px;display:flex;gap:6px;align-items:center;justify-content:center}
+.seal{width:35px;height:35px;flex:none;display:grid;place-items:center;border:2px solid #ad4f3b;border-radius:50%;outline:1px solid #d5806366;outline-offset:-6px;color:#fff1d8;background:radial-gradient(circle at 35% 25%,#c87459,#a44d39);box-shadow:0 3px 0 #853d2d,1px 4px 3px #75452940;font:12px "Yu Mincho","Hiragino Mincho ProN",serif;transform:rotate(-11deg)}
+.seal:nth-child(2){transform:rotate(9deg)}
+.seal:nth-child(3){transform:rotate(-4deg)}
+.empty{width:35px;height:35px;border:1px dashed #c7b592;border-radius:50%;color:#c2b08d;display:grid;place-items:center;font-size:17px;font-weight:400}
+.strength{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#9b8868;height:18px}
+.strength b{font-weight:500;color:#9e5640}
+.strength button{border:0;background:transparent;padding:0 2px;font-size:10px;color:#8e7958}
+.previous{border-top:1px solid #e2d3b5;margin-top:3px;padding-top:4px;font-size:9px;color:#a2967d;display:flex;align-items:center;gap:4px}
+.ghost{display:inline-grid;place-items:center;width:14px;height:14px;border:1px solid #ba8b7777;border-radius:50%;font:8px "Yu Mincho",serif;color:#b88e796e}
+.agenda-title{height:32px;display:flex;align-items:center;gap:12px;color:#655a3f}
+.agenda-title h3{font-size:12px;letter-spacing:1px}
+.agenda-title p{font-size:10px;color:#776344}
+.agenda-title span{margin-left:auto;font-size:10px;color:#735e3e}
+.agendas{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.agenda{height:102px;position:relative;padding:8px 12px;background:linear-gradient(105deg,#fbf4df,#f5e8c9);border:1px solid #c6af83;box-shadow:1px 3px 0 #af90657a}
+.agenda:nth-child(1){transform:rotate(-.6deg)}
+.agenda:nth-child(3){transform:rotate(.6deg)}
+.agenda:before{content:"";position:absolute;top:-5px;left:20px;width:8px;height:20px;border:2px solid #999d86;border-radius:6px;transform:rotate(-7deg)}
+.agenda-meta{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:#938063;padding-left:23px}
+.agenda-meta b{font-size:9px;font-weight:500;color:#a9664c;border:1px solid #bb80655c;padding:0 4px;transform:rotate(-3deg)}
+.agenda h3{font-size:13px;margin-top:5px;font-weight:600;color:#4e604c}
+.agenda p{font-size:10px;color:#8a795c;margin-top:3px}
+.assignment{font-size:10px;border-top:1px solid #dfcfac;margin-top:5px;padding-top:4px;display:flex;justify-content:space-between;color:#686d53}
+.assignment span{font-size:9px;color:#96644b}
+.table-foot{height:23px;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#786343}
+.side{display:flex;flex-direction:column;gap:14px}
+.forecast{height:333px;background:#f9f1dc;border:1px solid #c3b18c;border-radius:3px;box-shadow:2px 4px 0 #baa17c55;padding:15px 17px;position:relative}
+.forecast:before{content:"";position:absolute;top:-5px;right:27px;width:9px;height:25px;border:2px solid #8d9680;border-radius:8px;transform:rotate(8deg)}
+.eyebrow{font-size:9px;letter-spacing:1.6px;color:#958164;margin-bottom:5px}
+.forecast h2{font:18px/1.6 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.4px}
+.forecast-lead{font-size:10px;color:#8a7b60;margin-top:2px;padding-bottom:10px;border-bottom:1px solid #d8c7a5}
+.forecast-item{padding:11px 0 9px;border-bottom:1px solid #e0d2b4}
+.forecast-item .department{font-size:10px;color:#8a7d62;display:flex;justify-content:space-between}
+.forecast-item .department small{font-size:9px;color:#9b8a6d}
+.forecast-item .proposal{display:flex;align-items:center;justify-content:space-between;margin-top:3px;font-size:13px}
+.trend{display:flex;align-items:center;gap:7px;color:#567551;font-size:10px}
+.trend b{font:25px/1 Georgia,serif}
+.trend.down{color:#9b785a}
+.forecast-note{font-size:10px;color:#99856b;line-height:1.8;margin-top:10px}
+.followup{height:222px;padding:13px 16px;background:#eaf0db;border:1px solid #b6c0a1;border-radius:3px;box-shadow:0 3px 0 #a8b38e40;position:relative}
+.followup h2{font-size:14px;letter-spacing:.7px}
+.followup .intro{font-size:10px;color:#718165;margin-top:5px;line-height:1.7}
+.report-flow{display:flex;align-items:center;gap:8px;margin-top:12px}
+.report-source{padding:8px 7px;background:#faf6e5;border:1px solid #c6cbb0;font-size:10px;text-align:center;line-height:1.6}
+.report-source b{font-size:12px;color:#4d6a4e}
+.report-arrow{color:#80916d;font-size:19px}
+.report-options{display:flex;flex-direction:column;gap:4px;flex:1}
+.report-options span{background:#f8f8e9;border:1px solid #c7cfb4;padding:3px 8px;font-size:10px;color:#647459}
+.report-options b{display:inline-block;min-width:53px;font-weight:600;color:#4d684e}
+.followup .guarantee{margin-top:11px;border-top:1px solid #c5cfb2;padding-top:8px;font-size:11px;color:#5b7153}
+.followup .guarantee strong{color:#9b5b44;font-weight:600}
+.caption{position:absolute;top:825px;left:29px;right:28px;height:12px;display:flex;justify-content:space-between;font-size:9px;color:#8b795f}
+.commandbar{position:absolute;bottom:0;left:0;right:0;height:63px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;padding:0 27px;gap:14px;color:#edf0d8}
+.secretary{width:36px;height:39px;border-radius:18px 18px 3px 3px;overflow:hidden;border:1px solid #8a9e80;background:#aaba94;flex:none}
+.command-info{font-size:10px;line-height:1.8;color:#c3ceb4}
+.command-info strong{color:#f6e9c8;font-weight:500;font-size:12px}
+.command-info .count{color:#efc88b;font:18px Georgia,serif;margin:0 3px}
+.commandbar .term{border-left:1px solid #6a816b;padding-left:18px;margin-left:10px;color:#bdcbb0;font-size:10px;line-height:1.8}
+.term b{font-weight:500;color:#f1dfb9}
+.advance-group{margin-left:auto;display:flex;align-items:center;gap:17px}
+.lock{color:#eac399;font-size:11px;line-height:1.7;text-align:right}
+.lock small{font-size:9px;color:#b9c8af}
+.advance{height:41px;border:1px solid #fae2ad;border-radius:3px;background:#ecc58a;color:#3b4b38;padding:0 21px;box-shadow:0 3px 0 #8e7446;font-size:14px;font-weight:600}
+.advance span{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid #906641;border-radius:50%;font:13px "Yu Mincho",serif;margin-right:9px;transform:rotate(-9deg)}
+</style>
+</head>
+<body>
+<div class="game">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="takase" viewBox="0 0 64 70">
+<path d="M12 46Q5 5 30 2q28-3 24 44" fill="#51483a"/><path d="M2 70V58q8-15 29-14 21 0 31 16v10" fill="#a9714f"/><path d="m21 46 12 23 12-23" fill="#fff2d5"/><path d="M26 36v13q7 7 13 0V36" fill="#c58d68"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e5b38a"/><path d="M15 29Q6 5 30 1q27-1 21 29l-9-16q-12 8-23 2l1 14" fill="#51483a"/><path d="M22 27h4m11 0h4" stroke="#554637" stroke-width="2"/><path d="M27 36q5 4 11-1" stroke="#a1664b" fill="none" stroke-width="1.4"/>
+</symbol>
+<symbol id="mori" viewBox="0 0 64 70">
+<path d="M1 70V59q10-16 31-15 21-1 31 15v11" fill="#466d62"/><path d="m22 46 10 24 11-24" fill="#fff2d4"/><path d="m31 51-4 7 5 12 5-12-4-7" fill="#ad7251"/><path d="M26 36v12q6 6 13 0V36" fill="#c18b65"/><ellipse cx="32" cy="26" rx="18" ry="21" fill="#dba97f"/><path d="M14 28Q4 6 23 3L45 0q15 8 7 30l-5-15-14 3-14-3-1 14" fill="#443f35"/><path d="m21 26 6-2m10 0 6 2" stroke="#554333" stroke-width="2"/><path d="M25 35q8 6 15-1" fill="none" stroke="#965f45" stroke-width="1.5"/>
+</symbol>
+<symbol id="kuroda" viewBox="0 0 64 70">
+<path d="M1 70V59q7-15 30-15 24 0 32 15v11" fill="#657c77"/><path d="m22 46 10 24 11-24" fill="#f8ecd2"/><path d="m30 50-3 7 6 13 4-13-4-7" fill="#56584f"/><path d="M26 36v12h13V36" fill="#c59874"/><ellipse cx="32" cy="26" rx="18" ry="21" fill="#dfb28a"/><path d="M14 30Q6 8 20 5q22-13 33 7l-3 19-5-17Q33 6 21 15l-3 16" fill="#767466"/><g stroke="#56584b" stroke-width="1.5" fill="none"><rect x="19" y="24" width="11" height="8" rx="2"/><rect x="34" y="24" width="11" height="8" rx="2"/><path d="M30 27h4m-7 11h11"/></g>
+</symbol>
+<symbol id="aoki" viewBox="0 0 64 70">
+<path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#68513d"/><path d="M1 70V59q9-14 31-14t31 14v11" fill="#8d9370"/><path d="m22 46 11 20 11-20" fill="#fff3db"/><path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e6b88e"/><path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#68513d"/><path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/><path d="M27 36q6 4 11-1" fill="none" stroke="#a46c51" stroke-width="1.4"/>
+</symbol>
+<symbol id="hara" viewBox="0 0 64 70">
+<path d="M12 45Q3 5 27 3 50-5 55 30l-4 17" fill="#6c6550"/><path d="M1 70V59q8-15 31-15t31 15v11" fill="#9b7769"/><path d="m21 46 11 22 12-22" fill="#fcf2da"/><path d="M26 36v13h13V36" fill="#c89973"/><ellipse cx="32" cy="27" rx="18" ry="21" fill="#e1b48c"/><path d="M14 28Q6 5 31 2q26-1 21 29L42 13Q24 24 19 18l-1 13" fill="#6c6550"/><path d="M21 27q3-3 6 0m10 0q3-3 6 0" fill="none" stroke="#5f513c" stroke-width="1.8"/><path d="M26 36q7 5 13 0" fill="none" stroke="#a07151" stroke-width="1.5"/>
+</symbol>
+<symbol id="ishii" viewBox="0 0 64 70">
+<path d="M1 70V59q8-15 31-15t31 15v11" fill="#657a85"/><path d="m22 46 10 24 11-24" fill="#fff3d7"/><path d="m30 51-3 6 5 13 5-13-4-6" fill="#536452"/><path d="M26 36v12h13V36" fill="#bf916f"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#dcb08a"/><path d="M14 29Q7 7 24 3q27-7 29 16l-3 12-5-17-12-3-15 8v12" fill="#46483e"/><path d="M21 26h7m9 0h7" stroke="#5b4d39" stroke-width="2"/><path d="M26 36h13" stroke="#9c7153" stroke-width="1.4"/>
+</symbol>
+</defs>
+</svg>
+
+<header class="topbar">
+<div class="brand"><div class="brand-mark">Ⅳ</div><div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div></div>
+<nav class="nav" aria-label="主要画面">
+<button type="button"><span>▦</span>本社</button>
+<button type="button" class="active" aria-current="page"><span>◉</span>経営会議</button>
+<button type="button"><span>⌖</span>全国地図</button>
+<button type="button"><span>▤</span>資料</button>
+<button type="button"><span>≡</span>記録</button>
+</nav>
+<div class="topright"><span class="period">第 <b>25</b> 四半期</span><span>Ⅱ　会議中・時間停止中</span><button type="button">保存・読込</button><button type="button">メニュー</button></div>
+</header>
+<section class="overview" aria-label="会社の状態">
+<div class="company"><h1>Carrier Inc.</h1><p>本社 ／ 経営会議室　・　第24四半期末の確定値</p></div>
+<div class="metric"><small>現金</small><strong>128.6</strong><em>億 CU</em></div>
+<div class="metric"><small>加入者</small><strong>684.0</strong><em>万人</em><span class="change">＋24.0</span></div>
+<div class="metric"><small>営業キャッシュフロー</small><strong>＋18.4</strong><em>億 CU / 期</em></div>
+<div class="metric credit"><small>信用格付</small><strong>BBB+</strong><span class="change">安定的</span></div>
+<div class="state"><b>● 資金繰りに余裕</b><br>営業利益率 12.8%　／　社員 1,248 人</div>
+</section>
+<div class="market">
+<b>市場の定点観測</b><span>全国・前期比</span><span class="rival">Kestrel Mobile：廉価帯を値下げ</span><span class="separator">／</span><span>Meridian Telecom：法人契約が好調</span><span class="separator">／</span><span>Northwind Comms：地方増設</span><span class="separator">／</span><span>Halcyon Networks：料金据え置き</span><span class="market-note">価格競争、やや強まる</span>
+</div>
+
+<section class="meeting-head">
+<div>
+<div class="heading-line"><h2>経営会議</h2><span class="quarter-tag">第26四半期への方針　／　四半期に1回</span></div>
+<p>社長が決めるのは「向かう先」。具体的な稟議の中身は、各部署が考えます。</p>
+</div>
+<div class="process" aria-label="方針から稟議までの流れ">
+<div class="process-step current"><span class="number">1</span><div><b>いま、方針に印を配る</b>社長が方向と強さを示す</div></div>
+<span class="process-arrow">→</span>
+<div class="process-step"><span class="number">2</span><div><b>各部署が案を考える</b>方針で起案の傾向が変わる</div></div>
+<span class="process-arrow">→</span>
+<div class="process-step"><span class="number">3</span><div><b>次の四半期、稟議が届く</b>届いた案を社長が決裁</div></div>
+</div>
+</section>
+
+<main class="workspace">
+<section class="room" aria-label="6人の役職者が着席する会議室。机の中央に方針札と3件の議題">
+<div class="person top p1">
+<div class="chair"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#takase"/></svg></div>
+<div class="speech"><p>「方針に沿った案を急ぎます。」</p><div class="person-meta"><b>営業企画部長　高瀬 茜</b><span class="trait green">忠誠が高い</span></div></div>
+</div>
+<div class="person top p2">
+<div class="chair"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#kuroda"/></svg></div>
+<div class="speech"><p>「品質を上げるなら、<br>　投資の回収は遅れます。」</p><div class="person-meta"><b>技術部長　黒田 修</b><span class="trait green">慎重</span></div></div>
+</div>
+<div class="person top p3">
+<div class="chair"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#mori"/></svg></div>
+<div class="speech"><p>「大型案件で、利益も<br>　一気に取りにいきましょう。」</p><div class="person-meta"><b>執行役員　森 圭介</b><span class="trait">野心的</span></div></div>
+</div>
+
+<div class="table">
+<div class="table-content">
+<header class="table-heading">
+<div class="president">社長席</div>
+<h3>方針の印を配る</h3>
+<div class="rule">持ち印 6 個 ／ 1札に最大 3 個<br>3 個で強い方針・全部置かなくても可</div>
+<button class="restore" type="button">↶ 前回と同じにする</button>
+<div class="tea" aria-label="お茶"></div>
+<div class="token-tray" aria-label="方針の印は残り1個"><span class="seal">方針</span><b>残り <strong>1</strong> / 6</b></div>
+</header>
+
+<div class="policies">
+<article class="policy chosen" aria-label="利益率を高める、全国、印3個">
+<h3>利益率を高める</h3>
+<button class="scope" type="button" aria-label="利益率を高めるの対象：全国">対象：全国<span>変更 ▾</span></button>
+<div class="seal-row"><span class="seal">方針</span><span class="seal">方針</span><span class="seal">方針</span></div>
+<div class="strength"><b>3 個 ／ 強い方針</b><button type="button" aria-label="利益率の印を1個戻す">− 戻す</button></div>
+<div class="previous">前回・全国 <span class="ghost">印</span><span class="ghost">印</span></div>
+</article>
+<article class="policy" aria-label="シェアを取る、全国、印0個">
+<h3>シェアを取る</h3>
+<button class="scope" type="button" aria-label="シェアを取るの対象：全国">対象：全国<span>変更 ▾</span></button>
+<div class="seal-row"><span class="empty">＋</span><span class="empty"></span><span class="empty"></span></div>
+<div class="strength"><span>0 個 ／ 指定なし</span><button type="button">＋ 置く</button></div>
+<div class="previous">前回・全国 <span class="ghost">印</span><span class="ghost">印</span></div>
+</article>
+<article class="policy chosen" aria-label="通信品質を上げる、ヴァルネ州、印2個">
+<h3>通信品質を上げる</h3>
+<button class="scope regional" type="button" aria-label="通信品質を上げるの対象：ヴァルネ州">地域：ヴァルネ州<span>▾</span></button>
+<div class="seal-row"><span class="seal">方針</span><span class="seal">方針</span><span class="empty">＋</span></div>
+<div class="strength"><b>2 個 ／ 重視</b><button type="button">− / ＋</button></div>
+<div class="previous">前回・ヴァルネ州 <span class="ghost">印</span></div>
+</article>
+<article class="policy" aria-label="コストを削る、全国、印0個">
+<h3>コストを削る</h3>
+<button class="scope" type="button" aria-label="コストを削るの対象：全国">対象：全国<span>変更 ▾</span></button>
+<div class="seal-row"><span class="empty">＋</span><span class="empty"></span><span class="empty"></span></div>
+<div class="strength"><span>0 個 ／ 指定なし</span><button type="button">＋ 置く</button></div>
+<div class="previous">前回・指定なし</div>
+</article>
+<article class="policy" aria-label="人を育てる、全国、印0個">
+<h3>人を育てる</h3>
+<button class="scope" type="button" aria-label="人を育てるの対象：全国">対象：全国<span>変更 ▾</span></button>
+<div class="seal-row"><span class="empty">＋</span><span class="empty"></span><span class="empty"></span></div>
+<div class="strength"><span>0 個 ／ 指定なし</span><button type="button">＋ 置く</button></div>
+<div class="previous">前回・全国 <span class="ghost">印</span></div>
+</article>
+<article class="policy" aria-label="お客様の不満を減らす、全国、印0個">
+<h3>お客様の不満を減らす</h3>
+<button class="scope" type="button" aria-label="お客様の不満を減らすの対象：全国">対象：全国<span>変更 ▾</span></button>
+<div class="seal-row"><span class="empty">＋</span><span class="empty"></span><span class="empty"></span></div>
+<div class="strength"><span>0 個 ／ 指定なし</span><button type="button">＋ 置く</button></div>
+<div class="previous">前回・指定なし</div>
+</article>
+</div>
+
+<div class="agenda-title"><h3>机に上がった議題　3 件</h3><p>社員の声・お客様の評判から、社長が「議題に上げる」としたもの</p><span>印は使いません</span></div>
+<div class="agendas">
+<article class="agenda">
+<div class="agenda-meta">01 ／ お客様の評判・ヴァルネ州<b>社長選定</b></div>
+<h3>「夕方、駅前でつながりにくい」</h3>
+<p>帰宅時間帯の通信品質に、不満が集まっています。</p>
+<div class="assignment"><b>担当：技術部長 黒田</b><span>第26四半期に報告 →</span></div>
+</article>
+<article class="agenda">
+<div class="agenda-meta">02 ／ 社員の声・営業企画部<b>社長選定</b></div>
+<h3>「値引き後の採算が見えません」</h3>
+<p>現場から、料金ごとの収益確認を求める声。</p>
+<div class="assignment"><b>担当：営業企画部長 高瀬</b><span>第26四半期に報告 →</span></div>
+</article>
+<article class="agenda">
+<div class="agenda-meta">03 ／ 社員の声・サポート拠点<b>社長選定</b></div>
+<h3>「新人を教える時間が足りない」</h3>
+<p>繁忙が続き、育成が先送りになっています。</p>
+<div class="assignment"><b>担当：人事部長 原</b><span>第26四半期に報告 →</span></div>
+</article>
+</div>
+<div class="table-foot"><span>薄い印＝前回の配り方（今回の印には数えません）</span><span>札の対象は「全国」または「地域」から選択　／　印を置かない方針は禁止の意味ではありません</span></div>
+</div>
+</div>
+
+<div class="person bottom p4">
+<div class="chair"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#ishii"/></svg></div>
+<div class="speech"><p>「利益と投資、両方の回収を<br>　確かめてから進めましょう。」</p><div class="person-meta"><b>財務部長　石井 誠</b><span class="trait green">堅実</span></div></div>
+</div>
+<div class="person bottom p5">
+<div class="chair"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#hara"/></svg></div>
+<div class="speech"><p>「育成の声は預かりました。<br>　まず現場の実情を調べます。」</p><div class="person-meta"><b>人事部長　原 直子</b><span class="trait">世話好き</span></div></div>
+</div>
+<div class="person bottom p6">
+<div class="chair"><svg class="portrait" viewBox="0 0 64 70" aria-hidden="true"><use href="#aoki"/></svg></div>
+<div class="speech"><p>「ヴァルネ州の声を、<br>　技術部にもつないでおきます。」</p><div class="person-meta"><b>顧客支援部長　青木 美緒</b><span class="trait">調整上手</span></div></div>
+</div>
+</section>
+
+<aside class="side">
+<section class="forecast" aria-labelledby="forecast-title">
+<p class="eyebrow">方針の効き方 ／ 第26四半期の見込み</p>
+<h2 id="forecast-title">次の四半期に<br>増えそうな稟議</h2>
+<p class="forecast-lead">いまの印の配り方から、各部の動きを予測</p>
+<div class="forecast-item">
+<div class="department"><span>営業企画部</span><small>全国・利益率重視</small></div>
+<div class="proposal"><b>料金の見直し案</b><span class="trend">増えそう <b>↑</b></span></div>
+</div>
+<div class="forecast-item">
+<div class="department"><span>技術部</span><small>ヴァルネ州・品質重視</small></div>
+<div class="proposal"><b>基地局の増強案</b><span class="trend">増えそう <b>↑</b></span></div>
+</div>
+<div class="forecast-item">
+<div class="department"><span>販売促進部</span><small>利益率を優先</small></div>
+<div class="proposal"><b>大規模な広告案</b><span class="trend down">減りそう <b>↓</b></span></div>
+</div>
+<p class="forecast-note">あくまで傾向です。起案は確約されません。<br>具体的な案は、各部署の判断と状況で変わります。</p>
+</section>
+<section class="followup" aria-labelledby="followup-title">
+<p class="eyebrow">議題のその後</p>
+<h2 id="followup-title">約束されるのは「報告」です</h2>
+<p class="intro">机の3件は、それぞれ担当部長が引き取ります。</p>
+<div class="report-flow">
+<div class="report-source">社長が選んだ<br><b>議題 3 件</b></div>
+<span class="report-arrow">→</span>
+<div class="report-options"><span><b>起案した</b> 稟議を提出</span><span><b>調査中</b> 状況を報告</span><span><b>見送り</b> 理由を報告</span></div>
+</div>
+<p class="guarantee">次の四半期に、いずれかを<strong>必ず報告</strong>。<br>議題に上げても、起案は強制されません。</p>
+</section>
+</aside>
+</main>
+
+<div class="caption"><span>本社会議室 ／ 出席：部長・執行役員 6 人　　発言は、それぞれの性格を反映しています。</span><span>H6 ／ 静的完成見本・地名と数値は架空</span></div>
+
+<footer class="commandbar">
+<svg class="secretary" viewBox="0 0 64 70" aria-hidden="true"><use href="#aoki"/></svg>
+<div class="command-info"><strong>社長、印は <span class="count">5</span> 個配置済み。残り <span class="count">1</span> 個です。</strong><br>余った印を置かずに、このまま確定できます。</div>
+<div class="term">有効期間：<b>第26四半期の1期だけ</b><br>自動継続なし。続ける場合も、毎回置き直します。</div>
+<div class="advance-group">
+<div class="lock">未確定 ／ 四半期の進行をロック中<br><small>この会議を確定するまで、次の四半期へ進めません</small></div>
+<button class="advance" type="button"><span>印</span>方針を確定して会議を終える　→</button>
+</div>
+</footer>
+</div>
+</body>
+</html>

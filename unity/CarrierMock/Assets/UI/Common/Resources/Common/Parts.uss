@@ -1,0 +1,718 @@
+/* 共通部品の見た目。値の一覧は docs/ui/tokens.md の「確定トークン」。
+   画面ごとの USS に角丸・枠・色を書かず、ここの変数とクラスを使う（AGENTS.md「画面の部品は共通部品だけで組む」）。 */
+
+.parts {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    color: var(--color-ink);
+    font-size: var(--font-size-body);
+}
+
+/* 会話場面の透明な入力専有層。表示の部品は Parts の札と吹き出しを使う。 */
+.ringi-presenter {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.ringi-presenter__scene {
+    position: absolute;
+    left: var(--space-32);
+    right: var(--space-32);
+    /* 下の帯（全画面共通・top 492・高さ 48）の直上に下端を置く。USS は var() を関数の中に書けず、変数の算術も使えないので px で書く（Unity 6000.3 の USS custom properties の「Differences from CSS variables」）。 */
+    bottom: 48px;
+    flex-direction: column;
+}
+
+.ringi-presenter__scene--right {
+    align-items: flex-end;
+}
+
+.ringi-presenter__scene--right .parts-bubble--left,
+.ringi-presenter__scene--right .ringi-presenter__reply-tag {
+    align-self: flex-start;
+}
+
+.ringi-presenter__portrait {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 180px;
+    height: 250px;
+    overflow: hidden;
+}
+
+/* 起案者の場面は、立ち絵と名札・吹き出しを横に並べる。絵の幅 180 と札の余白 16 は共通部品の寸法。 */
+.ringi-presenter__scene--left-portrait .parts-tag,
+.ringi-presenter__scene--left-portrait .parts-bubble {
+    margin-left: 196px;
+}
+
+.ringi-presenter__scene .parts-bubble {
+    /* 本文は 14px の和文 40 字に 1.15 倍の幅を残す。内側の余白 24 を引いても 40 字を自動改行しない。 */
+    width: 680px;
+    max-width: 100%;
+}
+
+.parts__text {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    color: var(--color-ink);
+    font-size: var(--font-size-body);
+}
+
+.parts__text--muted {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+}
+
+.parts__text--inverse {
+    color: var(--color-text-inverse);
+    font-size: var(--font-size-caption);
+}
+
+.parts__text--bold {
+    -unity-font-style: bold;
+}
+
+/* ---- 窓（層 2）: 幕・見出し・閉じる・中身の器。ui-policy.md「全画面の型」1・原則 3 */
+.parts-window__overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.parts-window__overlay--bands {
+    top: 80px;
+    height: 412px;
+}
+
+.parts-window__overlay--full {
+    top: 0;
+    height: 540px;
+}
+
+.parts-window--standard {
+    width: 640px;
+}
+
+.parts-window--narrow {
+    width: 560px;
+}
+
+.parts-window {
+    position: relative;
+    flex-direction: column;
+    max-width: 100%;
+    max-height: 100%;
+    padding: var(--space-24);
+    background-color: var(--color-paper);
+    border-width: var(--border-thin);
+    border-color: var(--color-line-strong);
+    border-radius: var(--radius-panel);
+}
+
+.parts-window__heading {
+    margin: 0 var(--space-32) var(--space-12) 0;
+    font-size: var(--font-size-heading);
+    -unity-font-style: bold;
+    color: var(--color-ink);
+}
+
+.parts-window__body {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: column;
+}
+
+/* 窓の見た目だけ（中を座標で組む窓・社章の窓など）。地・縁・角丸は .parts-window と同じ */
+.parts-window-frame {
+    background-color: var(--color-paper);
+    border-width: var(--border-thin);
+    border-color: var(--color-line-strong);
+    border-radius: var(--radius-panel);
+}
+
+.parts-window-frame__shadow {
+    border-radius: var(--radius-panel);
+}
+
+.parts-window.is-attention {
+    border-width: var(--border-focus);
+    border-color: var(--color-focus);
+}
+
+/* ---- 紙（帳票）: 角丸 0〜2 */
+.parts-paper {
+    flex-direction: column;
+    padding: var(--space-24);
+    background-color: var(--color-paper);
+    border-width: var(--border-thin);
+    border-color: var(--color-line);
+    border-radius: var(--radius-paper);
+}
+
+.parts-paper--desk {
+    background-color: var(--color-desk);
+}
+
+.parts-paper.is-selected {
+    border-width: var(--border-state);
+    border-color: var(--color-green);
+}
+
+.parts-paper.is-attention {
+    border-width: var(--border-focus);
+    border-color: var(--color-focus);
+}
+
+.parts-paper.is-disabled {
+    background-color: var(--color-disabled-bg);
+    border-color: var(--color-line-strong);
+}
+
+/* ---- 札（状態の表示。押せない・影なし・角丸 2） */
+.parts-tag {
+    align-self: flex-start;
+    flex-direction: row;
+    margin: 0;
+    padding: var(--space-4) var(--space-8);
+    background-color: var(--color-desk);
+    border-width: var(--border-thin);
+    border-color: var(--color-line-strong);
+    border-radius: var(--radius-tag);
+    color: var(--color-ink);
+    font-size: var(--font-size-body);
+    white-space: nowrap;
+}
+
+/* ---- 3D の部屋の札の上の名前。矩形の中央に札の地と字を置く（大きさは Parts.RoomNameTags が字の幅から決める） */
+.parts-room-name-box {
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+}
+
+.parts-room-name-paper {
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.parts-room-name {
+    color: var(--color-ink);
+    font-size: var(--font-size-caption);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.parts-tag--gold {
+    background-color: var(--color-gold);
+    border-color: var(--color-ink);
+}
+
+.parts-tag--vermilion {
+    background-color: var(--color-paper);
+    border-width: var(--border-state);
+    border-color: var(--color-vermilion);
+    color: var(--color-vermilion);
+    -unity-font-style: bold;
+}
+
+.parts-tag--green {
+    background-color: var(--color-green);
+    border-color: var(--color-green-dark);
+    color: var(--color-text-inverse);
+}
+
+.parts-tag.is-selected {
+    border-width: var(--border-state);
+    border-color: var(--color-green);
+}
+
+.parts-tag.is-attention {
+    border-width: var(--border-focus);
+    border-color: var(--color-focus);
+}
+
+.parts-tag.is-disabled {
+    background-color: var(--color-disabled-bg);
+    border-color: var(--color-line-strong);
+    color: var(--color-text-muted);
+}
+
+/* ---- ボタン（押せる物は全画面で 1 種類の見た目: 縁・下罫線の段差・押すと沈む。ui-policy.md 原則 1）
+   影は USS で出せないので下罫線 3 で段差を表す（tokens.md「影を表示できない環境では罫線で代替する」）。押すと下罫線を 2 に詰めて 1px 沈める */
+.parts-button {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    margin: 0;
+    padding: 0 var(--space-16);
+    background-color: var(--color-paper);
+    border-width: var(--border-state);
+    border-bottom-width: var(--border-focus);
+    border-color: var(--color-line-strong);
+    border-radius: var(--radius-control);
+    color: var(--color-ink);
+    font-size: var(--font-size-body);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.parts-button--primary {
+    background-color: var(--color-green);
+    border-color: var(--color-green-dark);
+    color: var(--color-text-inverse);
+}
+
+.parts-button--other {
+    background-color: var(--color-desk);
+}
+
+.parts-button:hover,
+.parts-button.is-hover {
+    border-color: var(--color-green);
+}
+
+.parts-button--primary:hover,
+.parts-button--primary.is-hover {
+    background-color: var(--color-green-dark);
+    border-color: var(--color-ink);
+}
+
+.parts-button--other:hover,
+.parts-button--other.is-hover {
+    background-color: var(--color-paper);
+}
+
+.parts-button:active,
+.parts-button.is-pressed {
+    translate: 0 1px;
+    border-bottom-width: var(--border-state);
+    border-color: var(--color-ink);
+}
+
+.parts-button--primary:active,
+.parts-button--primary.is-pressed {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+}
+
+.parts-button.is-selected {
+    background-color: var(--color-gold);
+    border-color: var(--color-green-dark);
+    color: var(--text-body);
+    /* 選択中の地は F1 で淡い桃になるので字は本文の役（白い字が読めなかった） */
+}
+
+.parts-button.is-attention {
+    border-width: var(--border-focus);
+    border-color: var(--color-focus);
+}
+
+.parts-button:disabled,
+.parts-button.is-disabled {
+    translate: 0 0;
+    background-color: var(--color-disabled-bg);
+    border-bottom-width: var(--border-state);
+    border-color: var(--color-line-strong);
+    color: var(--color-text-muted);
+}
+
+/* ---- 吹き出し（話し手の向き: 左の話し手は左・右の話し手は右。しっぽは話し手の側） */
+.parts-bubble {
+    flex-direction: column;
+    max-width: 70%;
+    margin: var(--space-8) 0;
+}
+
+.parts-bubble--left {
+    align-self: flex-start;
+}
+
+.parts-bubble--right {
+    align-self: flex-end;
+}
+
+.parts-bubble__speaker {
+    margin: 0 0 var(--space-4) 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+}
+
+.parts-bubble--right .parts-bubble__speaker {
+    -unity-text-align: upper-right;
+}
+
+.parts-bubble__body {
+    position: relative;
+    padding: var(--space-12);
+    background-color: var(--color-paper);
+    border-width: var(--border-thin);
+    border-color: var(--color-line-strong);
+    border-radius: var(--radius-panel);
+}
+
+.parts-bubble__tail {
+    position: absolute;
+    top: var(--space-12);
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-paper);
+    border-width: var(--border-thin);
+    border-color: var(--color-line-strong);
+    rotate: 45deg;
+}
+
+.parts-bubble--left .parts-bubble__tail {
+    left: -6px;
+    border-right-width: 0;
+    border-top-width: 0;
+}
+
+.parts-bubble--right .parts-bubble__tail {
+    right: -6px;
+    border-left-width: 0;
+    border-bottom-width: 0;
+}
+
+.parts-bubble.is-attention .parts-bubble__body,
+.parts-bubble.is-attention .parts-bubble__tail {
+    border-color: var(--color-focus);
+}
+
+.parts-bubble.is-disabled .parts-bubble__body,
+.parts-bubble.is-disabled .parts-bubble__tail {
+    background-color: var(--color-disabled-bg);
+}
+
+.parts-bubble.is-disabled .parts__text {
+    color: var(--color-text-muted);
+}
+
+/* ---- タブ（主タブ。選ぶと紙の色になり上に緑の罫線 3 が付く） */
+.parts-tabs {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.parts-tab {
+    min-height: var(--touch-min);
+    margin: 0 var(--space-4) 0 0;
+    padding: 0 var(--space-16);
+    background-color: var(--color-desk);
+    border-width: var(--border-thin);
+    border-color: var(--color-line-strong);
+    border-radius: var(--radius-control) var(--radius-control) var(--radius-none) var(--radius-none);
+    color: var(--color-ink);
+    font-size: var(--font-size-body);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.parts-tab:hover,
+.parts-tab.is-hover {
+    background-color: var(--color-paper);
+}
+
+.parts-tab:active,
+.parts-tab.is-pressed {
+    background-color: var(--color-gold);
+}
+
+.parts-tab.is-selected {
+    background-color: var(--color-paper);
+    border-top-width: var(--border-focus);
+    border-top-color: var(--color-green);
+    border-bottom-color: var(--color-paper);
+    -unity-font-style: bold;
+}
+
+.parts-tab.is-attention {
+    border-color: var(--color-focus);
+    border-width: var(--border-focus);
+}
+
+.parts-tab:disabled,
+.parts-tab.is-disabled {
+    background-color: var(--color-disabled-bg);
+    color: var(--color-text-muted);
+}
+
+/* ---- 表の行（見出し・値・単位。値は右寄せ） */
+.parts-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 28px;
+    padding: var(--space-4) var(--space-8);
+    border-bottom-width: var(--border-thin);
+    border-bottom-color: var(--color-line);
+}
+
+.parts-row__label {
+    flex-grow: 1;
+    margin: 0;
+    color: var(--color-ink);
+    font-size: var(--font-size-body);
+}
+
+.parts-row__value {
+    margin: 0 0 0 var(--space-12);
+    color: var(--color-ink);
+    font-size: var(--font-size-body);
+    -unity-text-align: middle-right;
+}
+
+.parts-row__unit {
+    width: 32px;
+    margin: 0 0 0 var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+}
+
+.parts-row--header {
+    background-color: var(--color-desk);
+    border-bottom-width: var(--border-state);
+    border-bottom-color: var(--color-line-strong);
+}
+
+.parts-row--header .parts-row__label,
+.parts-row--header .parts-row__value {
+    -unity-font-style: bold;
+}
+
+.parts-row.is-selected {
+    background-color: var(--color-gold);
+}
+
+.parts-row.is-attention {
+    border-left-width: var(--border-focus);
+    border-left-color: var(--color-vermilion);
+}
+
+.parts-row.is-disabled .parts-row__label,
+.parts-row.is-disabled .parts-row__value {
+    color: var(--color-text-muted);
+}
+
+/* ---- 知らせの印（丸の中の数字）。字の札にしない（ui-policy 型 9）。色は金（選択・重要箇所の補助背景・文字は墨）。赤と緑は危機と好転だけ（play-intent の色の役割）。丸は円形（tokens.md「丸印は円形」） */
+.parts-count-badge {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border-width: var(--border-thin);
+    border-color: var(--color-line-strong);
+    border-radius: 9px;
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+    font-size: var(--font-size-caption);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+/* 財務の説明の窓（層 2・語と説明の組）。色・罫線・角丸・字の大きさは tokens.md の変数だけ。寸法と位置は画面の USS（hq__finance-*）で決める。根拠: scratch/dec097/finance-help/design.md §1・§3（S1・S4・ui-policy 原則 3） */
+.parts-help {
+    background-color: var(--color-paper);
+    border-width: var(--border-thin);
+    border-color: var(--color-line-strong);
+    border-radius: var(--radius-panel);
+}
+.parts-help__title {
+    font-size: var(--font-size-heading);
+    -unity-font-style: bold;
+    color: var(--color-ink);
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+.parts-help__close {
+    border-width: var(--border-thin);
+    border-color: var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--font-size-section);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0;
+}
+.parts-help__close:hover { background-color: var(--color-desk); }
+.parts-help__close:active { translate: 0 1px; }
+.parts-definition {
+    flex-direction: column;
+}
+.parts-definition--row {
+    flex-direction: row;
+    align-items: center;
+}
+.parts-definition__term {
+    height: 22px;
+    font-size: var(--font-size-section);
+    -unity-font-style: bold;
+    color: var(--color-ink);
+    -unity-text-align: upper-left;
+    white-space: nowrap;
+}
+.parts-definition--row .parts-definition__term {
+    height: auto;
+    margin-right: var(--space-16);
+    flex-shrink: 0;
+}
+.parts-definition__body {
+    flex-direction: column;
+    margin-top: var(--space-4);
+}
+.parts-definition--row .parts-definition__body {
+    margin-top: 0;
+    flex-shrink: 0;
+}
+.parts-definition__text {
+    height: 22px;
+    font-size: var(--font-size-body);
+    color: var(--color-ink);
+    -unity-text-align: upper-left;
+    white-space: nowrap;
+}
+
+/* 判断の記号（DecisionMark）。色は親の文字の色を継ぐ */
+.decision-mark { width: 16px; height: 16px; margin-right: 6px; flex-shrink: 0; }
+
+/* 肯定・否定の字（賛成・有利は緑、懸念・不利は朱、中立は地の字の色のまま）。画面の字の色の規則が勝つときは、その画面の USS で「規則.tone--*」を同じ変数で重ねる */
+.tone--positive { color: var(--text-positive); }
+.tone--negative { color: var(--color-vermilion); }
+
+/* 断りのトースト（Toast.Show）。画面の上寄りの真ん中・墨の地に紙の色の字・消えるときは薄れる */
+.parts-toast {
+    position: absolute;
+    top: 92px;
+    left: 230px;
+    width: 500px;
+    min-height: 36px;
+    padding: 8px 16px;
+    background-color: var(--color-ink);
+    color: var(--color-text-inverse);
+    border-width: 2px;
+    border-color: var(--color-vermilion);
+    border-radius: var(--radius-panel);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+.parts-toast--hide {
+    opacity: 0;
+}
+/* 知らせ（秘書が参った・稟議が届いた）は紙の地に金の縁（画面の案 20261120-ab4411fc 版 11 の .notice） */
+.parts-toast--notice {
+    top: 150px;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    border-color: var(--color-gold);
+}
+
+/* 2 つ並びの切り替え（アイコンの札・選んだ方を墨で塗る）。絵は Assets/Art/Icons の Fluent の素材（墨と紙の 2 色）。寸法は使う画面の USS で決める */
+.parts-segment {
+    position: absolute;
+    flex-direction: row;
+    border-width: 1px;
+    border-color: var(--color-ink);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-paper);
+    overflow: hidden;
+}
+.parts-segment__item {
+    flex-grow: 1;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    align-items: center;
+    justify-content: center;
+}
+.parts-segment__item--on {
+    background-color: var(--color-ink);
+}
+.parts-segment__icon {
+    width: 16px;
+    height: 16px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+/* 年度計画の柱の状態の字（達成見込み・ぎりぎり・未達見込み）。色は上の帯の札（AppHeader.uss の ah__plan-word）と同じ */
+.parts-plan-state--ok { color: var(--text-positive); }
+.parts-plan-state--warn { color: var(--text-wood-muted); }
+.parts-plan-state--ng { color: var(--text-warn); }
+.parts-segment__icon--pending { background-image: url("project://database/Assets/Art/Icons/clock-24-regular-ink.svg"); }
+.parts-segment__item--on .parts-segment__icon--pending { background-image: url("project://database/Assets/Art/Icons/clock-24-regular-paper.svg"); }
+.parts-segment__icon--done { background-image: url("project://database/Assets/Art/Icons/checkbox-checked-24-regular-ink.svg"); }
+.parts-segment__item--on .parts-segment__icon--done { background-image: url("project://database/Assets/Art/Icons/checkbox-checked-24-regular-paper.svg"); }
+/* 縦に流す中身（ScrollView に parts-scroll）。つまみは細い墨の棒、溝は罫の色、上下の矢印は出さない（本社の稟議の表 hq__table-scroll と同じ形） */
+.parts-scroll .unity-scroller__slider,
+.parts-scroll .unity-base-slider__tracker { background-color: transparent; }
+.parts-scroll .unity-base-slider__tracker { width: 4px; margin-left: 6px; background-color: var(--color-line); border-width: 0; }
+.parts-scroll .unity-base-slider__dragger { width: 4px; left: 6px; background-color: var(--color-ink); border-width: 0; }
+.parts-scroll .unity-scroller__low-button,
+.parts-scroll .unity-scroller__high-button { display: none; }
+.parts-scroll .unity-scroller--vertical { width: 16px; border-width: 0; background-color: transparent; }
+/* 1 行の入力欄（会社名など）。地は紙、縁は濃い罫、字は墨。大きさは呼び手の USS で決める */
+.parts-input { margin: 0; padding: 0; }
+.parts-input .unity-text-field__input { margin: 0; padding: 0 var(--space-8); background-color: var(--color-paper); border-width: var(--border-thin); border-color: var(--color-line-strong); border-radius: var(--radius-tag); color: var(--color-ink); -unity-font-style: bold; }
+.parts-input:focus .unity-text-field__input { border-color: var(--color-focus); }
+/* 会話の箱（秘書を呼ぶ）。画面の下に重ね、左に話し手、右にセリフ・答えの列・戻る系と閉じる。根拠 docs/showcase/rationale.md「秘書を呼ぶ」 */
+.parts-talk-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--color-scrim); }
+/* 高さ 300・上に金の線・セリフはしっぽ付きの吹き出し（Parts.MakeBubble）・秘書の立ち姿が左から入る（画面の案 20261120-ab4411fc 版 11。答えは押しやすさの決まり 44 を守る・ユーザーの答え 20261121-f0c011c2） */
+.parts-talk { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; flex-direction: row; background-color: var(--color-paper); border-top-width: var(--border-focus); border-color: var(--color-gold); translate: 0 0; transition-property: translate; transition-duration: 0.4s; }
+.parts-talk--enter { translate: 0 300px; }
+.parts-talk__who { width: 190px; padding: var(--space-16) var(--space-16) 0 var(--space-24); align-items: flex-start; }
+.parts-talk__figure { position: absolute; left: 26px; bottom: 300px; width: 150px; height: 190px; -unity-background-scale-mode: scale-to-fit; opacity: 1; translate: 0 0; transition-property: opacity, translate; transition-duration: 0.45s; }
+.parts-talk__figure--enter { opacity: 0; translate: -60px 0; }
+.parts-talk__name { color: var(--color-ink); font-size: var(--font-size-section); -unity-font-style: bold; }
+.parts-talk__role { color: var(--color-text-muted); font-size: var(--font-size-caption); }
+.parts-talk__body { flex-grow: 1; flex-shrink: 1; padding: var(--space-12) var(--space-24) var(--space-12) var(--space-8); }
+.parts-talk__body > .parts-bubble { max-width: none; align-self: stretch; margin: 0; }
+.parts-talk__say { min-height: 48px; color: var(--color-ink); font-size: var(--font-size-body); white-space: normal; }
+.parts-talk__hint { flex-grow: 1; flex-shrink: 1; flex-basis: 0; white-space: normal; margin: 0 var(--space-8); color: var(--color-text-muted); font-size: var(--font-size-caption); -unity-text-align: middle-right; }
+.parts-talk__choices { flex-grow: 1; flex-shrink: 1; margin-top: var(--space-8); }
+.parts-talk__row { flex-direction: row; }
+.parts-talk__row > .parts-choice { flex-grow: 1; flex-basis: 0; }
+.parts-talk__row > .parts-choice:first-child { margin-right: var(--space-8); }
+.parts-talk__bar { flex-direction: row; justify-content: space-between; align-items: center; margin-top: var(--space-8); }
+/* 戻る系は 3 つまで 1 行に並べ、案内の字の方を折り返す（最初に戻るを全画面に足した・20261121-eaea139a） */
+.parts-talk__backs { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; }
+/* 選ぶ札の行（Parts.MakeCandidateRow）。2 行で 1 枚の枠。選んでいる札は藍の太い左の縁と塗り */
+.parts-candidate { margin: var(--space-0); padding: var(--space-0) var(--space-8); border-width: var(--border-none) var(--border-thin); border-color: var(--color-line-strong); border-radius: var(--radius-none); background-color: var(--color-paper); color: var(--color-ink); -unity-text-align: middle-left; }
+.parts-candidate--head { border-top-width: var(--border-thin); border-top-left-radius: var(--radius-tag); border-top-right-radius: var(--radius-tag); -unity-font-style: bold; }
+.parts-candidate--detail { border-bottom-width: var(--border-state); border-bottom-left-radius: var(--radius-tag); border-bottom-right-radius: var(--radius-tag); }
+.parts-candidate:hover { background-color: var(--color-desk); }
+.parts-candidate__trailing { position: absolute; top: var(--space-0); bottom: var(--space-0); right: var(--space-8); -unity-text-align: middle-right; }
+.parts-candidate:active { translate: 0 1px; }
+.parts-candidate--selected { border-left-width: var(--border-focus); border-color: var(--selected); background-color: var(--color-desk); }
+.parts-choice { min-height: var(--touch-min); margin: 0 0 var(--space-4) 0; padding: 0 var(--space-16); border-radius: var(--radius-control); color: var(--color-ink); font-size: var(--font-size-body); -unity-text-align: middle-left; white-space: normal; }
+.parts-choice--answer { background-color: var(--color-paper); border-width: var(--border-state); border-color: var(--color-green); -unity-font-style: bold; }
+.parts-choice--answer:hover { background-color: var(--color-desk); }
+/* 戻る系は答えより控えめに: 地は箱と同じ紙・線は細い・字は太字にしない（答えは 2px の縁と太字・ユーザー「戻る系のボタンのほうが目立ってない？」20261121-f0c011c2） */
+.parts-choice--back { margin: 0 var(--space-8) 0 0; background-color: var(--color-paper); border-width: var(--border-thin); border-color: var(--color-line-strong); -unity-font-style: normal; }
+.parts-choice--back:hover { background-color: var(--color-desk); }
+.parts-choice:active { translate: 0 1px; border-color: var(--color-ink); }
+/* 答えどうしの間（space-4 では間が空いて見えなかった・ユーザーの一言 cc19844b） */
+.parts-choice { margin-bottom: var(--space-8); }
+/* 待ち画面（LoadingCurtain・「7年度を始める」の後）。幕の上の紙に、見出し・今の段の文・段ごとに進む棒。根拠 research/loading-screen.md（棒は回る印より伝わる・段の多い棒は速く感じる） */
+.parts-loading { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; background-color: var(--color-scrim); }
+.parts-loading__card { width: 440px; padding: var(--space-24); background-color: var(--color-paper); border-width: var(--border-thin); border-color: var(--color-line-strong); border-radius: var(--radius-panel); }
+.parts-loading__title { color: var(--color-ink); font-size: var(--font-size-section); -unity-font-style: bold; }
+.parts-loading__stage { margin-top: var(--space-12); color: var(--color-ink); font-size: var(--font-size-body); white-space: normal; }
+.parts-loading__track { margin-top: var(--space-12); height: 12px; overflow: hidden; background-color: var(--color-desk); border-width: var(--border-thin); border-color: var(--color-line); border-radius: var(--radius-tag); }
+.parts-loading__fill { width: 0; height: 100%; background-color: var(--color-green); transition-property: width; transition-duration: 0.2s; }
+
+/* F1（炭とマゼンタ）: 役の割り当てだけを入れ替える */
+/* 演出の暗転の幕（不透明・opacity で出し入れする） */
+.parts-curtain { background-color: var(--surface-curtain); }
+

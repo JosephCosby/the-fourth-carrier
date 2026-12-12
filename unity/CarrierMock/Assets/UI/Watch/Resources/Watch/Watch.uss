@@ -1,0 +1,217 @@
+:root {
+    --color-ink: var(--text-body);
+    --color-paper: var(--surface-paper);
+    --color-green-dark: var(--surface-band);
+    --color-wood: var(--surface-wood);
+    --color-gold: var(--color-gold-soft);
+    --color-indigo: var(--surface-band-indigo);
+    --color-indigo-edge: var(--line-ink-dark);
+    --color-paper-edge: var(--line-strong);
+    --color-text-muted: var(--text-muted);
+    --color-selected: var(--surface-cool);
+    --color-room: var(--text-strong);
+}
+
+.watch {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* ここに実時間の 3D の部屋が入る（背面の暗い単色の仮）。根拠: ui-policy.md「本当に仕事をしている感覚にする」 */
+.watch__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-room);
+}
+
+/* 壁の板としての観戦の帯（高さ 104）。根拠: tokens.md「木」「濃い深緑（上部帯・下部帯の背景）」・C02「下部の進行帯」 */
+.watch__band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 104px;
+    flex-direction: column;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 6px;
+    border-top-width: 3px;
+    border-top-color: var(--color-wood);
+    background-color: var(--color-green-dark);
+}
+
+.watch__row {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    height: 44px;
+}
+
+.watch__row--status {
+    margin-bottom: 6px;
+}
+
+.watch__spacer {
+    flex-grow: 1;
+}
+
+.watch__note {
+    margin-top: 0;
+    margin-right: 8px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    color: var(--color-paper);
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    -unity-text-align: middle-left;
+}
+
+.watch__period {
+    margin-right: 8px;
+    color: var(--color-paper);
+    font-size: 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+}
+
+/* 押せる物は藍の縁（ui-policy.md 原則 1）。押すと沈む */
+.watch__button {
+    flex-shrink: 0;
+    height: 44px;
+    margin-top: 0;
+    margin-right: 8px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 10px;
+    padding-bottom: 0;
+    padding-left: 10px;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-body-indigo);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.watch__button:hover { background-color: var(--surface-cool); }
+.watch__button:active { border-top-width: 5px; border-bottom-width: 2px; background-color: var(--surface-cool); }
+
+.watch__button--primary {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    color: var(--text-on-primary);
+}
+
+.watch__button--primary:hover { background-color: var(--action-primary-hover); }
+.watch__button--primary:active { background-color: var(--action-primary-active); }
+
+.watch__button--text {
+    background-color: var(--surface-desk);
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    color: var(--text-body-indigo);
+}
+
+.watch__button--text:hover { background-color: var(--surface-sheet); }
+.watch__button--text:active { background-color: var(--surface-binder); }
+
+.watch__button--choice {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* 選んだ物は✓と太い藍の縁（ui-policy.md 原則 1） */
+.watch__button--sel {
+    background-color: var(--color-selected);
+    border-color: var(--color-indigo);
+    border-bottom-color: var(--line-ink-dark);
+}
+
+.watch__button--stack {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.watch__button-title {
+    margin: 0;
+    color: var(--color-indigo);
+    font-size: 14px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+}
+
+.watch__button-sub {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+}
+
+/* 確かめの窓の幕は場所の上（80）から帯の上（104）まで。帯は暗くしない（ui-policy.md 層 0） */
+.watch__end-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 80px;
+    bottom: 104px;
+}
+
+.watch__end-window {
+    position: absolute;
+    left: 230px;
+    top: 160px;
+    width: 500px;
+    height: 168px;
+    flex-direction: column;
+    padding-top: 16px;
+    padding-right: 16px;
+    padding-bottom: 16px;
+    padding-left: 16px;
+    border-width: 2px;
+    border-color: var(--color-paper-edge);
+    background-color: var(--color-paper);
+    border-radius: var(--radius-panel);
+}
+
+.watch__end-head {
+    margin-bottom: 8px;
+    color: var(--color-ink);
+    font-size: 16px;
+    white-space: nowrap;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.watch__end-text {
+    margin-bottom: 16px;
+    color: var(--color-ink);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.watch__end-actions {
+    flex-direction: row;
+    align-items: center;
+}

@@ -1,0 +1,135 @@
+:root {
+    --hi-ink: var(--text-strong);
+    --hi-muted: var(--text-muted);
+    --hi-paper: var(--surface-sheet);
+    --hi-line: var(--line-strong);
+}
+
+.hi {
+    width: 960px;
+    height: 540px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    background-color: var(--surface-ground);
+    color: var(--hi-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.hi__content {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.hi__desk {
+    position: absolute;
+    left: 0;
+    top: 80px;
+    width: 960px;
+    height: 460px;
+    /* 地は根の白樺の木目を見せる（板目の机の絵は社内の画面と揃わなかった・ユーザーの v40 の指摘） */
+}
+
+.hi__sheet {
+    left: 16px;
+    top: 88px;
+    width: 928px;
+    height: 396px;
+}
+
+.hi__line {
+    position: absolute;
+    background-color: var(--hi-line);
+}
+
+.hi__frame {
+    position: absolute;
+    border-width: 1px;
+    border-color: var(--hi-line);
+    border-radius: var(--radius-panel);
+}
+
+.hi__content .hi__card {
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 5px;
+    border-left-width: 2px;
+    border-top-color: var(--line-taupe);
+    border-right-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-left-color: var(--line-taupe);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+}
+
+.hi__content .hi__card:hover {
+    background-color: var(--surface-sheet);
+}
+
+.hi__content .hi__card:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-binder);
+    translate: 0 0;
+}
+
+.hi__content .hi__card--tab {
+    border-radius: var(--radius-control);
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.hi__content .hi__card--arrow {
+    border-radius: var(--radius-control);
+}
+
+.hi__bust--asakura { background-image: url("project://database/Assets/Art/Textures/board-bust-asakura.png"); }
+.hi__bust--kuze { background-image: url("project://database/Assets/Art/Textures/board-bust-kuze.png"); }
+.hi__bust--mizuno { background-image: url("project://database/Assets/Art/Textures/board-bust-mizuno.png"); }
+.hi__bust--enomoto { background-image: url("project://database/Assets/Art/Textures/board-bust-enomoto.png"); }
+.hi__bust--aihara { background-image: url("project://database/Assets/Art/Textures/board-bust-aihara.png"); }
+
+.hi__sample-note {
+    color: var(--hi-muted);
+    font-size: 12px;
+    -unity-text-align: middle-right;
+}
+
+/* 課の全員の窓（「ほか N人 ›」から開く）。行は字だけ、名前のある課員は押せる行（共通の色と余白の変数だけを使う） */
+.hi__all-staff {
+    flex-grow: 1;
+    max-height: 360px;
+}
+.hi__all-staff-row {
+    height: 28px;
+    margin: 0;
+    padding: 0 var(--space-12);
+    font-size: 14px;
+    -unity-text-align: middle-left;
+    border-width: 0;
+    border-bottom-width: var(--border-thin);
+    border-color: var(--color-line);
+    color: var(--color-ink);
+}
+.hi__all-staff-row--named {
+    -unity-font-style: bold;
+}
+/* 押せる行（名前のある課員）だけ当たりを出す（共通の閉じる釦の当たりと同じ色） */
+.hi__all-staff-row--named:hover {
+    background-color: var(--color-desk);
+}
+/* ListView の既定の当たりと選びの灰色を消す（名前の無い課員の行は押せないので、押せそうに見せない） */
+.hi__all-staff .unity-collection-view__item:hover {
+    background-color: var(--color-paper);
+}
+.hi__all-staff .unity-collection-view__item--selected {
+    background-color: var(--color-paper);
+}
+/* 「ほか N人 ›」の札の字（札の中で左寄せ・本文の大きさ） */
+.hi__more-staff {
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    padding: 0 var(--space-8);
+}

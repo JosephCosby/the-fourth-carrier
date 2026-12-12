@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>H15 export sheet</title>
+<style>
+:root {
+  --ink:#344f48;
+  --paper:#fff9e8;
+  --tray:#9a7957;
+  --tray-dark:#69482d;
+  --sage:#71836a;
+  --board:#78866a;
+  --paper-shadow:#aa9674;
+  --red:#ae5946;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' viewBox='0 0 64 48'%3E%3Cg fill='%239b8a67' fill-opacity='.075'%3E%3Ccircle cx='7' cy='8' r='.6'/%3E%3Ccircle cx='25' cy='17' r='.45'/%3E%3Ccircle cx='49' cy='9' r='.55'/%3E%3Ccircle cx='14' cy='37' r='.5'/%3E%3Ccircle cx='39' cy='32' r='.45'/%3E%3Ccircle cx='58' cy='42' r='.55'/%3E%3C/g%3E%3C/svg%3E");
+}
+* { box-sizing:border-box; }
+html,body { margin:0; background:transparent; }
+.sheet { position:relative; width:3300px; height:2420px; overflow:hidden; background:transparent; }
+
+.tray { position:absolute; left:16px; top:16px; width:528px; height:608px; overflow:hidden; border:8px solid var(--tray-dark); border-radius:9px; background:repeating-linear-gradient(90deg,#916f4e 0 22px,#9d7955 22px 42px,#92704f 42px 63px),var(--tray); }
+.tray:before { content:""; position:absolute; left:18px; top:18px; right:18px; bottom:18px; border:2px solid #c39d70; border-radius:4px; background:repeating-linear-gradient(0deg,#a17b56 0 12px,#9e7753 12px 24px); }
+.tray:after { content:""; position:absolute; left:26px; top:148px; right:26px; bottom:28px; border:2px solid #604127; border-radius:3px; background:repeating-linear-gradient(0deg,#815e3f 0 18px,#896342 18px 36px); opacity:.34; }
+
+.board { position:absolute; left:568px; top:16px; width:1320px; height:608px; overflow:hidden; border:8px solid var(--board); border-radius:6px; background:var(--board); }
+.board:before { content:""; position:absolute; left:6px; top:6px; right:6px; bottom:6px; border:2px solid #d9d0af; border-radius:2px; }
+.board-sheet { position:absolute; border:2px solid #c9b78f; border-radius:2px; background:var(--paper) var(--grain); }
+.board-sheet--rear { left:26px; top:28px; right:0; bottom:0; border-color:var(--paper-shadow); }
+.board-sheet--middle { left:16px; top:18px; right:8px; bottom:4px; }
+
+.paper { position:absolute; left:1908px; top:16px; width:1320px; height:608px; overflow:hidden; border-top:4px solid #c9b78f; border-right:2px solid var(--paper-shadow); border-bottom:4px solid var(--paper-shadow); border-left:4px solid #c9b78f; border-radius:3px; background:var(--paper) var(--grain); }
+.paper:before { content:""; position:absolute; left:16px; top:16px; right:18px; bottom:20px; border:2px solid #fbf3de; }
+
+.list-paper { position:absolute; left:16px; top:650px; width:480px; height:68px; overflow:hidden; border:2px solid #c8b48d; background:#fff9e9 var(--grain); }
+.list-paper:before { content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:#d9c493; }
+.list-paper:after { content:""; position:absolute; right:0; top:0; width:16px; height:16px; background:linear-gradient(135deg,#d6c5a2 0 49%,#fff9e9 50%); }
+
+.guide-paper,.action-paper,.objection-paper { position:absolute; overflow:hidden; border:2px solid #c7b48e; border-radius:4px; background:#f8eed8 var(--grain); }
+.guide-paper { left:16px; top:800px; width:528px; height:192px; }
+.action-paper { left:568px; top:800px; width:428px; height:192px; }
+.objection-paper { left:1020px; top:800px; width:432px; height:192px; border-color:#ae5946; background:#fff4e3 var(--grain); }
+.guide-paper:before,.action-paper:before,.objection-paper:before { content:""; position:absolute; left:10px; top:10px; right:10px; bottom:10px; border:2px solid #fff8e8; }
+.guide-paper:after,.action-paper:after,.objection-paper:after { content:""; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(to bottom,#dac8a5 0 4px,#ad9064 4px 8px); }
+.objection-paper:after { background:linear-gradient(to bottom,#e3b29e 0 4px,#b86a55 4px 8px); }
+
+.commandbar { position:absolute; left:16px; top:1016px; width:1920px; height:80px; border-top:6px solid #243d34; background:#304d43; }
+.commandbar:before { content:""; position:absolute; left:0; right:0; top:0; height:4px; background:#5b7767; }
+
+.clip { position:absolute; left:526px; top:650px; width:64px; height:72px; }
+.confirm-stamp { position:absolute; left:620px; top:650px; width:88px; height:88px; }
+.received-stamp { position:absolute; left:738px; top:650px; width:192px; height:120px; }
+.secretary { position:absolute; left:960px; top:650px; width:56px; height:60px; }
+
+.desk { position:absolute; left:16px; top:1130px; width:1920px; height:920px; overflow:hidden; background:repeating-linear-gradient(90deg,#b99c70 0 26px,#c2a579 26px 52px,#b59868 52px 80px); }
+.desk:before { content:""; position:absolute; left:48px; top:36px; right:48px; bottom:28px; border:6px solid #43604f; border-radius:14px; background:#58745f; }
+.desk:after { content:""; position:absolute; left:66px; top:54px; right:66px; bottom:46px; border:2px solid #7e977f; border-radius:8px; }
+.ic { position:absolute; top:2080px; width:96px; height:96px; }
+.hourglass { left:700px; } .fa { left:830px; } .fb { left:940px; } .fc { left:1050px; }
+.arrow { position:absolute; left:1160px; top:2080px; width:160px; height:48px; }
+.round-stamp { position:absolute; left:1340px; top:2080px; width:344px; height:300px; }
+.tag-wood { position:absolute; left:1710px; top:2080px; width:208px; height:112px; }
+.tag-red { position:absolute; left:1940px; top:2080px; width:440px; height:120px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="desk"></div>
+  <div class="tray"></div>
+  <div class="board">
+    <div class="board-sheet board-sheet--rear"></div>
+    <div class="board-sheet board-sheet--middle"></div>
+  </div>
+  <div class="paper"></div>
+  <div class="list-paper"></div>
+  <div class="guide-paper"></div>
+  <div class="action-paper"></div>
+  <div class="objection-paper"></div>
+  <div class="commandbar"></div>
+
+  <svg class="clip" viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M38 4c16 0 20 16 16 29L30 65c-5 8-17 6-18-3-1-4 1-8 3-11L37 19c3-5 10-6 14-2 3 3 3 7 1 11L30 57c-2 4 4 7 6 3l23-32c5-8 3-24-7-28" fill="none" stroke="#8f9685" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M42 7c10 3 11 12 8 20" fill="none" stroke="#dbe0cc" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+
+  <svg class="confirm-stamp" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg" aria-label="閲覧確認印">
+    <circle cx="44" cy="44" r="38" fill="none" stroke="#ae5946" stroke-width="5"/>
+    <circle cx="44" cy="44" r="32" fill="none" stroke="#c37561" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="44" y="58" fill="#ae5946" text-anchor="middle" font-family="Yu Mincho, Hiragino Mincho ProN, serif" font-size="42" font-weight="700">閲</text>
+  </svg>
+
+  <svg class="received-stamp" viewBox="0 0 192 120" xmlns="http://www.w3.org/2000/svg" aria-label="発注受理印">
+    <g transform="rotate(-6 96 60)" fill="none" stroke="#9C2A1E">
+      <rect x="8" y="8" width="176" height="104" stroke-width="5"/>
+      <rect x="15" y="15" width="162" height="90" stroke-width="2.6"/>
+      <text x="96" y="42" fill="#9C2A1E" stroke="none" font-weight="bold" text-anchor="middle" font-family="Yu Mincho, Hiragino Mincho ProN, serif" font-size="22">発注受理</text>
+      <text x="96" y="70" fill="#9C2A1E" stroke="none" font-weight="bold" text-anchor="middle" font-family="Yu Mincho, Hiragino Mincho ProN, serif" font-size="25">7年度</text>
+      <text x="96" y="100" fill="#9C2A1E" stroke="none" font-weight="bold" text-anchor="middle" font-family="Yu Mincho, Hiragino Mincho ProN, serif" font-size="22">第1四半期</text>
+    </g>
+  </svg>
+
+  <svg class="secretary" viewBox="0 0 56 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M3 60V49q8-13 25-13t25 13v11" fill="#9c7765"/>
+    <path d="m18 37 10 22 10-22" fill="#fff1d3"/>
+    <path d="M23 30v11q5 5 10 0V30" fill="#c58f69"/>
+    <ellipse cx="28" cy="23" rx="15" ry="18" fill="#e0ae85"/>
+    <path d="M13 26Q8 4 27 3q20-1 17 26l-4-14q-11 6-23 0l-1 14" fill="#665d4b"/>
+    <path d="m20 24 5-1m7 0 5 1M23 31q5 4 10 0" fill="none" stroke="#855d48" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+<svg class="ic ic-gear" style="left:16px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3E6659" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" stroke="#AE5946"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="6.5"/></svg>
+<svg class="ic ic-wrench" style="left:126px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3E6659" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5a5 5 0 0 0-4.2 6.6L3.5 17a2.1 2.1 0 0 0 3 3l6.9-6.8a5 5 0 0 0 6.6-4.2l-3.2 3.2-2.6-.6-.6-2.6z"/><circle cx="5" cy="18.5" r=".8" stroke="#AE5946"/></svg>
+<svg class="ic ic-train" style="left:236px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3E6659" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.6"/><path d="M3.5 19v-3.5a4.5 4.5 0 0 1 9 0V19"/><path d="M14 8h7v10h-7z" stroke="#AE5946"/><path d="M17.5 8v10"/></svg>
+<svg class="ic ic-shop" style="left:346px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3E6659" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l1.5-5h15l1.5 5z" stroke="#AE5946"/><path d="M4.5 9.5V20h15V9.5"/><path d="M10 20v-5h4v5"/></svg>
+<svg class="ic ic-battery" style="left:456px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3E6659" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="10" rx="1.5"/><path d="M20.5 10.5v3" stroke-width="2.4"/><path d="M11 8.5l-2 3.5h3l-2 3.5" stroke="#AE5946"/></svg>
+<svg class="ic ic-device" style="left:566px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3E6659" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/><path d="M7 10h4" stroke="#AE5946"/></svg>
+<svg class="ic hourglass" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#3E6659" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 18.5h5" stroke="#AE5946"/></svg>
+<svg class="ic fa" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="45" fill="#f4ead2" stroke="#6b5a3e" stroke-width="3"/><clipPath id="cfa"><circle cx="48" cy="48" r="43"/></clipPath><g clip-path="url(#cfa)"><path d="M8 100V82q10-16 40-16t40 16v18" fill="#7d6a58"/><path d="M40 62h16v14q-8 6-16 0z" fill="#e0ae85"/><ellipse cx="48" cy="40" rx="18" ry="22" fill="#e0ae85"/><path d="M29 40Q26 14 48 15q24 0 19 25l-5-11q-14 6-29 0z" fill="#8a8a86"/><path d="M39 42h4M53 42h4M42 52q6 5 12 0" stroke="#7a5441" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg>
+<svg class="ic fb" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="45" fill="#f4ead2" stroke="#6b5a3e" stroke-width="3"/><clipPath id="cfb"><circle cx="48" cy="48" r="43"/></clipPath><g clip-path="url(#cfb)"><path d="M8 100V82q10-16 40-16t40 16v18" fill="#2f4a41"/><path d="M40 62h16v14q-8 6-16 0z" fill="#e3b58d"/><ellipse cx="48" cy="40" rx="18" ry="22" fill="#e3b58d"/><path d="M29 40Q26 14 48 15q24 0 19 25l-5-11q-14 6-29 0z" fill="#3f3a33"/><path d="M39 42h4M53 42h4M42 52q6 5 12 0" stroke="#7a5441" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg>
+<svg class="ic fc" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="45" fill="#f4ead2" stroke="#6b5a3e" stroke-width="3"/><clipPath id="cfc"><circle cx="48" cy="48" r="43"/></clipPath><g clip-path="url(#cfc)"><path d="M8 100V82q10-16 40-16t40 16v18" fill="#6d7f69"/><path d="M40 62h16v14q-8 6-16 0z" fill="#d9a67c"/><ellipse cx="48" cy="40" rx="18" ry="22" fill="#d9a67c"/><path d="M29 40Q26 14 48 15q24 0 19 25l-5-11q-14 6-29 0z" fill="#5a4a3a"/><path d="M39 42h4M53 42h4M42 52q6 5 12 0" stroke="#7a5441" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg>
+<svg class="arrow" viewBox="0 0 160 48" xmlns="http://www.w3.org/2000/svg"><path d="M4 21 L118 17 L118 6 L156 24 L118 42 L118 31 L4 27z" fill="#3E5F4E"/></svg>
+<svg class="round-stamp" viewBox="0 0 344 300" xmlns="http://www.w3.org/2000/svg"><ellipse cx="180" cy="288" rx="150" ry="10" fill="#000" opacity=".18"/><rect x="132" y="8" width="80" height="118" rx="26" fill="#7d5a3c" stroke="#5a3f27" stroke-width="4"/><rect x="144" y="20" width="14" height="86" rx="7" fill="#a47c58" opacity=".6"/><circle cx="172" cy="206" r="92" fill="#AE5946" stroke="#8c4130" stroke-width="5"/><circle cx="172" cy="206" r="76" fill="none" stroke="#d98a76" stroke-width="3"/></svg>
+<svg class="tag-wood" viewBox="0 0 208 112" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="194" height="98" rx="10" fill="#000" opacity=".18"/><rect x="4" y="4" width="194" height="98" rx="10" fill="#d9b98a" stroke="#8c6a45" stroke-width="4"/><circle cx="22" cy="22" r="6" fill="#8c6a45"/><path d="M30 80h140" stroke="#c19c6c" stroke-width="3"/></svg>
+<svg class="tag-red" viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="428" height="108" rx="10" fill="#000" opacity=".18"/><rect x="4" y="4" width="428" height="108" rx="10" fill="#43596A" stroke="#2B3C49" stroke-width="4"/><rect x="14" y="14" width="408" height="88" rx="6" fill="none" stroke="#9FB2BF" stroke-width="2"/><circle cx="26" cy="26" r="6" fill="#2B3C49"/></svg>
+</div>
+</body>
+</html>

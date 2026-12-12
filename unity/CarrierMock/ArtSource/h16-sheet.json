@@ -1,0 +1,10 @@
+{
+  "width": 3350,
+  "height": 1880,
+  "parts": [
+    { "name": "inbox-tray", "x": 1930, "y": 0, "w": 436, "h": 748, "border": [8, 8, 8, 8] },
+    { "name": "paper-surface", "x": 0, "y": 930, "w": 932, "h": 748, "border": [8, 8, 8, 8] },
+    { "name": "stamp-frame", "x": 2320, "y": 930, "w": 144, "h": 108 },
+    { "name": "portrait-miura", "x": 510, "y": 1690, "w": 160, "h": 180 }
+  ]
+}

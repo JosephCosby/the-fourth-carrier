@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>H3 export sheet</title>
+<style>
+:root { --ink:#29473d; --paper:#f5eed9; --line:#bcb69b; --green:#29483f; }
+* { box-sizing:border-box; }
+html,body { width:3200px; height:1960px; margin:0; background:transparent; }
+.sheet { position:relative; width:3200px; height:1960px; overflow:hidden; background:transparent; }
+.paper,.reader-paper { position:absolute; overflow:hidden; border:2px solid #e1d7be; background-color:var(--paper); box-shadow:inset 0 0 18px #775f3f0b,inset -4px -4px 8px #775f3f14; }
+.paper { left:40px; top:40px; width:1920px; height:1040px; }
+.reader-paper { left:2040px; top:40px; width:1120px; height:1040px; }
+.paper-grain { position:absolute; inset:0; opacity:.22; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='128' viewBox='0 0 160 128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='25'/%3E%3C/filter%3E%3Crect width='160' height='128' fill='%23887858' filter='url(%23n)' opacity='.14'/%3E%3Cg fill='none' stroke='%23887858' stroke-opacity='.17' stroke-width='1'%3E%3Cpath d='M8 17c19-2 37 2 56-1s34 1 53-2'/%3E%3Cpath d='M28 49c16 2 31-3 47-1s31-2 53 1'/%3E%3Cpath d='M3 92c22-3 42 1 61-2s38 2 74-2'/%3E%3Cpath d='M18 116c28 2 47-2 69 0s36-2 58-1'/%3E%3C/g%3E%3C/svg%3E"); background-size:160px 128px; }
+.paper:after,.reader-paper:after { content:""; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(to bottom,#b9a98000,#8f755018); }
+.masthead { position:absolute; left:900px; top:1140px; width:1060px; height:140px; }
+.rule { position:absolute; left:2040px; top:1140px; width:1120px; height:16px; border-top:4px solid #344f48; border-bottom:2px solid #857a65; background:linear-gradient(90deg,transparent,#c8bea0 15%,#c8bea0 85%,transparent); }
+.city { position:absolute; left:40px; top:1140px; width:840px; height:312px; overflow:hidden; background:#dbe0c4; }
+.city svg { display:block; width:100%; height:100%; }
+.news-photo { position:absolute; top:1640px; width:840px; height:298px; overflow:hidden; background:#d8dcc4; }
+.news-growth { left:40px; }
+.news-flat { left:920px; }
+.news-photo svg { display:block; width:100%; height:100%; }
+.footer { position:absolute; left:40px; top:1480px; width:1920px; height:128px; border-top:4px solid #243d34; background:#29483f; }
+.issue-seal { position:absolute; left:2040px; top:1180px; width:72px; height:72px; }
+.icon { position:absolute; top:1192px; width:48px; height:48px; }
+.icon-cash { left:2160px; }
+.icon-people { left:2232px; }
+.icon-spend { left:2304px; }
+.icon-reserve { left:2376px; }
+.icon-arrow { left:2448px; }
+.stamp { position:absolute; top:1300px; width:80px; height:80px; }
+.stamp-approved { left:2040px; }
+.stamp-conditional { left:2160px; }
+.stamp-rejected { left:2280px; }
+.stamp-held { left:2400px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="paper"><div class="paper-grain"></div></div>
+  <div class="reader-paper"><div class="paper-grain"></div></div>
+
+  <svg class="masthead" viewBox="0 0 530 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 18h147m236 0h147M0 53h104m322 0h104" fill="none" stroke="#344f48" stroke-width="2"/>
+    <path d="M158 18h42m130 0h42M115 53h36m228 0h36" fill="none" stroke="#ae5946" stroke-opacity=".55" stroke-width="1"/>
+    <circle cx="265" cy="35" r="16" fill="none" stroke="#857a65" stroke-width="1"/>
+    <path d="M249 35h32M265 19v32" stroke="#344f48" stroke-width="1"/>
+  </svg>
+  <div class="rule"></div>
+  <div class="city">
+    <svg viewBox="0 0 420 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="グラハム・品質重視の図版">
+      <defs>
+        <pattern id="city-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#526e58" opacity=".17"/></pattern>
+        <pattern id="city-windows" width="14" height="14" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="4" height="6" fill="#efe8c9"/></pattern>
+      </defs>
+      <rect width="420" height="156" fill="#dbe0c4"/>
+      <circle cx="350" cy="35" r="31" fill="#f1e9c8"/>
+      <path d="M0 121V69h34v16h17V46h38v42h28V63h38v58h23V42h37v57h26V68h42v30h30V55h36v55h38v-26h34v72H0" fill="#afbb9c"/>
+      <path d="M0 156v-55h51v55m12 0V78h54v78m17 0v-49h40v49m22 0V56h68v100m20 0v-49h50v49m16 0V75h46v81" fill="#7e9478"/>
+      <path d="M63 78h54v78H63zm133-22h68v100h-68zm154 19h46v81h-46z" fill="url(#city-windows)"/>
+      <path d="M112 156v-27h88v27" fill="#4f6f5b"/>
+      <path d="M105 128h102v7H105m47-7V18m-28 110 28-91 29 91m-49-27h40m-29-31h18" fill="none" stroke="#3c5f50" stroke-width="4"/>
+      <rect x="132" y="28" width="8" height="32" rx="3" fill="#f6ebcc" stroke="#54715a" stroke-width="2"/>
+      <rect x="165" y="28" width="8" height="32" rx="3" fill="#f6ebcc" stroke="#54715a" stroke-width="2"/>
+      <path d="M185 28q17 14 0 32m10-43q29 24 0 54M119 28q-17 14 0 32m-10-43q-29 24 0 54" stroke="#769575" stroke-width="2" fill="none"/>
+      <path d="M0 151h420" stroke="#466650" stroke-width="5"/>
+      <rect width="420" height="156" fill="url(#city-dots)"/>
+    </svg>
+  </div>
+  <div class="footer"></div>
+
+  <div class="news-photo news-growth">
+    <svg viewBox="0 0 420 149" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="鉄塔の建設が進む街">
+      <defs>
+        <pattern id="news-growth-grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#456154" opacity=".18"/></pattern>
+        <pattern id="news-growth-windows" width="13" height="12" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="4" height="5" fill="#eee5c7" opacity=".82"/></pattern>
+      </defs>
+      <rect width="420" height="149" fill="#d8dcc4"/>
+      <circle cx="338" cy="27" r="23" fill="#eee5c7" opacity=".78"/>
+      <path d="M0 103V62h39v18h20V43h49v48h28V57h44v46h25V38h49v55h27V64h42v29h28V53h43v50h24v46H0" fill="#aab69b"/>
+      <path d="M0 149v-41h62v41m11 0V82h62v67m18 0v-47h50v47m18 0V68h73v81m20 0V94h55v55m16 0V78h45v71" fill="#718979"/>
+      <path d="M73 82h62v67H73zm148-14h73v81h-73zm169 10h45v71h-45z" fill="url(#news-growth-windows)"/>
+      <path d="M0 128c61-10 103-7 154-3 58 5 112-7 174-2 34 3 62 2 92-4v30H0Z" fill="#c3c6ad"/>
+      <path d="M0 132h420" stroke="#496657" stroke-width="4"/>
+      <path d="M272 125V13m-27 112 27-93 28 93m-47-29h38m-29-30h19m-29-30h19" fill="none" stroke="#38594d" stroke-width="3"/>
+      <path d="M272 18l-18 36h36zm0 18 25 44h-50z" fill="#456657" fill-opacity=".16"/>
+      <path d="M297 83h55m-50 0v37m10-37v37m10-37v37m10-37v37m10-37v37M292 120h66M303 75h43" fill="none" stroke="#516d5d" stroke-width="2"/>
+      <path d="M303 75l-8 8m8-8 8 8m32-8-8 8m8-8 8 8" stroke="#516d5d" stroke-width="2"/>
+      <g fill="none" stroke="#38594d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="52" cy="112" r="3" fill="#38594d"/><path d="M48 111a4 4 0 0 1 8 0M52 115v9m0 3-4 3m4-3 4 3m-4-6-4 4m4-4 4 3"/>
+        <circle cx="69" cy="115" r="3" fill="#38594d"/><path d="M65 114a4 4 0 0 1 8 0M69 118v7m0 2-4 3m4-3 4 3m-4-5-4 3m4-3 4 4"/>
+        <circle cx="304" cy="110" r="3" fill="#38594d"/><path d="M300 109a4 4 0 0 1 8 0M304 113v10m0 3-4 3m4-3 4 3m-4-6-4 4m4-4 4 3"/>
+        <circle cx="326" cy="114" r="3" fill="#38594d"/><path d="M322 113a4 4 0 0 1 8 0M326 117v8m0 2-4 3m4-3 4 3m-4-5-4 3m4-3 4 4"/>
+      </g>
+      <path d="M83 122h31l6 5H77Z" fill="#496657"/><circle cx="88" cy="128" r="3" fill="#38594d"/><circle cx="110" cy="128" r="3" fill="#38594d"/>
+      <rect width="420" height="149" fill="url(#news-growth-grain)"/>
+    </svg>
+  </div>
+
+  <div class="news-photo news-flat">
+    <svg viewBox="0 0 420 149" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="変わらない落ち着いた街">
+      <defs>
+        <pattern id="news-flat-grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#456154" opacity=".18"/></pattern>
+        <pattern id="news-flat-windows" width="13" height="12" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="4" height="5" fill="#eee5c7" opacity=".82"/></pattern>
+      </defs>
+      <rect width="420" height="149" fill="#d8dcc4"/>
+      <circle cx="338" cy="27" r="23" fill="#eee5c7" opacity=".78"/>
+      <path d="M0 103V62h39v18h20V43h49v48h28V57h44v46h25V38h49v55h27V64h42v29h28V53h43v50h24v46H0" fill="#aab69b"/>
+      <path d="M0 149v-41h62v41m11 0V82h62v67m18 0v-47h50v47m18 0V68h73v81m20 0V94h55v55m16 0V78h45v71" fill="#718979"/>
+      <path d="M73 82h62v67H73zm148-14h73v81h-73zm169 10h45v71h-45z" fill="url(#news-flat-windows)"/>
+      <path d="M0 128c61-10 103-7 154-3 58 5 112-7 174-2 34 3 62 2 92-4v30H0Z" fill="#c3c6ad"/>
+      <path d="M0 132h420" stroke="#496657" stroke-width="4"/>
+      <rect width="420" height="149" fill="url(#news-flat-grain)"/>
+    </svg>
+  </div>
+
+  <svg class="issue-seal" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" aria-label="第25号">
+    <rect x="4" y="4" width="64" height="64" fill="#b5483a"/>
+    <rect x="9" y="9" width="54" height="54" fill="none" stroke="#f5eed9" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M10 18h52M10 54h52" stroke="#f5eed9" stroke-opacity=".35" stroke-width="1"/>
+    <text x="36" y="49" text-anchor="middle" fill="#f5eed9" font-family="Georgia, 'Noto Serif JP', serif" font-size="36">25</text>
+  </svg>
+
+  <svg class="icon icon-cash" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="20" cy="12" rx="12" ry="5" fill="none" stroke="#2e5c47" stroke-width="3"/>
+    <path d="M8 12v16c0 3 5 5 12 5s12-2 12-5V12M8 20c0 3 5 5 12 5s12-2 12-5" fill="none" stroke="#2e5c47" stroke-width="3"/>
+  </svg>
+  <svg class="icon icon-people" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="17" cy="14" r="6" fill="none" stroke="#2e5c47" stroke-width="3"/>
+    <path d="M6 34c1-8 7-12 11-12s10 4 11 12M28 17c5 1 8 5 8 11M28 10c4 0 6 3 6 6" fill="none" stroke="#2e5c47" stroke-width="3" stroke-linecap="round"/>
+    <path d="M39 31V16m0 0-5 5m5-5 5 5" fill="none" stroke="#2e5c47" stroke-width="3" stroke-linecap="square"/>
+  </svg>
+  <svg class="icon icon-spend" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M7 24h23m0 0-8-8m8 8-8 8M28 12h12v24H28" fill="none" stroke="#2e5c47" stroke-width="3" stroke-linecap="square"/>
+  </svg>
+  <svg class="icon icon-reserve" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M11 7h26v34L24 34 11 41Z" fill="none" stroke="#2e5c47" stroke-width="3" stroke-linejoin="miter"/>
+    <path d="M17 14h14M17 21h14" stroke="#2e5c47" stroke-width="3"/>
+  </svg>
+  <svg class="icon icon-arrow" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M24 40V11m0 0-10 10m10-10 10 10" fill="none" stroke="#c9a84c" stroke-width="4" stroke-linecap="square"/>
+  </svg>
+
+  <svg class="stamp stamp-approved" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="承認印">
+    <circle cx="40" cy="40" r="31" fill="none" stroke="#34516d" stroke-width="4"/>
+    <circle cx="40" cy="40" r="23" fill="none" stroke="#34516d" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M25 41 36 52 56 28" fill="none" stroke="#34516d" stroke-width="5"/>
+  </svg>
+  <svg class="stamp stamp-conditional" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="条件付き承認印">
+    <path d="M40 9 72 67H8Z" fill="#8a651c" fill-opacity=".12" stroke="#8a651c" stroke-width="5" stroke-linejoin="miter"/>
+    <path d="M40 28v22" stroke="#8a651c" stroke-width="6"/>
+    <circle cx="40" cy="58" r="3.6" fill="#8a651c"/>
+  </svg>
+  <svg class="stamp stamp-rejected" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="却下印">
+    <rect x="11" y="11" width="58" height="58" fill="none" stroke="#5c6268" stroke-width="5"/>
+    <rect x="17" y="17" width="46" height="46" fill="none" stroke="#5c6268" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M28 28 52 52M52 28 28 52" stroke="#5c6268" stroke-width="5"/>
+  </svg>
+  <svg class="stamp stamp-held" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="明示保留印">
+    <path d="M40 8 72 40 40 72 8 40Z" fill="#75558c" fill-opacity=".12" stroke="#75558c" stroke-width="5" stroke-linejoin="miter"/>
+    <rect x="29" y="28" width="7" height="24" fill="#75558c"/>
+    <rect x="44" y="28" width="7" height="24" fill="#75558c"/>
+  </svg>
+</div>
+</body>
+</html>

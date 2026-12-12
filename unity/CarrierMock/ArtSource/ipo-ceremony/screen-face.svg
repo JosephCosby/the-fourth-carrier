@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans JP', sans-serif"><title>中央証券取引所 — screen-face.svg</title><defs></defs><rect width="1600" height="900" fill="#b9534f"/>
+<path d="M0 0H1600V175C1250 112 1170 670 740 791S220 860 0 900Z" fill="#c46a5e"/>
+<path d="M0 785C630 930 1295 660 1600 180V900H0Z" fill="#ce8470"/>
+<path d="M1600 0H1360C1210 250 1190 477 970 631C1280 565 1470 300 1600 228Z" fill="#a94647" opacity=".65"/>
+<g transform="translate(55 40) scale(0.3)" color="#f4efdc"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"><path d="M200 62 A138 138 0 0 1 338 200 M200 338 A138 138 0 0 1 62 200"/><path d="M200 106 294 200 200 294 106 200Z"/><circle cx="200" cy="200" r="29"/></g></g>
+<text x="1510" y="119" font-size="38" fill="#f4efdc" text-anchor="end" >中央証券取引所</text>
+<path d="M465 201H1180L1125 304H410Z" fill="#f4efdc"/>
+<text x="795" y="273" font-size="58" fill="#b9534f" text-anchor="middle" >祝 上 場</text>
+<g id="company-name"><text x="800" y="494" font-size="92" fill="#f4efdc" text-anchor="middle" font-weight="500">あけぼの通信</text></g>
+<path d="M550 557H1050" stroke="#e0a68d" stroke-width="2"/>
+<g id="ceremony-period"><text x="800" y="655" font-size="42" fill="#f4efdc" text-anchor="middle" >10年度 第4四半期</text></g><g stroke="#553c39" stroke-width="3" opacity=".65"><path d="M400 0V900"/><path d="M800 0V900"/><path d="M1200 0V900"/><path d="M0 225H1600"/><path d="M0 450H1600"/><path d="M0 675H1600"/></g></svg>

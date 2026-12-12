@@ -1,0 +1,15 @@
+{
+  "width": 2640,
+  "height": 940,
+  "parts": [
+    {"name":"h2-map3-base","x":0,"y":0,"w":1304,"h":808,"border":[0,0,0,0]},
+    {"name":"h2-map3-deco","x":1324,"y":0,"w":1304,"h":808,"border":[0,0,0,0]},
+    {"name":"h2-tower-q0","x":0,"y":828,"w":80,"h":92,"border":[0,0,0,0]},
+    {"name":"h2-tower-q1","x":100,"y":828,"w":80,"h":92,"border":[0,0,0,0]},
+    {"name":"h2-tower-q2","x":200,"y":828,"w":80,"h":92,"border":[0,0,0,0]},
+    {"name":"h2-tower-q3","x":300,"y":828,"w":80,"h":92,"border":[0,0,0,0]},
+    {"name":"h2-tower-q4","x":400,"y":828,"w":80,"h":92,"border":[0,0,0,0]},
+    {"name":"h2-icon-congestion","x":520,"y":828,"w":36,"h":36,"border":[0,0,0,0]},
+    {"name":"h2-icon-plan","x":570,"y":828,"w":36,"h":36,"border":[0,0,0,0]}
+  ]
+}

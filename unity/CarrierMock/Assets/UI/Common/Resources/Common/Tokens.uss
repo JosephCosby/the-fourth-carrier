@@ -1,0 +1,276 @@
+/* 色・寸法の原色と役（docs/ui/tokens.md）。パネルのテーマ（UnityDefaultRuntimeTheme.tss）だけが読み込み、:root がパネルの根に一度だけ当たる。
+   部品ごとに付ける Parts.uss に置くと、付けた要素で :root が当たり直して .theme--f1 の入れ替えが消える */
+:root {
+    /* 原色（docs/ui/tokens.md「原色」）。値を書いてよいのはここだけ。F1 の原色も同じ所に置く */
+    --p-green-0: #1f3530; --p-green-1: #304b45; --p-green-2: #3e6659; --p-green-3: #6a807a; --p-green-4: #d3e2d9; --p-green-5: #e8eeec;
+    --p-indigo-0: #19313f; --p-indigo-1: #29485a; --p-indigo-2: #4d6a7c; --p-indigo-3: #8fa8b3; --p-indigo-4: #d5dce0; --p-indigo-5: #edf1f2;
+    --p-bengara-0: #5e2a1f; --p-bengara-1: #8b4235; --p-bengara-2: #ae5946; --p-bengara-3: #d08a76; --p-bengara-4: #efd2c9; --p-bengara-5: #f8e9e2;
+    --p-ochre-0: #715323; --p-ochre-1: #cba554; --p-ochre-2: #d8b765; --p-ochre-3: #edc58a; --p-ochre-4: #f4e2af; --p-ochre-5: #fbf3dc;
+    --p-wood-0: #5e4f36; --p-wood-1: #80632c; --p-wood-2: #857a65; --p-wood-3: #927354; --p-wood-4: #b9ac8c; --p-wood-5: #e2d5b6;
+    --p-kinari-0: #2b2a26; --p-kinari-1: #6f6857; --p-kinari-2: #b7ae98; --p-kinari-3: #dacbad; --p-kinari-4: #e7dbc3; --p-kinari-5: #fff9e9;
+    --p-sumi-0: #25252b; --p-sumi-1: #34343c; --p-sumi-2: #5c5c63; --p-sumi-3: #9e9ea2; --p-sumi-4: #d0d0d5; --p-sumi-5: #eeeef2;
+    --p-magenta-0: #8a0048; --p-magenta-1: #b0005c; --p-magenta-2: #c8006a; --p-magenta-3: #f0087f; --p-magenta-4: #f4359a; --p-magenta-5: #fbe0ee;
+    /* 文字の役だけに使う原色（20261123-2814e4fa）と、クリーム地の画面の地の白樺 */
+    --p-text-plus: #1d7d3e; --p-text-minus: #bd4334; --p-text-warn: #b8860b; --p-text-seal: #c4422c; --p-text-muted: #5f5545; --p-birch: #efe4cc;
+    /* 紋章の色（創業で選ぶ 4 色。藍は --p-indigo-1） */
+    --p-emblem-blue: #426f91; --p-emblem-purple: #74638a; --p-emblem-gray: #65717a;
+    /* サービスエリアの地図の電波の色の弱い端と強い端（3D の地表の色 AreaColors.Signal と同じ値・凡例の色の札だけが使う） */
+    --p-area-signal-0: #c6d2a6; --p-area-signal-3: #55895b;
+    --p-f1-overlay-dark-10: rgba(37, 37, 43, 0.10);
+    --p-f1-overlay-dark-20: rgba(37, 37, 43, 0.20);
+    --p-f1-overlay-dark-35: rgba(37, 37, 43, 0.35);
+    --p-f1-overlay-dark-45: rgba(37, 37, 43, 0.45);
+    --p-f1-overlay-dark-60: rgba(37, 37, 43, 0.60);
+    --p-f1-overlay-dark-80: rgba(37, 37, 43, 0.80);
+    --p-f1-overlay-dark-95: rgba(37, 37, 43, 0.95);
+    --p-f1-overlay-primary-35: rgba(240, 8, 127, 0.35);
+    /* 役（画面はこの名前だけを使う）。F3 の割り当て */
+    --area-signal-weak: var(--p-area-signal-0);
+    --area-signal-strong: var(--p-area-signal-3);
+    --surface-paper: var(--p-kinari-5);
+    --surface-desk: var(--p-kinari-4);
+    --surface-ground: var(--p-birch);
+    --surface-curtain: var(--p-green-0);
+    --surface-sheet: var(--p-ochre-5);
+    --surface-binder: var(--p-wood-5);
+    --surface-rule: var(--p-kinari-3);
+    --surface-cool: var(--p-green-5);
+    --surface-cool-pressed: var(--p-green-4);
+    --surface-cool-indigo: var(--p-indigo-4);
+    --surface-night: var(--p-kinari-0);
+    --surface-band: var(--p-green-1);
+    --surface-band-indigo: var(--p-indigo-1);
+    --surface-warn: var(--p-bengara-4);
+    --surface-warn-soft: var(--p-bengara-5);
+    --surface-wood: var(--p-wood-3);
+    --surface-stone: var(--p-kinari-2);
+    --surface-muted: var(--p-kinari-1);
+    --action-primary: var(--p-ochre-2);
+    --action-primary-hover: var(--p-ochre-3);
+    --action-primary-active: var(--p-ochre-1);
+    --action-primary-soft: var(--p-ochre-4);
+    --action-primary-border: var(--p-ochre-0);
+    --action-primary-edge: var(--p-wood-1);
+    --selected: var(--p-indigo-1);
+    --selected-green: var(--p-green-2);
+    --line: var(--p-kinari-3);
+    --line-soft: var(--p-wood-5);
+    --line-taupe: var(--p-wood-4);
+    --line-strong: var(--p-wood-2);
+    --line-stone: var(--p-kinari-2);
+    --line-ink: var(--p-indigo-1);
+    --line-ink-dark: var(--p-indigo-0);
+    --line-green: var(--p-green-2);
+    --line-cool: var(--p-indigo-3);
+    --line-wood: var(--p-wood-3);
+    --line-warn: var(--p-bengara-2);
+    --line-paper: var(--p-kinari-5);
+    --line-gold: var(--p-ochre-3);
+    --line-sage: var(--p-green-3);
+    --text-on-primary: var(--p-green-1);
+    --line-control: var(--p-wood-4);
+    --text-body: var(--p-green-1);
+    --text-body-indigo: var(--p-green-1);
+    --text-strong: var(--p-green-1);
+    --text-muted: var(--p-text-muted);
+    --text-inverse: var(--p-kinari-5);
+    --text-positive: var(--p-text-plus);
+    --text-negative: var(--p-text-minus);
+    --text-warn: var(--p-text-warn);
+    --text-on-dark-gold: var(--p-kinari-5);
+    --text-wood: var(--p-green-1);
+    --text-wood-muted: var(--p-text-muted);
+    --text-ochre: var(--p-green-1);
+    --text-indigo: var(--p-green-1);
+    --text-soft: var(--p-green-1);
+    --text-seal: var(--p-text-seal);
+    --data-good: var(--p-green-3);
+    --data-bad: var(--p-bengara-2);
+    --data-neutral: var(--p-wood-2);
+    --data-cool: var(--p-indigo-2);
+    --data-gold: var(--p-ochre-1);
+    --data-track: var(--p-sumi-4);
+    --data-gold-soft: var(--p-ochre-3);
+    --data-gold-pale: var(--p-ochre-4);
+    --data-cool-pale: var(--p-indigo-4); --data-good-pale: var(--p-green-4); --data-bad-pale: var(--p-bengara-4);
+    /* 机・台の木（式の画面の台）。F1 でも木のまま */
+    --surface-desk-wood: var(--p-ochre-0);
+    --line-desk-wood: var(--p-wood-1);
+    /* 地図の人口カバー率の段（弱→強・砂色から青灰）。図表の色なので F1 でも変えない */
+    --data-seq-0: var(--p-wood-5); --data-seq-1: var(--p-indigo-4); --data-seq-2: var(--p-indigo-3); --data-seq-3: var(--p-indigo-2); --data-seq-4: var(--p-indigo-1);
+    /* 紋章と競合の会社の色（会社の印・地図の占有の帯）。F1 でも紋章は変えない */
+    --emblem-indigo: var(--p-indigo-1); --emblem-blue: var(--p-emblem-blue); --emblem-purple: var(--p-emblem-purple); --emblem-gray: var(--p-emblem-gray);
+    /* 競合の色は原色から直に引く（字・線の役から借りると F1 でみな墨の灰になり、会社別シェアの帯で見分けられなかった）。
+       自社（F3 藍・F1 墨）とも互いとも色相を変える（ハルシオンとペトレルが同じ色だった） */
+    --rival-meridian: var(--p-bengara-2); --rival-kestrel: var(--p-wood-2); --rival-northwind: var(--p-indigo-3);
+    --rival-halcyon: var(--p-green-3); --rival-petrel: var(--p-ochre-1); --rival-heron: var(--p-emblem-purple);
+    --overlay-cool-10: rgba(41, 72, 90, 0.10);
+    --overlay-dark-10: rgba(31, 43, 38, 0.10);
+    --overlay-dark-20: rgba(31, 43, 38, 0.20);
+    --overlay-dark-35: rgba(31, 43, 38, 0.35);
+    --overlay-dark-45: rgba(31, 43, 38, 0.45);
+    --overlay-dark-60: rgba(31, 43, 38, 0.60);
+    --overlay-dark-80: rgba(31, 43, 38, 0.80);
+    --overlay-dark-95: rgba(31, 43, 38, 0.95);
+    --overlay-light-10: rgba(255, 249, 233, 0.10);
+    --overlay-light-20: rgba(255, 249, 233, 0.20);
+    --overlay-light-35: rgba(255, 249, 233, 0.35);
+    --overlay-light-90: rgba(255, 249, 233, 0.90);
+    --overlay-primary-35: rgba(237, 197, 138, 0.35);
+    --overlay-warn-10: rgba(174, 89, 70, 0.10);
+    --overlay-warn-60: rgba(174, 89, 70, 0.60);
+    --overlay-warn-80: rgba(174, 89, 70, 0.80);
+    /* 旧い色の名前（役か原色を指す別名。新しい画面は役の名前を使う） */
+    --color-ink: var(--text-body);
+    --color-paper: var(--surface-paper);
+    --color-desk: var(--surface-desk);
+    --color-green: var(--p-green-2);
+    --color-green-dark: var(--surface-band);
+    --color-vermilion: var(--p-bengara-2);
+    --color-text-unfavorable: var(--text-negative);
+    --color-indigo: var(--p-indigo-1);
+    --color-primary-f1: var(--p-magenta-1);
+    --color-green-soft: var(--p-green-4);
+    --color-vermilion-soft: var(--p-bengara-4);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-gold: var(--action-primary);
+    /* 金の淡い強調（会議の進行の札・メニューと見張りの金）。F3 は主の操作の hover と同じ値 */
+    --color-gold-soft: var(--action-primary-hover);
+    /* 金の濃い地（新聞の金・その下の件数の丸）と、今の議題の印。F3 は今までと同じ値 */
+    --color-gold-strong: var(--action-primary-active);
+    --mark-current: var(--action-primary-hover);
+    --color-text-muted: var(--text-muted);
+    --color-text-inverse: var(--text-inverse);
+    --color-disabled-bg: var(--p-kinari-4);
+    --color-wood: var(--p-wood-3);
+    --color-shadow: var(--overlay-dark-20);
+    --color-scrim: var(--overlay-dark-45);
+    --color-focus: var(--p-bengara-2);
+    /* tokens.md 文字表（本文・表 14／補足 12／小見出し 16／件名 20／主要値 24） */
+    --font-size-caption: 12px;
+    /* 押せる札の副の行の下限（指で遊ぶ人が読める 13px・20261202-5c23c528 の B6） */
+    --font-size-note: 13px;
+    --font-size-table: 14px;
+    --font-size-body: 14px;
+    --font-size-section: 16px;
+    --font-size-heading: 20px;
+    --font-size-display: 24px;
+    --font-size-speech: 23px;
+    /* tokens.md 余白表 4／8／12／16／24／32 */
+    --space-0: 0px;
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    /* tokens.md 罫線 1／2／3（補助罫線／状態・選択の輪郭／操作位置） */
+    --border-none: 0px;
+    --border-thin: 1px;
+    --border-state: 2px;
+    --border-focus: 3px;
+    /* tokens.md 角丸 0／4／8・円（紙 0・押せない箱 4・押せる物 8） */
+    --radius-none: 0px;
+    --radius-paper: 0px;
+    --radius-tag: 4px;
+    --radius-control: 8px;
+    --radius-face: 13%;
+    --radius-face-inner: 11%;
+    --radius-panel: 4px;
+    --radius-circle: 50%;
+    /* tokens.md 操作領域「頻繁に押す操作は 44×44 以上」 */
+    --touch-min: 44px;
+    /* tokens.md 書体（同梱の Noto Sans JP Regular／Bold のみ。数字用の等幅数字の書体は同梱が無いので Regular を当てる） */
+    --font-body: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    --font-heading: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    --font-number: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+    /* tokens.md 影（紙の影 下へ 2・ぼかし 4／浮いた面の影 下へ 8・ぼかし 16）と幅（スマホの切替 800） */
+    --shadow-paper-offset: 2px;
+    --shadow-paper-blur: 4px;
+    --shadow-panel-offset: 8px;
+    --shadow-panel-blur: 16px;
+    --breakpoint-mobile: 800px;
+}
+
+.theme--f1 {
+    --surface-curtain: var(--p-sumi-0);
+    --text-wood: var(--p-sumi-0);
+    --text-ochre: var(--p-sumi-0);
+    --text-soft: var(--p-sumi-0);
+    --text-wood-muted: var(--p-sumi-2);
+    --text-muted: var(--p-sumi-2);
+    --surface-cool: var(--p-sumi-5);
+    --surface-cool-pressed: var(--p-sumi-4);
+    --surface-cool-indigo: var(--p-sumi-4);
+    --line-sage: var(--p-sumi-3);
+    --text-indigo: var(--p-sumi-0);
+    --color-green: var(--p-sumi-1);
+    --color-indigo: var(--p-sumi-1);
+    --color-green-soft: var(--p-sumi-4);
+    --surface-night: var(--p-sumi-0);
+    --surface-band: var(--p-sumi-0);
+    --surface-band-indigo: var(--p-sumi-0);
+    --action-primary: var(--p-magenta-3);
+    --action-primary-hover: var(--p-magenta-4);
+    --action-primary-active: var(--p-magenta-2);
+    --action-primary-soft: var(--p-magenta-5);
+    --action-primary-border: var(--p-magenta-1);
+    --action-primary-edge: var(--p-magenta-1);
+    /* 選択中の丸・札は炭、マゼンタは主ボタンと選んだ札の縁だけ（マゼンタだらけを避ける・20261125-81e1b73a・11/22 の eea816cc の考え） */
+    --selected: var(--p-sumi-1);
+    --selected-green: var(--p-sumi-1);
+    /* 金の地（件数の丸・表紙の札の縁）と淡い金の強調は淡い桃（11/22 の「淡い金は淡い桃」） */
+    --color-gold: var(--p-magenta-5);
+    --color-gold-soft: var(--p-magenta-5);
+    --color-gold-strong: var(--p-magenta-5);
+    /* 今の議題の縦線と「今」の印は炭（淡い桃では地に埋もれる） */
+    --mark-current: var(--p-sumi-1);
+    --line-strong: var(--p-sumi-3);
+    --line-ink: var(--p-sumi-0);
+    --line-ink-dark: var(--p-sumi-0);
+    --line-green: var(--p-sumi-1);
+    --line-cool: var(--p-sumi-3);
+    --line-gold: var(--p-sumi-4);
+    --text-on-primary: var(--p-kinari-5);
+    --line-control: var(--p-sumi-3);
+    --text-body: var(--p-sumi-0);
+    --text-body-indigo: var(--p-sumi-0);
+    --text-strong: var(--p-sumi-0);
+    --overlay-dark-10: var(--p-f1-overlay-dark-10);
+    --overlay-dark-20: var(--p-f1-overlay-dark-20);
+    --overlay-dark-35: var(--p-f1-overlay-dark-35);
+    --overlay-dark-45: var(--p-f1-overlay-dark-45);
+    --overlay-dark-60: var(--p-f1-overlay-dark-60);
+    --overlay-dark-80: var(--p-f1-overlay-dark-80);
+    --overlay-dark-95: var(--p-f1-overlay-dark-95);
+    --overlay-primary-35: var(--p-f1-overlay-primary-35);
+}
+
+/* C# で描く部品（Painter2D・hover の重ね）が UiRole で読む役。:root の役は customStyle に入らないので、要素の規則で写す */
+.paint-emblem {
+    --paint-emblem-indigo: var(--emblem-indigo); --paint-emblem-blue: var(--emblem-blue);
+    --paint-emblem-purple: var(--emblem-purple); --paint-emblem-gray: var(--emblem-gray);
+    --paint-emblem-paper: var(--surface-paper); --paint-emblem-inverse: var(--text-inverse);
+}
+.paint-rival {
+    --paint-rival-meridian: var(--rival-meridian); --paint-rival-kestrel: var(--rival-kestrel); --paint-rival-northwind: var(--rival-northwind);
+    --paint-rival-halcyon: var(--rival-halcyon); --paint-rival-petrel: var(--rival-petrel); --paint-rival-heron: var(--rival-heron);
+}
+/* サービスエリアの層の重ね絵（AreaLayerArt）。旧の絵 h5-layer-*.png を測った色にいちばん近い原色（濃さは C# で掛ける） */
+.paint-area-layer {
+    --paint-layer-indoor-line: var(--p-bengara-2); --paint-layer-indoor-hatch: var(--p-wood-3);
+    --paint-layer-route-band: var(--p-ochre-4); --paint-layer-route-out: var(--p-bengara-2); --paint-layer-route-ok: var(--p-green-3); --paint-layer-route-node: var(--p-ochre-5);
+    --paint-layer-busy-fill: var(--p-ochre-3); --paint-layer-busy-line: var(--p-bengara-2);
+}
+.paint-trend { --paint-trend-line: var(--line-green); --paint-trend-dot: var(--text-body); --paint-trend-rule: var(--line); --paint-trend-zero: var(--line-strong); }
+.paint-press-room {
+    --press-backdrop: var(--p-indigo-0); --press-wall: var(--p-kinari-4); --press-floor: var(--p-wood-2);
+    --press-cloth: var(--p-kinari-5); --press-wood: var(--p-wood-1); --press-metal: var(--p-sumi-2);
+    --press-crowd: var(--p-sumi-1);
+    /* 記者の髪・肌・二色目と三色目の服・ノートの画面、マイクの局の札の四色（75b06bdc「記者とマイクが雑」） */
+    --press-hair: var(--p-sumi-0); --press-skin: var(--p-bengara-4); --press-suit-b: var(--p-indigo-1); --press-suit-c: var(--p-wood-0);
+    --press-screen: var(--p-indigo-4);
+    --press-flag-a: var(--p-bengara-1); --press-flag-b: var(--p-indigo-2); --press-flag-c: var(--p-ochre-1); --press-flag-d: var(--p-green-2);
+}
+.paint-hover { --paint-hover-light: var(--overlay-light-10); --paint-hover-dark: var(--overlay-dark-10); }

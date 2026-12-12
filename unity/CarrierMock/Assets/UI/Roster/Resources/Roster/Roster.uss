@@ -1,0 +1,138 @@
+:root {
+    --roster-ink: var(--text-body);
+    --roster-muted: var(--text-muted);
+    --roster-paper: var(--surface-paper);
+    --roster-rule: var(--line);
+    --roster-disabled: var(--surface-desk);
+    --roster-edge: var(--line-ink);
+    --roster-edge-bottom: var(--line-ink-dark);
+}
+
+.roster {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-night);
+    color: var(--roster-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* ここに実時間の 3D の部屋が入る（今は暗い単色の仮。書き出した画像は入れない）。根拠: docs/showcase/ui-policy.md 50 */
+.roster__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: var(--surface-night);
+}
+
+/* 根拠: docs/ui/tokens.md 色（紙 #FFF9E9・罫線 #DACBAD） */
+.roster__sheet {
+    position: absolute;
+    background-color: var(--roster-paper);
+    border-width: 1px;
+    border-color: var(--roster-rule);
+}
+
+/* 根拠: docs/ui/tokens.md 文字（件名 20・Bold。明朝は使わない） */
+.roster__heading {
+    position: absolute;
+    font-size: 20px;
+    color: var(--roster-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+/* 根拠: docs/ui/tokens.md 文字（本文・表 14）。補足は 12（.roster__label--sub） */
+.roster__label {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    font-size: 14px;
+    color: var(--roster-ink);
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.roster__label--name {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.roster__label--sub {
+    font-size: 12px;
+    color: var(--roster-muted);
+}
+
+.roster__label--right {
+    -unity-text-align: middle-right;
+}
+
+.roster__label--center {
+    -unity-text-align: middle-center;
+}
+
+.roster__label--arrow {
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+/* 押せる物の見た目（縁・下の厚み・押すと沈む）は .hi__card と同じ。根拠: docs/showcase/ui-policy.md 原則 1・Common/Resources/Common/PersonSheet.uss */
+.roster__card {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 5px;
+    border-left-width: 2px;
+    border-top-color: var(--line-taupe);
+    border-right-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-left-color: var(--line-taupe);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-desk);
+    color: var(--roster-ink);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.roster__card:hover {
+    background-color: var(--surface-sheet);
+}
+
+.roster__card:active {
+    background-color: var(--surface-binder);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+.roster__card--arrow {
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+/* 端の頁の矢印（押せない見た目は縁を付けず、無効背景にする）。根拠: docs/ui/tokens.md 色（無効背景 #E3DCCD） */
+.roster__page--off {
+    position: absolute;
+    background-color: var(--roster-disabled);
+    border-width: 1px;
+    border-color: var(--roster-rule);
+    border-radius: var(--radius-panel);
+}

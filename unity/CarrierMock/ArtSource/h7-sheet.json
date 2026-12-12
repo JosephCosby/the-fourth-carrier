@@ -1,0 +1,19 @@
+{
+  "width": 1920,
+  "height": 2520,
+  "parts": [
+    {"name":"rules-bed","x":0,"y":0,"w":1920,"h":1080,"border":[32,32,32,32]},
+    {"name":"rules-book","x":0,"y":1100,"w":1288,"h":760,"border":[24,24,24,24]},
+    {"name":"rules-comparison-paper","x":1320,"y":1100,"w":560,"h":560,"border":[24,24,24,24]},
+    {"name":"rules-portrait-ono","x":0,"y":1880,"w":72,"h":80,"border":[0,0,0,0]},
+    {"name":"rules-portrait-kuroda","x":92,"y":1880,"w":72,"h":80,"border":[0,0,0,0]},
+    {"name":"rules-portrait-sakaki","x":184,"y":1880,"w":72,"h":80,"border":[0,0,0,0]},
+    {"name":"rules-portrait-mori","x":276,"y":1880,"w":72,"h":80,"border":[0,0,0,0]},
+    {"name":"rules-red-stamp","x":980,"y":1980,"w":200,"h":100,"border":[0,0,0,0]},
+    {"name":"rules-history-binding","x":1210,"y":1980,"w":24,"h":500,"border":[0,0,0,0]},
+    {"name":"rules-icon-lock","x":1300,"y":1980,"w":32,"h":32,"border":[0,0,0,0]},
+    {"name":"rules-icon-warn","x":1350,"y":1980,"w":32,"h":32,"border":[0,0,0,0]},
+    {"name":"rules-desk-low","x":1300,"y":2040,"w":240,"h":180,"border":[0,0,0,0]},
+    {"name":"rules-desk-high","x":1560,"y":2040,"w":240,"h":180,"border":[0,0,0,0]}
+  ]
+}

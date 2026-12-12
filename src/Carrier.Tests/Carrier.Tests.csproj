@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Carrier.Tests</AssemblyName>
+    <RootNamespace>Carrier.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- R-3: 配布物に含めない -->
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="NetArchTest.Rules" Version="1.3.2" />
+    <PackageReference Include="Mono.Cecil" Version="0.11.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Carrier.Core\Carrier.Core.csproj" />
+    <ProjectReference Include="..\Carrier.Verification\Carrier.Verification.csproj" />
+    <ProjectReference Include="..\Carrier.Persistence\Carrier.Persistence.csproj" />
+    <!--
+      **`Carrier.Shell.Runtime` への参照は<u>入れられなかった</u>**（`M6-14`。2026-08-19 実測）。
+
+      発注書 §3 は「`Carrier.Tests` の fixture 経由ではなく **`GameHost` 経由で**」を求めており、
+      一度この参照を足した。**`ArchitectureTests.R1_*` は `Core`／`Verification`／`Persistence` の
+      参照グラフしか見ないため層の規律には触れない**（実測で確認済み）。
+      **止めたのは層の問題ではなく<u>所有</u>の問題である** ——
+      `Carrier.Shell.Runtime` は `Carrier.Shell.ViewModel` を参照しており、
+      同ファイルは並行担当 `shell-input` の排他所有かつ**作業中で赤**である
+      （`SnapshotBuilder.cs:367` CS0103）。
+      **参照を保つと本担当のゲートが他担当の作業途中に人質になる。**
+      ∴ 参照を外し、陽性対照は `Carrier.Core.Economy.NewGameWorld` ＋ `Tick.Run` に置いた
+      （`M6NewGameWorldTests` の doc に射程を明記）。**`GameHost` 経由の対照は部長へ上げる。**
+    -->
+  </ItemGroup>
+  <!-- netstandard2.1 用の Int128/UInt128 互換型を別名前空間でコンパイルし、本物と照合する（Int128CompatTests） -->
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);CARRIER_COMPAT_CHECK</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Carrier.Core/Compatibility/Int128.cs" Link="Compat/Int128.cs" />
+    <Compile Include="../Carrier.Core/Compatibility/UInt128.cs" Link="Compat/UInt128.cs" />
+  </ItemGroup>
+</Project>

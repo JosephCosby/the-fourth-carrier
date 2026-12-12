@@ -1,0 +1,414 @@
+file	line	reason	text
+Assets/UI/Amend/AmendView.cs	27	call:Mark	変更・訂正・事後の稟議書
+Assets/UI/Area/AreaView.cs	142	call:Mark	サービスエリア拡大
+Assets/UI/Board/BoardMainInput.cs	198	compare	未決
+Assets/UI/Board/BoardView.cs	1009	call:LogWarning	"[rt3d] ラフ画の処理が動かない。ふつうの 3D に戻す: " + reason
+Assets/UI/Board/BoardView.cs	1048	exception	RenderTexture を作れない（光ありの絵の段・RoomMsaa）
+Assets/UI/Board/BoardView.cs	1446	call:Contains	次の期
+Assets/UI/Board/BoardView.cs	1446	call:Contains	次期
+Assets/UI/Board/BoardView.cs	1446	call:Contains	翌四半期
+Assets/UI/Board/BoardView.cs	198	call:Mark	取締役会
+Assets/UI/Board/BoardView.cs	2133	const	01 職務報告
+Assets/UI/Board/BoardView.cs	2134	const	02 改定議案
+Assets/UI/Board/BoardView.cs	2171	const	持ち越し
+Assets/UI/Board/BoardView.cs	2172	const	採決する
+Assets/UI/Board/BoardView.cs	810	exception	RenderTexture を作り直せない（取締役会の部屋）
+Assets/UI/Board/BoardView.cs	818	call:LogError	"[rt3d] 取締役会の部屋を組めない。今の画面に戻す: " + error
+Assets/UI/Board/BoardView.cs	929	call:LogWarning	"[rt3d] 奥の画面の社名と印を描けない: " + error.Message
+Assets/UI/Board/BoardView.cs	973	exception	RenderTexture を作れない（取締役会の部屋の絵の置き場）
+Assets/UI/Circulation/CirculationBridge.cs	13	const	賛成
+Assets/UI/Circulation/CirculationBridge.cs	14	const	慎重
+Assets/UI/Circulation/CirculationBridge.cs	15	const	取締役会待ち
+Assets/UI/Circulation/CirculationBridge.cs	16	const	取締役会で否決
+Assets/UI/Circulation/CirculationBridge.cs	17	const	実行されず
+Assets/UI/Circulation/CirculationView.cs	221	const	実行済み
+Assets/UI/Circulation/CirculationView.cs	41	const	決裁規程
+Assets/UI/Circulation/CirculationView.cs	74	call:Mark	回覧（机のオーバーレイ）
+Assets/UI/Common/AppHeader.cs	23	const	あけぼの通信
+Assets/UI/Common/AppHeader.cs	28	const	代表取締役社長
+Assets/UI/Common/AppHeader.cs	358	const	達成見込み
+Assets/UI/Common/AppHeader.cs	359	const	ぎりぎり
+Assets/UI/Common/AppHeader.cs	360	const	未達見込み
+Assets/UI/Common/AppHeader.cs	464	const	年度末の取締役会で判定
+Assets/UI/Common/AppHeader.cs	469	const	営業赤字が続いています。次の年度も赤字だと、解職の議案が出ます。
+Assets/UI/Common/AppHeader.cs	60	const	✓ 保存済み
+Assets/UI/Common/AutoSave.cs	107	call:LogWarning	[autosave] 版が違うか壊れた保存を捨てる
+Assets/UI/Common/AutoSave.cs	129	call:LogWarning	"[autosave] 読めない保存を捨てる: " + e.Message
+Assets/UI/Common/AutoSave.cs	154	call:LogWarning	"[autosave] 消せなかった: " + e.Message
+Assets/UI/Common/AutoSave.cs	51	call:LogWarning	[autosave] 版が違うか壊れた保存を捨てる
+Assets/UI/Common/AutoSave.cs	87	call:LogWarning	"[autosave] 保存が大きすぎて書かない: " + text.Length + " 字"
+Assets/UI/Common/AutoSave.cs	95	call:LogWarning	"[autosave] 保存できなかった: " + e.Message
+Assets/UI/Common/CompanyNameRule.cs	21	call:LogWarning	CompanyNameRule: Resources/Common/company-name-chars が無い（社名は既定の名だけになる）
+Assets/UI/Common/Delta.cs	10	const	＋
+Assets/UI/Common/FaceArt.cs	210	call:LogError	"顔の絵を止め、今の絵に戻す（この遊びの間）: " + e.Message
+Assets/UI/Common/FaceArt.cs	407	call:LogError	"顔の絵を止め、今の絵に戻す（この遊びの間）: " + e.Message
+Assets/UI/Common/FaceArt.cs	520	exception	"顔の名簿が Resources に無い: " + Folder + "manifest.json"
+Assets/UI/Common/FaceArt.cs	536	exception	"顔の名簿が Resources に無い: " + Folder + "manifest.json"
+Assets/UI/Common/FaceArt.cs	564	exception	PNG を読めない
+Assets/UI/Common/FaceArt.cs	591	exception	"顔の部品が Resources に無い: " + Folder + name + ".png"
+Assets/UI/Common/FaceArt.cs	628	exception	"切り出しの用途が無い: " + use
+Assets/UI/Common/FacePlate.cs	28	exception	"FacePlate: 名簿に顔の元の mouthTop が無い: " + combo.face
+Assets/UI/Common/FacePlate.cs	38	exception	FacePlate: 絵の大きさが 488×672 ではない
+Assets/UI/Common/GameRun.cs	361	const	会社と市場、他社を用意しています
+Assets/UI/Common/GameRun.cs	362	const	これまでの市場の動きを計算しています
+Assets/UI/Common/GameRun.cs	363	const	最初の四半期の稟議を集めています
+Assets/UI/Common/GameRun.cs	769	call:LogWarning	"[term] 期 " + PeriodNumber + " の判定が " + outcome + "（終わりを決められない）"
+Assets/UI/Common/GameRun.cs	935	const	承認|条件付き承認|差し戻し|却下|保留|取締役会待ち|未決
+Assets/UI/Common/GameRun.cs	98	const	グラハモ
+Assets/UI/Common/GameRun.cs	99	const	クレイガ
+Assets/UI/Common/LaunchOptions.cs	247	concat	・融資枠と国債の計が 0 で資金繰りの防衛の額を作れない
+Assets/UI/Common/LaunchOptions.cs	253	concat	"・現金を " + Rounds + " 回直しても不足が融資枠と国債の計の内に入らない"
+Assets/UI/Common/MemberRoster.g.cs	131	dictionary	商品課
+Assets/UI/Common/MemberRoster.g.cs	132	dictionary	販売促進課
+Assets/UI/Common/MemberRoster.g.cs	133	dictionary	地域課
+Assets/UI/Common/MemberRoster.g.cs	134	dictionary	設備課
+Assets/UI/Common/MemberRoster.g.cs	135	dictionary	工事課
+Assets/UI/Common/MemberRoster.g.cs	136	dictionary	運用課
+Assets/UI/Common/MemberRoster.g.cs	137	dictionary	地域課
+Assets/UI/Common/Money.cs	100	ui-allowlisted	oku.ToString("#,0", CultureInfo.InvariantCulture) + "億" + (rest == 0m ? string.Empty : rest.ToString("#,0", CultureInfo.InvariantCulture) + "万")
+Assets/UI/Common/Money.cs	112	const	1万ドル未満
+Assets/UI/Common/Money.cs	51	exception	"申請額の表に無い番号: " + number
+Assets/UI/Common/Money.cs	99	ui-allowlisted	rest.ToString("#,0", CultureInfo.InvariantCulture) + "万"
+Assets/UI/Common/Parts.cs	212	exception	Resources に無い: Room3D/name-card.png
+Assets/UI/Common/PersonRoster.cs	128	exception	"PersonRoster: 固定の人ではない: " + key
+Assets/UI/Common/PersonRoster.cs	130	exception	"PersonRoster: 固定の人の定義が無い: " + key
+Assets/UI/Common/PersonRoster.cs	138	exception	"PersonRoster: 人の鍵が無い: " + key
+Assets/UI/Common/PersonRoster.cs	194	const	中途採用の課長
+Assets/UI/Common/PersonRoster.cs	229	exception	"PersonRoster: 人の鍵が無い: " + key
+Assets/UI/Common/PersonSheet.cs	211	call:Contains	取締役
+Assets/UI/Common/PersonSheet.cs	211	call:Contains	社長
+Assets/UI/Common/PersonSheet.cs	211	call:Contains	議長
+Assets/UI/Common/President.cs	10	const	社長 朝倉 透（あなた）
+Assets/UI/Common/RingiSpeech.cs	144	call:Replace	{案件}
+Assets/UI/Common/RingiSpeech.cs	144	call:Replace	{金額}
+Assets/UI/Common/RingiSpeech.cs	191	call:Replace	Reasons(request.ReturnReasons) + "を直して再提出いたしました。"
+Assets/UI/Common/RingiSpeech.cs	193	call:Replace	request.Cost + "の"
+Assets/UI/Common/RingiSpeech.cs	79	compare	承知いたしました。
+Assets/UI/Compare/CompareView.cs	13	const	現場の調整を重視
+Assets/UI/Compare/CompareView.cs	41	call:Mark	人事稟議の候補比較
+Assets/UI/Draft/DraftView.cs	52	const	相談 → 新しい社長
+Assets/UI/Draft/DraftView.cs	76	call:Mark	役員の起案机
+Assets/UI/Ending/EndingView.cs	244	compare	条件付き承認
+Assets/UI/Ending/EndingView.cs	36	const	朝倉 透（あなた）
+Assets/UI/Ending/EndingView.cs	39	const	代表取締役を解職され、在任を終えた。
+Assets/UI/Ending/EndingView.cs	87	call:Mark	最終業績録・エンディング
+Assets/UI/Ending/IpoCeremonyMovie.cs	139	call:LogWarning	"[ipo] 式典を始められない。飛ばす: " + e.Message
+Assets/UI/Ending/IpoCeremonyMovie.cs	202	call:LogWarning	"[ipo] 本社の部屋を描けない。水野の台詞を飛ばす: " + e.Message
+Assets/UI/Ending/IpoCeremonyMovie.cs	213	call:LogWarning	"[ipo] 式典を進められない。飛ばす: " + e.Message
+Assets/UI/Ending/IpoCeremonyMovie.cs	271	call:LogWarning	"[ipo] 本社の部屋を戻せない: " + e.Message
+Assets/UI/Ending/IpoCeremonyMovie.cs	323	call:LogWarning	"[ipo] 字の絵を作れない: " + e.Message
+Assets/UI/Ending/IpoCeremonyMovie.cs	372	call:LogWarning	"[ipo] 会場を作れない。式典を飛ばす: " + e.Message
+Assets/UI/Ending/IpoCeremonyMovie.cs	465	call:LogWarning	"[ipo] 式典の絵を描けない。飛ばす: " + _view.FailReason
+Assets/UI/Ending/IpoCeremonyMovie.cs	614	const	上場の申請は来年に見送った。
+Assets/UI/Ending/PressConferenceMovie.cs	117	call:LogWarning	"[press] 会見を進められない。飛ばす: " + e.Message
+Assets/UI/Ending/PressConferenceMovie.cs	23	const	ただいまより、⏎記者会見を始めます。
+Assets/UI/Ending/PressConferenceMovie.cs	24	const	このたびは、⏎多大なご迷惑とご心配を⏎おかけしました。
+Assets/UI/Ending/PressConferenceMovie.cs	25	const	いつから知っていたんですか。
+Assets/UI/Ending/PressConferenceMovie.cs	357	call:LogWarning	"[press] 会見の片付け: " + e.Message
+Assets/UI/Ending/PressConferenceMovie.cs	66	call:LogWarning	"[press] 会見を始められない。飛ばす: " + e.Message
+Assets/UI/Founding/FoundingView.cs	109	const	7年度から毎年度末に年度計画を判定します。7年度の未達だけは解職の予告に数えません。
+Assets/UI/Founding/FoundingView.cs	113	const	会社名に使えるのは、かな・英数字・よく使う漢字で、10字までです。
+Assets/UI/Founding/FoundingView.cs	190	ui-allowlisted	最初の四半期の仕事
+Assets/UI/Founding/FoundingView.cs	203	ui-allowlisted	目標
+Assets/UI/Founding/FoundingView.cs	211	ui-allowlisted	解職の条件
+Assets/UI/Founding/FoundingView.cs	212	ui-allowlisted	未達が重なり取締役の過半数が不信を抱くか、赤字・現金不足が続くと、解職を審議します。
+Assets/UI/Founding/FoundingView.cs	43	call:Mark	開始条件・開始の確認
+Assets/UI/Founding/FoundingView.cs	59	ui-allowlisted	開始の確認
+Assets/UI/Hq/HqProposalView.cs	1248	call:IndexOf	市の
+Assets/UI/Hq/HqProposalView.cs	1266	call:Replace	｜
+Assets/UI/Hq/HqProposalView.cs	1266	call:Replace	｜⏎
+Assets/UI/Hq/HqProposalView.cs	1741	call:Contains	版・
+Assets/UI/Hq/HqProposalView.cs	1741	call:StartsWith	第
+Assets/UI/Hq/HqProposalView.cs	1761	compare	不利
+Assets/UI/Hq/HqProposalView.cs	1761	compare	有利
+Assets/UI/Hq/HqProposalView.cs	1765	call:Contains	：賛成
+Assets/UI/Hq/HqProposalView.cs	1766	call:Contains	：懸念
+Assets/UI/Hq/HqProposalView.cs	1958	const	同じ案は、事情が変わらない限り4四半期は上がってきません。
+Assets/UI/Hq/HqProposalView.cs	1959	const	承認を記録しました。⏎実施の結果は四半期末の新聞に載ります。
+Assets/UI/Hq/HqProposalView.cs	1962	const	取締役会で可決されると実施します。
+Assets/UI/Hq/HqProposalView.cs	2061	const	今四半期末に確保を解除
+Assets/UI/Hq/HqProposalView.cs	2125	call:Replace	 ＋
+Assets/UI/Hq/HqProposalView.cs	2125	call:Replace	⏎不利：
+Assets/UI/Hq/HqProposalView.cs	2125	call:Replace	有利な見込み：
+Assets/UI/Hq/HqProposalView.cs	2125	call:Replace	有利：
+Assets/UI/Hq/HqProposalView.cs	2125	call:Replace	＋
+Assets/UI/Hq/HqProposalView.cs	2125	call:Replace	／不利：
+Assets/UI/Hq/HqProposalView.cs	2364	const	財務の説明
+Assets/UI/Hq/HqProposalView.cs	2366	const	財務諸表を見る ›
+Assets/UI/Hq/HqProposalView.cs	2367	const	現金
+Assets/UI/Hq/HqProposalView.cs	2369	const	確保済み
+Assets/UI/Hq/HqProposalView.cs	2371	const	使える額
+Assets/UI/Hq/HqProposalView.cs	2373	const	確保済み
+Assets/UI/Hq/HqProposalView.cs	2375	const	単位
+Assets/UI/Hq/HqProposalView.cs	2586	call:LogError	"[rt3d] 部屋を組めない。連番 JPG に戻す: " + error
+Assets/UI/Hq/HqProposalView.cs	2591	call:LogError	[rt3d] 本社の部屋の置き場を作れない。連番 JPG に戻す
+Assets/UI/Hq/HqProposalView.cs	2630	call:LogError	"[rt3d] コマ " + index + " を描けない。連番 JPG に戻す: " + error
+Assets/UI/Hq/HqProposalView.cs	300	const	序章|
+Assets/UI/Hq/HqProposalView.cs	3055	call:LogWarning	"[rt3d] 人の板を替える姿勢ではない（コマ " + _poseFrame + "）。起案者の場面は出さない"
+Assets/UI/Hq/HqProposalView.cs	3068	call:LogWarning	"[rt3d] 人の板を久世に戻す姿勢ではない（コマ " + _poseFrame + "）"
+Assets/UI/Hq/HqProposalView.cs	31	const	、。，．）」』】〕〉》！？ゝ々ー…‥・／:;,.)]}%
+Assets/UI/Hq/HqProposalView.cs	3218	call:Replace	目標
+Assets/UI/Hq/HqProposalView.cs	3272	call:Replace	中立
+Assets/UI/Hq/HqProposalView.cs	3272	call:Replace	留保
+Assets/UI/Hq/HqProposalView.cs	33	const	（「『【〔〈《([{＋−－
+Assets/UI/Hq/HqProposalView.cs	3503	call:LogWarning	"決裁を Core が拒否した: " + refusal + "（" + number + "）"
+Assets/UI/Hq/HqProposalView.cs	475	call:Mark	稟議・未決箱
+Assets/UI/Hq/HqProposalView.cs	50	const	久世 修｜議長
+Assets/UI/Hq/HqProposalView.cs	53	const	朝倉 透｜社長（あなた）
+Assets/UI/Hq/HqProposalView.cs	834	const	社長の決裁が要らない稟議がここに届きます
+Assets/UI/Hq/HqRoomScene.cs	181	call:LogWarning	"[hqscene] 本社の部屋を描けない。場面を飛ばす: " + e.Message
+Assets/UI/Hq/HqRoomScene.cs	191	call:LogWarning	"[hqscene] 場面を進められない。飛ばす: " + e.Message
+Assets/UI/Hq/HqRoomScene.cs	339	call:LogWarning	"[hqscene] 終わりの処理で例外: " + e.Message
+Assets/UI/Hq/HqRoomScene.cs	393	call:LogWarning	"[hqscene] 本社の部屋を戻せない: " + e.Message
+Assets/UI/Hq/HqRoomScene.cs	84	call:LogWarning	"[hqscene] 場面を始められない。飛ばす: " + e.Message
+Assets/UI/Hq/MisconductDrawer.cs	56	const	止めるときは、秘書を呼んで「数字の相談」から。
+Assets/UI/Hq/ProposalBridge.cs	1000	call:EndsWith	市場
+Assets/UI/Hq/ProposalBridge.cs	1000	call:StartsWith	市場の
+Assets/UI/Hq/ProposalBridge.cs	1001	member	市場の
+Assets/UI/Hq/ProposalBridge.cs	1319	const	有利
+Assets/UI/Hq/ProposalBridge.cs	1320	const	不利
+Assets/UI/Hq/ProposalBridge.cs	1322	call:Contains	"：" + FavorableWord + "（"
+Assets/UI/Hq/ProposalBridge.cs	1322	call:EndsWith	"（" + FavorableWord + "）"
+Assets/UI/Hq/ProposalBridge.cs	1324	call:Contains	"：" + UnfavorableWord + "（"
+Assets/UI/Hq/ProposalBridge.cs	1324	call:EndsWith	"（" + UnfavorableWord + "）"
+Assets/UI/Hq/RestSceneScript.cs	174	call:EndsWith	減る
+Assets/UI/Hq/RestSceneScript.cs	175	call:EndsWith	強まる
+Assets/UI/Hq/RestSceneScript.cs	176	call:EndsWith	増える
+Assets/UI/Hq/RestSceneScript.cs	180	call:Replace	その地域
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	つながりへの⏎不満
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	つながりへの不満
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	の⏎加入者が減ります
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	の加入者が減ります
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	下がり⏎離職
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	下がり離職
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	料金への⏎不満
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	料金への不満
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	記録と⏎つながり
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	記録とつながり
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	遅れ⏎つながり
+Assets/UI/Hq/RestSceneScript.cs	181	call:Replace	遅れつながり
+Assets/UI/Hq/RestSceneScript.cs	53	const	朝倉 透｜社長（あなた）
+Assets/UI/Hq/RestSceneScript.cs	54	const	久世 修｜議長
+Assets/UI/Hr/HrInfoView.cs	128	call:Mark	人事情報
+Assets/UI/Hr/HrInfoView.cs	489	exception	"HrInfoView: 部署の鍵が無い: " + key
+Assets/UI/Info/InfoView.cs	114	const	未集計は0ではありません。
+Assets/UI/Info/InfoView.cs	160	call:Mark	情報・統計
+Assets/UI/Info/InfoView.cs	242	compare	未集計
+Assets/UI/Info/InfoView.cs	267	const	（蒼穹インフラ7号投資事業有限責任組合）
+Assets/UI/Info/InfoView.cs	769	compare	未集計
+Assets/UI/Info/InfoView.cs	87	const	百万ドル未満を四捨五入して表示しているため、合計や増減が合わないことがあります。
+Assets/UI/Info/InfoView.cs	89	const	前四半期の記録はまだありません（第2四半期から出ます）。
+Assets/UI/Info/InfoView.cs	92	const	端数処理
+Assets/UI/Intro/IntroMovie.cs	165	call:LogWarning	"[intro] 演出を始められない。待ち画面で始める: " + e.Message
+Assets/UI/Intro/IntroMovie.cs	189	call:LogWarning	"[intro] 演出を始められない。待ち画面で始める: " + e.Message
+Assets/UI/Intro/IntroMovie.cs	503	call:LogWarning	"[intro] 演出を進められない。待ち画面で始める: " + why
+Assets/UI/Judge/JudgeView.cs	19	const	第25–001号・第1版　グラハモ市／品質重視
+Assets/UI/Judge/JudgeView.cs	20	const	第25–008号・第4版　スニラ市／旧設備整理
+Assets/UI/Judge/JudgeView.cs	82	call:Mark	条件プレビュー・差し戻し理由・保留確認
+Assets/UI/Leave/LeaveView.cs	55	call:Mark	社長室を去る
+Assets/UI/Map/MapView.cs	863	call:Mark	架空国家の地図
+Assets/UI/Meeting/MeetingController.cs	1765	const	未達：どれかが80%未満、⏎または使える現金が⏎営業費用の0.75四半期分未満⏎達成：すべて100%以上⏎ほかは「ぎりぎり」
+Assets/UI/Meeting/MeetingController.cs	1934	const	全国
+Assets/UI/Meeting/MeetingController.cs	282	call:Mark	経営会議
+Assets/UI/Meeting/MeetingController.cs	350	call:LogError	"[rt3d] 経営会議の部屋を組めない。PNG に戻す: " + error
+Assets/UI/Meeting/MeetingController.cs	499	const	続きから始めます
+Assets/UI/Meeting/MeetingController.cs	500	const	保存した対局を読めませんでした。新しく始めてください
+Assets/UI/Meeting/MeetingController.cs	502	const	保存した期を読んでいます
+Assets/UI/Meeting/MeetingController.cs	533	const	本社を開いています
+Assets/UI/Meeting/MeetingController.cs	840	const	翌四半期に⏎力を入れる方針
+Assets/UI/Meeting/MeetingController.cs	842	const	確認
+Assets/UI/Meeting/MeetingController.cs	844	const	翌四半期に、どの方針に力を入れるか決めます。
+Assets/UI/Meeting/MeetingController.cs	846	const	翌四半期に力を入れる方針を、重みで選んでください
+Assets/UI/Meeting/MeetingController.cs	848	const	社員の声を扱います。
+Assets/UI/Menu/MenuView.cs	50	const	5年度 第1四半期
+Assets/UI/Menu/MenuView.cs	51	const	停止中
+Assets/UI/Menu/MenuView.cs	52	const	観戦
+Assets/UI/Menu/MenuView.cs	53	const	取締役
+Assets/UI/Menu/MenuView.cs	82	call:Mark	共通メニュー
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	158	compare	却下
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	158	compare	差し戻し
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	158	compare	承認
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	168	compare	承認
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	211	compare	未決
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	290	call:Replace	政権
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	333	compare	承認
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	333	compare	未決
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	333	compare	条件付き承認
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	339	case	承認
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	341	case	条件付き承認
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	342	case	却下
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	344	case	差し戻し
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	370	compare	保留
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	370	compare	却下
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	370	compare	差し戻し
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	370	compare	承認
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	370	compare	未決
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	495	compare	取締役会待ち
+Assets/UI/Newspaper/NewspaperView.MainSource.cs	495	compare	未決
+Assets/UI/Newspaper/NewspaperView.cs	177	call:Mark	記録（過去の新聞）
+Assets/UI/Newspaper/NewspaperView.cs	653	case	承認
+Assets/UI/Newspaper/NewspaperView.cs	654	case	却下
+Assets/UI/Newspaper/NewspaperView.cs	724	call:Replace	見込み
+Assets/UI/Newspaper/NewspaperView.cs	726	call:Replace	目標
+Assets/UI/Office/OfficeView.cs	120	dictionary	営業企画部長
+Assets/UI/Office/OfficeView.cs	121	dictionary	財務部長
+Assets/UI/Office/OfficeView.cs	122	dictionary	ネットワーク部長
+Assets/UI/Office/OfficeView.cs	31	const	部屋を押すと、その部署の様子を見に行けます。
+Assets/UI/Office/OfficeView.cs	32	const	吹き出しの出ている人を押すと、話を聞けます。
+Assets/UI/Office/OfficeView.cs	34	const	気になる声は「議題に加える」で会議に出せます。
+Assets/UI/Office/OfficeView.cs	35	const	議題に加えました。会議で話し合います。
+Assets/UI/Office/OfficeView.cs	36	const	声を議題に加えました。会議は本社の稟議の画面から開けます。
+Assets/UI/Office/OfficeView.cs	37	const	次の経営会議で⏎話し合う
+Assets/UI/Office/OfficeView.cs	379	call:Mark	社内風景
+Assets/UI/Office/OfficeView.cs	38	const	議題に加える
+Assets/UI/Office/OfficeView.cs	39	const	議題から外す
+Assets/UI/Office/OfficeView.cs	41	const	人事総務部が稟議にした⏎（本社の稟議の画面で開けます）
+Assets/UI/Office/OfficeView.cs	42	const	本社の稟議の画面で開けます
+Assets/UI/Office/OfficeView.cs	43	const	この部署から来ている稟議はありません
+Assets/UI/Office/OfficeView.cs	717	case	経営企画法務室・秘書室
+Assets/UI/Office/OfficeView.cs	718	case	営業企画部
+Assets/UI/Office/OfficeView.cs	719	case	人事総務部・財務部
+Assets/UI/Office/OfficeView.cs	720	case	ネットワーク部
+Assets/UI/Office/OfficeView.cs	722	case	営業の打合せ
+Assets/UI/Office/OfficeView.cs	723	case	事務・通路
+Assets/UI/Office/OfficeView.cs	724	case	窓口・休憩
+Assets/UI/Office/OfficeView.cs	725	case	地域設備の計画
+Assets/UI/Office/OfficeView.cs	726	case	受付・休憩
+Assets/UI/Office/OfficeView.cs	727	case	法人営業
+Assets/UI/Office/OfficeView.cs	728	case	顧客応対
+Assets/UI/Office/OfficeView.cs	729	case	監視卓・交代
+Assets/UI/Office/OfficeView.cs	730	case	保守準備・休憩
+Assets/UI/Office/OfficeView.cs	731	call:Replace	室
+Assets/UI/Office/OfficeView.cs	731	call:Replace	課
+Assets/UI/Office/OfficeView.cs	731	call:Replace	部
+Assets/UI/Office/OfficeView.cs	941	call:LogWarning	"[office3d] 社内の建物を組めない。PNG の絵のまま: " + e.Message
+Assets/UI/Opening/OpeningView.cs	38	call:Mark	はじめの紹介
+Assets/UI/Plan/PlanView.cs	38	const	範囲は全国。契約シェア＝契約÷加入者（測定元は契約の一覧）。品質＝全社の平均。
+Assets/UI/Plan/PlanView.cs	52	call:Mark	中期経営計画の3案
+Assets/UI/Progress/ProgressView.cs	32	call:Mark	集計中・不成立の通知
+Assets/UI/Prologue/PrologueBoardInput.cs	88	ui-allowlisted	"本社：" + _script.HqCity + "市　承認"
+Assets/UI/Prologue/PrologueBoardInput.cs	89	ui-allowlisted	"支社：" + (_script.BranchCity ?? GameRun.DefaultBranchCity) + "市　承認"
+Assets/UI/Prologue/PrologueBoardInput.cs	90	ui-allowlisted	人事総務部　承認
+Assets/UI/Prologue/PrologueBoardInput.cs	91	ui-allowlisted	上場の準備　承認
+Assets/UI/Prologue/PrologueBoardInput.cs	93	ui-allowlisted	"現金　" + Money.ShowScreen(PrologueScript.CashBefore) + " → " + Money.ShowScreen(PrologueScript.CashAfter) + "ドル"
+Assets/UI/Prologue/PrologueBoardInput.cs	94	ui-allowlisted	"加入者　" + PrologueScript.SubscribersBefore.ToString("0", Inv) + " → " + PrologueScript.SubscribersAfter.ToString("0", Inv) + "万人"
+Assets/UI/Prologue/PrologueScript.cs	120	format:Join	／
+Assets/UI/Prologue/PrologueScript.cs	126	format:Join	／
+Assets/UI/Prologue/PrologueScript.cs	148	format:Join	／
+Assets/UI/Prologue/PrologueScript.cs	29	const	序章・会議と報告の練習
+Assets/UI/Prologue/PrologueScript.cs	38	const	練習用の数字です。本編には引き継ぎません。
+Assets/UI/Prologue/PrologueScript.cs	40	const	練習の結果
+Assets/UI/Prologue/PrologueScript.cs	41	const	結果の記事を開いてください
+Assets/UI/Prologue/PrologueScript.cs	42	const	練習の判断
+Assets/UI/Prologue/PrologueScript.cs	43	const	この州の声を会議で取り上げた。
+Assets/UI/Prologue/PrologueScript.cs	44	const	上場の準備を始めました。
+Assets/UI/Prologue/PrologueScript.cs	45	const	社外取締役を迎え、報告の手順を確認します。
+Assets/UI/Prologue/PrologueScript.cs	50	const	本社を置く都市を決めます。
+Assets/UI/Prologue/PrologueScript.cs	51	const	1つ承認し、残りを却下します。
+Assets/UI/Prologue/PrologueScript.cs	52	const	残りも却下します。
+Assets/UI/Prologue/PrologueScript.cs	54	const	もう1つを承認します。
+Assets/UI/Prologue/PrologueScript.cs	56	const	費用の欄を読んで差し戻します。
+Assets/UI/Prologue/PrologueScript.cs	57	const	直った案が戻りました。
+Assets/UI/Prologue/PrologueScript.cs	59	const	「次の頁」を押します。
+Assets/UI/Prologue/PrologueScript.cs	60	const	2頁目を読んでください
+Assets/UI/Prologue/PrologueScript.cs	61	const	上場の準備を始めます。
+Assets/UI/Prologue/PrologueScript.cs	62	const	回覧を開いて閲の印を押します。
+Assets/UI/Prologue/PrologueScript.cs	73	const	地図で州を議題に加えます。
+Assets/UI/Prologue/PrologueScript.cs	74	const	次は、会議で方針を決めます。
+Assets/UI/Prologue/PrologueScript.cs	75	const	「次へ」を押します。
+Assets/UI/Prologue/PrologueScript.cs	76	const	ほかの案は却下で見送れます。
+Assets/UI/Prologue/PrologueScript.cs	79	const	強めたい方針の重みを選びます。
+Assets/UI/Prologue/PrologueScript.cs	80	const	重みは残しても構いません。
+Assets/UI/Prologue/PrologueScript.cs	81	const	手当ての案を選びます。
+Assets/UI/Prologue/PrologueScript.cs	82	const	取り上げた州の声を確認します。
+Assets/UI/Prologue/PrologueScript.cs	83	const	確定前なら決め直せます。
+Assets/UI/Prologue/PrologueScript.cs	85	const	州を議題に加えてください
+Assets/UI/Prologue/PrologueScript.cs	87	const	会議の議題3
+Assets/UI/Prologue/PrologueScript.cs	89	const	「取締役会へ進む」を押します。
+Assets/UI/Prologue/PrologueScript.cs	90	const	添付の資料を開きます。
+Assets/UI/Prologue/PrologueScript.cs	91	const	職務報告を記録します。
+Assets/UI/Prologue/PrologueScript.cs	92	const	添付の資料を開いてください
+Assets/UI/Prologue/PrologueScript.cs	94	const	本編の開始
+Assets/UI/Prologue/PrologueScript.cs	96	const	準備ができたら始めます。
+Assets/UI/Prologue/PrologueScript.cs	98	const	序章の報告｜練習の記録
+Assets/UI/Prologue/PrologueScript.cs	99	const	本編の新聞と取締役会で、決めたことの結果を確かめる。
+Assets/UI/Prologue/PrologueView.cs	78	call:Mark	序章
+Assets/UI/Room3D/AreaTerrainView.cs	42	call:LogWarning	"[area3d] サービスエリアの地形を組めない。PNG の絵のまま: " + e.Message
+Assets/UI/Room3D/CeremonyText.cs	171	call:LogWarning	"[ipo] 字の絵の RT を作れない: " + name
+Assets/UI/Room3D/CeremonyText.cs	45	call:LogWarning	[ipo] 字の絵の元の PanelSettings が無い
+Assets/UI/Room3D/HqRoomBuilder.cs	1159	exception	"Resources にシェーダーが無い: " + path
+Assets/UI/Room3D/HqRoomBuilder.cs	1201	exception	"組み込みメッシュを読めない（UV を掛けられない）: " + src.name
+Assets/UI/Room3D/HqRoomBuilder.cs	135	exception	"Resources に無い: Room3D/" + name + ".png"
+Assets/UI/Room3D/HqRoomBuilder.cs	391	exception	"人の板は Read/Write を有効にする（GetPixels32 で読むため）: " + tex.name
+Assets/UI/Room3D/HqRoomBuilder.cs	457	exception	"texture が無い: " + name
+Assets/UI/Room3D/HqRoomBuilder.cs	466	exception	"シェーダーが無い: " + name
+Assets/UI/Room3D/HqRoomView.cs	183	call:LogWarning	"[rt3d] 本社のラフ画の処理を外す。ふつうの 3D で描く: " + reason + (_rough.FailReason != null ? " ／ ラフ画の理由: " + _rough.FailReason : string.Empty)
+Assets/UI/Room3D/HqRoomView.cs	273	exception	"本社の部屋に部品が無い: " + name
+Assets/UI/Room3D/HqRoomView.cs	323	exception	"本社の部屋のコマ " + index + " を描けない: " + FailReason
+Assets/UI/Room3D/HqRoomView.cs	363	call:LogWarning	"[rt3d] 本社の絵を出せない: " + _plainBrokenReason
+Assets/UI/Room3D/IntroCinema.cs	440	call:LogWarning	"[intro] ラフ画の処理を外す。ふつうの 3D で描く: " + reason + (_rough?.FailReason != null ? " ／ " + _rough.FailReason : string.Empty)
+Assets/UI/Room3D/IntroHallBuilder.cs	571	exception	Resources にシェーダーが無い: Room3D/RoomFade
+Assets/UI/Room3D/IpoCeremonyBuilder.cs	714	exception	Resources にシェーダーが無い: Room3D/RoomFade
+Assets/UI/Room3D/IpoCeremonyView.cs	105	call:LogWarning	"[ipo] 式典のラフ画の処理を外す。ふつうの 3D で描く: " + reason + (_rough?.FailReason != null ? " ／ " + _rough.FailReason : string.Empty)
+Assets/UI/Room3D/MeetingRoomBuilder.cs	172	exception	席が 1 つも無い（default(SeatLayout) は使えない。SeatLayout(3, 3, false) などで作る）
+Assets/UI/Room3D/MeetingRoomBuilder.cs	173	exception	"SeatAnchor が定義外の値（" + (int)layout.Anchor + "）。Back か Front を使う"
+Assets/UI/Room3D/MeetingRoomBuilder.cs	174	exception	"names は席の数（" + layout.Count + "）と同じ長さにする"
+Assets/UI/Room3D/MeetingRoomBuilder.cs	175	exception	"labels は席の数（" + layout.Count + "）と同じ長さにする"
+Assets/UI/Room3D/MeetingRoomBuilder.cs	265	exception	"切り絵の大きさが " + FigureWidth + "x" + FigureHeight + " ではない: " + names[i]
+Assets/UI/Room3D/MeetingRoomBuilder.cs	270	exception	"地図の大きさが " + MapWidth + "x" + MapHeight + " ではない"
+Assets/UI/Room3D/MeetingRoomBuilder.cs	43	exception	"左右の席数は 0〜" + MeetingRoomBuilder.MaxRowsPerSide
+Assets/UI/Room3D/MeetingRoomBuilder.cs	44	exception	席が 1 つも無い
+Assets/UI/Room3D/MeetingRoomBuilder.cs	440	exception	"絵が無い: " + name
+Assets/UI/Room3D/MeetingRoomBuilder.cs	45	exception	手前固定は左右のどちらかに席が要る
+Assets/UI/Room3D/MeetingRoomBuilder.cs	497	exception	シェーダーが無い・対応しない: Unlit/Transparent
+Assets/UI/Room3D/MeetingRoomBuilder.cs	515	exception	シェーダーが無い・対応しない: Room3D/RoomCutout
+Assets/UI/Room3D/MeetingRoomView.cs	114	exception	RenderTexture を作り直せない
+Assets/UI/Room3D/MeetingRoomView.cs	136	exception	"Resources に無い: Room3D/" + name + ".png"
+Assets/UI/Room3D/MeetingRoomView.cs	171	call:LogWarning	"[rt3d] 経営会議のラフ画の処理が動かない。書き出した絵に戻す: " + reason
+Assets/UI/Room3D/MeetingRoomView.cs	241	exception	RenderTexture を作れない（光ありの絵の段・RoomMsaa）
+Assets/UI/Room3D/MeetingRoomView.cs	253	exception	RenderTexture を作れない（解決済みの絵の置き場）
+Assets/UI/Room3D/OfficeBuildingBuilder.cs	387	exception	Resources にシェーダーが無い: Room3D/RoomFade
+Assets/UI/Room3D/PressRoomBuilder.cs	298	exception	"人物の板が無い: " + key
+Assets/UI/Room3D/PressRoomView.cs	23	exception	会見の描き先を作れない
+Assets/UI/Room3D/PressRoomView.cs	62	call:LogWarning	"[press] 会場を描けない: " + e.Message
+Assets/UI/Room3D/RoomMsaa.cs	85	call:LogWarning	"[rt3d] msaa 段 " + aa + " の置き場を作れない（RenderTexture.Create が失敗）"
+Assets/UI/Room3D/RoomRough.cs	165	dictionary	(背景)
+Assets/UI/Room3D/RoomRough.cs	375	call:LogWarning	"[rt3d] stage " + stage + " fail=check（失敗の段を真似る道）"
+Assets/UI/Room3D/RoomRough.cs	410	call:LogWarning	"[rt3d] 本社のラフ画の置き場を作れない（" + w + "×" + h + "・形式）"
+Assets/UI/Room3D/RoomRough.cs	420	call:LogWarning	[rt3d] 本社のラフ画の置き場を作れない（RenderTexture.Create が失敗）
+Assets/UI/Room3D/RoomRough.cs	462	call:LogWarning	"[rt3d] 本社の表を作れない: " + error
+Assets/UI/Room3D/RoomRough.cs	647	ui-allowlisted	"人の板の遮へいが効いていない（桃色と緑の差の平均 " + mean.ToString("0") + " < 128）"
+Assets/UI/Room3D/RoomRough.cs	69	call:LogWarning	"[rt3d] ラフ画の処理を用意できない。書き出した絵に戻す: " + error
+Assets/UI/Room3D/RoomRough.cs	74	call:LogWarning	"[rt3d] ラフ画の処理を用意できない。書き出した絵に戻す: " + error.Message
+Assets/UI/Room3D/RoomRough.cs	777	ui-allowlisted	"ID の絵に未知の番号が " + (100.0 * h.Unknown / h.Total).ToString("0.0") + "% ある（2% を超えた）"
+Assets/UI/Room3D/RoomRough.cs	884	call:LogWarning	"RoomRough: " + resource + " を絵として読めない。3D の部屋を描く"
+Assets/UI/Room3D/RoomRough.cs	889	call:LogWarning	"RoomRough: " + resource + " は " + texture.width + "×" + texture.height + "（" + dst.width + "×" + dst.height + " ではない）。3D の部屋を描く"
+Assets/UI/Room3D/RoughSnapshot.cs	118	exception	"RenderTexture を作れない（" + _label + " の光ありの絵）"
+Assets/UI/Room3D/RoughSnapshot.cs	38	exception	"RenderTexture を作れない（" + label + "）"
+Assets/UI/Room3D/RoughSnapshot.cs	97	call:LogWarning	"[rt3d] " + _label + " のラフ画の処理が動かない。ふつうの 3D で描く: " + reason
+Assets/UI/Room3D/TitleSceneBuilder.cs	101	exception	Resources に無い: Room3D/title-scene-colors
+Assets/UI/Room3D/TitleSceneBuilder.cs	108	exception	"色の表に無い: " + name
+Assets/UI/Room3D/TitleSceneBuilder.cs	307	call:LogWarning	"TitleSceneBuilder: 素材が無い: " + name
+Assets/UI/Room3D/TitleSceneBuilder.cs	360	exception	"シェーダーが無い: " + shaderName
+Assets/UI/Room3D/TitleSceneBuilder.cs	60	call:LogWarning	"[rt3d] タイトルの外の場面のラフ加工が動かない: " + rough.FailReason
+Assets/UI/Roster/RosterView.cs	53	call:Mark	人事情報・全社員一覧／個人詳細
+Assets/UI/Roster/RosterView.cs	97	exception	"RosterView: 課員の名簿が無い: " + dept + " " + section
+Assets/UI/Rules/RulesSession.cs	121	exception	規程の段が読めない
+Assets/UI/Rules/RulesSession.cs	130	exception	"規程の割合が読めない: " + reason
+Assets/UI/Rules/RulesView.cs	211	const	限度額＝前四半期の売上の1%×倍数×割合。100%で基準どおり。
+Assets/UI/Rules/RulesView.cs	334	const	上場と、料金の10%を超える変更は、社長だけが決める。
+Assets/UI/Rules/RulesView.cs	336	const	割合は取締役会の決議で変わり、翌四半期から発効する。ここでは変えられない。
+Assets/UI/Rules/RulesView.cs	48	call:Mark	決裁規程
+Assets/UI/Shareholders/ShareholdersView.cs	55	call:Mark	株主総会
+Assets/UI/Title/TitleView.cs	170	call:LogWarning	"TitleView: " + step.Method.Name + " が落ちた: " + error.Message
+Assets/UI/Title/TitleView.cs	196	call:LogWarning	"TitleView: 部屋の止め絵を描けない: " + error.Message
+Assets/UI/Title/TitleView.cs	211	call:LogWarning	"TitleView: 看板の字を作れない: " + error.Message
+Assets/UI/Title/TitleView.cs	226	call:LogWarning	"TitleView: ショップの場面を描けない: " + error.Message
+Assets/UI/Title/TitleView.cs	245	call:LogWarning	"TitleView: 鉄塔の場面を描けない: " + error.Message
+Assets/UI/Title/TitleView.cs	262	call:LogWarning	"TitleView: 株価の帯の字を作れない: " + error.Message
+Assets/UI/Title/TitleView.cs	313	call:LogWarning	"TitleView: 上場の会場を組めない: " + error.Message
+Assets/UI/Title/TitleView.cs	341	call:LogWarning	"TitleView: 株価の帯の場面を描けない: " + error.Message
+Assets/UI/Title/TitleView.cs	47	call:Mark	タイトル
+Assets/UI/Voices/VoicesView.cs	38	call:Mark	社員の声・全件／詳細
+Assets/UI/Watch/WatchView.cs	14	const	5年度 第1四半期
+Assets/UI/Watch/WatchView.cs	34	call:Mark	観戦制御

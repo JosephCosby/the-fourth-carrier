@@ -1,0 +1,121 @@
+:root {
+    --voices-ink: var(--text-body);
+    --voices-muted: var(--text-muted);
+    --voices-paper: var(--surface-paper);
+    --voices-rule: var(--line);
+    --voices-edge: var(--line-ink);
+    --voices-edge-bottom: var(--line-ink-dark);
+}
+
+.voices {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-night);
+    color: var(--voices-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* ここに実時間の 3D の部屋が入る（今は暗い単色の仮。書き出した画像は入れない）。根拠: docs/showcase/ui-policy.md 50 */
+.voices__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: var(--surface-night);
+}
+
+/* 根拠: docs/ui/tokens.md 色（紙 #FFF9E9・罫線 #DACBAD） */
+.voices__sheet {
+    position: absolute;
+    background-color: var(--voices-paper);
+    border-width: 1px;
+    border-color: var(--voices-rule);
+}
+
+.voices__rule {
+    position: absolute;
+    background-color: var(--voices-rule);
+}
+
+/* 根拠: docs/ui/tokens.md 文字（件名 20・Bold。明朝は使わない） */
+.voices__heading {
+    position: absolute;
+    font-size: 20px;
+    color: var(--voices-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+/* 根拠: docs/ui/tokens.md 文字（本文・表 14）。補足は 12（.voices__label--sub） */
+.voices__label {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    font-size: 14px;
+    color: var(--voices-ink);
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.voices__label--bold {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.voices__label--sub {
+    font-size: 12px;
+    color: var(--voices-muted);
+}
+
+/* 押せる物の見た目（縁・下の厚み・押すと沈む）は .hi__card と同じ。根拠: docs/showcase/ui-policy.md 原則 1・Common/Resources/Common/PersonSheet.uss */
+.voices__card {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 5px;
+    border-left-width: 2px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+    color: var(--text-strong);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.voices__card:hover {
+    background-color: var(--surface-cool);
+}
+
+.voices__card:active {
+    background-color: var(--surface-cool);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+.voices__card--back {
+    border-radius: var(--radius-control);
+    padding-left: 8px;
+    padding-right: 8px;
+}

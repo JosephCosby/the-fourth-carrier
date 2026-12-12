@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — G3 次の見出しをつくる</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#242629;color:#26292a;font:14px/1.6 "Yu Gothic","Meiryo",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #aa3f2c;outline-offset:3px}h1,h2,h3,p{margin:0}.game{position:relative;width:1600px;height:900px;overflow:hidden;margin:auto;background:#d2c9b7}.top{height:72px;display:flex;align-items:center;gap:24px;padding:0 30px;background:#222b31;color:#f4efdf;border-bottom:4px solid #9f3d2d}.brand{font:24px Georgia,serif;letter-spacing:1px}.top .sub{font-size:11px;letter-spacing:2px;color:#b9c0bc;padding-left:24px;border-left:1px solid #687171}.top .right{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:12px}.top button{border:1px solid #7a8582;padding:7px 14px;background:#323d42;color:#f0ead9}.ticker{position:absolute;top:72px;left:0;height:45px;width:1600px;display:flex;align-items:center;gap:28px;padding:0 29px;background:#f0e6cf;border-bottom:1px solid #aca28d;font-size:12px;white-space:nowrap}.ticker .label{background:#9f3d2d;color:#fff4df;padding:3px 11px;font-size:10px;letter-spacing:2px}.ticker strong{font-weight:600}.ticker .up{color:#427061}.ticker .divider{height:17px;width:1px;background:#b9ae96}.newspaper{position:absolute;left:25px;top:137px;width:1073px;height:657px;padding:18px 24px 16px;background:#f5eedc;border:1px solid #a8a18c;box-shadow:0 7px 0 #b5ad9b,0 15px 20px #37312620;transform:rotate(-.35deg)}.masthead{height:43px;display:flex;align-items:center;justify-content:space-between;border-top:3px solid #323636;border-bottom:1px solid #323636}.masthead h2{font-size:23px;font-family:"Yu Mincho","MS PMincho",serif;letter-spacing:6px}.masthead span{font-size:10px}.headline{padding:17px 0 14px;border-bottom:3px double #817e70}.headline .kicker{font-size:11px;font-weight:bold;color:#a2402e;letter-spacing:3px}.headline h1{font:700 45px/1.3 "Yu Mincho","MS PMincho",serif;letter-spacing:1px;margin:7px 0}.headline p{font-size:12px;color:#6d6e61}.stories{display:grid;grid-template-columns:1.17fr 1fr;gap:22px;padding-top:17px}.lead{padding-right:20px;border-right:1px solid #c0b9a5}.photo{height:178px;width:100%;display:block;border:1px solid #8a8d7e;background:#31444a}.caption{font-size:9px;color:#83806c;margin:4px 0 7px}.quotes{display:grid;grid-template-columns:1fr 1fr;gap:15px}.quote small{font-size:10px;color:#8a594b}.quote h3{font-size:12px;line-height:1.5}.quote p{font:17px/1.65 "Yu Mincho","MS PMincho",serif;margin-top:5px}.quote em{font-size:11px;color:#787a6e;font-style:normal}.stock-head{display:flex;align-items:flex-start;justify-content:space-between}.stock-head h3{font-size:20px;font-family:"Yu Mincho","MS PMincho",serif}.stock-head small{font-size:10px;color:#737666}.stock-number{text-align:right;font-size:28px;line-height:1.1;color:#376758}.stock-number em{font-size:10px;font-style:normal;color:#6c7468}.stock-number span{font-size:10px;display:block;margin-top:6px}.chart{display:block;width:100%;height:137px;margin-top:7px}.rival-foot{border-top:1px solid #bcb5a1;padding-top:10px;font-size:11px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.rival-foot strong{display:block;font-weight:500;font-size:12px}.brief{margin-top:11px;padding:8px 10px;background:#e8e1cc;font-size:11px;line-height:1.75}.brief b{color:#913e30}.region-strip{position:absolute;left:24px;right:24px;bottom:16px;border-top:3px double #8e8b7a;padding-top:9px}.region-title{display:flex;justify-content:space-between;font-size:10px;color:#737764;margin-bottom:6px}.regions{display:grid;grid-template-columns:repeat(6,1fr)}.region{border-right:1px solid #c4bfaa;padding-left:13px;font-size:11px}.region:first-child{padding-left:0}.region:last-child{border:0}.region b{display:block;color:#3b6b5a;font-size:15px;font-weight:500}.region small{font-size:9px;color:#8a8976}.dossier{position:absolute;right:25px;top:144px;width:447px;height:650px;background:#343c40;padding:14px;box-shadow:0 9px 18px #3930262a;border:1px solid #212b2e}.dossier:before{content:"次の見出しをつくる";position:absolute;left:17px;top:-19px;height:22px;padding:2px 22px;background:#343c40;color:#e1d8c4;font-size:10px;letter-spacing:3px}.case{background:#fbf2da;height:100%;border:1px solid #aa9c83;padding:20px 23px;position:relative}.case-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bcac91;padding-bottom:10px}.case-top .tag{background:#a53b2d;color:#fff3df;font-size:11px;padding:4px 10px;letter-spacing:1px}.case-top span{font-size:10px;color:#907968}.case h2{font:700 29px/1.4 "Yu Mincho","MS PMincho",serif;color:#343a39;margin:16px 0 9px}.case .intro{font-size:12px;color:#79705c;line-height:1.8}.evidence{height:79px;display:flex;align-items:center;justify-content:space-between;border-top:1px dashed #b7aa8f;border-bottom:1px dashed #b7aa8f;margin:14px 0}.evidence small{font-size:10px;color:#87745f;display:block}.evidence b{font-size:29px;font-weight:500}.evidence em{font-size:10px;font-style:normal}.evidence .difference{color:#a33e2d;font-size:16px}.choices{border:0;padding:0;margin:0;min-width:0}.choices legend{font-size:11px;color:#796b55;padding:0 0 8px}.choice-input{position:absolute;opacity:0;pointer-events:none}.choice{display:flex;align-items:center;gap:12px;padding:11px 12px;margin-bottom:9px;border:1px solid #b9b199;background:#fffaf0;cursor:pointer;position:relative}.choice:before{content:"";width:17px;height:17px;border:1px solid #9e9b83;border-radius:50%;flex:none}.choice strong{font-size:13px;font-weight:500;display:block}.choice small{font-size:10px;color:#847968}.choice-input:checked+.choice{background:#f1ddbd;border:2px solid #a53b2d;padding:10px 11px}.choice-input:checked+.choice:before{background:#a53b2d;box-shadow:inset 0 0 0 4px #f1ddbd;border-color:#a53b2d}.choice-input:focus-visible+.choice{outline:3px solid #3b6d66;outline-offset:2px}.effect{padding:10px 12px;background:#eae3cf;font-size:11px;color:#655e4c;line-height:1.8;min-height:61px;border-left:3px solid #847b64}.effect .maintain{display:none}#keep:checked~.effect .cut{display:none}#keep:checked~.effect .maintain{display:block}.send{width:100%;margin-top:14px;padding:12px 8px;background:#a13c2e;color:#fff2da;border:1px solid #762c24;box-shadow:0 3px 0 #702f26;font-weight:bold}.case .note{font-size:9px;line-height:1.8;color:#8d7d65;margin-top:11px}.case .note b{font-weight:500;color:#655d4e}.footer{position:absolute;bottom:0;width:100%;height:88px;padding:0 28px;background:#222b31;border-top:4px solid #9f3d2d;color:#eee7d4;display:flex;align-items:center;gap:20px}.footer button{background:#323e43;color:#f2ebda;border:1px solid #7c8885;padding:10px 14px}.footer .queue b{color:#f1c98b;margin-left:14px}.footer .status{font-size:10px;color:#b1bcb6;line-height:1.8}.footer .progress{margin-left:auto;display:flex;align-items:center;gap:13px}.progress small{font-size:10px;color:#bcc5bb}.footer .advance{background:#e8d5a8;border-color:#f0e0bd;color:#303b3b;font-weight:bold;padding:13px 21px;box-shadow:0 3px 0 #9a8969}.sample{font-size:9px;text-align:right;color:#aab9b3}.inkmark{font-size:10px;color:#9b402f;letter-spacing:1px}.up-dot{animation:light 3s ease-in-out infinite}@keyframes light{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="top"><div class="brand">The Fourth Carrier</div><div class="sub">業界紙 / 会社史<br>National ／ 全国・上場</div><div class="right"><span>第24四半期　確定直後</span><button type="button">保存・読込</button><button type="button">メニュー</button></div></header>
+<div class="ticker" aria-label="自社の確定状態"><span class="label">決算速報</span><strong>自社（Carrier Inc.）</strong><span>現金 <b>128.6 百万 CU</b></span><i class="divider"></i><span>負債 <b>210.0 百万 CU</b></span><i class="divider"></i><span>格付 <b>BBB+</b></span><i class="divider"></i><span class="up">営業CF <b>＋18.4 百万 CU</b></span><i class="divider"></i><span>財務健全性：接近警告なし</span></div>
+<main>
+<article class="newspaper" aria-label="公表値と確定結果を編集した四半期の業界紙">
+<div class="masthead"><span>第24四半期 確定号</span><h2>通信市場 四半期報</h2><span>公表値・確定結果から編集</span></div>
+<header class="headline">
+<div class="kicker">市場 / 首都圏の S 標準を比較</div>
+<h1>加入者は伸びた。<br>だが、料金差はまだ 3 CU。</h1>
+<p>Carrier Inc. は 684.0 万人に到達、前期比 ＋24.0 万人。首都圏の自社料金は 32.0 CU、Kestrel Mobile は 29.0 CU。</p>
+</header>
+<div class="stories">
+<section class="lead">
+<svg class="photo" viewBox="0 0 520 190" role="img" aria-label="記者会見を思わせる、Kestrel Mobile と Meridian Telecom の競合社長の肖像イラスト">
+<defs>
+<pattern id="printdots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#eee0bc" opacity=".18"/></pattern>
+<linearGradient id="pressbg"><stop stop-color="#2d4b4e"/><stop offset="1" stop-color="#20373e"/></linearGradient>
+</defs>
+<rect width="520" height="190" fill="url(#pressbg)"/>
+<path d="M0 150V70H29V96H49V53H76V92H98V39H125V103H154V58H178V109H205V69H236V160M270 160V82H300V37H324V89H349V52H377V99H401V68H429V107H462V42H488V87H520V190H0" fill="#6c8a82" opacity=".22"/>
+<rect width="520" height="190" fill="url(#printdots)"/>
+<path d="M258 0V190" stroke="#acb5a0" stroke-width="1"/>
+<g transform="translate(124 0)">
+<path d="M-87 190L-74 131Q-51 105-18 105H25Q65 105 85 135L101 190" fill="#bbaa88" stroke="#d3c6a6" stroke-width="2"/>
+<path d="M-20 102L2 173L29 105" fill="#f0e3c4"/><path d="M-13 114L-2 137L-7 165L2 178L11 163L4 137L12 116" fill="#a35c44"/>
+<path d="M-18 93V116Q1 132 24 112V88" fill="#b88362"/>
+<path d="M-39 44Q-35 14 0 12Q39 12 41 51L33 90Q23 112 0 111Q-23 107-34 86Z" fill="#d6ad88"/>
+<path d="M-39 60Q-50 21-21 7Q17-8 39 19L44 57L34 49L29 29Q0 44-27 29L-30 58Z" fill="#c9c4ad"/>
+<path d="M-39 54L-32 78M35 54L31 76" stroke="#b8b69f" stroke-width="6"/>
+<g stroke="#4b5550" fill="none" stroke-width="3"><rect x="-29" y="55" width="23" height="13" rx="3"/><rect x="5" y="55" width="23" height="13" rx="3"/><path d="M-6 59H5"/></g>
+<path d="M-9 86Q2 90 15 84" fill="none" stroke="#8b634e" stroke-width="2"/>
+<path d="M-43 119L-25 163L-9 152M47 122L28 164L12 152" fill="none" stroke="#7d7965" stroke-width="2"/>
+<path d="M61 190L44 151" stroke="#d5d3bc" stroke-width="3"/><ellipse cx="41" cy="145" rx="8" ry="13" transform="rotate(-24 41 145)" fill="#243c40" stroke="#a1b4ab"/>
+</g>
+<g transform="translate(393 0)">
+<path d="M-95 190L-76 132Q-53 113-26 105H24Q65 110 84 139L96 190" fill="#354e5d" stroke="#6e8689" stroke-width="2"/>
+<path d="M-24 108L0 166L27 108" fill="#e9e0ca"/><path d="M-9 128L0 140L-6 167L2 179L11 166L5 141L13 128" fill="#948b67"/>
+<path d="M-20 89V113L1 127L25 111V88" fill="#bc8d6e"/>
+<path d="M-33 40Q-23 14 1 16Q36 17 36 48L30 88Q20 108 1 108Q-18 105-30 84Z" fill="#dbb292"/>
+<path d="M-33 62Q-48 20-11 7Q23-4 41 26L37 58L26 41L22 27Q-3 45-27 34L-24 62Z" fill="#353938"/>
+<path d="M-24 57l14-3M9 54l15 4" stroke="#554a3e" stroke-width="3"/>
+<path d="M-19 65h5m27 0h5" stroke="#49483e" stroke-width="2"/>
+<path d="M-8 85L13 87" stroke="#9c7059" stroke-width="2"/>
+<path d="M-32 115L-48 145L-13 168M33 114L46 145L17 165" fill="none" stroke="#7a8e91" stroke-width="2"/>
+<path d="M-68 190L-49 151" stroke="#d5d3bc" stroke-width="3"/><ellipse cx="-46" cy="145" rx="8" ry="13" transform="rotate(24 -46 145)" fill="#243c40" stroke="#a1b4ab"/>
+</g>
+<path d="M0 174H520V190H0Z" fill="#203236"/>
+<text x="15" y="186" font-family="Georgia,serif" font-size="10" letter-spacing="2" fill="#ced7c5">KESTREL MOBILE</text><text x="276" y="186" font-family="Georgia,serif" font-size="10" letter-spacing="2" fill="#ced7c5">MERIDIAN TELECOM</text>
+</svg>
+<p class="caption">肖像は演出。以下のコメントは公表料金の台詞化であり、AIの将来方針ではありません。</p>
+<div class="quotes">
+<div class="quote"><small>KESTREL MOBILE / 社長</small><p>「首都圏の S 標準は、<br><b>29.0 CU</b> です。」</p></div>
+<div class="quote"><small>MERIDIAN TELECOM / 社長</small><p>「同じ料金帯で、<br>当社は <b>33.0 CU</b>。」</p></div>
+</div>
+</section>
+<section class="market">
+<div class="stock-head"><div><h3>自社株、44.2 CU。</h3><small>Carrier Inc. ／ 四半期終値</small></div><div class="stock-number">44.2 <em>CU / 株</em><span>前期比 ＋2.4 CU / 株</span></div></div>
+<svg class="chart" viewBox="0 0 437 137" role="img" aria-label="自社株の四半期終値。第23四半期41.8 CU、第24四半期44.2 CUの2点">
+<path d="M45 23H403M45 65H403M45 106H403" stroke="#c8c1ab" stroke-width="1"/>
+<g font-family="Meiryo,sans-serif" font-size="10" fill="#8b8874"><text x="6" y="27">45</text><text x="6" y="69">43</text><text x="6" y="110">41</text><text x="56" y="131">第23四半期</text><text x="310" y="131">第24四半期</text></g>
+<path d="M85 90L352 40V106H85Z" fill="#63876d" opacity=".12"/>
+<path d="M85 90L352 40" fill="none" stroke="#477762" stroke-width="3"/>
+<circle cx="85" cy="90" r="5" fill="#f5eedc" stroke="#477762" stroke-width="2"/>
+<circle class="up-dot" cx="352" cy="40" r="6" fill="#477762"/>
+<g font-family="Georgia,serif" font-size="16" fill="#3e6453"><text x="61" y="77">41.8</text><text x="327" y="24">44.2</text></g>
+</svg>
+<div class="rival-foot"><div><strong>Northwind Comms</strong>S 標準　30.0 CU</div><div><strong>Halcyon Networks</strong>S 標準　34.0 CU</div></div>
+<p class="brief"><b>確定結果</b>　首都圏・世代5の設備支払は 12.0 百万 CU。中核都市・P プレミアムの料金は 58.0 → 56.0 CU に適用。</p>
+</section>
+</div>
+<section class="region-strip">
+<div class="region-title"><span>地域短信 / 自社加入者の前期比</span><span>6地域合計 ＋24.0 万人</span></div>
+<div class="regions">
+<div class="region">首都圏<b>＋9.0 万人</b></div>
+<div class="region">中核都市<b>＋6.0 万人</b></div>
+<div class="region">地方都市<b>＋4.0 万人</b></div>
+<div class="region">郊外<b>＋3.0 万人</b></div>
+<div class="region">過疎地<b>＋1.5 万人</b></div>
+<div class="region">離島・山間<b>＋0.5 万人</b></div>
+</div>
+</section>
+</article>
+<aside class="dossier">
+<section class="case" aria-label="公表料金から構成した今期の判断カード">
+<div class="case-top"><span class="tag">今期の判断</span><span>事件カード 01 / 料金差</span></div>
+<h2>この差を、<br>次の四半期へ持ち越すか。</h2>
+<p class="intro">対象：首都圏・S 標準<br>公表料金をもとにした、料金設定の判断です。</p>
+<div class="evidence"><div><small>自社・現在</small><b>32.0</b> <em>CU</em></div><span class="difference">差 3.0 CU</span><div><small>Kestrel Mobile</small><b>29.0</b> <em>CU</em></div></div>
+<fieldset class="choices">
+<legend>料金案を選ぶ / まだ待機列には入りません</legend>
+<input class="choice-input" type="radio" name="price" id="cut" value="30.0" checked>
+<label class="choice" for="cut"><span><strong>30.0 CU に下げる</strong><small>公表料金との差を 1.0 CU に縮める案</small></span></label>
+<input class="choice-input" type="radio" name="price" id="keep" value="32.0">
+<label class="choice" for="keep"><span><strong>32.0 CU を維持する</strong><small>現在の料金と同額で指示する案</small></span></label>
+<div class="effect"><span class="cut">次回の加入者選択・売上に作用。<br>料金単価は下がりますが、加入者増は保証されません。</span><span class="maintain">料金自体は変えません。<br>市場や競合の動きによる加入者・売上の変化はあり得ます。</span></div>
+</fieldset>
+<button class="send" type="button">選んだ料金指示を待機列へ　→</button>
+<p class="note"><b>通常の料金設定（O03）の演出です。小粒事象ではありません。</b><br>適用は次回確定。制約は確定時に判定します。P プレミアム・V 廉価は今回の指示対象外です。</p>
+</section>
+</aside>
+</main>
+<footer class="footer">
+<button class="queue" type="button">次回への指示 <b>0</b>　⌃</button><button type="button">通知 3 ／ 重要 0</button>
+<div class="status">第24四半期 確定済み<br>会計・完全性検証：正常 ／ 停止要因なし</div>
+<div class="progress"><small>Ⅱ 手動一時停止中<br>変更なしでも進行可能</small><button type="button">自動進行を再開</button><button class="advance" type="button">第25四半期を確定　→</button></div>
+<div class="sample">G3 ／ 静的見本<br>数値は見本用</div>
+</footer>
+</div>
+</body>
+</html>

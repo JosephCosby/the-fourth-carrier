@@ -1,0 +1,225 @@
+:root {
+    --draft-ink: var(--text-body);
+    --draft-muted: var(--text-muted);
+    --draft-deep: var(--line-green);
+    --draft-paper: var(--surface-paper);
+    --draft-vermilion: var(--line-warn);
+    --draft-gold: var(--action-primary-hover);
+    --draft-indigo: var(--surface-band-indigo);
+    --draft-indigo-edge: var(--line-ink-dark);
+}
+
+.draft {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-night);
+    color: var(--draft-ink);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+/* ここに実時間の 3D の部屋が入る（今は暗い単色の仮。背景は段 4 として暗く沈める） */
+.draft__room-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    background-color: var(--surface-night);
+}
+
+.draft__abs {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.draft__board {
+    position: absolute;
+    left: 12px;
+    top: 84px;
+    width: 936px;
+    height: 402px;
+    background-color: var(--draft-paper);
+    border-width: 2px;
+    border-color: var(--draft-deep);
+    border-radius: var(--radius-panel);
+}
+
+.draft__band {
+    position: absolute;
+    left: 0;
+    top: 492px;
+    width: 960px;
+    height: 48px;
+    background-color: var(--action-primary-soft);
+    border-top-width: 1px;
+    border-top-color: var(--line-taupe);
+}
+
+.draft__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    font-size: 14px;
+    color: var(--draft-ink);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.draft__bold { -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset"); }
+.draft__text--small { font-size: 12px; }
+.draft__text--title { font-size: 16px; }
+.draft__text--value { font-size: 16px; }
+.draft__text--big { font-size: 18px; }
+.draft__muted { color: var(--draft-muted); }
+
+/* 押せない物（状態の札・案件の要約）は縁なし */
+.draft__card {
+    background-color: var(--surface-warn-soft);
+}
+
+.draft__panel {
+    background-color: var(--surface-paper);
+}
+
+/* 押せる物は藍の縁（押すと沈む） */
+.draft__candidate,
+.draft__director,
+.draft__btn,
+.draft__link {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-width: 2px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-bottom-width: 5px;
+    border-radius: var(--radius-control);
+    background-color: var(--surface-paper);
+}
+
+.draft__candidate,
+.draft__director {
+    -unity-text-align: upper-left;
+}
+
+.draft__candidate--selected {
+    background-color: var(--surface-paper);
+}
+
+.draft__btn {
+    color: var(--draft-indigo);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-control);
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.draft__candidate:hover,
+.draft__director:hover,
+.draft__btn:hover,
+.draft__link:hover { background-color: var(--surface-cool); }
+
+.draft__candidate:active,
+.draft__director:active,
+.draft__btn:active,
+.draft__link:active {
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+    background-color: var(--surface-cool);
+}
+
+/* 主の操作は金の塗り（1 画面に 1 つ） */
+.draft__btn--main {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary-edge);
+    border-bottom-color: var(--action-primary-border);
+    color: var(--text-on-primary);
+}
+
+.draft__btn--main:hover { background-color: var(--action-primary-hover); }
+.draft__btn--main:active { background-color: var(--action-primary-active); }
+
+/* 判断の後は押せない見た目（縁を消して薄く沈める） */
+.draft__btn--done {
+    opacity: 0.45;
+    border-width: 0;
+    background-color: var(--surface-desk);
+    color: var(--draft-ink);
+}
+
+.draft__choice {
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    white-space: normal;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: var(--radius-control);
+}
+
+.draft__choice--long { border-radius: var(--radius-control); }
+
+.draft__choice--on {
+    background-color: var(--surface-cool-pressed);
+}
+
+.draft__link {
+    border-radius: var(--radius-control);
+    padding-left: 8px;
+    padding-right: 8px;
+    color: var(--draft-indigo);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-left;
+}
+
+.draft__btn--done:hover,
+.draft__btn--done:active {
+    background-color: var(--surface-desk);
+    border-width: 0;
+}
+
+.draft__bubble {
+    background-color: var(--action-primary-soft);
+    border-left-width: 3px;
+    border-left-color: var(--draft-deep);
+    padding-left: 6px;
+    -unity-text-align: middle-left;
+}
+
+/* 押印（判断の結果を紙の上に出す） */
+.draft__seal {
+    border-width: 3px;
+    border-top-color: var(--text-seal);
+    border-right-color: var(--text-seal);
+    border-bottom-color: var(--text-seal);
+    border-left-color: var(--text-seal);
+    border-radius: var(--radius-circle);
+    color: var(--text-seal);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+    -unity-text-align: middle-center;
+    rotate: -12deg;
+}

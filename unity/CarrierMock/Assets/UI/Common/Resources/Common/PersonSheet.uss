@@ -1,0 +1,285 @@
+:root {
+    --hi-ink: var(--text-strong);
+    --hi-indigo: var(--line-green);
+}
+
+.hi__label {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    font-size: 12px;
+    color: var(--hi-ink);
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+}
+
+.hi__serif {
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.hi__text--title {
+    font-size: 18px;
+    color: var(--text-body);
+}
+
+.hi__text--big-name {
+    font-size: 26px;
+    color: var(--text-body);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.hi__text--name {
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.hi__text--name-small {
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Bold.asset");
+}
+
+.hi__text--role {
+    font-size: 14px;
+}
+
+.hi__text--center {
+    -unity-text-align: middle-center;
+}
+
+/* 部員の札（幅 36・内側 34）に 3 字の姓（12px で 36px）を収める。字は 12px のまま字間だけ詰める（tokens.md: 12px 未満は使わない） */
+.hi__text--tight {
+    letter-spacing: -1px;
+}
+
+.hi__text--value {
+    -unity-text-align: middle-right;
+}
+
+.hi__text--wrap {
+    white-space: normal;
+}
+
+.hi__sheet,
+.hi__person-sheet {
+    position: absolute;
+    background-color: var(--surface-sheet);
+    border-width: 1px;
+    border-color: var(--line-taupe);
+}
+
+.hi__card {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    border-left-width: 1px;
+    border-top-color: var(--line-ink);
+    border-right-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    border-left-color: var(--line-ink);
+    border-radius: 8px;
+    background-color: var(--surface-paper);
+    color: var(--hi-ink);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.hi__card:hover {
+    background-color: var(--surface-paper);
+}
+
+.hi__card:active {
+    background-color: var(--surface-paper);
+    translate: 0 1px;
+}
+
+.hi__card--tab {
+    font-size: 13px;
+}
+
+.hi__card--arrow {
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    border-radius: 14px;
+    background-color: var(--surface-desk);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.hi__card--arrow:hover { background-color: var(--surface-sheet); }
+.hi__card--arrow:active {
+    translate: 0 0;
+    background-color: var(--surface-binder);
+    border-top-width: 5px;
+    border-bottom-width: 2px;
+}
+
+.hi__face {
+    position: absolute;
+    overflow: hidden;
+}
+
+.hi__face-img {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.hi__face-img--upper {
+    height: 200%;
+}
+
+/* 合成の顔（頭から腰までの切り出し）は上の 74% だけを見せ、証明写真のように頭から胸の上まで（k48） */
+.hi__face-img--bust {
+    height: 135%;
+}
+
+/* 顔の地は紙の色（緑の地が浮いて見えた・最終確認 20261117-08de1504 の k49） */
+.hi__face-framed--m32 {
+    background-color: var(--surface-paper);
+    border-width: 1px;
+    border-color: var(--line-green);
+    border-radius: 8px;
+}
+
+.hi__face-framed--m32 .hi__face-img {
+    border-radius: 7px;
+}
+
+.hi__face-framed--m40 {
+    background-color: var(--surface-paper);
+    border-width: 2px;
+    border-color: var(--line-green);
+    border-radius: 10px;
+}
+
+.hi__face-framed--m40 .hi__face-img {
+    border-radius: 8px;
+}
+
+.hi__face-framed--l {
+    background-color: var(--surface-paper);
+    border-width: 2px;
+    border-color: var(--line-green);
+    border-radius: 12px;
+}
+
+.hi__face-framed--l .hi__face-img {
+    border-radius: 10px;
+}
+
+.hi__face-framed--xl {
+    background-color: var(--surface-paper);
+    border-width: 8px;
+    border-color: var(--line-green);
+    border-radius: var(--radius-face);
+}
+
+.hi__face-framed--xl .hi__face-img {
+    border-radius: var(--radius-face-inner);
+}
+
+/* 合成の絵に焼き込みの枠が無いときの枠と板（値は docs/ui/tokens.md。Parts.uss の無い画面でも効くよう値を書く）。顔は丸でなく角丸の四角（20261124-44bbad7d k6）で、角は大きさに比例させる（--radius-face） */
+.face-frame--composed {
+    border-width: 3px;
+    border-color: var(--line-green);
+    border-radius: var(--radius-face);
+}
+
+.face-frame--composed .hi__face-img {
+    border-radius: var(--radius-face-inner);
+}
+
+.face-board--composed {
+    background-color: var(--surface-rule);
+    border-width: 1px;
+    border-color: var(--action-primary-edge);
+}
+
+.hi__face--asakura { background-image: url("project://database/Assets/Art/Textures/board-portrait-asakura.png"); }
+.hi__face--kuze { background-image: url("project://database/Assets/Art/Textures/board-portrait-kuze.png"); }
+.hi__face--mizuno { background-image: url("project://database/Assets/Art/Textures/board-portrait-mizuno.png"); }
+.hi__face--enomoto { background-image: url("project://database/Assets/Art/Textures/board-portrait-enomoto.png"); }
+.hi__face--aihara { background-image: url("project://database/Assets/Art/Textures/board-portrait-aihara.png"); }
+.hi__face--takase { background-image: url("project://database/Assets/Art/Textures/h1-face-takase.png"); }
+.hi__face--nishimura { background-image: url("project://database/Assets/Art/Textures/h1-face-nishimura.png"); }
+.hi__face--kobayashi { background-image: url("project://database/Assets/Art/Textures/h1-face-kobayashi.png"); }
+.hi__face--hara { background-image: url("project://database/Assets/Art/Textures/h1-face-hara.png"); }
+.hi__face--mori { background-image: url("project://database/Assets/Art/Textures/h1-face-mori.png"); }
+.hi__face--kuroda { background-image: url("project://database/Assets/Art/Textures/h1-face-kuroda.png"); }
+.hi__face--aoki { background-image: url("project://database/Assets/Art/Textures/h1-face-aoki.png"); }
+.hi__face--sato { background-image: url("project://database/Assets/Art/Textures/h1-face-sato.png"); }
+.hi__face--ishii { background-image: url("project://database/Assets/Art/Textures/h1-face-ishii.png"); }
+.hi__face--endo { background-image: url("project://database/Assets/Art/Textures/h1-face-endo.png"); }
+.hi__face--miyamoto { background-image: url("project://database/Assets/Art/Textures/meeting-person-head-2.png"); }
+.hi__face--tanabe { background-image: url("project://database/Assets/Art/Textures/meeting-person-head-4.png"); }
+.hi__face--onishi { background-image: url("project://database/Assets/Art/Textures/h13-portrait-onishi.png"); }
+.hi__face--yuzuki { background-image: url("project://database/Assets/Art/Textures/h13-portrait-yuzuki.png"); }
+.hi__face--manabe { background-image: url("project://database/Assets/Art/Textures/h13-portrait-manabe.png"); }
+
+.hi__portrait-frame {
+    position: absolute;
+    overflow: hidden;
+    background-color: var(--surface-desk);
+    border-width: 1px;
+    border-color: var(--line-taupe);
+    border-radius: var(--radius-control);
+}
+
+.hi__sketch {
+    position: absolute;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.hi__sketch--asakura { background-image: url("project://database/Assets/Art/Textures/person-sketch-asakura.png"); }
+.hi__sketch--kuze { background-image: url("project://database/Assets/Art/Textures/person-sketch-kuze.png"); }
+.hi__sketch--mizuno { background-image: url("project://database/Assets/Art/Textures/person-sketch-mizuno.png"); }
+.hi__sketch--enomoto { background-image: url("project://database/Assets/Art/Textures/person-sketch-enomoto.png"); }
+.hi__sketch--aihara { background-image: url("project://database/Assets/Art/Textures/person-sketch-aihara.png"); }
+.hi__sketch--takase { background-image: url("project://database/Assets/Art/Textures/person-sketch-takase.png"); }
+.hi__sketch--nishimura { background-image: url("project://database/Assets/Art/Textures/person-sketch-nishimura.png"); }
+.hi__sketch--miyamoto { background-image: url("project://database/Assets/Art/Textures/person-sketch-miyamoto.png"); }
+.hi__sketch--kobayashi { background-image: url("project://database/Assets/Art/Textures/person-sketch-kobayashi.png"); }
+.hi__sketch--tanabe { background-image: url("project://database/Assets/Art/Textures/person-sketch-tanabe.png"); }
+.hi__sketch--hara { background-image: url("project://database/Assets/Art/Textures/person-sketch-hara.png"); }
+
+.hi__bar-track {
+    position: absolute;
+    background-color: var(--surface-desk);
+}
+
+.hi__bar-fill {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    height: 100%;
+    background-color: var(--hi-indigo);
+}
+
+.hi__scrim {
+    position: absolute;
+    left: 0px;
+    top: 80px;
+    width: 960px;
+    height: 460px;
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}

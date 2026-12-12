@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Locales
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-Locales
+  m_GUID: 1350d0ffe0a1d5b40a2f5769c2785c35
+  m_SerializeEntries:
+  - m_GUID: 0045a0b5ef1ec0846913a979f52fe713
+    m_Address: Locale-ru
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 092d87806990db2498fcf9c9c8855381
+    m_Address: Locale-hu
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3105e5d022a946c4eb29ba516e59e47a
+    m_Address: Locale-ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 375a28175f01c9540833fbb5e59e5bc0
+    m_Address: Locale-pt-BR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c492bb106ed89746aa53f0399606081
+    m_Address: Locale-cs
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 434f326f1d395cf4e948ed3e9faf85f5
+    m_Address: Locale-it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44caccee431e83241863983e64dea7f2
+    m_Address: Locale-uk
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4bc1935307416ec45bb59ad7b4a14cc1
+    m_Address: Locale-vi
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 653cb25f5a4e2f0449b954588f67e1a8
+    m_Address: Locale-en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d2dfd2f7323cde47b28859d9a6eda1c
+    m_Address: Locale-tr
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 946e3b9cfc789bc458384996a433f823
+    m_Address: Locale-pl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 95b9819d0b02193458a593ded15a1d7e
+    m_Address: Locale-fi
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96f4d506e74c3144d9b57b7917fb6f0d
+    m_Address: Locale-ja
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c3ca79e93f88df4893c043c4342a839
+    m_Address: Locale-sv
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aacea61a6a8211d47b82ee725a1fc164
+    m_Address: Locale-nb
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: abed5b68b491bb34bab0f19605f0984e
+    m_Address: Locale-id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b3eebc01683004d49b9441f3eb1f695b
+    m_Address: Locale-de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b6651cf5a0e4ba648b39bb538f437300
+    m_Address: Locale-da
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c94fba3c3503f1843b91da9debb7ee86
+    m_Address: Locale-es
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ddfbad3f541876e41bdf67ef38b9d1da
+    m_Address: Locale-zh-TW
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: de700df333e4bfe4c929b8a383873fd8
+    m_Address: Locale-ro
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ec92f976d64f686459d9a28505bb6975
+    m_Address: Locale-fr
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5119c1cc17675a46bd2868211f14078
+    m_Address: Locale-nl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 59ce182c8da6a444c805129c451e17d5, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: cba0781fa6b317a44ab2c259ce7260db, type: 2}
+    - {fileID: 11400000, guid: f49fe94a088e818409b99481918e7add, type: 2}

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Carrier — H4 社内の風景</title>
+<style>
+:root{--ink:#344f48;--paper:#fff9e9;--muted:#857a65;--teal:#3e6659;--red:#ae5946;--line:#dacbad}
+*{box-sizing:border-box}
+body{margin:0;background:#293b36;color:var(--ink);font:13px/1.45 "Yu Gothic","Meiryo",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ad6d3f;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+svg{display:block}
+.game{position:relative;width:1600px;height:900px;overflow:hidden;margin:auto;background:repeating-linear-gradient(0deg,transparent 0 3px,#88683d04 3px 4px),linear-gradient(110deg,#ddc8a6,#e9dcc2 55%,#d2b38e)}
+.topbar{height:58px;padding:0 26px;display:flex;align-items:center;gap:25px;background:#304b45;color:#f5ecd5;border-bottom:3px solid #243e37}
+.brand{display:flex;gap:11px;align-items:center;width:305px;flex:none}
+.brand-mark{border:1px solid #a9b69a;width:33px;height:33px;text-align:center;font:25px/31px Georgia,serif}
+.brand-name{font:22px Georgia,serif;letter-spacing:.4px}
+.brand-sub{font-size:8px;letter-spacing:2.5px;color:#bdc8ae;margin-top:3px}
+.nav{display:flex;height:100%;gap:4px}
+.nav button{border:0;background:none;color:#c3d0ba;font-size:12px;padding:0 18px;white-space:nowrap}
+.nav button.active{background:#415f51;border-bottom:3px solid #edc58a;color:#fff0ce}
+.nav button span{margin-right:8px;opacity:.7}
+.topright{margin-left:auto;display:flex;align-items:center;gap:17px;font-size:10px;color:#c1cfb8;white-space:nowrap}
+.period{color:#f8ebce;font-size:12px}
+.period b{font:22px Georgia,serif;margin:0 4px}
+.topright button{background:none;border:1px solid #7f927c;border-radius:3px;padding:5px 10px;color:#e6e7cf;font-size:10px}
+.overview{display:flex;align-items:center;height:78px;padding:0 28px;background:#f8f0dc;border-bottom:1px solid #d9c9a8}
+.company{width:308px;flex:none}
+.company h1{font:28px Georgia,serif}
+.company p{font-size:10px;color:var(--muted);margin-top:3px}
+.metric{padding:0 30px;border-left:1px solid #d9ccb2;min-width:222px}
+.metric small{display:block;font-size:10px;color:#7f7863}
+.metric strong{font:28px Georgia,serif}
+.metric em{font-style:normal;font-size:11px;margin-left:7px}
+.metric .change{font-size:10px;color:#648266;margin-left:12px}
+.metric.credit{min-width:171px}
+.state{margin-left:auto;font-size:10px;color:#7c7c65;line-height:1.8;text-align:right}
+.state b{font-weight:500;color:#526d53}
+.market{height:28px;background:#e9dfc7;display:flex;align-items:center;padding:0 28px;gap:20px;font-size:10px;color:#77715d;border-bottom:1px solid #cabc9c}
+.market b{color:#516657}
+.market .rival{color:#96573f}
+.market .separator{color:#b5a789}
+.market-note{margin-left:auto;color:#8c6c4d}
+.locations{position:absolute;top:177px;left:26px;right:26px;height:48px;display:flex;gap:8px}
+.location{width:235px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border:1px solid #c4b18e;border-radius:4px;background:#f2e7cf;box-shadow:0 2px 0 #b8a17d55;text-align:left}
+.location strong{font-size:12px;font-weight:600}
+.location small{display:block;font-size:9px;font-weight:400;letter-spacing:.4px;color:#968264}
+.location .mood{font-size:10px;color:#7c7b5e}
+.location.active{background:#436555;border-color:#365443;color:#fff3d7;box-shadow:0 3px 0 #2f4d3e}
+.location.active small,.location.active .mood{color:#d8dfc0}
+.location .low{color:#ad6349}
+.location:last-of-type{width:281px}
+.location-note{margin-left:auto;align-self:center;font-size:10px;text-align:right;color:#83765e;line-height:1.8}
+.scene-title{position:absolute;left:28px;top:240px;right:420px;display:flex;align-items:center;gap:14px}
+.scene-title h2{font-size:18px;letter-spacing:2px;font-weight:600}
+.scene-title .sub{font-size:10px;color:#8a795f}
+.legend{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:10px;color:#7c735d}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:#dce7cb;border:1px solid #8da080}
+.legend i.complaint{background:#efd2b8;border-color:#b9795b}
+.legend i.strong{background:#e3ac91;border-color:#a35443}
+.building{position:absolute;left:26px;top:266px;width:1160px;height:554px}
+.building svg{width:100%;height:100%}
+.building text{font-family:"Yu Gothic","Meiryo",sans-serif;fill:#526351}
+.building .floor-no{font:25px Georgia,serif;fill:#506a55}
+.building .floor-name{font-size:12px;font-weight:600}
+.building .floor-stat{font-size:10px;fill:#7e775f}
+.building .room-name{font-size:9px;letter-spacing:1px;fill:#8d7f64}
+.building .bubble-text{font-size:12px;fill:#46624b;font-weight:500}
+.building .angry-text{fill:#934c3c;font-size:14px;font-weight:600}
+.building .tag-text{font-size:9px;fill:#5c7858}
+.building .red-text{fill:#a55743}
+.building .num{font:10px Georgia,serif;fill:#8a785c}
+.ledger{position:absolute;top:239px;right:26px;width:366px;height:581px;padding:0 14px;background:linear-gradient(105deg,#fff9e8,#f5ead2);border:1px solid #bdab86;border-top:4px solid #9e6e50;border-radius:3px;box-shadow:3px 4px 0 #b39b7866}
+.ledger:before{content:"";position:absolute;width:12px;height:27px;right:19px;top:-11px;border:3px solid #8c9683;border-radius:8px;transform:rotate(9deg)}
+.ledger-head{height:69px;padding-top:12px;border-bottom:1px solid #cbb996}
+.ledger-head h2{font-size:17px;letter-spacing:1px;display:flex;align-items:center;gap:12px}
+.ledger-head h2 span{font:20px Georgia,serif;color:#a56b4b}
+.ledger-head p{font-size:10px;color:#8a795e;margin-top:4px}
+.voice{height:67px;border-bottom:1px solid #dfcfaf;padding:6px 0;position:relative}
+.voice-top{display:flex;align-items:center;gap:6px;font-size:9px;color:#81765f}
+.voice-id{font:11px Georgia,serif;color:#9f8967}
+.voice-top b{font-weight:500;color:#54684f}
+.strength{margin-left:auto;font-size:9px;color:#66835c}
+.strength.warn{color:#a8754f}
+.strength.hot{color:#a65340;font-weight:600}
+.voice p{font-size:11px;line-height:1.6;margin-top:2px;color:#4b5c49;white-space:nowrap}
+.voice.alert p{color:#984f3d;font-weight:600}
+.voice-foot{display:flex;align-items:center;justify-content:space-between;margin-top:3px;font-size:9px;color:#948165}
+.picked{color:#64815d}
+.unheard{color:#a45d47}
+.meeting{border:1px solid #c7b38c;border-radius:2px;background:#f2e6cb;font-size:9px;padding:2px 8px;line-height:1.3;color:#6f684f}
+.meeting:hover{background:#e6d7b6;border-color:#9e895f}
+.ledger-bottom{font-size:9px;color:#948367;line-height:1.7;padding-top:8px}
+.caption{position:absolute;left:28px;top:821px;right:28px;display:flex;justify-content:space-between;font-size:9px;color:#8b785c}
+.commandbar{position:absolute;bottom:0;left:0;right:0;height:63px;background:#304d43;border-top:3px solid #243d34;display:flex;align-items:center;padding:0 27px;gap:16px;color:#edf0d8}
+.secretary{width:37px;height:39px;border:1px solid #8a9e80;background:#aaba94;border-radius:18px 18px 3px 3px;overflow:hidden;flex:none}
+.command-info{font-size:11px;line-height:1.8;color:#c3ceb4}
+.command-info strong{color:#f6e9c8;font-weight:500}
+.commandbar .note{border-left:1px solid #6a816b;padding-left:19px;margin-left:9px;color:#b6c5ac;font-size:10px}
+.flow{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:11px}
+.flow .current{border:1px solid #a1b292;padding:5px 11px;color:#e4e8ca}
+.flow .arrow{color:#93a58e}
+.flow .last{color:#efd09c}
+@keyframes monitor{0%,82%,100%{opacity:1}86%{opacity:.45}}
+@keyframes stroll{0%,15%{transform:translateX(0)}50%,65%{transform:translateX(24px)}100%{transform:translateX(0)}}
+.blink{animation:monitor 6s infinite}
+.walking{animation:stroll 12s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.blink,.walking{animation:none}}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">Ⅳ</div><div><div class="brand-name">The Fourth Carrier</div><div class="brand-sub">A COMPANY BUILT BY YOUR DECISIONS</div></div></div>
+ <nav class="nav" aria-label="主要画面">
+  <button type="button"><span>▦</span>本社（稟議）</button><button class="active" type="button" aria-current="page"><span>▥</span>社内</button><button type="button"><span>⌖</span>全国地図</button><button type="button"><span>▤</span>資料</button><button type="button"><span>≡</span>記録</button>
+ </nav>
+ <div class="topright"><span class="period">第 <b>25</b> 四半期</span><span>Ⅱ　決裁待ち・時間停止中</span><button type="button">保存・読込</button><button type="button">メニュー</button></div>
+</header>
+<section class="overview" aria-label="会社の状態">
+ <div class="company"><h1>Carrier Inc.</h1><p>本社 ／ 社内の風景　・　第24四半期末の確定値</p></div>
+ <div class="metric"><small>現金</small><strong>128.6</strong><em>億 CU</em></div>
+ <div class="metric"><small>加入者</small><strong>684.0</strong><em>万人</em><span class="change">＋24.0</span></div>
+ <div class="metric"><small>営業キャッシュフロー</small><strong>＋18.4</strong><em>億 CU / 期</em></div>
+ <div class="metric credit"><small>信用格付</small><strong>BBB+</strong><span class="change">安定的</span></div>
+ <div class="state"><b>● 資金繰りに余裕</b><br>営業利益率 12.8%　／　社員 1,248 人</div>
+</section>
+<div class="market"><b>市場の定点観測</b><span>全国・前期比</span><span class="rival">Kestrel Mobile：廉価帯を値下げ</span><span class="separator">／</span><span>Meridian Telecom：法人契約が好調</span><span class="separator">／</span><span>Northwind Comms：地方増設</span><span class="separator">／</span><span>Halcyon Networks：料金据え置き</span><span class="market-note">価格競争、やや強まる</span></div>
+
+<nav class="locations" aria-label="観察する拠点">
+ <button type="button" class="location active" aria-pressed="true"><span><strong>本社ビル</strong><small>HEAD OFFICE</small></span><span class="mood">426 人　◐ 平穏</span></button>
+ <button type="button" class="location" aria-pressed="false"><span><strong>大阪支社</strong><small>OSAKA</small></span><span class="mood">186 人　● 活気</span></button>
+ <button type="button" class="location" aria-pressed="false"><span><strong>札幌支社</strong><small>SAPPORO</small></span><span class="mood">92 人　◐ 平穏</span></button>
+ <button type="button" class="location" aria-pressed="false"><span><strong>福岡支社</strong><small>FUKUOKA</small></span><span class="mood">118 人　● 活気</span></button>
+ <button type="button" class="location" aria-pressed="false"><span><strong>ネットワークセンター</strong><small>NETWORK CENTER</small></span><span class="mood low">204 人　△ 疲弊</span></button>
+ <p class="location-note">拠点ごとの日常を観察<br>ほかの拠点・店舗：222 人</p>
+</nav>
+
+<main aria-label="本社ビルの社内風景">
+<div class="scene-title"><h2>本社ビルの、一日。</h2><span class="sub">全 6 フロア ／ 社員の姿は在籍人数の一部を表現</span><div class="legend"><span><i></i>要望</span><span><i class="complaint"></i>不満</span><span><i class="strong"></i>強い不満</span></div></div>
+
+<section class="building" aria-label="6階建て本社ビルの断面。32人の社員が仕事や休憩をし、7件の声が聞こえています。">
+<svg viewBox="0 0 1160 554" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="building-title building-desc">
+<title id="building-title">Carrier Inc. 本社ビルの断面</title>
+<desc id="building-desc">屋上の基地局から1階のショップまで、机に向かう社員、電話中の社員、会議中の社員、歩く社員や休憩中の社員がいる。技術本部では残業疲れで机に突っ伏す社員の声が拾われず、3期放置されている。</desc>
+<defs>
+ <pattern id="windows" width="128" height="80" patternUnits="userSpaceOnUse">
+  <rect x="18" y="12" width="83" height="42" fill="#e4e7ca" stroke="#c0b698"/>
+  <path d="M21 50V36h14V26h16v25m11 0V31h13V21h15v30" fill="#c3cbb0"/>
+  <path d="M60 13v40M19 33h81" stroke="#fff3d9" stroke-width="3"/>
+  <path d="m24 14 15 0-16 36h-3Z" fill="#fff8df" opacity=".4"/>
+ </pattern>
+ <g id="floor">
+  <rect x="163" width="972" height="74" fill="#f6ecd4"/>
+  <rect x="171" width="950" height="58" fill="url(#windows)"/>
+  <path d="M171 57h951l13 17H163Z" fill="#daccaa"/>
+  <path d="M190 58 180 74m132-16-5 16m140-16v16m137-16 4 16m139-16 8 16m126-16 12 16" stroke="#c4b591"/>
+  <rect x="158" y="74" width="984" height="6" fill="#9b7955"/>
+  <path d="M158 74h984" stroke="#f0d7ad" stroke-width="2"/>
+  <rect x="163" width="9" height="74" fill="#b89a75"/>
+  <rect x="1124" width="11" height="74" fill="#b89a75"/>
+  <rect x="1045" width="5" height="74" fill="#bfaa87"/>
+  <rect x="1064" y="21" width="43" height="51" rx="1" fill="#b1b5a1" stroke="#8b9786"/>
+  <path d="M1085 23v47" stroke="#7d8978"/>
+  <rect x="1073" y="9" width="24" height="8" rx="1" fill="#667a65"/>
+  <path d="m1081 14 3-3 3 3" fill="none" stroke="#ebd3a2"/>
+  <circle cx="1113" cy="42" r="2" fill="#a7794c"/>
+ </g>
+ <g id="plant">
+  <path d="M4 28h18l-3 16H7Z" fill="#b78257"/><path d="M13 29V5" stroke="#688164" stroke-width="2"/>
+  <path d="M13 21Q-5 18 1 7q13 0 12 14M13 16Q12-1 26 0q2 13-13 16M13 27q2-17 15-14-1 13-15 14" fill="#819667"/>
+ </g>
+ <g id="desk">
+  <ellipse cx="45" cy="40" rx="48" ry="4" fill="#9e956e" opacity=".17"/>
+  <path d="M7 20v20m67-20v20" stroke="#8c7555" stroke-width="3"/>
+  <path d="M2 17h79v7H2Z" fill="#b99462"/><path d="M2 17h79" stroke="#efd09a" stroke-width="2"/>
+  <rect x="48" y="-3" width="25" height="18" rx="2" fill="#526a5c"/>
+  <rect class="blink" x="51" y="0" width="19" height="11" fill="#acc8ae"/>
+  <path d="M55 3h10m-10 4h6" stroke="#e1ead0" stroke-width="1.4"/>
+  <path d="M60 14v4m-6 0h13" stroke="#536553" stroke-width="2"/>
+  <path d="M27 17h15" stroke="#f6edce" stroke-width="3"/>
+  <rect x="5" y="11" width="6" height="6" fill="#f7eed1"/><path d="M11 12q5 2 0 4" stroke="#e5d5b5" fill="none"/>
+ </g>
+ <g id="worker">
+  <path d="M14 18v15h20" stroke="#6c7b67" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M22 31h15v10m-17-7-3 8" stroke="#4e594c" stroke-width="4" fill="none"/>
+  <path d="M19 10q11-4 15 6l-1 14H19Z" fill="#6b8a7b"/>
+  <path d="m28 16 8 7 11-2" stroke="#d6a579" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="27" cy="3" r="8" fill="#deb38a"/>
+  <path d="M19 3q-4-13 10-10 8 1 6 10l-5-7-10 3" fill="#514c3d"/>
+  <circle cx="32" cy="3" r="1" fill="#65513d"/>
+  <path d="M21 11 26 22l3-12" fill="#f2e6c9"/>
+ </g>
+ <g id="working"><use href="#desk"/><use href="#worker"/></g>
+ <g id="phone">
+  <path d="m16 28-3 17m12-17 4 17" stroke="#526052" stroke-width="4" stroke-linecap="round"/>
+  <path d="M12 11h16l3 20H11Z" fill="#aa7b56"/>
+  <path d="m26 15 9-5-5-8m-17 13-6 11" fill="none" stroke="#d9ae83" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="21" cy="3" r="8" fill="#deb18a"/><path d="M13 3q-4-13 9-10 10-1 7 11l-6-7-10 3" fill="#61513c"/>
+  <path d="m31-1 2 8" stroke="#415b50" stroke-width="4" stroke-linecap="round"/>
+  <path d="m19 12 3 9 3-9" fill="#fff2d3"/>
+ </g>
+ <g id="walker">
+  <path d="m17 27-9 15m17-15 10 13" stroke="#556354" stroke-width="4" stroke-linecap="round"/>
+  <path d="M13 9h15l2 21H12Z" fill="#8c9672"/>
+  <path d="m13 14-8 12m21-12 10 5" stroke="#deb18a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="21" cy="1" r="8" fill="#deb18a"/><path d="M13 2q-4-13 9-11 10 1 7 11l-7-6-9 3" fill="#635440"/>
+  <rect x="31" y="17" width="12" height="15" rx="1" transform="rotate(-12 31 17)" fill="#f7efd8" stroke="#c5b48f"/>
+  <path d="M34 21h6m-6 4h5" stroke="#a9ac94"/>
+ </g>
+ <g id="coffee">
+  <path d="M13 27v16m12-16 3 16" stroke="#626750" stroke-width="4" stroke-linecap="round"/>
+  <path d="M10 11q10-6 20 0l-2 20H11Z" fill="#b78a59"/>
+  <circle cx="21" cy="2" r="8" fill="#e3b88f"/>
+  <path d="M12 4q-4-13 7-13 11-2 12 15l-7-11-10 6" fill="#70563e"/>
+  <path d="m13 17 7 7 12-8" stroke="#e0af81" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="29" y="9" width="8" height="8" rx="1" fill="#f9f0d6"/><path d="M37 11q7 2 0 5m-5-9q-3-3 0-6" stroke="#b0a78a" fill="none"/>
+ </g>
+ <g id="sleeping">
+  <use href="#desk"/>
+  <path d="M13 21v15h27" stroke="#728473" stroke-width="5" fill="none"/>
+  <path d="M23 31h13v11m-15-9-3 9" stroke="#566554" stroke-width="4" fill="none"/>
+  <path d="M16 26q-3-22 19-17l7 12-16 10" fill="#6f8a7d"/>
+  <path d="m30 16 18 3" stroke="#dcb087" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="39" cy="10" rx="9" ry="7" fill="#dbaf87"/>
+  <path d="M32 15q-11-11 2-15 8-2 11 4l-7 3-2 8" fill="#535448"/>
+ </g>
+ <g id="server">
+  <rect width="35" height="49" rx="2" fill="#53685e" stroke="#41574c"/>
+  <path d="M5 10h25M5 20h25M5 30h25M5 40h25" stroke="#879785" stroke-width="5"/>
+  <g fill="#d8cb85" class="blink"><circle cx="27" cy="10" r="1.5"/><circle cx="27" cy="20" r="1.5"/><circle cx="27" cy="30" r="1.5"/><circle cx="27" cy="40" r="1.5"/></g>
+ </g>
+ <g id="cabinet"><rect width="42" height="36" fill="#c4b893" stroke="#a69b7b"/><path d="M1 12h40M1 24h40m-23-18h8m-8 12h8m-8 12h8" stroke="#938a70"/></g>
+ <g id="chairperson">
+  <path d="M9 18v17h23" stroke="#7b866d" stroke-width="5" fill="none"/>
+  <path d="M18 30h17v12" stroke="#505f50" stroke-width="4" fill="none"/>
+  <path d="M13 10h16l3 20H12Z" fill="#a57c63"/>
+  <path d="m25 15 12 7 7-5" stroke="#dbac82" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="21" cy="2" r="8" fill="#dfb187"/><path d="M13 3q-4-14 9-11 11 0 7 14l-5-9-10 5" fill="#625444"/>
+ </g>
+ <g id="floorlabel">
+  <rect width="145" height="68" rx="3" fill="#f5ead0" stroke="#c7b58e"/>
+  <path d="M12 34h120" stroke="#d9c8a5"/>
+ </g>
+</defs>
+
+<!-- 静かな街並みと屋上 -->
+<path d="M170 60V31h76V15h39v45m11 0V40h74v20m576 0V26h63V11h35v49m17 0V36h71v24" fill="#adba9c" opacity=".24"/>
+<path d="M164 61 183 46h931l21 15" fill="#d4c29b" stroke="#ac9470"/>
+<rect x="158" y="60" width="984" height="6" fill="#7f795c"/>
+<path d="M174 47V32m0 5h947m0-5v15M365 33v14m191-14v14m191-14v14m191-14v14" stroke="#a9a68a" stroke-width="2"/>
+<rect x="213" y="25" width="164" height="28" rx="2" fill="#426353"/>
+<text x="229" y="44" fill="#f6e7c6" style="fill:#f6e7c6;font:18px Georgia,serif;letter-spacing:1px">Carrier Inc.</text>
+<rect x="466" y="29" width="91" height="25" fill="#bab9a0" stroke="#9f9f86"/>
+<path d="M476 34v14m7-14v14m7-14v14m7-14v14m7-14v14m7-14v14m7-14v14m7-14v14m7-14v14m7-14v14" stroke="#969d86" stroke-width="2"/>
+<path d="m818 54 17-49 18 49m-31-10h28m-22-19h15m-8-25v54" fill="none" stroke="#7c8874" stroke-width="3"/>
+<rect x="817" y="5" width="7" height="24" rx="2" fill="#ecdfc2" stroke="#88927b"/><rect x="847" y="5" width="7" height="24" rx="2" fill="#ecdfc2" stroke="#88927b"/>
+<path d="M866 7q11 8 0 17m7-22q18 14 0 27" stroke="#8ba281" fill="none" opacity=".7"/>
+<text x="910" y="24" class="room-name">屋上 ／ 基地局アンテナ</text>
+<text x="910" y="42" class="floor-stat">● 通信設備 稼働中</text>
+<text x="14" y="34" style="font:11px Georgia,serif;letter-spacing:2px;fill:#9a825f">SECTION / HQ</text>
+<text x="14" y="51" class="floor-stat">在籍 426 人 ・ 声 7 件</text>
+
+<!-- 6F : 5人 -->
+<g transform="translate(0 66)">
+ <use href="#floor"/>
+ <use href="#floorlabel" y="5"/>
+ <text x="11" y="30" class="floor-no">6F</text><text x="50" y="27" class="floor-name">役員・社長室</text>
+ <text x="11" y="51" class="floor-stat">24人　士気 76　残業 少</text><text x="11" y="65" class="tag-text">秘書室・声を聞き取り中</text>
+ <rect x="569" width="5" height="74" fill="#c1aa83"/>
+ <text x="188" y="13" class="room-name">役員会議室</text><text x="589" y="13" class="room-name">秘書室</text><text x="897" y="13" class="room-name">社長執務室</text>
+ <path d="M880 0v74" stroke="#baa27d" stroke-width="5"/>
+ <use href="#chairperson" transform="translate(230 31)"/>
+ <use href="#chairperson" transform="translate(332 31)"/>
+ <path d="M275 55v16m89-16v16" stroke="#8f7752" stroke-width="3"/>
+ <path d="m268 46 80-4 29 11-85 6Z" fill="#c59f69" stroke="#ad895c"/>
+ <path d="m290 47 18-1 9 5-18 1m20-6 16-1 9 5-17 1" fill="#f7efd6"/>
+ <g transform="translate(459 30)"><g class="walking"><use href="#walker"/></g></g>
+ <use href="#working" transform="translate(661 31)"/>
+ <use href="#phone" transform="translate(795 28)"/>
+ <rect x="927" y="38" width="35" height="27" rx="5" fill="#6d7c61"/>
+ <path d="M910 52h89v8h-89m9 0v12m73-12v12" fill="#b18c59" stroke="#9b7a51"/>
+ <rect x="951" y="39" width="25" height="14" rx="1" fill="#586d5c"/><rect x="954" y="42" width="19" height="8" fill="#aebfa0"/>
+ <use href="#plant" transform="translate(1005 27)"/>
+ <g transform="translate(376 17)">
+  <path d="M6 0h189q6 0 6 6v18q0 6-6 6H113l-10 8 2-8H6q-6 0-6-6V6q0-6 6-6Z" fill="#f3f6df" stroke="#9eaf85"/>
+  <text x="10" y="20" class="bubble-text">01　現場の話も聞いてほしい</text>
+ </g>
+</g>
+
+<!-- 5F : 5人 -->
+<g transform="translate(0 146)">
+ <use href="#floor"/>
+ <use href="#floorlabel" y="5"/>
+ <text x="11" y="30" class="floor-no">5F</text><text x="50" y="27" class="floor-name">営業企画・商品</text>
+ <text x="11" y="51" class="floor-stat">86人　士気 72　残業 中</text><text x="11" y="65" class="tag-text">高瀬部長・1件起案中</text>
+ <text x="188" y="13" class="room-name">営業企画部</text><text x="658" y="13" class="room-name">商品本部 ／ 企画ミーティング</text>
+ <rect x="620" width="5" height="74" fill="#c1aa83"/>
+ <use href="#working" transform="translate(212 32)"/>
+ <use href="#working" transform="translate(349 32)"/>
+ <use href="#phone" transform="translate(544 28)"/>
+ <rect x="924" y="17" width="89" height="37" fill="#f7f3dd" stroke="#c4b991"/>
+ <path d="M938 43h57m-50-7 12-10 11 9 17-13" fill="none" stroke="#889d75" stroke-width="2"/>
+ <use href="#chairperson" transform="translate(722 32)"/>
+ <use href="#chairperson" transform="translate(846 32)"/>
+ <path d="M769 53v19m86-19v19" stroke="#947650" stroke-width="3"/><ellipse cx="812" cy="51" rx="65" ry="11" fill="#c4a16d" stroke="#a68657"/>
+ <path d="m789 46 22-1 6 7-23 1m28-7h14l4 6h-14" fill="#fff2d4"/>
+ <g transform="translate(418 16)">
+  <path d="M6 0h204q6 0 6 6v19q0 5-6 5H146l-10 8 2-8H6q-6 0-6-6V6q0-6 6-6Z" fill="#f3f6df" stroke="#9eaf85"/>
+  <text x="10" y="20" class="bubble-text">02　調査に出る時間がほしい</text>
+ </g>
+ <rect x="646" y="18" width="133" height="16" rx="2" fill="#e7ecd6" stroke="#bcc9a6"/><text x="652" y="30" class="tag-text">拾われた ／ 営業企画部 起案中</text>
+</g>
+
+<!-- 4F : 5人、給湯室 -->
+<g transform="translate(0 226)">
+ <use href="#floor"/>
+ <use href="#floorlabel" y="5"/>
+ <text x="11" y="30" class="floor-no">4F</text><text x="50" y="27" class="floor-name">人事・財務</text>
+ <text x="11" y="51" class="floor-stat">58人　士気 65　残業 中</text><text x="11" y="65" class="floor-stat">原部長・声を聞き取り中</text>
+ <text x="188" y="13" class="room-name">人事部</text><text x="520" y="13" class="room-name">財務部</text><text x="873" y="13" class="room-name">給湯室 ／ ひと息</text>
+ <path d="M486 0v74m368-74v74" stroke="#c1aa83" stroke-width="5"/>
+ <use href="#working" transform="translate(221 32)"/>
+ <use href="#walker" transform="translate(404 29)"/>
+ <use href="#working" transform="translate(547 32)"/>
+ <use href="#working" transform="translate(695 32)"/>
+ <use href="#cabinet" transform="translate(785 34)"/>
+ <path d="M880 46h71v25h-71Z" fill="#d3c39f" stroke="#b4a17d"/><path d="M879 45h74" stroke="#9c987b" stroke-width="4"/>
+ <ellipse cx="904" cy="45" rx="14" ry="3" fill="#999e86"/><path d="M905 43v-8q0-6 7-3" stroke="#86927c" stroke-width="2" fill="none"/>
+ <rect x="929" y="31" width="12" height="14" rx="3" fill="#ede9d4" stroke="#b4b095"/>
+ <use href="#coffee" transform="translate(980 28)"/>
+ <g transform="translate(294 15)">
+  <path d="M7 0h229l7 6v19l-7 5H155l-8 8 1-8H7l-7-5V6Z" fill="#f7e5cc" stroke="#c29872"/>
+  <text x="10" y="20" class="bubble-text" style="fill:#90674b">03　月末、申請が一度に来すぎる…</text>
+ </g>
+</g>
+
+<!-- 3F : 6人、疲弊する技術本部 -->
+<g transform="translate(0 306)">
+ <use href="#floor"/>
+ <rect x="173" width="871" height="57" fill="#bcbb9d" opacity=".12"/>
+ <use href="#floorlabel" y="5"/>
+ <text x="11" y="29" class="floor-no">3F</text><text x="50" y="26" class="floor-name">技術・監視室</text>
+ <text x="11" y="47" class="floor-stat" style="fill:#a35a43">142人　士気 38　残業 多</text>
+ <rect x="6" y="53" width="133" height="16" rx="2" fill="#edd0b7"/>
+ <text x="11" y="65" class="tag-text red-text">黒田本部長・声を拾わない</text>
+ <text x="188" y="13" class="room-name">技術本部 ／ 保守チーム</text><text x="703" y="13" class="room-name">ネットワーク監視室</text>
+ <path d="M685 0v74" stroke="#b4a17e" stroke-width="5"/>
+ <use href="#sleeping" transform="translate(242 32)"/>
+ <use href="#working" transform="translate(393 32)"/>
+ <use href="#phone" transform="translate(583 28)"/>
+ <use href="#working" transform="translate(711 32)"/>
+ <use href="#working" transform="translate(821 32)"/>
+ <use href="#server" transform="translate(961 22)"/><use href="#server" transform="translate(1001 22)"/>
+ <g transform="translate(920 30)">
+  <use href="#walker"/>
+  <path d="m5 23-5 12m-3-3 6 3m-4-11 5 2" stroke="#788271" stroke-width="3"/>
+ </g>
+ <g transform="translate(190 15)">
+  <path d="m9 0 235 0 8 7-3 22-9 5h-98l-11 9 1-9H7L0 26 2 7Z" fill="#f2cbb4" stroke="#b5654e" stroke-width="1.5"/>
+  <text x="12" y="22" class="angry-text">04　夜間保守がずっと続いてる</text>
+ </g>
+ <rect x="451" y="18" width="66" height="18" rx="2" fill="#ad5c46"/><text x="461" y="31" style="fill:#fff0d7;font-size:10px">3 期放置</text>
+ <g transform="translate(762 14)">
+  <path d="m7 0 189 0 7 6v19l-7 5h-48l-9 8 1-8H7l-7-6V6Z" fill="#f5dfc5" stroke="#bd906b"/>
+  <text x="10" y="20" class="bubble-text" style="fill:#916346">05　監視の交代要員が足りない</text>
+ </g>
+</g>
+
+<!-- 2F : 6人、休憩コーナー -->
+<g transform="translate(0 386)">
+ <use href="#floor"/>
+ <use href="#floorlabel" y="5"/>
+ <text x="11" y="30" class="floor-no">2F</text><text x="50" y="27" class="floor-name">営業本部</text>
+ <text x="11" y="51" class="floor-stat">92人　士気 68　残業 中</text><text x="11" y="65" class="tag-text">宮本部長・1件起案中</text>
+ <text x="188" y="13" class="room-name">法人営業・販売支援</text><text x="863" y="13" class="room-name">休憩コーナー</text>
+ <path d="M844 0v74" stroke="#c1aa83" stroke-width="5"/>
+ <use href="#working" transform="translate(205 32)"/>
+ <use href="#working" transform="translate(339 32)"/>
+ <use href="#phone" transform="translate(510 28)"/>
+ <g transform="translate(728 30)"><g class="walking"><use href="#walker"/></g></g>
+ <use href="#coffee" transform="translate(864 28)"/>
+ <use href="#coffee" transform="translate(925 28)"/>
+ <rect x="989" y="20" width="43" height="51" rx="2" fill="#a87453" stroke="#895f45"/>
+ <rect x="993" y="24" width="34" height="26" fill="#e7dcb8"/>
+ <path d="M998 31h5m5 0h5m5 0h5m-25 10h5m5 0h5m5 0h5" stroke="#829572" stroke-width="5"/>
+ <rect x="1000" y="57" width="21" height="7" rx="1" fill="#5e6552"/><circle cx="1025" cy="54" r="2" fill="#e5c485"/>
+ <g transform="translate(421 15)">
+  <path d="M6 0h250q6 0 6 6v18q0 6-6 6H137l-10 8 2-8H6q-6 0-6-6V6q0-6 6-6Z" fill="#f3f6df" stroke="#9eaf85"/>
+  <text x="10" y="20" class="bubble-text">06　新しい端末の研修をやってほしい</text>
+ </g>
+ <rect x="570" y="51" width="145" height="16" rx="2" fill="#e7ecd6" stroke="#b8c5a1"/>
+ <text x="577" y="63" class="tag-text">拾われた ／ 営業本部が起案中</text>
+</g>
+
+<!-- 1F : 5人 -->
+<g transform="translate(0 466)">
+ <use href="#floor"/>
+ <use href="#floorlabel" y="5"/>
+ <text x="11" y="30" class="floor-no">1F</text><text x="50" y="27" class="floor-name">受付・ショップ</text>
+ <text x="11" y="51" class="floor-stat">24人　士気 74　残業 少</text><text x="11" y="65" class="floor-stat">総務部・まだ拾われていない</text>
+ <text x="188" y="13" class="room-name">エントランス・受付</text><text x="662" y="13" class="room-name">CARRIER SHOP ／ 端末体験コーナー</text>
+ <rect x="373" y="18" width="94" height="53" fill="#d2dfc8" stroke="#a9b296"/>
+ <path d="M420 18v53m-7-26v9m15-9v9" stroke="#92a58e" stroke-width="2"/>
+ <use href="#chairperson" transform="translate(236 30)"/>
+ <path d="M210 53h111v19H210Z" fill="#c4a373" stroke="#a58b61"/><path d="M205 51h121" stroke="#e6cba0" stroke-width="5"/>
+ <text x="241" y="66" style="font:9px Georgia,serif;fill:#fff0d0;letter-spacing:2px">INFORMATION</text>
+ <use href="#walker" transform="translate(476 29)"/>
+ <use href="#phone" transform="translate(592 28)"/>
+ <use href="#plant" transform="translate(342 28)"/>
+ <use href="#walker" transform="translate(754 29)"/>
+ <use href="#chairperson" transform="translate(913 30)"/>
+ <path d="M817 52h69v20h-69" fill="#ceba92" stroke="#aa9878"/><path d="M810 50h82" stroke="#f1ddba" stroke-width="5"/>
+ <rect x="827" y="35" width="9" height="15" rx="2" fill="#465f54"/><rect x="844" y="35" width="9" height="15" rx="2" fill="#465f54"/><rect x="861" y="35" width="9" height="15" rx="2" fill="#465f54"/>
+ <path d="M829 38h5v8h-5m17-8h5v8h-5m17-8h5v8h-5" fill="#b3cbb0"/>
+ <use href="#plant" transform="translate(1002 28)"/>
+ <g transform="translate(542 15)">
+  <path d="M6 0h219q6 0 6 6v18q0 6-6 6H81l-10 8 2-8H6q-6 0-6-6V6q0-6 6-6Z" fill="#f3f6df" stroke="#9eaf85"/>
+  <text x="10" y="20" class="bubble-text">07　案内の看板、もう一枚ほしいな</text>
+ </g>
+</g>
+<path d="M156 547h988v7H156Z" fill="#aa8d65"/>
+</svg>
+</section>
+
+<aside class="ledger" aria-labelledby="voices-title">
+ <header class="ledger-head"><h2 id="voices-title">漏れ聞こえた声の控え <span>7</span></h2><p>声を直接扱うことはできません。議題への提起だけ。</p></header>
+ <article class="voice">
+  <div class="voice-top"><span class="voice-id">01</span><b>6F ／ 秘書室</b><span class="strength">要望・弱 ●○○</span></div>
+  <p>「現場の話も聞いてほしい」</p>
+  <div class="voice-foot"><span>放置 0期 ／ 拾った部署：なし</span><button class="meeting" type="button" aria-label="秘書室の声を会議に上げる">会議に上げる</button></div>
+ </article>
+ <article class="voice">
+  <div class="voice-top"><span class="voice-id">02</span><b>5F ／ 営業企画部</b><span class="strength">要望・中 ●●○</span></div>
+  <p>「調査に出る時間がほしい」</p>
+  <div class="voice-foot"><span class="picked">放置 0期 ／ 営業企画部が起案中</span><button class="meeting" type="button" aria-label="営業企画部の声を会議に上げる">会議に上げる</button></div>
+ </article>
+ <article class="voice">
+  <div class="voice-top"><span class="voice-id">03</span><b>4F ／ 財務部</b><span class="strength warn">不満・中 ●●○</span></div>
+  <p>「月末、申請が一度に来すぎる…」</p>
+  <div class="voice-foot"><span>放置 1期 ／ 拾った部署：なし</span><button class="meeting" type="button" aria-label="財務部の声を会議に上げる">会議に上げる</button></div>
+ </article>
+ <article class="voice alert">
+  <div class="voice-top"><span class="voice-id">04</span><b>3F ／ 技術本部</b><span class="strength hot">不満・強 ●●●</span></div>
+  <p>「夜間保守がずっと続いてる」</p>
+  <div class="voice-foot"><span class="unheard">放置 3期 ／ 拾った部署：なし</span><button class="meeting" type="button" aria-label="技術本部の夜間保守の声を会議に上げる">会議に上げる</button></div>
+ </article>
+ <article class="voice">
+  <div class="voice-top"><span class="voice-id">05</span><b>3F ／ ネットワーク監視室</b><span class="strength warn">不満・中 ●●○</span></div>
+  <p>「監視の交代要員が足りない」</p>
+  <div class="voice-foot"><span class="unheard">放置 2期 ／ 拾った部署：なし</span><button class="meeting" type="button" aria-label="監視室の声を会議に上げる">会議に上げる</button></div>
+ </article>
+ <article class="voice">
+  <div class="voice-top"><span class="voice-id">06</span><b>2F ／ 営業本部</b><span class="strength">要望・中 ●●○</span></div>
+  <p>「新しい端末の研修をやってほしい」</p>
+  <div class="voice-foot"><span class="picked">放置 0期 ／ 営業本部が起案中</span><button class="meeting" type="button" aria-label="営業本部の声を会議に上げる">会議に上げる</button></div>
+ </article>
+ <article class="voice">
+  <div class="voice-top"><span class="voice-id">07</span><b>1F ／ 受付・ショップ</b><span class="strength">要望・弱 ●○○</span></div>
+  <p>「案内の看板、もう一枚ほしいな」</p>
+  <div class="voice-foot"><span>放置 1期 ／ 拾った部署：なし</span><button class="meeting" type="button" aria-label="受付の声を会議に上げる">会議に上げる</button></div>
+ </article>
+ <p class="ledger-bottom">議題に上げても、解決や起案は確約されません。<br>誰が声を拾うかは、各責任者の判断に委ねられます。</p>
+</aside>
+</main>
+
+<div class="caption"><span>士気は 100 点満点。残業は前期の実績。声の強さは、現場での切実さを表します。</span><span>人物の動きは日常の演出です。四半期は進みません。</span><span>H4 ／ 静的完成見本・数値は架空</span></div>
+
+<footer class="commandbar">
+ <svg class="secretary" viewBox="0 0 64 70" aria-hidden="true"><path d="M10 47V20Q10 0 32 1q24 0 23 24v22" fill="#68513d"/><path d="M1 70V59q9-14 31-14t31 14v11" fill="#8d9370"/><path d="m22 46 11 20 11-20" fill="#fff3db"/><path d="M27 36v13q6 5 12 0V36" fill="#c5956e"/><ellipse cx="32" cy="26" rx="17" ry="21" fill="#e6b88e"/><path d="M15 27Q9 2 34 2q24 2 16 27L43 12Q33 24 18 20l1 10" fill="#68513d"/><path d="m22 27 4-1m11 0 4 1" stroke="#594938" stroke-width="2"/><path d="M27 36q6 4 11-1" fill="none" stroke="#a46c51" stroke-width="1.4"/></svg>
+ <div class="command-info"><strong>社長、ここでは社員たちの日常を、見守ることができます。</strong><br>声への直接の指示はできません。気になる声は、経営会議の議題に。</div>
+ <div class="note">声は、部署が拾って稟議になって初めて扱えます。<br>いま、2 件の声が各部署で起案されています。</div>
+ <div class="flow" aria-label="声が社長決裁に届くまで"><span class="current">現場の声</span><span class="arrow">→</span><span>部署が拾う</span><span class="arrow">→</span><span>起案・合議</span><span class="arrow">→</span><span class="last">社長決裁</span></div>
+</footer>
+</div>
+</body>
+</html>

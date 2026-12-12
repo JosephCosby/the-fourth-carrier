@@ -1,0 +1,148 @@
+.gallery {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background-color: var(--surface-night);
+    color: var(--text-inverse);
+    -unity-font-definition: url("project://database/Assets/Fonts/NotoSansJP-Regular.asset");
+}
+
+.gallery__text {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    white-space: nowrap;
+}
+
+.gallery__heading {
+    left: 150px;
+    top: 6px;
+    width: 500px;
+    height: 28px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: var(--text-inverse);
+}
+
+.gallery__sub {
+    left: 150px;
+    top: 36px;
+    width: 780px;
+    height: 18px;
+    font-size: 12px;
+    color: var(--text-on-dark-gold);
+}
+
+.gallery__back {
+    left: 0;
+    top: 0;
+    width: 92px;
+    height: 22px;
+    border-bottom-width: 5px;
+    border-radius: var(--radius-control);
+    font-size: 12px;
+    letter-spacing: -1px;
+}
+
+.gallery__title-back,
+.gallery__back {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 8px;
+    padding-bottom: 0;
+    padding-left: 8px;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--line-ink);
+    border-bottom-color: var(--line-ink-dark);
+    background-color: var(--surface-paper);
+    color: var(--text-body-indigo);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.gallery__title-back {
+    left: 12px;
+    top: 6px;
+    width: 124px;
+    height: 26px;
+    border-radius: var(--radius-control);
+    font-size: 13px;
+}
+
+.gallery__entry {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-radius: var(--radius-control);
+    border-color: var(--line-taupe);
+    border-bottom-color: var(--line-strong);
+    background-color: var(--surface-desk);
+}
+
+.gallery__title-back:hover,
+.gallery__back:hover { background-color: var(--surface-cool); }
+
+.gallery__title-back:active,
+.gallery__back:active { border-top-width: 5px; border-bottom-width: 2px; background-color: var(--surface-cool); }
+
+.gallery__entry:hover {
+    background-color: var(--surface-sheet);
+}
+
+.gallery__entry:active { border-top-width: 5px; border-bottom-width: 2px; background-color: var(--surface-binder); }
+
+.gallery__entry-name {
+    left: 12px;
+    top: 3px;
+    width: 420px;
+    height: 18px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: var(--text-body);
+}
+
+.gallery__entry-desc {
+    left: 12px;
+    top: 21px;
+    width: 420px;
+    height: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.gallery__note {
+    right: 8px;
+    top: 4px;
+    height: 20px;
+    padding-top: 2px;
+    padding-right: 8px;
+    padding-bottom: 2px;
+    padding-left: 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--text-inverse);
+    background-color: var(--overlay-dark-95);
+}

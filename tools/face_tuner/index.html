@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>人の組み合わせの調整</title>
+<meta name="viewport" content="width=960">
+<style>
+:root{--bg:#f3f1ec;--fg:#222;--sub:#666;--line:#ccc;--sel:#2f6fd0;--ok:#2e7d4f;--ng:#b23b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.4 "Meiryo",sans-serif;width:960px;height:540px;overflow:hidden;position:relative}
+#top{position:absolute;left:8px;top:4px;right:8px;height:20px;display:flex;gap:12px;white-space:nowrap;overflow:hidden}
+#main{position:absolute;left:8px;top:26px;width:368px;height:506px;background:#e6e4df;border:1px solid var(--line)}
+#zoom{position:absolute;left:384px;top:26px;width:262px;height:330px;background:#e6e4df;border:1px solid var(--line)}
+#refs{position:absolute;left:384px;top:362px;width:262px;height:170px;display:flex;gap:6px}
+#refs figure{margin:0;flex:1;text-align:center;font-size:11px;color:var(--sub)}#refs img{width:100%;height:150px;object-fit:contain;background:#e6e4df;border:1px solid var(--line)}
+#ctl{position:absolute;left:654px;top:26px;width:298px;height:506px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:4px;flex-wrap:wrap}
+button{font:inherit;padding:4px 8px;min-width:40px;height:30px;border:1px solid #999;background:#fff;border-radius:4px;cursor:pointer}
+button.on{background:var(--sel);color:#fff;border-color:var(--sel)}
+#ok{background:var(--ok);color:#fff;border-color:var(--ok);flex:1;height:40px;font-size:15px}
+#ng{background:var(--ng);color:#fff;border-color:var(--ng);height:40px}
+#read{font:12px/1.5 Consolas,monospace;background:#fff;border:1px solid var(--line);padding:4px 6px;height:120px;overflow:hidden;white-space:pre}
+#order{font-size:12px;color:var(--sub)}
+svg{display:block;width:100%;height:100%}
+</style></head><body>
+<div id="top"><b>組み合わせ</b><span id="key"></span><span id="count"></span><span id="msg"></span></div>
+<div id="main"></div><div id="zoom"></div><div id="zoomLabel" style="position:absolute;left:390px;top:30px;color:#b23b3b;font-weight:bold"></div>
+<div id="refs"><figure><img id="refFace"><figcaption>元の顔の人</figcaption></figure><figure><img id="refBody"><figcaption>元の服の人</figcaption></figure><figure><img id="refHair"><figcaption>元の髪の人</figcaption></figure></div>
+<div id="ctl">
+ <div class="row" id="parts"></div>
+ <div class="row"><button data-a="left">←</button><button data-a="up">↑</button><button data-a="down">↓</button><button data-a="right">→</button><button id="step">1px</button></div>
+ <div class="row"><button data-a="rotL">左に傾け</button><button data-a="rotR">右に傾け</button><button data-a="smaller">縮める</button><button data-a="bigger">広げる</button></div>
+ <div class="row"><button data-a="back">後ろへ</button><button data-a="front">前へ</button><button data-a="reset">この部品を戻す</button></div>
+ <div id="order"></div>
+ <div id="read"></div>
+ <div class="row"><button id="ng">不可</button><button id="ok">良し（保存して次）</button></div>
+ <div class="row"><button id="cmp">元の顔の人と見比べ</button></div>
+ <div class="row"><button id="skip">飛ばす</button><button id="prev">前の組</button><label style="display:flex;align-items:center;gap:4px">眼鏡の率 <input id="rate" type="number" min="0" max="1" step="0.05" value="0.3" style="width:56px"></label></div>
+</div>
+<script>
+// 部品: 髪は前と後ろで位置を共有し、重なり順だけ別に動かす
+const UNITS={hairBack:{label:'髪(後)',groups:['hair-back'],t:'hair',c:[244,210]},body:{label:'服',groups:['body'],t:'body',c:[244,540]},
+ neck:{label:'首',groups:['neck'],t:'neck',c:[244,340]},face:{label:'顔',groups:['face','eyes','brows','nose','mouth'],t:'face',c:[244,250]},
+ hairFront:{label:'髪(前)',groups:['hair-front'],t:'hair',c:[244,210]},glasses:{label:'眼鏡',groups:['glasses'],t:'glasses',c:[244,240]}};
+const DEFAULT_ORDER=['hairBack','body','neck','face','hairFront','glasses'];
+let S={},D={},cur=null,sel='face',step=1,seed=Date.now()%100000,history=[];
+const $=id=>document.getElementById(id);
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function keyOf(c){return [c.hair,c.face,c.body,c.glasses||'-'].join('|')}
+function blank(){return{dx:0,dy:0,rot:0,scale:1}}
+// ?review=ok: 保存済みの「良し」を順に見直す（&round=N でその回に保存した組を飛ばし、保存に回を付ける・&first=鍵,鍵 で先に出す・&only=1 で first の組だけ） ／ ?sex=f&dec=20: 顔の元をその性別・年代に絞る
+const Q=new URLSearchParams(location.search);let reviewList=null;
+function pick(){
+ if(Q.get('review')){if(!reviewList){const rd=Q.get('round'),fs=(Q.get('first')||'').split(',').filter(k=>D[k]);
+  reviewList=Object.keys(D).filter(k=>D[k].verdict===Q.get('review')&&(!rd||D[k].round!==rd)).sort();reviewList=[...fs.filter(k=>reviewList.includes(k)),...(Q.get('only')?[]:reviewList.filter(k=>!fs.includes(k)))]}
+  const k=reviewList.shift();return k?structuredClone(D[k]):null}
+ const r=rng(seed++),ids=Object.keys(S),rate=parseFloat($('rate').value)||0;
+ for(let n=0;n<500;n++){
+  const sexes=Q.get('sex')?[Q.get('sex')]:[...new Set(ids.map(i=>S[i].sex))],sex=sexes[Math.floor(r()*sexes.length)],same=ids.filter(i=>S[i].sex===sex);if(!same.length)continue;
+  const decs=Q.get('dec')?Q.get('dec').split(',').map(Number):null,faces=decs?same.filter(i=>decs.includes(S[i].decade)):same;if(!faces.length)return null;
+  const face=faces[Math.floor(r()*faces.length)];
+  const hairs=same.filter(i=>Math.abs(S[i].decade-S[face].decade)<=20&&Math.abs(S[i].width-S[face].width)<=12);
+  const hair=hairs[Math.floor(r()*hairs.length)],body=same[Math.floor(r()*same.length)];
+  let glasses=null;if(S[face].hasGlasses)glasses=face;else if(r()<rate){const g=ids.filter(i=>S[i].hasGlasses&&i!==face);glasses=g[Math.floor(r()*g.length)]}
+  const c={hair,face,body,glasses};if(D[keyOf(c)]||!hair)continue;
+  return{...c,t:{hair:blank(),face:blank(),neck:blank(),body:blank(),glasses:blank()},order:[...DEFAULT_ORDER]};
+ }
+ return null;
+}
+function src(u){return u==='hairBack'||u==='hairFront'?cur.hair:u==='face'?cur.face:u==='neck'||u==='body'?cur.body:cur.glasses}
+function tf(u){const t=cur.t[UNITS[u].t],[cx,cy]=UNITS[u].c;return`translate(${t.dx} ${t.dy}) translate(${cx} ${cy}) rotate(${t.rot}) scale(${t.scale}) translate(${-cx} ${-cy})`}
+function svgOf(vb){
+ const used=[...new Set([cur.hair,cur.face,cur.body,cur.glasses].filter(Boolean))];
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">`+used.map(i=>S[i].defs.join('')).join('');
+ for(const u of cur.order){const id=src(u);if(!id)continue;
+  s+=`<g data-unit="${u}" transform="${tf(u)}">`+UNITS[u].groups.map(g=>{const[o,inner]=S[id].groups[g];return o.replace(/\sid="[^"]*"/,'')+inner+'</g>'}).join('')+'</g>'}
+ return s+'</svg>';
+}
+const ZOOM='124 150 240 340';let cmp=false;
+function donorOf(id,vb){
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">`+S[id].defs.join('');
+ for(const u of DEFAULT_ORDER)s+=`<g data-unit="${u}">`+UNITS[u].groups.map(g=>{const[o,inner]=S[id].groups[g];return o.replace(/\sid="[^"]*"/,'')+inner+'</g>'}).join('')+'</g>';
+ return s+'</svg>';
+}
+// 首の長さ = 服の上端（襟）から顔の下端（顎）まで。画面の座標（変換の後）で測る
+function neckLen(html){
+ const d=document.createElement('div');d.style.cssText='position:absolute;left:-3000px;top:0;width:488px;height:672px';d.innerHTML=html;document.body.appendChild(d);
+ const svg=d.firstChild,box=u=>{const g=svg.querySelector(`[data-unit="${u}"]`);if(!g)return null;const b=g.getBBox(),m=g.getCTM(),sm=svg.getCTM().inverse().multiply(m);
+  const pts=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>{const p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(sm)});return{top:Math.min(...pts.map(p=>p.y)),bottom:Math.max(...pts.map(p=>p.y))}};
+ const f=box('face'),b=box('body');d.remove();return f&&b?Math.round(b.top-f.bottom):null;
+}
+function draw(){
+ if(!cur){$('main').innerHTML='';$('msg').textContent='組み合わせが残っていない';return}
+ $('main').innerHTML=svgOf('0 0 488 672');$('zoom').innerHTML=cmp?donorOf(cur.face,ZOOM):svgOf(ZOOM);
+ $('zoomLabel').textContent=cmp?'元の顔の人（見本）':'';$('cmp').textContent=cmp?'組み合わせに戻す':'元の顔の人と見比べ';
+ $('key').textContent=keyOf(cur);$('count').textContent='保存済み '+Object.keys(D).length;
+ for(const[k,id]of[['refFace',cur.face],['refBody',cur.body],['refHair',cur.hair]])$(k).src='/ref/'+id+'.png';
+ $('parts').innerHTML=Object.keys(UNITS).map(u=>`<button class="${u===sel?'on':''}" data-u="${u}">${UNITS[u].label}</button>`).join('');
+ $('order').textContent='重なり（奥→手前）: '+cur.order.map(u=>UNITS[u].label).join(' → ');
+ $('read').textContent=['hair','face','neck','body','glasses'].map(k=>{const t=cur.t[k];return`${k.padEnd(8)} x${String(t.dx).padStart(4)} y${String(t.dy).padStart(4)} 傾${t.rot.toFixed(1).padStart(5)} 大${t.scale.toFixed(3)}`}).join('\n')+`\n選択: ${UNITS[sel].label}  刻み: ${step}`;
+ {const a=neckLen(svgOf('0 0 488 672')),b=neckLen(donorOf(cur.body,'0 0 488 672'));$('count').textContent=`保存済み ${Object.keys(D).length}　首の長さ: 組 ${a} 元の服の人 ${b} 差 ${a-b}`}
+ $('step').textContent=step+'px';
+}
+function act(a){
+ if(!cur)return;const t=cur.t[UNITS[sel].t],o=cur.order,i=o.indexOf(sel);
+ ({left:()=>t.dx-=step,right:()=>t.dx+=step,up:()=>t.dy-=step,down:()=>t.dy+=step,
+   rotL:()=>t.rot=+(t.rot-0.5).toFixed(1),rotR:()=>t.rot=+(t.rot+0.5).toFixed(1),
+   smaller:()=>t.scale=+(t.scale-0.01).toFixed(3),bigger:()=>t.scale=+(t.scale+0.01).toFixed(3),
+   back:()=>{if(i>0)[o[i-1],o[i]]=[o[i],o[i-1]]},front:()=>{if(i<o.length-1)[o[i+1],o[i]]=[o[i],o[i+1]]},
+   reset:()=>Object.assign(t,blank())}[a]||(()=>0))();
+ draw();
+}
+async function save(verdict){
+ if(!cur)return;const rec={...cur,verdict,by:Q.get('by')||'user',at:new Date().toISOString()};if(Q.get('round'))rec.round=Q.get('round');
+ const r=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});const j=await r.json();
+ D[j.saved]=rec;$('msg').textContent=(verdict==='ok'?'良し':'不可')+'で保存: '+j.saved;next();
+}
+function next(){if(cur)history.push(cur);cur=pick();sel='face';cmp=false;draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.u){sel=b.dataset.u;draw()}else if(b.dataset.a)act(b.dataset.a);
+ else if(b.id==='step'){step=step===1?5:1;draw()}else if(b.id==='ok')save('ok');else if(b.id==='ng')save('ng');
+ else if(b.id==='cmp'){cmp=!cmp;draw()}else if(b.id==='skip')next();else if(b.id==='prev'&&history.length){cur=history.pop();draw()}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key,m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',q:'rotL',e:'rotR',z:'smaller',x:'bigger','[':'back',']':'front',r:'reset'};
+ if(m[k]){if(e.shiftKey&&k.startsWith('Arrow')){const s=step;step=5;act(m[k]);step=s}else act(m[k]);e.preventDefault()}
+ else if(k>='1'&&k<='6'){sel=Object.keys(UNITS)[+k-1];draw()}else if(k==='Enter')save('ok');else if(k==='Backspace')save('ng');else if(k==='n')next()});
+(async()=>{S=await(await fetch('/api/sources')).json();D=await(await fetch('/api/data')).json();
+ const q=new URLSearchParams(location.search);if(q.get('seed'))seed=+q.get('seed');next()})();
+</script></body></html>
